@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+Semver level: none yet. No public symbol changes: this entry is about checks.
+
+- **New: the public API is written to `public-api.txt` and checked (GL82).** `scripts/public-api.py` scans `Sources/Glamor` and writes one line for every public symbol (1260 now): its enclosing path and its declaration, with its availability, attributes and `#if` condition; members of a public extension or protocol and the cases of a public enum count as public. `scripts/check-api.sh` fails when the file differs from the code, and when the file differs from the base but `CHANGELOG.md` does not; CI runs it as the step "Public API matches public-api.txt, and a change is in the changelog" (`checks.yml`, with `fetch-depth: 2` so `HEAD^1` is the base). `scripts/public-api-test.py` tests the scan on small fixtures. To change the API: edit the code, run `scripts/public-api.py`, write the CHANGELOG entry.
+
 ## v0.4.0 - 2026-11-28
 
 Semver level: MINOR (v0.4.0). Sixteen sizes that carried komando's page words leave `G`. The removal is breaking at MINOR level: nothing in Glamor reads them, and Glamor is used only inside Efolusi for now, as in v0.3.0. The look changes too: buttons become capsules (GL41), and two new marks arrive (GL36). The Mac sidebar arrives as parts (GL31 to GL34, GL37, GL38), and `SidebarItem` also exists for iPad and iPhone (GL39).

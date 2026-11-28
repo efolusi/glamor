@@ -23,6 +23,8 @@ jobs:
         with:
           # Nothing in this workflow pushes, so the token is not kept.
           persist-credentials: false
+          # Two commits: on a pull request HEAD is the merge commit and HEAD^1 is the tip of the target branch (scripts/check-api.sh).
+          fetch-depth: 2
 
       - name: Toolchain
         run: |
@@ -37,6 +39,11 @@ jobs:
           scripts/check-colors.sh
           scripts/check-motion.sh
           scripts/check-sizes.sh
+
+      - name: Public API matches public-api.txt, and a change is in the changelog
+        run: |
+          python3 -I -B scripts/public-api-test.py
+          scripts/check-api.sh HEAD^1
 
       # A Button takes keyboard focus on macOS only with Keyboard navigation on, and a hosted runner has it off: the focus tests
       # (FocusRingDrawsTests, SidebarRevealBehaviourTests, SidebarFocusReadingTests) then read "no focus, nothing changed" (PR 81, f82c96e).
