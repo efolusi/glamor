@@ -41,8 +41,9 @@ struct SidebarContainerTests {
     /// A LazyVStack leaves the rows below the fold out of the accessibility tree and out of the Tab order until they are
     /// scrolled to; the window check walks all of them. A sidebar has about 25 rows, so a plain stack is cheap.
     @Test func theRowsAreInAPlainStackInsideTheScrollView() throws {
-        let text = try source("macOS/Sidebar.swift")
-        #expect(text.contains("ScrollView"))
+        let text = try source("macOS/Sidebar.swift") + (try source("macOS/SidebarScroll.swift"))
+        #expect(text.contains("SidebarScroll {"))
+        #expect(text.contains("ScrollView {"))
         #expect(!text.contains("LazyVStack"), "rows below the fold must stay in the accessibility tree")
         #expect(!text.contains("SideListStack"), "SideListStack is a LazyVStack")
     }
@@ -62,7 +63,7 @@ struct SidebarContainerTests {
 
     @Test func theFooterIsPinnedBelowAHairlineAndTheContentScrolls() throws {
         let text = try source("macOS/Sidebar.swift")
-        let scroll = try #require(text.range(of: "ScrollView"))
+        let scroll = try #require(text.range(of: "SidebarScroll {"))
         let line = try #require(text.range(of: "Hairline()"))
         #expect(scroll.lowerBound < line.lowerBound, "the scroll area comes before the rule above the footer")
     }

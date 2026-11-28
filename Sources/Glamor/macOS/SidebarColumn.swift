@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The narrow-window sidebar (variant B), second half: the places of the chosen area, in the 184 that the 72 wide
 /// `SidebarRail` leaves of the 256 sidebar. Its title (`titleS`, 16 semibold) sits in the row of the traffic lights; the
-/// rows are the caller's `SidebarItem`s and a `SidebarSearch`, in a plain scrolling stack. The title is its heading for VoiceOver; the column itself has no second label.
+/// rows are the caller's `SidebarItem`s and a `SidebarSearch`, in a plain scrolling stack that scrolls a focused row into view (`SidebarScroll`). The title is its heading for VoiceOver; the column itself has no second label.
 public struct SidebarColumn<Content: View>: View {
     let title: String
     private let content: Content
@@ -26,11 +26,7 @@ public struct SidebarColumn<Content: View>: View {
                 .frame(maxWidth: .infinity, minHeight: G.Height.trafficLights, maxHeight: G.Height.trafficLights, alignment: .leading)
                 .background(WindowDragArea())
                 .accessibilityAddTraits(.isHeader)
-            ScrollView {
-                VStack(alignment: .leading, spacing: G.Row.gap) { content }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(G.Row.listInset)
-            }
+            SidebarScroll { content }
         }
         .frame(width: Self.width)
         .frame(maxHeight: .infinity)

@@ -67,10 +67,10 @@ struct SidebarFocusOrderTests {
     /// the footer, whatever their position; the sections themselves are ordered by position, top to bottom.
     @Test func theScrollingRowsAreOneFocusSection() throws {
         let body = try sidebarBody()
-        let scroll = try #require(body.range(of: "ScrollView {"))
+        let scroll = try #require(body.range(of: "SidebarScroll {"))
         let hairline = try #require(body.range(of: "Hairline()"))
         #expect(body[scroll.lowerBound..<hairline.lowerBound].contains(".focusSection()"),
-                "the ScrollView and its rows are one section, so rows below the fold are not ordered against the footer")
+                "the scroll list and its rows are one section, so rows below the fold are not ordered against the footer")
     }
 
     /// The section is drawn round the footer's rows, not round their padding: the divider (the sidebar's full height, which ends at
@@ -78,7 +78,7 @@ struct SidebarFocusOrderTests {
     @Test func theFooterIsItsOwnFocusSectionRoundItsRowsAndAfterTheContent() throws {
         let body = try sidebarBody()
         #expect(body.contains("footer.focusSection().padding(G.Row.listInset)"))
-        let scroll = try #require(body.range(of: "ScrollView {"))
+        let scroll = try #require(body.range(of: "SidebarScroll {"))
         let footer = try #require(body.range(of: "footer.focusSection()"))
         #expect(scroll.lowerBound < footer.lowerBound, "the footer is declared after the content in the view tree")
     }

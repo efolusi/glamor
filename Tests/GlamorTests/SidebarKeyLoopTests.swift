@@ -71,5 +71,40 @@ struct SidebarKeyLoopTests {
         #expect(walk.contains("return (false, visited, evidence, false)"))
         #expect(check.contains("does not take keyboard focus with Keyboard navigation"))
     }
+
+    // MARK: A focused row is scrolled into view (the component, run 6)
+
+    /// Run 6 of v0.4.0 tabbed to the last row of `sidebar-a`: it took focus at y 978 in a window that ends at 756. Run 5 never got
+    /// that far (its "Doctor" line was UNPROVEN and the keys function returned before the "Agent" line). SwiftUI does not scroll a
+    /// Tab-focused row into view in this list, so every row asks its list to do it.
+    @Test func everyRowStyleAsksItsListToScrollItIntoViewWhenFocused() throws {
+        let style = try read("Sources/Glamor/macOS/SidebarItemStyle.swift")
+        #expect(style.contains(".modifier(RevealWhenFocused())"), "items, section headers, rail items and the search button all draw this style")
+        let scroll = try read("Sources/Glamor/macOS/SidebarScroll.swift")
+        #expect(scroll.contains("ScrollViewReader"))
+        #expect(scroll.contains("proxy.scrollTo($0)"), "no anchor: the least scroll that shows the row")
+        #expect(scroll.contains(".onChange(of: isFocused)"))
+        #expect(scroll.contains("@Environment(\\.isFocused)"))
+        #expect(scroll.contains(".id(rowID)"))
+        #expect(!scroll.contains("LazyVStack"))
+    }
+
+    @Test func bothSidebarListsUseTheRevealingScroll() throws {
+        for file in ["Sidebar", "SidebarColumn"] {
+            let text = try read("Sources/Glamor/macOS/\(file).swift")
+            #expect(text.contains("SidebarScroll {"), "\(file).swift scrolls its rows with SidebarScroll")
+            #expect(!text.contains("ScrollView {"), "\(file).swift has a bare ScrollView: a focused row would stay out of sight")
+        }
+    }
+
+    /// The check proves it for every row of the walk, not only the last: each Tab stop of `sidebar-a` is measured against the window.
+    @Test func theCheckMeasuresEveryTabStopAgainstTheWindow() throws {
+        let check = try read("scripts/window/WindowCheck.swift")
+        #expect(check.contains("var revealsFocus: Bool = false"))
+        #expect(check.contains("revealsFocus: true"))
+        let keys = try body(of: "keysMode", in: check)
+        #expect(keys.contains("t.scene.revealsFocus"))
+        #expect(keys.contains("every Tab stop is inside the window frame"))
+    }
 }
 #endif

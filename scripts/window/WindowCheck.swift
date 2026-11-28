@@ -501,6 +501,9 @@ struct SceneSpec {
     var lastStop: String? = nil
     /// The row `keys` puts keyboard focus on before any key is sent, so the Tab walk and the Space lines start from a defined stop.
     var startsOn: String? = nil
+    /// The scene scrolls: Tab must bring every stop it reaches into the window (run 6 of v0.4.0: the last row took focus at y 978 in a
+    /// window that ends at 756). The walk measures each named stop against the window frame.
+    var revealsFocus: Bool = false
 }
 
 /// The switch of the components scene (GL43). Not translated: the script runs the gallery in English.
@@ -582,7 +585,7 @@ let scenes: [String: SceneSpec] = [
                        pixels: marksPixels, afterActions: marksStrings, sheet: nil, dumpsTree: true),
     "sidebar-a": SceneSpec(name: "sidebar-a", readyButtons: 27, readyTexts: 0, expected: sidebarAControls,
                            pixels: sidebarAPixels, afterActions: sidebarAAfterActions, sheet: nil, keys: sidebarAKeys,
-                           lastStop: sidebarDividerName, startsOn: "Home"),
+                           lastStop: sidebarDividerName, startsOn: "Home", revealsFocus: true),
     "sidebar-b": SceneSpec(name: "sidebar-b", readyButtons: 17, readyTexts: 0, expected: sidebarBControls,
                            pixels: sidebarBPixels, afterActions: sidebarBAfterActions, sheet: nil, keys: sidebarBKeys),
     "profile": SceneSpec(name: "profile", readyButtons: 1, readyTexts: 0, expected: profileControls,
@@ -901,14 +904,23 @@ func keysMode(_ t: Target) {
         note("keys-start", theme, put.ok ? "focus put on \"\(start)\" before any key" : "\"\(start)\" took no focus; \(put.evidence)")
     }
     var seen: [String] = []
+    var outside: [String] = []
     var ended = "the turn used every Tab it was given"
     if let first = t.focused { seen.append(label(first)) }
     for _ in 0..<(expectedOrder.count + 3) {
         t.press(48)
         let stop = label(t.focused)
+        if t.scene.revealsFocus, let held = t.focused, !held.name.isEmpty, let win = axFrame(t.window),
+           !win.insetBy(dx: -1, dy: -1).contains(held.frame) {
+            outside.append("\"\(stop)\" at y \(Int(held.frame.minY)) to \(Int(held.frame.maxY)), window \(Int(win.minY)) to \(Int(win.maxY))")
+        }
         if stop == seen.first { ended = "Tab came back to \"\(stop)\""; break }
         if seen.contains(stop) { ended = "Tab reached \"\(stop)\" a second time"; break }
         seen.append(stop)
+    }
+    if t.scene.revealsFocus {
+        check("keys", theme, "every Tab stop is inside the window frame (a focused row is scrolled into view)",
+              outside.isEmpty ? "all \(seen.count) stops inside" : outside.joined(separator: "; "), "inside the window", outside.isEmpty)
     }
     let unlisted = seen.filter { !expectedOrder.contains($0) }
     note("tab-order", theme, "Tab stops found: \(seen.joined(separator: " > "))")
