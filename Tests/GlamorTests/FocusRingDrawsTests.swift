@@ -9,7 +9,7 @@ import Testing
 /// `@Environment(\.isFocused)` can stay false. This renders each with focus moved through `@FocusState` and compares the pixels
 /// with the same button unfocused: a ring that never draws changes none. Before `focusFed()` every styled kind below changed 0
 /// bytes (the control, a ring on a plain button's label, changed 12711). The sidebar's row, header, rail item and search draw
-/// through `revealWhenFocused()`; the others take `focusFed()` on the `Button`. The window is never ordered on screen.
+/// through `revealWhenFocused()`; the others through the public modifiers (`primaryButton()` and the rest), which apply their style and `focusFed()` together. The window is never ordered on screen.
 @MainActor
 struct FocusRingDrawsTests {
     enum Kind: String, CaseIterable { case ringOnLabel, sidebarItem, sidebarSearch, plainFocus, primary, secondary, ghost
@@ -35,13 +35,13 @@ struct FocusRingDrawsTests {
                     SidebarSearch(action: {})
                 case .plainFocus:
                     Button(action: {}) { Text(verbatim: "Plain").padding(8).frame(maxWidth: .infinity, alignment: .leading) }
-                        .buttonStyle(.plainFocus(G.Radius.r8)).focusFed()
+                        .plainFocusButton(G.Radius.r8)
                 case .primary:
-                    Button(action: {}) { Text(verbatim: "Primary") }.buttonStyle(PrimaryButtonStyle()).focusFed()
+                    Button(action: {}) { Text(verbatim: "Primary") }.primaryButton()
                 case .ghost:
-                    Button(action: {}) { Text(verbatim: "Ghost") }.buttonStyle(GhostButtonStyle()).focusFed()
+                    Button(action: {}) { Text(verbatim: "Ghost") }.ghostButton()
                 case .glassMainAction:
-                    Button(action: {}) { Text(verbatim: "Deploy") }.glassMainAction(fallback: PrimaryButtonStyle())
+                    Button(action: {}) { Text(verbatim: "Deploy") }.glassMainAction()
                 case .profileCardRow:
                     ProfileCard(name: "Ayu", detail: "Local", style: .row) { Text(verbatim: "menu") }
                 case .profileCardAvatar:
@@ -53,7 +53,7 @@ struct FocusRingDrawsTests {
                 case .copyButton:
                     CopyButton(text: "x")
                 case .secondary:
-                    Button(action: {}) { Text(verbatim: "Secondary") }.buttonStyle(SecondaryButtonStyle()).focusFed()
+                    Button(action: {}) { Text(verbatim: "Secondary") }.secondaryButton()
                 }
             }
             .focused($focused)
@@ -91,24 +91,48 @@ struct FocusRingDrawsTests {
     }
 
     /// Every `Button` the library gives a style that draws a ring is fed its focus, or the ring never draws. A `Button` is fed by
-    /// `focusFed()` or, in the sidebar, `revealWhenFocused()`, on the line of its `.buttonStyle(` or the three after it.
+    /// `focusFed()` or, in the sidebar, `revealWhenFocused()`, on the line of its `buttonStyle(` or the three after it.
     @Test func everyButtonStyleSiteInTheLibraryIsFocusFed() throws {
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Sources")
         var sites = 0
-        for sub in ["Glamor/macOS", "Glamor/Glass", "GlamorGallery"] {
-            let dir = root.appendingPathComponent(sub)
-            for url in try FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil) where url.pathExtension == "swift" {
-                let lines = try String(contentsOf: url, encoding: .utf8).components(separatedBy: "\n")
-                for (i, line) in lines.enumerated() where line.contains(".buttonStyle(") && !line.trimmingCharacters(in: .whitespaces).hasPrefix("//") {
-                    sites += 1
-                    let near = lines[i..<min(i + 4, lines.count)].joined(separator: "\n")
-                    #expect(near.contains(".focusFed()") || near.contains(".revealWhenFocused()"),
-                            "\(url.lastPathComponent):\(i + 1) gives a Button a style and does not feed it its focus: \(line.trimmingCharacters(in: .whitespaces))")
+        for (name, lines) in try sourceFiles() {
+            for (i, line) in lines.enumerated() where line.contains("buttonStyle(") && !line.trimmingCharacters(in: .whitespaces).hasPrefix("//") {
+                sites += 1
+                let near = lines[i..<min(i + 4, lines.count)].joined(separator: "\n")
+                #expect(near.contains(".focusFed()") || near.contains(".revealWhenFocused()"),
+                        "\(name):\(i + 1) gives a Button a style and does not feed it its focus: \(line.trimmingCharacters(in: .whitespaces))")
+            }
+        }
+        #expect(sites >= 12, "the scan found \(sites) sites: the folders or the pattern moved")
+    }
+
+    /// The looks that draw a ring are `internal`, so an app cannot write `.buttonStyle(.primary)` and get no ring: it calls
+    /// `primaryButton()`, `secondaryButton()`, `ghostButton()`, `plainFocusButton()`, `rowButton()` or `chipButton()`, which apply the
+    /// style and the feed together. Outside the three files that define those modifiers no source names one of the styles.
+    @Test func noPublicButtonStyleAndNoRingStyleNamedOutsideItsModifier() throws {
+        let ringStyles = ["PrimaryButtonStyle", "SecondaryButtonStyle", "GhostButtonStyle", "PlainFocusStyle", "RowStyle", "ChipStyle"]
+        let definers: Set<String> = ["Buttons.swift", "Focus.swift", "Lists.swift"]
+        for (name, lines) in try sourceFiles() {
+            for (i, line) in lines.enumerated() where !line.trimmingCharacters(in: .whitespaces).hasPrefix("//") {
+                #expect(!(line.contains("public struct") && line.contains(": ButtonStyle")), "\(name):\(i + 1) is a public ButtonStyle: an app could use it without the feed")
+                #expect(!line.contains("ButtonStyle where Self =="), "\(name):\(i + 1) is a static style member: `.buttonStyle(.x)` would skip the feed")
+                if !definers.contains(name), line.contains("buttonStyle(") {
+                    #expect(!ringStyles.contains { line.contains($0) }, "\(name):\(i + 1) applies a ring style by hand: use its modifier")
                 }
             }
         }
-        #expect(sites >= 20, "the scan found \(sites) sites: the folders or the pattern moved")
+    }
+
+    private func sourceFiles() throws -> [(String, [String])] {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources")
+        var files: [(String, [String])] = []
+        for sub in ["Glamor/macOS", "Glamor/Glass", "GlamorGallery", "GlamorGallery/Scenes"] {
+            let dir = root.appendingPathComponent(sub)
+            for url in try FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil) where url.pathExtension == "swift" {
+                files.append((url.lastPathComponent, try String(contentsOf: url, encoding: .utf8).components(separatedBy: "\n")))
+            }
+        }
+        return files
     }
 }
 #endif

@@ -20,12 +20,12 @@ struct SnapshotTests {
                 ListRow(action: {}) { Text("queue-3") }
             }
             HStack(spacing: G.Space.s16) {
-                Button("Save") {}.buttonStyle(PrimaryButtonStyle())
+                Button("Save") {}.primaryButton()
                     .focusRingCapsule(isFocused: true)
-                Button("Cancel") {}.buttonStyle(SecondaryButtonStyle())
+                Button("Cancel") {}.secondaryButton()
             }
             HStack(spacing: G.Space.s16) {
-                Button("Deploy") {}.glassMainAction(fallback: PrimaryButtonStyle())
+                Button("Deploy") {}.glassMainAction()
                 SegmentedControl(items: ["Day", "Week", "Month"], selection: .constant(1))
                 ThemeSwitch(appearance: .constant(.light), words: .english)
             }

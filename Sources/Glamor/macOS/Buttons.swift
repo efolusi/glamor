@@ -53,14 +53,14 @@ public struct ShortcutBadge: View {
 
 /// The main button: a copper fill with an ink label and a 1px `accentEdge` rim (the fill alone is 2.7:1 on a card in
 /// light), with an optional shortcut badge.
-public struct PrimaryButtonStyle: ButtonStyle {
-    public var shortcut: String? = nil
-    public var wide: Bool = false
-    public var compact: Bool = false
+struct PrimaryButtonStyle: ButtonStyle {
+    var shortcut: String? = nil
+    var wide: Bool = false
+    var compact: Bool = false
     @Environment(\.isEnabled) private var enabled
     @Environment(\.controlSize) private var controlSize
     @State private var hover = false
-    public func makeBody(configuration: Configuration) -> some View {
+    func makeBody(configuration: Configuration) -> some View {
         let m = ButtonMetrics(compact, controlSize)
         // primary at rest, then primaryHover and primaryPressed (opaque, so the ground never shows through);
         // 30% when disabled, with its own label colour: ink on that fill is 1.7 to 2.0:1 in dark (GL28), `text3` is not.
@@ -86,7 +86,7 @@ public struct PrimaryButtonStyle: ButtonStyle {
         .onHover { hover = $0 }
     }
 
-    public init(shortcut: String? = nil, wide: Bool = false, compact: Bool = false) {
+    init(shortcut: String? = nil, wide: Bool = false, compact: Bool = false) {
         self.shortcut = shortcut
         self.wide = wide
         self.compact = compact
@@ -94,12 +94,12 @@ public struct PrimaryButtonStyle: ButtonStyle {
 }
 
 /// A white raised button with a hairline border, as for "Update now".
-public struct SecondaryButtonStyle: ButtonStyle {
-    public var compact: Bool = false
+struct SecondaryButtonStyle: ButtonStyle {
+    var compact: Bool = false
     @Environment(\.isEnabled) private var enabled
     @Environment(\.controlSize) private var controlSize
     @State private var hover = false
-    public func makeBody(configuration: Configuration) -> some View {
+    func makeBody(configuration: Configuration) -> some View {
         let m = ButtonMetrics(compact, controlSize)
         configuration.label
             .lineLimit(1)
@@ -118,7 +118,7 @@ public struct SecondaryButtonStyle: ButtonStyle {
             .onHover { hover = $0 }
     }
 
-    public init(compact: Bool = false) {
+    init(compact: Bool = false) {
         self.compact = compact
     }
 }
@@ -126,16 +126,16 @@ public struct SecondaryButtonStyle: ButtonStyle {
 /// Text that gains a fill under the pointer, in a capsule. `square` makes an icon-only button as wide as it is
 /// high, so a circle; `size` sets that side (24 inside rows); `wide` fills the width, as a menu row, and a menu row
 /// keeps the row's rounded corner (r8, r6 when compact) instead of the capsule.
-public struct GhostButtonStyle: ButtonStyle {
-    public var compact: Bool = false
-    public var square: Bool = false
-    public var size: CGFloat? = nil
-    public var wide: Bool = false
+struct GhostButtonStyle: ButtonStyle {
+    var compact: Bool = false
+    var square: Bool = false
+    var size: CGFloat? = nil
+    var wide: Bool = false
     @Environment(\.isEnabled) private var enabled
     @Environment(\.controlSize) private var controlSize
     @Environment(\.hoverGround) private var ground
     @State private var hover = false
-    public func makeBody(configuration: Configuration) -> some View {
+    func makeBody(configuration: Configuration) -> some View {
         let m = ButtonMetrics(compact || square, controlSize)
         // Disabled: text3 and no fill. Under the pointer: the ground's hover fill. Pressed: G.Hover.pressed.
         let active = enabled && (hover || configuration.isPressed)
@@ -167,7 +167,7 @@ public struct GhostButtonStyle: ButtonStyle {
         wide ? AnyShape(RoundedRectangle(cornerRadius: rowRadius(height: height), style: .continuous)) : AnyShape(G.controlShape)
     }
 
-    public init(compact: Bool = false, square: Bool = false, size: CGFloat? = nil, wide: Bool = false) {
+    init(compact: Bool = false, square: Bool = false, size: CGFloat? = nil, wide: Bool = false) {
         self.compact = compact
         self.square = square
         self.size = size
@@ -175,7 +175,29 @@ public struct GhostButtonStyle: ButtonStyle {
     }
 }
 
-public extension ButtonStyle where Self == PrimaryButtonStyle { static var primary: PrimaryButtonStyle { .init() } }
-public extension ButtonStyle where Self == SecondaryButtonStyle { static var secondary: SecondaryButtonStyle { .init() } }
-public extension ButtonStyle where Self == GhostButtonStyle { static var ghost: GhostButtonStyle { .init() } }
+// The button looks are `internal`: a `ButtonStyle` cannot read the keyboard focus of the `Button` it styles, so one that draws a
+// focus ring needs the button fed its focus (`focusFed()`), and an app that applied the style itself would get no ring.
+// These modifiers apply the style and the feed together; `FocusRingDrawsTests` renders each with focus.
+public extension View {
+    /// The main action: the owl's copper capsule, 32 high (28 with `compact` or `.controlSize(.small)`), with an optional shortcut badge.
+    func primaryButton(shortcut: String? = nil, wide: Bool = false, compact: Bool = false) -> some View {
+        buttonStyle(PrimaryButtonStyle(shortcut: shortcut, wide: wide, compact: compact)).focusFed()
+    }
+
+    /// A raised card capsule with a hairline, for the action beside the main one.
+    func secondaryButton(compact: Bool = false) -> some View {
+        buttonStyle(SecondaryButtonStyle(compact: compact)).focusFed()
+    }
+
+    /// Text that gains a fill under the pointer. `square` is an icon-only circle of `size`; `wide` is a menu row.
+    func ghostButton(compact: Bool = false, square: Bool = false, size: CGFloat? = nil, wide: Bool = false) -> some View {
+        buttonStyle(GhostButtonStyle(compact: compact, square: square, size: size, wide: wide)).focusFed()
+    }
+
+    /// `glassMainAction` with the solid primary button as the fallback (below macOS 26, Reduce Transparency, Increase Contrast).
+    func glassMainAction() -> some View { glassMainAction(fallback: PrimaryButtonStyle()) }
+
+    /// `glassButton` with the secondary button as the fallback.
+    func glassButton(compact: Bool = false) -> some View { glassButton(fallback: SecondaryButtonStyle(compact: compact)) }
+}
 #endif

@@ -159,8 +159,7 @@ private struct UnderlineTab: View {
             .frame(height: G.Height.control28, alignment: .bottom)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plainFocus())
-        .focusFed()
+        .plainFocusButton()
         .onHover { hover = $0 }
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
@@ -236,8 +235,7 @@ public struct LinkButton: View {
                 .textStyle(.body).foregroundStyle(hover ? G.text : G.text2)
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plainFocus())
-        .focusFed()
+        .plainFocusButton()
         .onHover { hover = $0 }
     }
 
@@ -279,13 +277,12 @@ public struct SearchBar<Accessory: View>: View {
                 .onSubmit { action?() }
             if !text.isEmpty {
                 Button { text = "" } label: { Image(systemName: "xmark.circle.fill").icon(G.Icon.md) }
-                    .buttonStyle(.plainFocus(G.Radius.r4)).foregroundStyle(G.text3)
-                    .focusFed()
+                    .plainFocusButton(G.Radius.r4).foregroundStyle(G.text3)
                     .help(GlamorText.string(.clearSearch))
                     .accessibilityLabel(GlamorText.string(.clearSearch))
             }
             if let actionTitle, let action {
-                Button(actionTitle, action: action).buttonStyle(SecondaryButtonStyle(compact: true)).focusFed().disabled(text.isEmpty)
+                Button(actionTitle, action: action).secondaryButton(compact: true).disabled(text.isEmpty)
             }
             accessory().controlSize(.small)
         }
@@ -422,8 +419,7 @@ private struct SegmentItem: View {
                 }
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plainFocus(G.Radius.r6))
-        .focusFed()
+        .plainFocusButton(G.Radius.r6)
         .onHover { hover = $0 }
         .accessibilityAddTraits(on ? .isSelected : [])
     }

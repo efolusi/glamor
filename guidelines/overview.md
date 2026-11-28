@@ -240,7 +240,7 @@ DashedDivider()
 
 - Use only `K.*`, never a literal color or size in a view. The one exception is a family tint, which belongs on `Family.tint`.
 - Set text with `.textStyle(.caption)` and the other styles: each carries its 16, 20 or 24 line and centres the text in it.
-- Use the button styles `.primary`, `.secondary` and `.ghost` (32), with `compact: true` or `.controlSize(.small)` for 28. The sidebar has no create button; **Add** (⌘N) sits in the panel header.
+- Use the button modifiers `.primaryButton()`, `.secondaryButton()` and `.ghostButton()` (32), with `compact: true` or `.controlSize(.small)` for 28. The sidebar has no create button; **Add** (⌘N) sits in the panel header.
 - Use `.card()`, `.card(padding: G.Space.s16)` and `.surface()` instead of repeating backgrounds and overlays.
 - `scripts/check-sizes.sh` fails the build check when a view uses a number that is not on the scale. Run it before every change to a view.
 - Keep SwiftUI's own controls where the system draws them: `Toggle(.switch)`, segmented `Picker`, `Menu`, `.alert`, `.popover` and `.sheet`. They take the system accent color, not `G.accent`. The one tint to set is the switch: `ToggleCard` tints its `Toggle` with `G.accentEdge`, and an app tints a `Toggle` it draws itself the same way (`.tint(G.accentEdge)`), so the on state matches the web switch and holds 3:1 on a card in every mode.

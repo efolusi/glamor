@@ -49,21 +49,21 @@ struct PillButtonTests {
     // MARK: Radius
 
     @Test func theMainButtonIsACapsule() throws {
-        let standard = try raster(Button("Save") {}.buttonStyle(PrimaryButtonStyle()))
-        let compact = try raster(Button("Save") {}.buttonStyle(PrimaryButtonStyle(compact: true)))
+        let standard = try raster(Button("Save") {}.primaryButton())
+        let compact = try raster(Button("Save") {}.primaryButton(compact: true))
         #expect(isCapsule(standard))
         #expect(isCapsule(compact))
     }
 
     @Test func theSecondaryButtonIsACapsule() throws {
-        let standard = try raster(Button("Cancel") {}.buttonStyle(SecondaryButtonStyle()))
-        let compact = try raster(Button("Cancel") {}.buttonStyle(SecondaryButtonStyle(compact: true)))
+        let standard = try raster(Button("Cancel") {}.secondaryButton())
+        let compact = try raster(Button("Cancel") {}.secondaryButton(compact: true))
         #expect(isCapsule(standard))
         #expect(isCapsule(compact))
     }
 
     @Test func aSmallControlSizeDrawsTheCompactCapsule() throws {
-        let small = try raster(Button("Cancel") {}.buttonStyle(SecondaryButtonStyle()).controlSize(.small))
+        let small = try raster(Button("Cancel") {}.secondaryButton().controlSize(.small))
         #expect(isCapsule(small))
     }
 
@@ -97,21 +97,21 @@ struct PillButtonTests {
     // MARK: Height
 
     @Test func theMainButtonKeepsItsHeights() throws {
-        #expect(try raster(Button("Save") {}.buttonStyle(PrimaryButtonStyle())).size.height == G.Height.control32)
-        #expect(try raster(Button("Save") {}.buttonStyle(PrimaryButtonStyle(compact: true))).size.height == G.Height.control28)
+        #expect(try raster(Button("Save") {}.primaryButton()).size.height == G.Height.control32)
+        #expect(try raster(Button("Save") {}.primaryButton(compact: true)).size.height == G.Height.control28)
     }
 
     @Test func theSecondaryButtonKeepsItsHeights() throws {
-        #expect(try raster(Button("Cancel") {}.buttonStyle(SecondaryButtonStyle())).size.height == G.Height.control32)
-        #expect(try raster(Button("Cancel") {}.buttonStyle(SecondaryButtonStyle(compact: true))).size.height == G.Height.control28)
+        #expect(try raster(Button("Cancel") {}.secondaryButton()).size.height == G.Height.control32)
+        #expect(try raster(Button("Cancel") {}.secondaryButton(compact: true)).size.height == G.Height.control28)
     }
 
     @Test func theGhostButtonKeepsItsHeightsAndASquareStaysSquare() throws {
-        #expect(try raster(Button("Edit") {}.buttonStyle(GhostButtonStyle())).size.height == G.Height.control32)
-        #expect(try raster(Button("Edit") {}.buttonStyle(GhostButtonStyle(compact: true))).size.height == G.Height.control28)
-        let square = try raster(Button { } label: { Image(systemName: "pencil") }.buttonStyle(GhostButtonStyle(square: true)))
+        #expect(try raster(Button("Edit") {}.ghostButton()).size.height == G.Height.control32)
+        #expect(try raster(Button("Edit") {}.ghostButton(compact: true)).size.height == G.Height.control28)
+        let square = try raster(Button { } label: { Image(systemName: "pencil") }.ghostButton(square: true))
         #expect(square.size.width == square.size.height)
-        let inRow = try raster(Button { } label: { Image(systemName: "pencil") }.buttonStyle(GhostButtonStyle(square: true, size: G.Height.control24)))
+        let inRow = try raster(Button { } label: { Image(systemName: "pencil") }.ghostButton(square: true, size: G.Height.control24))
         #expect(inRow.size == CGSize(width: G.Height.control24, height: G.Height.control24))
     }
 
@@ -136,7 +136,7 @@ struct PillButtonTests {
         #expect(!buttons.contains("cornerRadius: m.radius"), "a button's shape is a Capsule: no metrics radius")
         #expect(!buttons.contains("var radius: CGFloat { compact"), "ButtonMetrics has no radius any more")
         for style in [("PrimaryButtonStyle", "SecondaryButtonStyle"), ("SecondaryButtonStyle", "GhostButtonStyle")] {
-            let body = try part(buttons, from: "public struct \(style.0)", to: "public struct \(style.1)")
+            let body = try part(buttons, from: "struct \(style.0)", to: "struct \(style.1)")
             #expect(body.contains("G.controlShape"), "\(style.0) fills, rims and rings the shared control shape")
             #expect(!body.contains("RoundedRectangle"), "\(style.0) has no rounded rectangle left")
             #expect(body.contains(".focusRingCapsule()"), "\(style.0) rings a capsule with the capsule ring")
@@ -144,7 +144,7 @@ struct PillButtonTests {
     }
 
     @Test func aGhostMenuRowKeepsItsRowRadiusAndEveryOtherGhostIsACapsule() throws {
-        let ghost = try part(try source("macOS/Buttons.swift"), from: "public struct GhostButtonStyle", to: "public extension ButtonStyle where Self == PrimaryButtonStyle")
+        let ghost = try part(try source("macOS/Buttons.swift"), from: "struct GhostButtonStyle", to: "// The button looks are `internal`")
         #expect(ghost.contains("wide ?"), "the wide ghost (a menu row) picks its own shape")
         #expect(ghost.contains("G.controlShape"))
         #expect(ghost.contains("G.Radius.r8"), "a menu row stays r8: rows keep their radius")

@@ -1,6 +1,6 @@
 # ListRow
 
-Every row a person picks from: a table in the schema, a recipe, a collection, a cache key, a service, a host in its card. One spec, like a macOS source list, so no list feels cramped. In Swift: `.buttonStyle(.row(selected:height:))`, `.rowHighlight(selected:hover:)` for a row that takes its own clicks, `SideListStack { }`, `ListSectionLabel("Saved")` and `ListRow` for a row in a **CardList**. The numbers are `K.Row`.
+Every row a person picks from: a table in the schema, a recipe, a collection, a cache key, a service, a host in its card. One spec, like a macOS source list, so no list feels cramped. In Swift: `.rowButton(selected:height:)`, `.rowHighlight(selected:hover:)` for a row that takes its own clicks, `SideListStack { }`, `ListSectionLabel("Saved")` and `ListRow` for a row in a **CardList**. The numbers are `K.Row`.
 
 **Provide:** what the row is (a 16 symbol when the list mixes kinds, the name, maybe a count or one line of help) and whether it is selected.
 

@@ -61,8 +61,7 @@ public struct Sidebar<Header: View, Content: View, Footer: View>: View {
         return HStack(spacing: 0) {
             Spacer(minLength: 0)
             Button(action: onHide) { Image(systemName: "sidebar.left").icon(G.Icon.md) }
-                .buttonStyle(GhostButtonStyle(square: true, size: G.Height.control24))
-                .focusFed()
+                .ghostButton(square: true, size: G.Height.control24)
                 .help(hide)
                 .accessibilityLabel(hide)
         }

@@ -152,9 +152,9 @@ struct WindowCheckReadingTests {
         #expect(!pixels.contains(#"["Save", "Cancel", "Deploy"]"#))
         #expect(pixels.contains(#"note("button-shape""#))
         let buttons = try read("Sources/Glamor/macOS/Buttons.swift")
-        let primary = try #require(buttons.range(of: "public struct PrimaryButtonStyle"))
-        let secondary = try #require(buttons.range(of: "public struct SecondaryButtonStyle"))
-        let ghost = try #require(buttons.range(of: "public struct GhostButtonStyle"))
+        let primary = try #require(buttons.range(of: "struct PrimaryButtonStyle"))
+        let secondary = try #require(buttons.range(of: "struct SecondaryButtonStyle"))
+        let ghost = try #require(buttons.range(of: "struct GhostButtonStyle"))
         #expect(buttons[primary.lowerBound..<secondary.lowerBound].contains("in: G.controlShape"))
         #expect(buttons[secondary.lowerBound..<ghost.lowerBound].contains("in: G.controlShape"), "Cancel draws the shape Save does")
     }

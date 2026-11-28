@@ -86,33 +86,38 @@ struct FocusFed: ViewModifier {
 }
 
 public extension View {
-    /// Goes on a `Button` whose style draws `focusRing` (`.plainFocus`, a Glamor button style): without it the ring never draws,
-    /// because a custom `ButtonStyle` cannot read the button's focus. The sidebar's rows and search button do this themselves.
+    /// Goes on a `Button` whose own custom `ButtonStyle` draws `focusRing`: without it the ring never draws, because a style cannot
+    /// read the focus of the button it styles. Glamor's looks (`primaryButton()` and the rest) apply it themselves.
     func focusFed() -> some View { modifier(FocusFed()) }
 }
 
 /// `.plain` with the focus ring: for buttons whose label draws its own shape (rows, cards, tabs). Nothing fades
 /// on press; a label that draws a fill reads `buttonPressed` (PressedReader) and takes G.Hover.pressed.
-public struct PlainFocusStyle: ButtonStyle {
-    public var radius: CGFloat = G.Radius.r8
-    public var inside: Bool = false
-    public func makeBody(configuration: Configuration) -> some View {
+struct PlainFocusStyle: ButtonStyle {
+    var radius: CGFloat = G.Radius.r8
+    var inside: Bool = false
+    func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .environment(\.buttonPressed, configuration.isPressed)
             .modifier(FocusRing(radius: radius, inside: inside))
     }
 
-    public init(radius: CGFloat = G.Radius.r8, inside: Bool = false) {
+    init(radius: CGFloat = G.Radius.r8, inside: Bool = false) {
         self.radius = radius
         self.inside = inside
     }
 }
 
-public extension ButtonStyle where Self == PlainFocusStyle {
-    /// `.plain`, plus the keyboard focus ring around a shape of corner radius `radius`.
-    static func plainFocus(_ radius: CGFloat = G.Radius.r8) -> PlainFocusStyle { .init(radius: radius) }
+public extension View {
+    /// `.plain`, plus the keyboard focus ring around a shape of corner radius `radius`, fed the button's focus.
+    func plainFocusButton(_ radius: CGFloat = G.Radius.r8) -> some View {
+        buttonStyle(PlainFocusStyle(radius: radius)).focusFed()
+    }
+
     /// `.plain` for a row's button in a card (Hosts, Connections, Jobs): the ring on the row highlight's shape.
-    static var plainFocusRow: PlainFocusStyle { .init(inside: true) }
+    func plainFocusRowButton() -> some View {
+        buttonStyle(PlainFocusStyle(inside: true)).focusFed()
+    }
 }
 
 // MARK: Selection (design system: selected-marker)
