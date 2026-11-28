@@ -822,23 +822,52 @@ func focusEvidence(_ t: Target, _ c: Control) -> String {
     return "AXFocused on the row reads \(flag), row frame \(frameText(c.frame)), focus is on \(held)"
 }
 
+/// The row an unnamed Tab stop stands for, found by counting. `anchor` is the place in `order` of the last stop that read as a listed
+/// row (or of the row focus was put on), `unnamedRun` how many stops since then read as the bare hosting view. Run 5 of v0.4.0 showed
+/// why: a row that was chosen and then not chosen again (Host after Home was pressed; every row after a fold and an unfold) takes Tab
+/// focus, but the tree names the focused element as `AXGroup/AXHostingView ""`. The stop exists; only its name is unread.
+func rowByPosition(order: [String], anchor: Int, unnamedRun: Int) -> String? {
+    let at = anchor + unnamedRun
+    return order.indices.contains(at) ? order[at] : nil
+}
+
 /// Gives one control keyboard focus the way a person does: AXFocused first (some controls refuse it, the glass theme switch among
 /// them), then Tab, one full turn of the Tab order. Tab starts from a defined row: the one before it in the reading order, put in focus
 /// with AXFocused first, not from whatever the last control left. `visited` is what held focus after each Tab, for the line that says a
 /// control took none: a control that Tab never reaches is a finding, so the stops are printed, not guessed, with `evidence` from the tree.
-func focusByKeyboard(_ t: Target, _ name: String, order: [String], fka: Bool) -> (ok: Bool, visited: [String], evidence: String) {
+/// A stop that reads as the bare hosting view is counted by position (`rowByPosition`) and `byPosition` says so: the caller then proves
+/// the stop with a key (Space fires the row's event) and a NOTE records that the tree did not name the focused row.
+func focusByKeyboard(_ t: Target, _ name: String, order: [String], fka: Bool) -> (ok: Bool, visited: [String], evidence: String, byPosition: Bool) {
     let row = t.control(name)
-    if let again = row, t.focus(again) { return (true, [], "") }
+    if let again = row, t.focus(again) { return (true, [], "", false) }
     let evidence = row.map { focusEvidence(t, $0) } ?? "no row named \"\(name)\" in the tree"
-    guard fka else { return (false, [], evidence) }
-    if let at = order.firstIndex(of: name), at > 0, let before = t.control(order[at - 1]) { _ = t.focus(before) }
+    guard fka else { return (false, [], evidence, false) }
+    var anchor: Int?
+    if let at = order.firstIndex(of: name), at > 0, let before = t.control(order[at - 1]) {
+        if t.focus(before) { anchor = at - 1 }
+    }
     var visited: [String] = []
+    var unnamedRun = 0
     for _ in 0..<(order.count + 2) {
         t.press(48)
-        visited.append(t.focused.map { holder($0) } ?? "nothing")
-        if t.focused?.name == name { return (true, visited, evidence) }
+        let stop = t.focused
+        visited.append(stop.map { holder($0) } ?? "nothing")
+        if let named = stop?.name, let at = order.firstIndex(of: named) {
+            anchor = at
+            unnamedRun = 0
+            if named == name { return (true, visited, evidence, false) }
+        } else if let stop, holder(stop).contains("AXHostingView"), let known = anchor {
+            unnamedRun += 1
+            if rowByPosition(order: order, anchor: known, unnamedRun: unnamedRun) == name {
+                note("focus-read", t.theme, "Tab stop \(visited.count) read as \(holder(stop)), not as the row; it is the stop \(unnamedRun) after \"\(order[known])\", which is \"\(name)\" in the reading order")
+                return (true, visited, evidence, true)
+            }
+        } else {
+            anchor = nil
+            unnamedRun = 0
+        }
     }
-    return (false, visited, evidence)
+    return (false, visited, evidence, false)
 }
 
 /// The UNPROVEN text for a control that took no keyboard focus, with the stops Tab visited and what the tree said about the row.
@@ -1075,7 +1104,15 @@ func sidebarAKeys(_ t: Target) {
         unproven("keys", theme, noFocusText(before, fka: true, visited: doctor.visited, evidence: doctor.evidence, then: "Tab could not be sent on to \"\(last)\"")); return
     }
     t.press(48)
-    let arrived = t.focused?.name == last
+    // After a fold and an unfold the tree may read the focused row as the bare hosting view (run 5): the stop after "Doctor" is then
+    // "Agent" by position, and Space proves it, because Space on the focused row fires its event ("agent" in the window title).
+    var arrived = t.focused?.name == last
+    if !arrived, let stop = t.focused, holder(stop).contains("AXHostingView") {
+        let titleBefore = t.windowTitle
+        t.press(49)
+        arrived = t.windowTitle != titleBefore && t.windowTitle.contains(last.lowercased())
+        note("focus-read", theme, "the stop after \"\(before)\" read as \(holder(stop)), not as the row; Space \(arrived ? "fired" : "did not fire") the event \"\(last.lowercased())\" (window title now \"\(t.windowTitle)\")")
+    }
     let inWindow = arrived && waitUntil(2) {
         guard let row = t.control(last), let win = axFrame(t.window) else { return false }
         return win.insetBy(dx: -1, dy: -1).contains(row.frame)
