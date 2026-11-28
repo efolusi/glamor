@@ -273,6 +273,7 @@ public struct FilterField: View {
                 if !text.isEmpty {
                     Button { text = "" } label: { Image(systemName: "xmark.circle.fill").icon(G.Icon.sm) }
                         .buttonStyle(.plainFocus(G.Radius.r4)).foregroundStyle(G.text3)
+                        .focusFed()
                         .help(GlamorText.string(.clearFilter))
                         .accessibilityLabel(GlamorText.string(.clearFilter))
                 }

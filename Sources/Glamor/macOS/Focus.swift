@@ -7,6 +7,7 @@ import SwiftUI
 
 public struct FocusRing: ViewModifier {
     @Environment(\.isFocused) private var environmentFocused
+    @Environment(\.fedFocus) private var fedFocus
     public let radius: CGFloat
     /// Set by a control that tracks its own focus with @FocusState (a Menu, which no ButtonStyle reaches).
     /// Otherwise the ring follows the focus of the view it sits in.
@@ -19,7 +20,7 @@ public struct FocusRing: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .overlay {
-                if isFocused ?? environmentFocused {
+                if isFocused ?? (environmentFocused || fedFocus) {
                     Group {
                         if inside {
                             RoundedRectangle(cornerRadius: radius > 0 ? radius : G.Row.radius, style: .continuous)
@@ -56,6 +57,38 @@ public extension View {
     /// The ring inside a list row, on its highlight's shape (a host, connection or job row).
     /// `radius` is the shape's own corner radius when it is not a row's (a card's 12); without it the ring has the row's.
     func focusRingInside(radius: CGFloat = 0) -> some View { modifier(FocusRing(radius: radius, inside: true)) }
+}
+
+// MARK: Focus fed to a ButtonStyle
+
+private struct FedFocusKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    /// True while the `Button` this is set outside of holds keyboard focus, set by `focusFed()`. `@Environment(\.isFocused)` stays
+    /// false for a view drawn by a custom `ButtonStyle` (a render with the button focused changed no pixel), so a ring drawn in a
+    /// style reads this as well.
+    var fedFocus: Bool {
+        get { self[FedFocusKey.self] }
+        set { self[FedFocusKey.self] = newValue }
+    }
+}
+
+/// Reads the button's focus with `@FocusState`, which is true when the button has keyboard focus, and feeds it to the ring its
+/// style draws.
+struct FocusFed: ViewModifier {
+    @FocusState private var isFocused: Bool
+
+    func body(content: Content) -> some View {
+        content.focused($isFocused).environment(\.fedFocus, isFocused)
+    }
+}
+
+public extension View {
+    /// Goes on a `Button` whose style draws `focusRing` (`.plainFocus`, a Glamor button style): without it the ring never draws,
+    /// because a custom `ButtonStyle` cannot read the button's focus. The sidebar's rows and search button do this themselves.
+    func focusFed() -> some View { modifier(FocusFed()) }
 }
 
 /// `.plain` with the focus ring: for buttons whose label draws its own shape (rows, cards, tabs). Nothing fades

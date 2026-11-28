@@ -95,6 +95,7 @@ public struct HoverCard<Content: View>: View {
             }
         }
         .buttonStyle(.plainFocus(G.radius))
+        .focusFed()
         .onHover { hover = $0 }
     }
 
