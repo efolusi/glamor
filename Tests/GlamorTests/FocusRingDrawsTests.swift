@@ -84,9 +84,9 @@ struct FocusRingDrawsTests {
         return zip(before, after).filter { $0 != $1 }.count
     }
 
-    @Test(arguments: Kind.allCases) func aFocusedButtonDrawsItsRing(kind: Kind) async {
+    @Test(arguments: Kind.allCases) func aFocusedButtonDrawsItsRing(kind: Kind) async throws {
+        try FocusEnvironment.require()
         let changed = await changedBytes(kind)
-        print("RING \(kind.rawValue) \(changed)")
         #expect(changed > 200, "\(kind.rawValue): \(changed) bytes of the render changed when it took focus (a 2 pt ring changes thousands)")
     }
 

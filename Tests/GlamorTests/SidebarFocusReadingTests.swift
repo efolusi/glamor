@@ -45,6 +45,7 @@ struct SidebarFocusReadingTests {
     }
 
     @Test func theFocusEnvironmentReachesAPlainButtonAndNoCustomStyle() async throws {
+        try FocusEnvironment.require()
         let log = Log()
         let view = NSHostingView(rootView: Harness(log: log))
         let window = NSWindow(contentRect: CGRect(x: 0, y: 0, width: 256, height: 120), styleMask: [.titled], backing: .buffered, defer: false)

@@ -38,6 +38,14 @@ jobs:
           scripts/check-motion.sh
           scripts/check-sizes.sh
 
+      # A Button takes keyboard focus on macOS only with Keyboard navigation on, and a hosted runner has it off: the focus tests
+      # (FocusRingDrawsTests, SidebarRevealBehaviourTests, SidebarFocusReadingTests) then read "no focus, nothing changed" (PR 81, f82c96e).
+      # The runner is a throwaway machine, so its setting is turned on for this job only, the way a Mac that runs the window check has it.
+      - name: Keyboard navigation on (the focus tests need buttons to take keyboard focus)
+        run: |
+          defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
+          defaults read NSGlobalDomain AppleKeyboardUIMode
+
       - name: Swift tests
         run: swift test
 

@@ -66,6 +66,7 @@ struct SidebarRevealBehaviourTests {
     }
 
     @Test func everyFocusedRowIsInsideTheScrollViewportAtTheWindowHeight() async throws {
+        try FocusEnvironment.require()
         let rows = Rows()
         let view = NSHostingView(rootView: Harness(rows: rows))
         let size = CGSize(width: G.Width.sidebar, height: G.Height.windowMin)
