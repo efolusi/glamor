@@ -781,16 +781,19 @@ func marksStrings(_ t: Target) {
 func marksPixels(_ t: Target) {
     let theme = t.theme
     let found = waitUntil(5) { markFrames(t, proSpoken).count == 2 && markFrames(t, soonSpoken).count == 2 }
-    guard found else {
-        check("setup", theme, "both marks found on the window and on a card", "Pro: \(markFrames(t, proSpoken).count), Soon: \(markFrames(t, soonSpoken).count); the window holds \(roleCensus(t))",
+    // The frames are read once, before the capture: run 8 of v0.4.0 read them again inside the loop, got none, and the mode printed no
+    // check line at all (16 lines gone, with no FAIL). A mark that is not found twice is a FAIL here, never a skipped loop.
+    let frames = [("Pro", proSpoken, markFrames(t, proSpoken)), ("Soon", soonSpoken, markFrames(t, soonSpoken))]
+    guard found, frames.allSatisfy({ $0.2.count == 2 }) else {
+        check("setup", theme, "both marks found on the window and on a card", "Pro: \(frames[0].2.count), Soon: \(frames[1].2.count); the window holds \(roleCensus(t))",
               "2 and 2", false)
         return
     }
     let shot = capture(t, name: theme)
     note("shot", theme, "\(t.out.path)/\(theme).png, \(shot.width)x\(shot.height) px, scale \(f2(shot.scale))")
     func at(_ p: CGPoint) -> RGB { let q = shot.pixel(p); return shot.px(q.x, q.y) }
-    for (mark, spoken) in [("Pro", proSpoken), ("Soon", soonSpoken)] {
-        for (frame, ground) in zip(markFrames(t, spoken), ["the window", "a card"]) {
+    for (mark, _, markRects) in frames {
+        for (frame, ground) in zip(markRects, ["the window", "a card"]) {
             // The word: 8 pt in from each side (the mark's padding) and 4 pt from top and bottom, clear of the outline's curve.
             let word = readInk(shot, rect: frame.insetBy(dx: 8, dy: 4))
             check("mark-word", theme, "\(mark) word on \(ground): ink \(hex(word.ink)) on \(hex(word.ground))", f2(word.typical) + ":1", ">= 4.5:1", word.typical >= 4.5)
@@ -920,9 +923,10 @@ func keysMode(_ t: Target) {
     for _ in 0..<(expectedOrder.count + 3) {
         t.press(48)
         let stop = label(t.focused)
-        if t.scene.revealsFocus, let held = t.focused, !held.name.isEmpty, let win = axFrame(t.window),
-           !win.insetBy(dx: -1, dy: -1).contains(held.frame) {
-            outside.append("\"\(stop)\" at y \(Int(held.frame.minY)) to \(Int(held.frame.maxY)), window \(Int(win.minY)) to \(Int(win.maxY))")
+        // Only a row of the scrolling list is measured, and only vertically: the width handle is the scene's last stop, on the window's edge.
+        if t.scene.revealsFocus, let held = t.focused, !held.name.isEmpty, stop != lastStopLabel, let win = axFrame(t.window),
+           !insideVertically(held.frame, window: win) {
+            outside.append("\"\(stop)\" at \(frameText(held.frame)) (y \(held.frame.minY) to \(held.frame.maxY)), window \(frameText(win)) (y \(win.minY) to \(win.maxY))")
         }
         if stop == seen.first { ended = "Tab came back to \"\(stop)\""; break }
         if seen.contains(stop) { ended = "Tab reached \"\(stop)\" a second time"; break }
@@ -1376,6 +1380,13 @@ func ringMode(_ t: Target) {
     check("ring", theme, "after Tab the focus ring is drawn on \"\(spec.target)\" (pixels of its frame that change, and their contrast)",
           "\(reading.changed) pixels change, ring ink \(hex(reading.ink)) on \(hex(reading.ground)) = \(f2(reading.contrast)):1",
           ">= \(need) pixels and >= 3:1", reading.changed >= need && reading.contrast >= 3)
+}
+
+/// Whether a focused row sits inside the window in the direction the list scrolls (vertical). Inclusive: a row whose bottom is the window's
+/// bottom is inside; the tolerance is half a point, for the rounding of two frames that are read separately, so a point past it is outside.
+/// Run 8 of v0.4.0 failed this on the sidebar's width handle: it is not a row of the scrolling list, and it straddles the window's trailing edge.
+func insideVertically(_ frame: CGRect, window: CGRect, tolerance: CGFloat = 0.5) -> Bool {
+    frame.minY >= window.minY - tolerance && frame.maxY <= window.maxY + tolerance
 }
 
 // MARK: Entry

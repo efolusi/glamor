@@ -99,5 +99,69 @@ struct WindowCheckRingReadingTests {
         #expect(check.contains(#"RingSpec(before: "Search", target: "Home")"#), "a sidebar row")
         #expect(check.contains("t.press(48)"), "a real Tab key, not AXFocused, moves focus onto the target")
     }
+
+    // MARK: Run 8 of v0.4.0 (511 PASS, 1 FAIL, 16 check lines gone)
+
+    private func runBound(_ driver: String) throws -> [String] {
+        let source = try String(contentsOf: Self.root.appendingPathComponent("scripts/window/WindowCheck.swift"), encoding: .utf8)
+        let bound = try slice(source, from: "func insideVertically(", to: "// MARK: Entry")
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("bound-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let file = dir.appendingPathComponent("main.swift")
+        try ("import Foundation\nimport CoreGraphics\n" + bound + driver).write(to: file, atomically: true, encoding: .utf8)
+        let binary = dir.appendingPathComponent("bound")
+        let build = Process()
+        build.executableURL = URL(fileURLWithPath: "/usr/bin/nice")
+        build.arguments = ["-n", "10", "/usr/bin/swiftc", "-O", "-o", binary.path, file.path]
+        try build.run(); build.waitUntilExit()
+        try #require(build.terminationStatus == 0, "the script's bound did not compile")
+        let go = Process(), out = Pipe()
+        go.executableURL = binary
+        go.standardOutput = out
+        try go.run(); go.waitUntilExit()
+        return (String(data: out.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? "").split(separator: "\n").map(String.init)
+    }
+
+    /// The window is 48 to 756. A row whose bottom is 756 is inside; one point past it is not; half a point is rounding.
+    @Test func aRowWhoseBottomIsTheWindowBottomIsInsideAndOnePointPastItIsNot() throws {
+        let lines = try runBound("""
+
+        let window = CGRect(x: 200, y: 48, width: 256, height: 708)
+        func row(_ minY: CGFloat, _ maxY: CGFloat) -> CGRect { CGRect(x: 208, y: minY, width: 240, height: maxY - minY) }
+        print("flush", insideVertically(row(724, 756), window: window))
+        print("past1", insideVertically(row(725, 757), window: window))
+        print("half", insideVertically(row(724.5, 756.5), window: window))
+        print("above", insideVertically(row(47, 79), window: window))
+        print("below", insideVertically(row(978, 1010), window: window))
+        print("handle", insideVertically(CGRect(x: 452, y: 76, width: 4, height: 680), window: window))
+        """)
+        #expect(lines == ["flush true", "past1 false", "half true", "above false", "below false", "handle true"], "\(lines)")
+    }
+
+    /// The width handle is a Tab stop on purpose (a keyboard splitter: a name, a spoken value, arrow keys), so it stays in the walk;
+    /// it is not a row of the scrolling list and is not measured against the window.
+    @Test func theWidthHandleStaysATabStopAndIsNotMeasuredAsAScrolledRow() throws {
+        let check = try String(contentsOf: Self.root.appendingPathComponent("scripts/window/WindowCheck.swift"), encoding: .utf8)
+        #expect(check.contains("stop != lastStopLabel"), "the last stop (the handle) is not measured as a scrolled row")
+        #expect(check.contains("insideVertically(held.frame, window: win)"))
+        #expect(check.contains("\\(frameText(held.frame))"), "a failure prints the whole frame, x and width too")
+        let divider = try String(contentsOf: Self.root.appendingPathComponent("Sources/Glamor/macOS/SplitDivider.swift"), encoding: .utf8)
+        #expect(divider.contains("keyDelta") && divider.contains("accessibilityValue"), "the handle is a keyboard splitter with a value")
+        #expect(check.contains("the divider follows the footer"), "the walk still expects the handle as the last stop")
+    }
+
+    /// Run 8: the marks pixel mode printed no check line (it read the frames again inside its loop and got none), and the dark marks
+    /// run never saw a window; neither showed as a FAIL, so 16 lines were gone with the count 511 not saying why.
+    @Test func aModeThatChecksNothingAndALaunchThatFailsAreFailLines() throws {
+        let check = try String(contentsOf: Self.root.appendingPathComponent("scripts/window/WindowCheck.swift"), encoding: .utf8)
+        let marks = try slice(check, from: "func marksPixels(", to: "// MARK: Focus ring")
+        #expect(!marks.contains("zip(markFrames("), "the frames are read once, before the capture, not again in the loop")
+        #expect(marks.contains("frames.allSatisfy"), "a mark not found twice is a FAIL")
+        let script = try String(contentsOf: Self.root.appendingPathComponent("scripts/check-window.sh"), encoding: .utf8)
+        #expect(script.contains("for attempt in 1 2"), "the window gets a second launch")
+        #expect(script.contains("did not appear in 2 launches\tappears\tFAIL") || script.contains("did not appear in 2 launches"), "a launch that fails twice is a CHECK FAIL line")
+        #expect(script.contains("printed no CHECK and no UNPROVEN line"), "a mode that prints no check line fails")
+    }
 }
 #endif
