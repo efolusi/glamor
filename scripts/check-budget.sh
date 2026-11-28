@@ -1,19 +1,26 @@
 #!/usr/bin/env bash
 # Checks the size budgets (GL85): the built library and the web bundle stay under a written limit.
 #
-#   library      .build/release/libGlamor.a (swift build -c release --product Glamor, macOS arm64)
+#   library      the sum of the sizes of every *.o file in .build/release/Glamor.build, after
+#                `swift build -c release` (macOS arm64, SwiftPM's native build system). That directory holds the
+#                object files of the Glamor module alone: one per Swift file, plus resource_bundle_accessor.swift.o.
+#                The Gallery and the tests build into their own directories and are not counted. No .a file is read:
+#                the 6.3.3 toolchain writes none for an automatic library product.
 #   web bundle   components/bundle.js
 #
 # A limit is the size measured on 2026-11-29 plus 20%, rounded up to two significant digits:
-#   library      3,967,064 bytes (Swift 6.4.2, the same bytes on two clean builds)  ->  4,800,000
-#   web bundle      56,675 bytes                                                    ->     69,000
-# Past a limit: find what grew. Raise the limit only with the reason in CHANGELOG.md, in the same change.
+#   library      7,361,160 bytes in 62 objects (Swift 6.4.2, built with --build-system native)  ->  8,900,000
+#   web bundle      56,675 bytes                                                                ->     69,000
+# CI's Swift 6.3.3 can give another sum; the first CI line is the number to compare with. Past a limit: find what
+# grew. Raise a limit only with the reason in CHANGELOG.md, in the same change.
+# Swift 6.4 builds with its own build system by default and writes no Glamor.build directory: build with
+# `swift build -c release --build-system native` there.
 #
-# Usage: scripts/check-budget.sh [--no-library] [path/to/libGlamor.a]
+# Usage: scripts/check-budget.sh [--no-library] [objects-directory]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-LIBRARY_LIMIT=4800000
+LIBRARY_LIMIT=8900000
 BUNDLE_LIMIT=69000
 
 check_library=1
@@ -21,26 +28,32 @@ if [[ "${1:-}" == "--no-library" ]]; then
     check_library=0
     shift
 fi
-LIBRARY="${1:-.build/release/libGlamor.a}"
+OBJECTS="${1:-.build/release/Glamor.build}"
 
 failed=0
-# measure NAME FILE LIMIT
-measure() {
-    local name=$1 file=$2 limit=$3 size
-    if [[ ! -f "$file" ]]; then
-        echo "$name: $file does not exist (build it first: swift build -c release --product Glamor)" >&2
-        failed=1
-        return
-    fi
-    size=$(wc -c < "$file" | tr -d ' ')
+# report NAME SIZE LIMIT DETAIL
+report() {
+    local name=$1 size=$2 limit=$3 detail=$4
     if (( size > limit )); then
-        echo "$name: $size bytes is over the limit of $limit ($file)" >&2
+        echo "$name: $size bytes, limit $limit, $detail: over the limit" >&2
         failed=1
     else
-        echo "$name: $size bytes, limit $limit."
+        echo "$name: $size bytes, limit $limit, $detail."
     fi
 }
 
-(( check_library )) && measure "library" "$LIBRARY" "$LIBRARY_LIMIT"
-measure "web bundle" components/bundle.js "$BUNDLE_LIMIT"
+if (( check_library )); then
+    files=()
+    if [[ -d "$OBJECTS" ]]; then
+        while IFS= read -r f; do files+=("$f"); done < <(find "$OBJECTS" -name '*.o')
+    fi
+    if (( ${#files[@]} == 0 )); then
+        echo "library: no object files in $OBJECTS (build first: swift build -c release; on Swift 6.4 add --build-system native)" >&2
+        failed=1
+    else
+        report "library" "$(cat "${files[@]}" | wc -c | tr -d ' ')" "$LIBRARY_LIMIT" "${#files[@]} object files in $OBJECTS"
+    fi
+fi
+
+report "web bundle" "$(wc -c < components/bundle.js | tr -d ' ')" "$BUNDLE_LIMIT" "components/bundle.js"
 exit "$failed"

@@ -62,7 +62,7 @@ jobs:
       - name: Generic iOS test build (the iOS-only tests compile; they are not run)
         run: xcodebuild build-for-testing -scheme Glamor -destination 'generic/platform=iOS' -quiet
 
-      - name: Size budgets (the release library and components/bundle.js stay under their limits)
+      - name: Size budgets (the Glamor object files and components/bundle.js stay under their limits)
         run: |
-          swift build -c release --product Glamor
+          swift build -c release
           scripts/check-budget.sh
