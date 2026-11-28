@@ -16,7 +16,7 @@ struct ProfileDemoMenu: View {
             Hairline().padding(.vertical, G.Space.s4)
             ForEach(Self.rows, id: \.0) { key, word in
                 Button { activated(key) } label: { Text(word).frame(maxWidth: .infinity, alignment: .leading) }
-                    .buttonStyle(GhostButtonStyle(wide: true))
+                    .ghostButton(wide: true)
             }
         }
         .padding(G.Row.listInset)

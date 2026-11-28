@@ -36,7 +36,7 @@ public struct ThemeSwitch: View {
                 .icon(G.Icon.md)
                 .frame(width: G.Height.control24, height: G.Height.control24)
         }
-        .glassButton(fallback: SecondaryButtonStyle(compact: true))
+        .glassButton(compact: true)
         .help(label)
         .accessibilityLabel(label)
     }

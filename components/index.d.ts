@@ -28,7 +28,7 @@ export declare function Pill(props: PillProps): React.ReactElement;
 /** DashedDivider() */
 export declare function DashedDivider(): React.ReactElement;
 
-/** .buttonStyle(.primary / .secondary / .ghost), PrimaryButtonStyle(shortcut:wide:) */
+/** .primaryButton() / .secondaryButton() / .ghostButton(), .primaryButton(shortcut:wide:) */
 /** size omitted: 32 (pages, forms, section headers); 'sm': 28 (toolbars, cards, rows, side panels, the header); 'xs': a 24 icon-only button in rows. No children: a square icon-only button. */
 export interface ButtonProps { variant?: 'primary' | 'secondary' | 'ghost'; size?: 'sm' | 'xs'; symbol?: string; shortcut?: string; wide?: boolean; disabled?: boolean; help?: string; onClick?: () => void; className?: string; children?: React.ReactNode }
 export declare function Button(props: ButtonProps): React.ReactElement;
@@ -37,7 +37,7 @@ export declare function Button(props: ButtonProps): React.ReactElement;
 export interface LinkButtonProps { onClick?: () => void; children: React.ReactNode }
 export declare function LinkButton(props: LinkButtonProps): React.ReactElement;
 
-/** ChipStyle(selected:) */
+/** .chipButton(selected:) */
 export interface ChipProps { selected?: boolean; onClick?: () => void; className?: string; children: React.ReactNode }
 export declare function Chip(props: ChipProps): React.ReactElement;
 
@@ -137,7 +137,7 @@ export declare function TabButton(props: TabButtonProps): React.ReactElement;
 export interface PanelHeaderProps { title?: string; tabs?: { symbol: string; title: string }[]; activeIndex?: number; action?: { title: string; symbol?: string } }
 export declare function PanelHeader(props: PanelHeaderProps): React.ReactElement;
 
-/** A row in a popover menu, on the ListRow spec (`.buttonStyle(.row(height: K.Row.twoLine))`) */
+/** A row in a popover menu, on the ListRow spec (`.rowButton(height: K.Row.twoLine)`) */
 export interface MenuRowProps { symbol: string; tint: Tint; title: string; help: string; shortcut?: string; highlighted?: boolean }
 export declare function MenuRow(props: MenuRowProps): React.ReactElement;
 

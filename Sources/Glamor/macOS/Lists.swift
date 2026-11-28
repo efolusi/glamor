@@ -61,7 +61,7 @@ public extension InfoRow where Value == Text {
 // the hover fill of its ground (G.Hover: onCard in a card, onPanel in a side list); pressed, G.Hover.pressed;
 // selected, `accent` at 10% with the selected-marker; focused, the 2-pt `focus` ring on the highlight's own shape.
 
-/// The highlight behind a selectable row. Use `.buttonStyle(.row(...))` for a row that is a Button; use
+/// The highlight behind a selectable row. Use `.rowButton(...)` for a row that is a Button; use
 /// this for a row that handles its own clicks (a double click, a drag).
 public struct RowHighlight: ViewModifier {
     public var selected: Bool = false
@@ -70,10 +70,11 @@ public struct RowHighlight: ViewModifier {
     /// Debug galleries only: draw the focus ring without keyboard focus.
     public var showFocus: Bool = false
     @Environment(\.isFocused) private var isFocused
+    @Environment(\.fedFocus) private var fedFocus
     @Environment(\.hoverGround) private var ground
 
     public func body(content: Content) -> some View {
-        let focused = isFocused || showFocus
+        let focused = isFocused || fedFocus || showFocus
         let shape = RoundedRectangle(cornerRadius: G.Row.radius, style: .continuous)
         content
             .background(selected ? G.accentSubtle
@@ -110,12 +111,12 @@ public extension View {
 /// A row a person clicks to pick or open something: G.Row.padding inside, at least `height` high
 /// (32 for one line, 52 for a name over a line of help), with the ListRow highlight. The label lays out
 /// its own content; the style adds the padding, the highlight, the focus ring and the selected trait.
-public struct RowStyle: ButtonStyle {
-    public var selected: Bool = false
-    public var height: CGFloat = G.Row.oneLine
+struct RowStyle: ButtonStyle {
+    var selected: Bool = false
+    var height: CGFloat = G.Row.oneLine
     @State private var hover = false
 
-    public func makeBody(configuration: Configuration) -> some View {
+    func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .padding(.horizontal, G.Row.padding)
             .frame(maxWidth: .infinity, minHeight: height, alignment: .leading)
@@ -125,16 +126,21 @@ public struct RowStyle: ButtonStyle {
             .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
-    public init(selected: Bool = false, height: CGFloat = G.Row.oneLine) {
+    init(selected: Bool = false, height: CGFloat = G.Row.oneLine) {
         self.selected = selected
         self.height = height
     }
 }
 
-public extension ButtonStyle where Self == RowStyle {
-    /// A ListRow: `.buttonStyle(.row(selected: picked == item))`, `height: G.Row.twoLine` for two lines.
-    static func row(selected: Bool = false, height: CGFloat = G.Row.oneLine) -> RowStyle {
-        RowStyle(selected: selected, height: height)
+public extension View {
+    /// A ListRow: `.rowButton(selected: picked == item)`, `height: G.Row.twoLine` for two lines. Fed the button's focus.
+    func rowButton(selected: Bool = false, height: CGFloat = G.Row.oneLine) -> some View {
+        buttonStyle(RowStyle(selected: selected, height: height)).focusFed()
+    }
+
+    /// A capsule choice in a chip row, fed the button's focus.
+    func chipButton(selected: Bool) -> some View {
+        buttonStyle(ChipStyle(selected: selected)).focusFed()
     }
 }
 
@@ -187,7 +193,7 @@ public struct ListRow<Content: View>: View {
         Button(action: action) {
             HStack(spacing: G.Space.s12) { content() }
         }
-        .buttonStyle(.row(selected: selected, height: height - 2 * G.Row.cardInset))
+        .rowButton(selected: selected, height: height - 2 * G.Row.cardInset)
         .padding(G.Row.cardInset)
     }
 
@@ -201,11 +207,11 @@ public struct ListRow<Content: View>: View {
 
 /// A rounded word that is either chosen or not, like a filter chip (design system: Chip). Only the chosen
 /// one has the ring, so a chip under the pointer never looks chosen.
-public struct ChipStyle: ButtonStyle {
-    public let selected: Bool
+struct ChipStyle: ButtonStyle {
+    let selected: Bool
     @State private var hover = false
     @Environment(\.hoverGround) private var ground
-    public func makeBody(configuration: Configuration) -> some View {
+    func makeBody(configuration: Configuration) -> some View {
         let fill: Color = selected ? G.cardHover
             : (configuration.isPressed ? G.Hover.pressed : (hover ? G.Hover.fill(on: ground) : G.card.opacity(G.Opacity.chip)))
         configuration.label
@@ -223,7 +229,7 @@ public struct ChipStyle: ButtonStyle {
             .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
-    public init(selected: Bool) {
+    init(selected: Bool) {
         self.selected = selected
     }
 }
@@ -238,9 +244,9 @@ public struct ChipRow: View {
     public var body: some View {
         ScrollView(.horizontal) {
             HStack(spacing: G.Space.s8) {
-                Button(allTitle) { selection = nil }.buttonStyle(ChipStyle(selected: selection == nil))
+                Button(allTitle) { selection = nil }.chipButton(selected: selection == nil)
                 ForEach(chips, id: \.self) { c in
-                    Button(prefix + c) { selection = selection == c ? nil : c }.buttonStyle(ChipStyle(selected: selection == c))
+                    Button(prefix + c) { selection = selection == c ? nil : c }.chipButton(selected: selection == c)
                 }
             }
         }
@@ -272,7 +278,7 @@ public struct FilterField: View {
                     .textStyle(.body).accessibilityLabel(placeholder).focused($focused)
                 if !text.isEmpty {
                     Button { text = "" } label: { Image(systemName: "xmark.circle.fill").icon(G.Icon.sm) }
-                        .buttonStyle(.plainFocus(G.Radius.r4)).foregroundStyle(G.text3)
+                        .plainFocusButton(G.Radius.r4).foregroundStyle(G.text3)
                         .help(GlamorText.string(.clearFilter))
                         .accessibilityLabel(GlamorText.string(.clearFilter))
                 }

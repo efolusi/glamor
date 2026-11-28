@@ -94,7 +94,7 @@ public struct HoverCard<Content: View>: View {
                     .shadow(hover && !pressed ? G.Shadow.hover : G.Shadow.none)
             }
         }
-        .buttonStyle(.plainFocus(G.radius))
+        .plainFocusButton(G.radius)
         .onHover { hover = $0 }
     }
 

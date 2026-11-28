@@ -7,6 +7,7 @@ import SwiftUI
 
 public struct FocusRing: ViewModifier {
     @Environment(\.isFocused) private var environmentFocused
+    @Environment(\.fedFocus) private var fedFocus
     public let radius: CGFloat
     /// Set by a control that tracks its own focus with @FocusState (a Menu, which no ButtonStyle reaches).
     /// Otherwise the ring follows the focus of the view it sits in.
@@ -19,7 +20,7 @@ public struct FocusRing: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .overlay {
-                if isFocused ?? environmentFocused {
+                if isFocused ?? (environmentFocused || fedFocus) {
                     Group {
                         if inside {
                             RoundedRectangle(cornerRadius: radius > 0 ? radius : G.Row.radius, style: .continuous)
@@ -58,28 +59,65 @@ public extension View {
     func focusRingInside(radius: CGFloat = 0) -> some View { modifier(FocusRing(radius: radius, inside: true)) }
 }
 
+// MARK: Focus fed to a ButtonStyle
+
+private struct FedFocusKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    /// True while the `Button` this is set outside of holds keyboard focus, set by `focusFed()`. `@Environment(\.isFocused)` stays
+    /// false for a view drawn by a custom `ButtonStyle` (a render with the button focused changed no pixel), so a ring drawn in a
+    /// style reads this as well.
+    var fedFocus: Bool {
+        get { self[FedFocusKey.self] }
+        set { self[FedFocusKey.self] = newValue }
+    }
+}
+
+/// Reads the button's focus with `@FocusState`, which is true when the button has keyboard focus, and feeds it to the ring its
+/// style draws.
+struct FocusFed: ViewModifier {
+    @FocusState private var isFocused: Bool
+
+    func body(content: Content) -> some View {
+        content.focused($isFocused).environment(\.fedFocus, isFocused)
+    }
+}
+
+public extension View {
+    /// Goes on a `Button` whose own custom `ButtonStyle` draws `focusRing`: without it the ring never draws, because a style cannot
+    /// read the focus of the button it styles. Glamor's looks (`primaryButton()` and the rest) apply it themselves.
+    func focusFed() -> some View { modifier(FocusFed()) }
+}
+
 /// `.plain` with the focus ring: for buttons whose label draws its own shape (rows, cards, tabs). Nothing fades
 /// on press; a label that draws a fill reads `buttonPressed` (PressedReader) and takes G.Hover.pressed.
-public struct PlainFocusStyle: ButtonStyle {
-    public var radius: CGFloat = G.Radius.r8
-    public var inside: Bool = false
-    public func makeBody(configuration: Configuration) -> some View {
+struct PlainFocusStyle: ButtonStyle {
+    var radius: CGFloat = G.Radius.r8
+    var inside: Bool = false
+    func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .environment(\.buttonPressed, configuration.isPressed)
             .modifier(FocusRing(radius: radius, inside: inside))
     }
 
-    public init(radius: CGFloat = G.Radius.r8, inside: Bool = false) {
+    init(radius: CGFloat = G.Radius.r8, inside: Bool = false) {
         self.radius = radius
         self.inside = inside
     }
 }
 
-public extension ButtonStyle where Self == PlainFocusStyle {
-    /// `.plain`, plus the keyboard focus ring around a shape of corner radius `radius`.
-    static func plainFocus(_ radius: CGFloat = G.Radius.r8) -> PlainFocusStyle { .init(radius: radius) }
+public extension View {
+    /// `.plain`, plus the keyboard focus ring around a shape of corner radius `radius`, fed the button's focus.
+    func plainFocusButton(_ radius: CGFloat = G.Radius.r8) -> some View {
+        buttonStyle(PlainFocusStyle(radius: radius)).focusFed()
+    }
+
     /// `.plain` for a row's button in a card (Hosts, Connections, Jobs): the ring on the row highlight's shape.
-    static var plainFocusRow: PlainFocusStyle { .init(inside: true) }
+    func plainFocusRowButton() -> some View {
+        buttonStyle(PlainFocusStyle(inside: true)).focusFed()
+    }
 }
 
 // MARK: Selection (design system: selected-marker)

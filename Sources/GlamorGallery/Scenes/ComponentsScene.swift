@@ -23,8 +23,8 @@ struct ComponentsScene: View {
                 ListRow(action: { activated("queue-3") }) { Text(verbatim: "queue-3") }
             }
             HStack(spacing: G.Space.s16) {
-                Button(Words.text("action.save")) { activated("Save") }.buttonStyle(PrimaryButtonStyle()).focused($saveFocused)
-                Button(Words.text("action.cancel")) { activated("Cancel") }.buttonStyle(SecondaryButtonStyle())
+                Button(Words.text("action.save")) { activated("Save") }.primaryButton().focused($saveFocused)
+                Button(Words.text("action.cancel")) { activated("Cancel") }.secondaryButton()
                 MenuPicker(title: choice.title, selection: $choice) {
                     Text(Period.daily.title).tag(Period.daily); Text(Period.weekly.title).tag(Period.weekly)
                 }
@@ -34,7 +34,7 @@ struct ComponentsScene: View {
                 }
             }
             HStack(spacing: G.Space.s16) {
-                Button(Words.text("action.deploy")) { activated("Deploy") }.glassMainAction(fallback: PrimaryButtonStyle())
+                Button(Words.text("action.deploy")) { activated("Deploy") }.glassMainAction()
                 SegmentedControl(items: ["period.day", "period.week", "period.month"].map(Words.text), selection: $segment)
                 ThemeSwitch(appearance: $appearance, words: .current)
             }
@@ -61,7 +61,7 @@ struct ComponentsScene: View {
                 Text(Words.text("sheet.body"))
             } buttons: {
                 Button(Words.text("action.cancel")) { sheetShown = false }
-                    .buttonStyle(SecondaryButtonStyle()).keyboardShortcut(.cancelAction)
+                    .secondaryButton().keyboardShortcut(.cancelAction)
             }
         }
     }

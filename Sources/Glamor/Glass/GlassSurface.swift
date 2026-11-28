@@ -49,12 +49,12 @@ private struct GlassButton<Fallback: ButtonStyle>: ViewModifier {
                                     systemHasGlass: GlassPath.systemHasGlass)
         if path == .glass, #available(iOS 26, macOS 26, *) {
             if prominent {
-                content.buttonStyle(GlassMainActionStyle())    // copper glass, label in onAccent (see the style)
+                content.buttonStyle(GlassMainActionStyle()).focusFed()    // copper glass, label in onAccent (see the style)
             } else {
-                content.buttonStyle(.glass)
+                content.buttonStyle(.glass).focusFed()
             }
         } else {
-            content.buttonStyle(fallback)
+            content.buttonStyle(fallback).focusFed()
         }
     }
 }

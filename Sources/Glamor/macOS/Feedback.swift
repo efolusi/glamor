@@ -317,7 +317,7 @@ public struct CopyButton: View {
                 .fontWeight(copied ? .semibold : .regular)
                 .foregroundStyle(copied ? G.ok : (hover ? G.text : G.text2))
         }
-        .buttonStyle(GhostButtonStyle(square: true, size: size))
+        .ghostButton(square: true, size: size)
         .onHover { hover = $0 }
         .gAnimation(.fast, value: copied)
         .help(copied ? GlamorText.string(.copied) : help)

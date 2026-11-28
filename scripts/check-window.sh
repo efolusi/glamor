@@ -4,6 +4,7 @@
 #   Increase contrast colours (the gallery's debug flag; SwiftUI's own environment values cannot be set); the label-to-icon gap on the Daily menu button; the VoiceOver strings and
 #   AXPress, and the names that appear only after an action (the theme switch after the toggle, "Clear the search"
 #   after typing, the sheet title as a heading, the unlabelled spinner "Working"); Tab order, Space and Return.
+#   The focus ring (ring mode): after a real Tab key a Primary button and a sidebar row draw it, read from the pixels of their frames, light and dark.
 #   The button shape (a Button is a capsule: its corner reads the ground) and the Pro and Soon marks (the marks scene) too.
 # The gallery shows one scene per run (--scene <name>); each scene has its own list of controls in
 # scripts/window/WindowCheck.swift. The run lines at the end say which scene each one uses.
@@ -23,6 +24,13 @@ STRICT=0
 [ "${1:-}" = "--strict" ] && STRICT=1
 
 [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ] || { echo "needs macOS 26 or later" >&2; exit 2; }
+
+# A locked screen hides every window from the accessibility tree: each launch would print "the gallery window did not
+# appear" and nothing would be checked (runs 1 and 4 of the v0.4.0 check were lost that way). Stop at once instead.
+if ioreg -n Root -d1 -a 2>/dev/null | grep -A1 'IOConsoleLocked' | grep -q '<true/>'; then
+    echo "the screen is locked: unlock the Mac (and keep it awake), then run again" >&2
+    exit 2
+fi
 
 # --strict needs Keyboard navigation on (System Settings, Keyboard): without it Tab and Space cannot be tested and
 # every key check would end UNPROVEN after ten minutes. Stop at once with a plain line instead.
@@ -63,11 +71,22 @@ scene() { SCENE=$1; }
 run() {
     local scenario=$1 mode=$2
     shift 2
-    "$GALLERY" --scene "$SCENE" --log-activations "$@" -AppleLanguages '(en)' >"$OUT/gallery-$SCENE-$scenario-$mode.log" 2>&1 &
-    PID=$!
-    echo "== $SCENE / $scenario / $mode (gallery pid $PID)"
-    for _ in $(seq 1 40); do "$CHECK" ready "$PID" "$SCENE" && break; sleep 0.5; done
-    "$CHECK" ready "$PID" "$SCENE" || { echo "the gallery window did not appear" >&2; stop; failed=2; return; }
+    # The window can miss its first launch (run 8 of v0.4.0: "marks / dark" never showed one, and 8 checks were gone with no FAIL line):
+    # launch twice before giving up, and give up with a FAIL line that is counted like any other.
+    local attempt
+    for attempt in 1 2; do
+        "$GALLERY" --scene "$SCENE" --log-activations "$@" -AppleLanguages '(en)' >"$OUT/gallery-$SCENE-$scenario-$mode.log" 2>&1 &
+        PID=$!
+        echo "== $SCENE / $scenario / $mode (gallery pid $PID, launch $attempt)"
+        for _ in $(seq 1 40); do "$CHECK" ready "$PID" "$SCENE" && break; sleep 0.5; done
+        "$CHECK" ready "$PID" "$SCENE" && break
+        echo "the gallery window did not appear" >&2; "$CHECK" dump "$PID" 2>&1 | head -40; stop
+    done
+    if [ -z "$PID" ]; then
+        echo "CHECK	setup	$scenario	the gallery window appears for $SCENE / $mode	did not appear in 2 launches	appears	FAIL"
+        failed=1
+        return
+    fi
     # An inactive window gets the system's inactive material (grey, untinted), so the pixel checks must run
     # with the gallery in front: bring that one process forward by PID (no other app is touched).
     osascript -e "tell application \"System Events\" to set frontmost of (first process whose unix id is $PID) to true" >/dev/null 2>&1 || true
@@ -79,6 +98,11 @@ run() {
     out=$("$CHECK" "$mode" "$PID" "$scenario" "$OUT" "$SCENE"); status=$?
     echo "$out"
     [ $status -eq 1 ] && failed=1
+    # A mode that prints no CHECK and no UNPROVEN line proved nothing: that is a failure, not a pass by silence.
+    if ! echo "$out" | grep -q -e '^CHECK' -e '^UNPROVEN'; then
+        echo "CHECK	silent	$scenario	$SCENE / $mode printed no CHECK and no UNPROVEN line	no line	at least one line	FAIL"
+        failed=1
+    fi
     [ $status -ge 2 ] && { echo "windowcheck stopped with status $status" >&2; stop; exit 2; }
     echo "$out" | grep -q '^UNPROVEN' && unproven=1
     stop
@@ -92,6 +116,9 @@ run dark-increased pixels --appearance dark --increase-contrast
 run light strings --appearance light
 run light sheet --appearance light --open-sheet
 run light keys --appearance light
+# The focus ring after a real Tab, on a Primary button ("Save"), in light and dark.
+run light ring --appearance light
+run dark ring --appearance dark
 
 scene sidebar-a
 run light pixels --appearance light
@@ -100,6 +127,9 @@ run light-increased pixels --appearance light --increase-contrast
 run dark-increased pixels --appearance dark --increase-contrast
 run light strings --appearance light
 run light keys --appearance light
+# The focus ring after a real Tab, on the "Home" row, in light and dark.
+run light ring --appearance light
+run dark ring --appearance dark
 
 scene sidebar-b
 run light pixels --appearance light

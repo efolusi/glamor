@@ -82,6 +82,9 @@ public struct TextFieldBox: View {
 /// The switch is the system `Toggle`, tinted with `G.accentEdge` so its on state is the same copper edge as the web
 /// switch (3:1 or more on a card in light, dark and Increase contrast; plain copper is 2.7:1 on a light card). A
 /// `Toggle` you draw yourself takes the app's `AccentColor`: do not set that to copper, tint it with `G.accentEdge`.
+/// Only the switch is the pointer target: 32 by 18 at `.small`, with no `contentShape` or tap on the row. WCAG 2.5.8 AA holds
+/// by its spacing exception (no other target within 24 pt), which the window check measures. VoiceOver reads it as an
+/// AXCheckBox with subrole AXToggle.
 public struct ToggleCard<Extra: View>: View {
     public let title: String
     public let help: String
@@ -156,7 +159,7 @@ private struct UnderlineTab: View {
             .frame(height: G.Height.control28, alignment: .bottom)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plainFocus())
+        .plainFocusButton()
         .onHover { hover = $0 }
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
@@ -232,7 +235,7 @@ public struct LinkButton: View {
                 .textStyle(.body).foregroundStyle(hover ? G.text : G.text2)
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plainFocus())
+        .plainFocusButton()
         .onHover { hover = $0 }
     }
 
@@ -274,12 +277,12 @@ public struct SearchBar<Accessory: View>: View {
                 .onSubmit { action?() }
             if !text.isEmpty {
                 Button { text = "" } label: { Image(systemName: "xmark.circle.fill").icon(G.Icon.md) }
-                    .buttonStyle(.plainFocus(G.Radius.r4)).foregroundStyle(G.text3)
+                    .plainFocusButton(G.Radius.r4).foregroundStyle(G.text3)
                     .help(GlamorText.string(.clearSearch))
                     .accessibilityLabel(GlamorText.string(.clearSearch))
             }
             if let actionTitle, let action {
-                Button(actionTitle, action: action).buttonStyle(SecondaryButtonStyle(compact: true)).disabled(text.isEmpty)
+                Button(actionTitle, action: action).secondaryButton(compact: true).disabled(text.isEmpty)
             }
             accessory().controlSize(.small)
         }
@@ -416,7 +419,7 @@ private struct SegmentItem: View {
                 }
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plainFocus(G.Radius.r6))
+        .plainFocusButton(G.Radius.r6)
         .onHover { hover = $0 }
         .accessibilityAddTraits(on ? .isSelected : [])
     }
