@@ -70,15 +70,16 @@ struct SidebarWindowCheckTests {
         #expect(check.contains("c.help.isEmpty"))
     }
 
-    @Test func theScriptRunsTheSceneInFourPixelModesAndInStringsAndKeys() throws {
+    @Test func theScriptRunsTheSceneInFourPixelModesAndInStringsKeysAndRing() throws {
         let script = try read("scripts/check-window.sh")
         let start = try #require(script.range(of: "scene sidebar-a"))
         let lines = script[start.upperBound...].split(separator: "\n").prefix { !$0.hasPrefix("scene ") && !$0.hasPrefix("echo") }
         let runs = lines.filter { $0.hasPrefix("run ") }
-        #expect(runs.count == 6)
+        #expect(runs.count == 8)
         #expect(runs.filter { $0.contains(" pixels ") }.count == 4)
         #expect(runs.contains { $0.contains(" strings ") })
         #expect(runs.contains { $0.contains(" keys ") })
+        #expect(runs.filter { $0.contains(" ring ") }.count == 2, "the focus ring after a real Tab, in light and dark")
         #expect(runs.filter { $0.contains("--increase-contrast") }.count == 2)
     }
 }
