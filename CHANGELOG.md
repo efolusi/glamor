@@ -2,9 +2,10 @@
 
 ## Unreleased
 
-Semver level: none yet. No public symbol changes: this entry is about checks.
+Semver level: none yet. No public symbol changes: these entries are about checks.
 
 - **New: the public API is written to `public-api.txt` and checked (GL82).** `scripts/public-api.py` scans `Sources/Glamor` and writes one line for every public symbol (1260 now): its enclosing path and its declaration, with its availability, attributes and `#if` condition; members of a public extension or protocol and the cases of a public enum count as public. `scripts/check-api.sh` fails when the file differs from the code, and when the file differs from the base but `CHANGELOG.md` does not; CI runs it as the step "Public API matches public-api.txt, and a change is in the changelog" (`checks.yml`, with `fetch-depth: 2` so `HEAD^1` is the base). `scripts/public-api-test.py` tests the scan on small fixtures. To change the API: edit the code, run `scripts/public-api.py`, write the CHANGELOG entry.
+- **New: size budgets for the library and the web bundle (GL85).** `scripts/check-budget.sh` fails when `.build/release/libGlamor.a` (`swift build -c release --product Glamor`, macOS) is over 4,800,000 bytes or `components/bundle.js` is over 69,000 bytes. Measured on 2026-11-29: 3,967,064 bytes (Swift 6.4.2; the same on two clean builds) and 56,675 bytes; each limit is that size plus 20%, rounded up to two significant digits. CI runs it as the step "Size budgets" after the iOS builds. The iOS build has no budget yet: nothing measures it. Raise a limit only with the reason written in this file.
 
 ## v0.4.0 - 2026-11-28
 
