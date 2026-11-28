@@ -33,6 +33,7 @@ struct SidebarRailItem: View {
         }
         .buttonStyle(SidebarItemStyle(isSelected: isSelected, height: G.Height.row52, alignment: .center, horizontalPadding: 0,
                                      markerHeight: Self.markerHeight, markerTop: Self.contentTop))
+        .revealWhenFocused()
         .accessibilityLabel(area.name)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }

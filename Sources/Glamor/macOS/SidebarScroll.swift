@@ -42,7 +42,7 @@ extension EnvironmentValues {
 }
 
 /// Gives a row an identity of its own and asks the enclosing `SidebarScroll` to bring it into view when it gains keyboard focus.
-/// Goes on the `Button` itself, outside its `ButtonStyle`, and reads focus with `@FocusState`: `@Environment(\.isFocused)` never
+/// Goes on the `Button` itself, outside its `ButtonStyle`, and reads focus with `@FocusState`: the `isFocused` environment value never
 /// turned true for a button with a custom style (run 7 of v0.4.0 scrolled nothing; the probe in `SidebarFocusReadingTests` shows
 /// the environment value stays false there and the focus state does not).
 struct RevealWhenFocused: ViewModifier {

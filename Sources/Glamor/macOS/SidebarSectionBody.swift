@@ -49,6 +49,7 @@ struct SidebarSectionBody<Content: View>: View {
                 .foregroundStyle(G.text3)
             }
             .buttonStyle(SidebarItemStyle(isSelected: false))
+            .revealWhenFocused()
             .accessibilityLabel(title)
             .accessibilityValue(Self.headerValue(isExpanded: isExpanded, selectedTitle: selectedTitle))
             .accessibilityHint(GlamorText.string(.sidebarSectionHint))

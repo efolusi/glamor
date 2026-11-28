@@ -31,6 +31,7 @@ public struct SidebarSearch: View {
             }
         }
         .buttonStyle(SidebarSearchStyle())
+        .revealWhenFocused()
         .help(tooltip)
         .accessibilityLabel(title)
     }

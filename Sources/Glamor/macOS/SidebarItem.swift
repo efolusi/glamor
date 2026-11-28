@@ -52,6 +52,7 @@ public struct SidebarItem: View {
             .foregroundStyle(isSelected ? G.text : G.text2)
         }
         .buttonStyle(SidebarItemStyle(isSelected: isSelected))
+        .revealWhenFocused()
         .help(ifPresent: rowHelp)
         .accessibilityLabel(title)
         .accessibilityValue(spokenValue)

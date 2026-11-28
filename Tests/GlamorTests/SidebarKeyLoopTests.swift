@@ -74,17 +74,23 @@ struct SidebarKeyLoopTests {
 
     // MARK: A focused row is scrolled into view (the component, run 6)
 
-    /// Run 6 of v0.4.0 tabbed to the last row of `sidebar-a`: it took focus at y 978 in a window that ends at 756. Run 5 never got
-    /// that far (its "Doctor" line was UNPROVEN and the keys function returned before the "Agent" line). SwiftUI does not scroll a
-    /// Tab-focused row into view in this list, so every row asks its list to do it.
-    @Test func everyRowStyleAsksItsListToScrollItIntoViewWhenFocused() throws {
+    /// Run 6 of v0.4.0 tabbed to the last row of `sidebar-a`: it took focus at y 978 in a window that ends at 756. Run 7 found the
+    /// reveal was wired inside the `ButtonStyle`, where `@Environment(\.isFocused)` never turns true (`SidebarFocusReadingTests`), so
+    /// nothing scrolled. Every row's `Button` now carries `revealWhenFocused()`, which reads `@FocusState` (behaviour:
+    /// `SidebarRevealBehaviourTests`).
+    @Test func everyRowButtonAsksItsListToScrollItIntoViewWhenFocused() throws {
+        for file in ["SidebarItem", "SidebarSectionBody", "SidebarRailItem", "SidebarSearch"] {
+            let text = try read("Sources/Glamor/macOS/\(file).swift")
+            #expect(text.contains(".revealWhenFocused()"), "\(file).swift: its Button asks the list to scroll it into view")
+        }
         let style = try read("Sources/Glamor/macOS/SidebarItemStyle.swift")
-        #expect(style.contains(".modifier(RevealWhenFocused())"), "items, section headers, rail items and the search button all draw this style")
+        #expect(!style.contains("RevealWhenFocused"), "a ButtonStyle cannot read the button's focus; the modifier goes on the Button")
         let scroll = try read("Sources/Glamor/macOS/SidebarScroll.swift")
         #expect(scroll.contains("ScrollViewReader"))
         #expect(scroll.contains("proxy.scrollTo($0)"), "no anchor: the least scroll that shows the row")
         #expect(scroll.contains(".onChange(of: isFocused)"))
-        #expect(scroll.contains("@Environment(\\.isFocused)"))
+        #expect(scroll.contains("@FocusState private var isFocused"))
+        #expect(!scroll.contains("@Environment(\\.isFocused)"), "the environment value never turns true under a custom ButtonStyle")
         #expect(scroll.contains(".id(rowID)"))
         #expect(!scroll.contains("LazyVStack"))
     }
