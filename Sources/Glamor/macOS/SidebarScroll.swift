@@ -42,17 +42,26 @@ extension EnvironmentValues {
 }
 
 /// Gives a row an identity of its own and asks the enclosing `SidebarScroll` to bring it into view when it gains keyboard focus.
+/// Goes on the `Button` itself, outside its `ButtonStyle`, and reads focus with `@FocusState`: `@Environment(\.isFocused)` never
+/// turned true for a button with a custom style (run 7 of v0.4.0 scrolled nothing; the probe in `SidebarFocusReadingTests` shows
+/// the environment value stays false there and the focus state does not).
 struct RevealWhenFocused: ViewModifier {
-    @Environment(\.isFocused) private var isFocused
+    @FocusState private var isFocused: Bool
     @Environment(\.revealRow) private var revealRow
     @State private var rowID = UUID()
 
     func body(content: Content) -> some View {
         content
+            .focused($isFocused)
             .id(rowID)
             .onChange(of: isFocused) { _, focused in
                 if focused { revealRow.reveal(rowID) }
             }
     }
+}
+
+extension View {
+    /// The row scrolls into view of its `SidebarScroll` when keyboard focus reaches it.
+    func revealWhenFocused() -> some View { modifier(RevealWhenFocused()) }
 }
 #endif

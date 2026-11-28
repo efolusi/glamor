@@ -4,8 +4,8 @@ import SwiftUI
 /// The look of a sidebar row (variant A). Not `RowStyle`: a lists-on-card row selects with `accentSubtle`, the sidebar
 /// selects with the `panel` fill, a hairline and the marker, as in the mocks the owner chose. Same sizes from `G.Row`.
 /// Under the pointer the row takes the hover fill of the window, pressed `G.Hover.pressed`. The focus ring sits inside
-/// the row's own shape, where the button's focus is read. A row that takes keyboard focus asks its scrolling list to bring it
-/// into view (`RevealWhenFocused`). The rail (variant B) draws the same look at 52 high with
+/// the row's own shape, where the button's focus is read. A row that takes keyboard focus is scrolled into view by
+/// `revealWhenFocused()`, which goes on the `Button`: the focus environment does not reach a custom style. The rail (variant B) draws the same look at 52 high with
 /// its content centred; a sidebar row is 32 high with its content at the leading edge.
 struct SidebarItemStyle: ButtonStyle {
     let isSelected: Bool
@@ -30,7 +30,6 @@ struct SidebarItemStyle: ButtonStyle {
             .overlay { if isSelected { shape.strokeBorder(G.border, lineWidth: G.Line.hair) } }
             .selectedMarker(isSelected, height: markerHeight, top: markerTop)
             .focusRingInside()
-            .modifier(RevealWhenFocused())
             .onHover { hover = $0 }
     }
 }
