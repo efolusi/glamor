@@ -4,6 +4,7 @@
 #   Increase contrast colours (the gallery's debug flag; SwiftUI's own environment values cannot be set); the label-to-icon gap on the Daily menu button; the VoiceOver strings and
 #   AXPress, and the names that appear only after an action (the theme switch after the toggle, "Clear the search"
 #   after typing, the sheet title as a heading, the unlabelled spinner "Working"); Tab order, Space and Return.
+#   The focus ring (ring mode): after a real Tab key a Primary button and a sidebar row draw it, read from the pixels of their frames, light and dark.
 #   The button shape (a Button is a capsule: its corner reads the ground) and the Pro and Soon marks (the marks scene) too.
 # The gallery shows one scene per run (--scene <name>); each scene has its own list of controls in
 # scripts/window/WindowCheck.swift. The run lines at the end say which scene each one uses.
@@ -99,6 +100,9 @@ run dark-increased pixels --appearance dark --increase-contrast
 run light strings --appearance light
 run light sheet --appearance light --open-sheet
 run light keys --appearance light
+# The focus ring after a real Tab, on a Primary button ("Save"), in light and dark.
+run light ring --appearance light
+run dark ring --appearance dark
 
 scene sidebar-a
 run light pixels --appearance light
@@ -107,6 +111,9 @@ run light-increased pixels --appearance light --increase-contrast
 run dark-increased pixels --appearance dark --increase-contrast
 run light strings --appearance light
 run light keys --appearance light
+# The focus ring after a real Tab, on the "Home" row, in light and dark.
+run light ring --appearance light
+run dark ring --appearance dark
 
 scene sidebar-b
 run light pixels --appearance light

@@ -504,6 +504,14 @@ struct SceneSpec {
     /// The scene scrolls: Tab must bring every stop it reaches into the window (run 6 of v0.4.0: the last row took focus at y 978 in a
     /// window that ends at 756). The walk measures each named stop against the window frame.
     var revealsFocus: Bool = false
+    /// The control the `ring` mode reads the focus ring on: focus is put on `before`, one real Tab moves it to `target`.
+    var ring: RingSpec? = nil
+}
+
+/// The `ring` mode's pair: `target` is the next Tab stop after `before`, and both are listed controls of the scene.
+struct RingSpec {
+    let before: String
+    let target: String
 }
 
 /// The switch of the components scene (GL43). Not translated: the script runs the gallery in English.
@@ -579,13 +587,15 @@ let profileControls: [Expected] = [Expected(name: profileSpoken, role: "AXButton
 
 let scenes: [String: SceneSpec] = [
     "components": SceneSpec(name: "components", readyButtons: 10, readyTexts: 0, expected: componentsControls,
-                            pixels: pixelsMode, afterActions: afterActionStrings, sheet: sheetMode, dumpsTree: true),
+                            pixels: pixelsMode, afterActions: afterActionStrings, sheet: sheetMode, dumpsTree: true,
+                            ring: RingSpec(before: "queue-3", target: "Save")),
     // The marks have no control: nothing to wait for but the window, and the strings and pixels read static texts.
     "marks": SceneSpec(name: "marks", readyButtons: 0, readyTexts: 4, expected: [],
                        pixels: marksPixels, afterActions: marksStrings, sheet: nil, dumpsTree: true),
     "sidebar-a": SceneSpec(name: "sidebar-a", readyButtons: 27, readyTexts: 0, expected: sidebarAControls,
                            pixels: sidebarAPixels, afterActions: sidebarAAfterActions, sheet: nil, keys: sidebarAKeys,
-                           lastStop: sidebarDividerName, startsOn: "Home", revealsFocus: true),
+                           lastStop: sidebarDividerName, startsOn: "Home", revealsFocus: true,
+                           ring: RingSpec(before: "Search", target: "Home")),
     "sidebar-b": SceneSpec(name: "sidebar-b", readyButtons: 17, readyTexts: 0, expected: sidebarBControls,
                            pixels: sidebarBPixels, afterActions: sidebarBAfterActions, sheet: nil, keys: sidebarBKeys),
     "profile": SceneSpec(name: "profile", readyButtons: 1, readyTexts: 0, expected: profileControls,
@@ -1300,6 +1310,74 @@ func profileKeys(_ t: Target) {
     check("keys", theme, "focus returns to the card after Escape", "focus is on \"\(t.focused?.name ?? "none")\"", "\"\(profileSpoken)\"", back)
 }
 
+// MARK: Focus ring (run 8 of v0.4.0)
+
+/// What changed in a control's frame (grown by the ring's reach) between a capture without focus and one with it.
+struct RingReading {
+    /// Pixels whose colour moved by more than 8% in any channel.
+    let changed: Int
+    /// The changed pixel that is furthest from its old colour: the ring's ink (after) and the ground it replaced (before).
+    let ink: RGB
+    let ground: RGB
+    /// Contrast of that ink against that ground (WCAG 1.4.11 asks 3:1 of a focus indicator).
+    let contrast: Double
+    /// Pixels a 2 pt ring along the frame's edge would cover, from the frame size and the capture's scale.
+    let expected: Int
+}
+
+/// The ring is 2 pt wide and sits inside the shape (a row) or up to 4 pt outside it (a capsule), so the region is the frame grown by 6 pt.
+func ringReading(before: Shot, after: Shot, rect: CGRect) -> RingReading {
+    let grown = rect.insetBy(dx: -6, dy: -6)
+    let a = after.pixel(grown.origin), b = after.pixel(CGPoint(x: grown.maxX, y: grown.maxY))
+    var changed = 0
+    var best: (gap: Double, ink: RGB, ground: RGB) = (0, (0, 0, 0), (0, 0, 0))
+    for y in max(a.y, 0)..<min(b.y, min(before.height, after.height)) {
+        for x in max(a.x, 0)..<min(b.x, min(before.width, after.width)) {
+            let was = before.px(x, y), now = after.px(x, y)
+            let gap = max(abs(was.r - now.r), abs(was.g - now.g), abs(was.b - now.b))
+            guard gap > 0.08 else { continue }
+            changed += 1
+            if gap > best.gap { best = (gap, now, was) }
+        }
+    }
+    let edge = Double(2 * (rect.width + rect.height)) * 2 * after.scale * after.scale
+    return RingReading(changed: changed, ink: best.ink, ground: best.ground, contrast: ratio(best.ink, best.ground), expected: Int(edge))
+}
+
+/// The focus ring after a real Tab key. Focus is put on the stop before `target` (AXFocused), a capture is taken, one Tab is sent
+/// (the same key a person presses), a second capture is taken, and the target's frame is compared: a ring that never draws changes
+/// no pixel (the 0-byte reading of `FocusRingDrawsTests`), a drawn one changes about a 2 pt ring of them at 3:1 or more.
+func ringMode(_ t: Target) {
+    let theme = t.theme
+    guard let spec = t.scene.ring else {
+        FileHandle.standardError.write(Data("scene \(t.scene.name) has no ring mode\n".utf8))
+        exit(2)
+    }
+    guard NSApplication.shared.isFullKeyboardAccessEnabled else {
+        unproven("ring", theme, "with Keyboard navigation off Tab cannot move focus to \"\(spec.target)\"; rerun after turning it on yourself")
+        return
+    }
+    guard let start = t.control(spec.before), t.focus(start), let target = t.control(spec.target) else {
+        unproven("ring", theme, "\"\(spec.before)\" took no focus, or \"\(spec.target)\" is not in the tree, so the ring could not be read")
+        return
+    }
+    let frame = target.frame
+    let before = capture(t, name: "\(t.scene.name)-ring-\(theme)-before")
+    t.press(48)
+    let held = t.focused
+    let arrived = held?.name == spec.target || (held.map { holder($0).contains("AXHostingView") } ?? false)
+    guard arrived else {
+        unproven("ring", theme, "after Tab from \"\(spec.before)\" focus is on \"\(held.map { holder($0) } ?? "nothing")\", not \"\(spec.target)\"")
+        return
+    }
+    let after = capture(t, name: "\(t.scene.name)-ring-\(theme)-after")
+    let reading = ringReading(before: before, after: after, rect: frame)
+    let need = reading.expected / 2
+    check("ring", theme, "after Tab the focus ring is drawn on \"\(spec.target)\" (pixels of its frame that change, and their contrast)",
+          "\(reading.changed) pixels change, ring ink \(hex(reading.ink)) on \(hex(reading.ground)) = \(f2(reading.contrast)):1",
+          ">= \(need) pixels and >= 3:1", reading.changed >= need && reading.contrast >= 3)
+}
+
 // MARK: Entry
 
 let args = CommandLine.arguments
@@ -1343,7 +1421,7 @@ if args.count >= 3, args.count <= 4, args[1] == "ready", let pid = Int32(args[2]
     exit(buttons >= spec.readyButtons && texts >= spec.readyTexts && listed ? 0 : 1)
 }
 guard args.count == 5 || args.count == 6, let pidValue = Int32(args[2]) else {
-    FileHandle.standardError.write(Data("usage: windowcheck pixels|strings|keys|sheet <pid> <theme> <out-dir> [scene] | ready <pid> [scene]\n".utf8))
+    FileHandle.standardError.write(Data("usage: windowcheck pixels|strings|keys|sheet|ring <pid> <theme> <out-dir> [scene] | ready <pid> [scene]\n".utf8))
     exit(2)
 }
 guard AXIsProcessTrusted() else {
@@ -1363,6 +1441,7 @@ switch args[1] {
 case "pixels": run("pixels", target.scene.pixels)
 case "strings": stringsMode(target)
 case "keys": keysMode(target)
+case "ring": ringMode(target)
 case "sheet": run("sheet", target.scene.sheet)
 default: exit(2)
 }
