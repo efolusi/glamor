@@ -12,7 +12,10 @@ import Testing
 /// through `revealWhenFocused()`; the others take `focusFed()` on the `Button`. The window is never ordered on screen.
 @MainActor
 struct FocusRingDrawsTests {
-    enum Kind: String, CaseIterable { case ringOnLabel, sidebarItem, sidebarSearch, plainFocus, primary, secondary }
+    enum Kind: String, CaseIterable { case ringOnLabel, sidebarItem, sidebarSearch, plainFocus, primary, secondary, ghost
+        // `.glassButton` on macOS 26 is the system's `.glass`, which draws the system's own ring and not `FocusRing`: not measured here.
+        // The library owns the Button of these, so they feed the focus themselves, with no `focusFed()` here.
+        case glassMainAction, profileCardRow, profileCardAvatar, listRow, chipRow, copyButton }
 
     struct Harness: View {
         let kind: Kind
@@ -35,6 +38,20 @@ struct FocusRingDrawsTests {
                         .buttonStyle(.plainFocus(G.Radius.r8)).focusFed()
                 case .primary:
                     Button(action: {}) { Text(verbatim: "Primary") }.buttonStyle(PrimaryButtonStyle()).focusFed()
+                case .ghost:
+                    Button(action: {}) { Text(verbatim: "Ghost") }.buttonStyle(GhostButtonStyle()).focusFed()
+                case .glassMainAction:
+                    Button(action: {}) { Text(verbatim: "Deploy") }.glassMainAction(fallback: PrimaryButtonStyle())
+                case .profileCardRow:
+                    ProfileCard(name: "Ayu", detail: "Local", style: .row) { Text(verbatim: "menu") }
+                case .profileCardAvatar:
+                    ProfileCard(name: "Ayu", detail: "Local", style: .avatar) { Text(verbatim: "menu") }
+                case .listRow:
+                    CardList { ListRow(action: {}) { Text(verbatim: "Row") } }
+                case .chipRow:
+                    ChipRow(chips: ["prod"], selection: .constant(nil))
+                case .copyButton:
+                    CopyButton(text: "x")
                 case .secondary:
                     Button(action: {}) { Text(verbatim: "Secondary") }.buttonStyle(SecondaryButtonStyle()).focusFed()
                 }
@@ -69,19 +86,29 @@ struct FocusRingDrawsTests {
 
     @Test(arguments: Kind.allCases) func aFocusedButtonDrawsItsRing(kind: Kind) async {
         let changed = await changedBytes(kind)
+        print("RING \(kind.rawValue) \(changed)")
         #expect(changed > 200, "\(kind.rawValue): \(changed) bytes of the render changed when it took focus (a 2 pt ring changes thousands)")
     }
 
-    /// Every `Button` that takes `.plainFocus` in the library is fed its focus, or its ring never draws.
-    @Test func everyPlainFocusButtonInTheLibraryIsFocusFed() throws {
-        let dir = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Sources/Glamor/macOS")
-        for url in try FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil) where url.pathExtension == "swift" {
-            let text = try String(contentsOf: url, encoding: .utf8)
-            let styled = text.components(separatedBy: ".buttonStyle(.plainFocus").count - 1
-            let fed = text.components(separatedBy: ".focusFed()").count - 1
-            #expect(fed >= styled, "\(url.lastPathComponent): \(styled) plainFocus buttons, \(fed) focusFed()")
+    /// Every `Button` the library gives a style that draws a ring is fed its focus, or the ring never draws. A `Button` is fed by
+    /// `focusFed()` or, in the sidebar, `revealWhenFocused()`, on the line of its `.buttonStyle(` or the three after it.
+    @Test func everyButtonStyleSiteInTheLibraryIsFocusFed() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources")
+        var sites = 0
+        for sub in ["Glamor/macOS", "Glamor/Glass", "GlamorGallery"] {
+            let dir = root.appendingPathComponent(sub)
+            for url in try FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil) where url.pathExtension == "swift" {
+                let lines = try String(contentsOf: url, encoding: .utf8).components(separatedBy: "\n")
+                for (i, line) in lines.enumerated() where line.contains(".buttonStyle(") && !line.trimmingCharacters(in: .whitespaces).hasPrefix("//") {
+                    sites += 1
+                    let near = lines[i..<min(i + 4, lines.count)].joined(separator: "\n")
+                    #expect(near.contains(".focusFed()") || near.contains(".revealWhenFocused()"),
+                            "\(url.lastPathComponent):\(i + 1) gives a Button a style and does not feed it its focus: \(line.trimmingCharacters(in: .whitespaces))")
+                }
+            }
         }
+        #expect(sites >= 20, "the scan found \(sites) sites: the folders or the pattern moved")
     }
 }
 #endif

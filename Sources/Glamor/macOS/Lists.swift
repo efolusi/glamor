@@ -70,10 +70,11 @@ public struct RowHighlight: ViewModifier {
     /// Debug galleries only: draw the focus ring without keyboard focus.
     public var showFocus: Bool = false
     @Environment(\.isFocused) private var isFocused
+    @Environment(\.fedFocus) private var fedFocus
     @Environment(\.hoverGround) private var ground
 
     public func body(content: Content) -> some View {
-        let focused = isFocused || showFocus
+        let focused = isFocused || fedFocus || showFocus
         let shape = RoundedRectangle(cornerRadius: G.Row.radius, style: .continuous)
         content
             .background(selected ? G.accentSubtle
@@ -188,6 +189,7 @@ public struct ListRow<Content: View>: View {
             HStack(spacing: G.Space.s12) { content() }
         }
         .buttonStyle(.row(selected: selected, height: height - 2 * G.Row.cardInset))
+        .focusFed()
         .padding(G.Row.cardInset)
     }
 
@@ -238,9 +240,9 @@ public struct ChipRow: View {
     public var body: some View {
         ScrollView(.horizontal) {
             HStack(spacing: G.Space.s8) {
-                Button(allTitle) { selection = nil }.buttonStyle(ChipStyle(selected: selection == nil))
+                Button(allTitle) { selection = nil }.buttonStyle(ChipStyle(selected: selection == nil)).focusFed()
                 ForEach(chips, id: \.self) { c in
-                    Button(prefix + c) { selection = selection == c ? nil : c }.buttonStyle(ChipStyle(selected: selection == c))
+                    Button(prefix + c) { selection = selection == c ? nil : c }.buttonStyle(ChipStyle(selected: selection == c)).focusFed()
                 }
             }
         }

@@ -43,6 +43,7 @@ public struct ProfileCard<Menu: View>: View {
             .accessibilityHidden(true)
         }
         .buttonStyle(ProfileCardButtonStyle(style: style))
+        .focusFed()
         .accessibilityLabel(spokenName)
         .popover(isPresented: $isOpen, arrowEdge: style == .row ? .top : .trailing) {
             menu.frame(width: G.Width.profileMenu)

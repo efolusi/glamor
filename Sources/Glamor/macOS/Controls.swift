@@ -285,7 +285,7 @@ public struct SearchBar<Accessory: View>: View {
                     .accessibilityLabel(GlamorText.string(.clearSearch))
             }
             if let actionTitle, let action {
-                Button(actionTitle, action: action).buttonStyle(SecondaryButtonStyle(compact: true)).disabled(text.isEmpty)
+                Button(actionTitle, action: action).buttonStyle(SecondaryButtonStyle(compact: true)).focusFed().disabled(text.isEmpty)
             }
             accessory().controlSize(.small)
         }
