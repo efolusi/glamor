@@ -79,8 +79,24 @@ struct SidebarIntegrationTests {
         #expect(abs(card.frame.width - (G.Width.sidebar - 2 * G.Row.listInset)) < 0.5, "the card fills the footer: \(card.frame)")
         let home = try #require(scene.node(named: "Home"))
         #expect(abs(home.frame.height - G.Row.oneLine) < 0.5, "a place is one line: \(home.frame)")
-        #expect(abs(home.frame.minX - G.Row.listInset) < 0.5 && abs(home.frame.width - (G.Width.sidebar - 2 * G.Row.listInset)) < 0.5,
-                "the row's highlight keeps the list's inset on both sides: \(home.frame)")
+    }
+
+    /// A row keeps the list's inset on both sides of the list's visible area. That area is the sidebar's width less the scroll bar's
+    /// own gutter: none with the overlay style (a trackpad), the scroller's width with the legacy style (a mouse, or "Always" in
+    /// System Settings, and the GitHub-hosted runner, which has no trackpad). The inset is the same in both; the row never runs
+    /// under the scroll bar. The test reads the style the machine has, so a laptop runs the overlay case and the hosted runner the
+    /// legacy one (run 46244864710 read a row 223 wide where the overlay style gives 240). A process cannot be switched from one
+    /// style to the other and back, so the other style is not forced here.
+    @Test func everyRowKeepsTheListInsetOnBothSidesOfTheVisibleListWhateverTheScrollBarStyle() async throws {
+        let scene = await mount(rowsPerSection: 12)
+        let scroll = try #require(scene.scrollViews().first, "the list is a scroll view")
+        let gutter = scroll.scrollerStyle == .legacy ? NSScroller.scrollerWidth(for: .regular, scrollerStyle: .legacy) : 0
+        let visible = scroll.contentView.convert(scroll.contentView.bounds, to: scene.host)
+        let style = scroll.scrollerStyle.rawValue
+        #expect(abs(visible.width - (G.Width.sidebar - gutter)) < 0.5, "style \(style): the visible list is the sidebar less the gutter: \(visible), gutter \(gutter)")
+        let home = try #require(scene.node(named: "Home"))
+        #expect(abs(home.frame.minX - (visible.minX + G.Row.listInset)) < 0.5, "style \(style): inset on the leading side: \(home.frame), list \(visible)")
+        #expect(abs(home.frame.maxX - (visible.maxX - G.Row.listInset)) < 0.5, "style \(style): inset on the trailing side: \(home.frame), list \(visible)")
     }
 
     /// About 35 rows do not fit 680 points, and the rows below the fold are in the tree anyway (a lazy stack would have dropped them),
