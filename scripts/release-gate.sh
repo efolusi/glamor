@@ -39,6 +39,7 @@ step check-sizes scripts/check-sizes.sh
 step check-motion scripts/check-motion.sh
 step swift-test swift test
 step ios-build xcodebuild build -scheme Glamor -destination 'generic/platform=iOS' -quiet
+step snapshots scripts/check-snapshots.sh
 # The iOS-only tests on a simulator (GL81). With no simulator on this Mac the step FAILS with the reason: it never skips.
 step ios-test scripts/test-ios.sh
 # A consumer of the candidate (GL86): builds Tests/Consumer against this checkout and runs its self-check. macOS only.
