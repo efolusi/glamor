@@ -9,6 +9,8 @@
 //                                                 typing with key events, the unlabelled spinner's name (AXBusyIndicator)
 //   windowcheck sheet <pid> <theme> <out-dir>     the title of the sheet the gallery opens with --open-sheet, read as a heading
 //   windowcheck keys <pid> <theme> <out-dir>      Tab order, Space and Return
+//   windowcheck picture <pid> <theme> <out-dir>   a picture of the window's content, compared with the stored baseline (GL100);
+//                                                 GLAMOR_WINDOW_RECORD=1 writes the baseline instead of comparing
 //   windowcheck ready <pid> [scene]               exits 0 once the window is on screen with its controls
 //
 // Every line it prints starts with CHECK, NOTE or UNPROVEN. A CHECK line ends in PASS or FAIL; any FAIL
@@ -506,6 +508,14 @@ struct SceneSpec {
     var revealsFocus: Bool = false
     /// The control the `ring` mode reads the focus ring on: focus is put on `before`, one real Tab moves it to `target`.
     var ring: RingSpec? = nil
+    /// The `picture` mode (GL100): the scene's content size in points (the window is that plus its title bar) and the controls whose
+    /// boxes must hold drawing in the picture, each by how it is found in the accessibility tree.
+    var picture: PictureSpec? = nil
+}
+
+struct PictureSpec {
+    let content: CGSize
+    let controls: [(name: String, find: (Target) -> CGRect?)]
 }
 
 /// The `ring` mode's pair: `target` is the next Tab stop after `before`, and both are listed controls of the scene.
@@ -585,6 +595,23 @@ let sidebarBControls: [Expected] = sidebarBRailNames.map {
 /// label, hidden from VoiceOver, so the button has no AXHelp (the name is not read a second time).
 let profileControls: [Expected] = [Expected(name: profileSpoken, role: "AXButton", selected: false, pressEvent: nil, hasNoHelp: true)]
 
+/// Where the four controls of the `appkit` scene are, by what the tree says (the same names the strings mode reads in English).
+let appKitPicture = PictureSpec(content: CGSize(width: 460, height: 150), controls: [
+    ("Deploy glass button", { $0.control("Deploy")?.frame }),
+    // The segmented control is a group of one button per segment: its box is the three buttons together.
+    ("segmented control", { t in
+        let segments = t.controls.filter { ["Day", "Week", "Month"].contains($0.name) }.map(\.frame)
+        return segments.count == 3 ? segments.dropFirst().reduce(segments[0]) { $0.union($1) } : nil
+    }),
+    ("theme switch", { t in t.controls.first { $0.name.localizedCaseInsensitiveContains("theme") }?.frame }),
+    // The text field's own frame is the text area only: the bar is the window's content width less the scene's 24 pt padding, 40 pt high.
+    ("search field", { t in
+        guard let field = t.controls.first(where: { $0.role == "AXTextField" }),
+              let host = descendants(t.window).first(where: { text($0, "AXSubrole") == "AXHostingView" }).flatMap(axFrame) else { return nil }
+        return CGRect(x: host.minX + 24, y: field.frame.midY - 20, width: host.width - 48, height: 40)
+    }),
+])
+
 let scenes: [String: SceneSpec] = [
     "components": SceneSpec(name: "components", readyButtons: 10, readyTexts: 0, expected: componentsControls,
                             pixels: pixelsMode, afterActions: afterActionStrings, sheet: sheetMode, dumpsTree: true,
@@ -600,6 +627,9 @@ let scenes: [String: SceneSpec] = [
                            pixels: sidebarBPixels, afterActions: sidebarBAfterActions, sheet: nil, keys: sidebarBKeys),
     "profile": SceneSpec(name: "profile", readyButtons: 1, readyTexts: 0, expected: profileControls,
                          pixels: profilePixels, afterActions: profileAfterActions, sheet: nil, keys: profileKeys),
+    // The four AppKit-drawn controls, held still for a picture (GL100). Only the picture mode runs on it.
+    "appkit": SceneSpec(name: "appkit", readyButtons: 1, readyTexts: 0, expected: [],
+                        pixels: nil, afterActions: nil, sheet: nil, picture: appKitPicture),
 ]
 
 func stringsMode(_ t: Target) {
@@ -1391,6 +1421,172 @@ func insideVertically(_ frame: CGRect, window: CGRect, tolerance: CGFloat = 0.5)
 
 // MARK: Entry
 
+// MARK: Pictures (GL100)
+
+/// The two numbers of Tests/GlamorTests/SnapshotBaseline.swift. This file is compiled by itself, so it keeps its own copy;
+/// AppKitPictureTests pins that the two agree.
+let pictureChannelTolerance = 8
+let pictureDifferingShare = 0.002
+/// Margin cropped off the window's content on the left, right and bottom (the window's rounded corners) and 2 pt off the top
+/// (the line between title bar and content). The scene's own padding is 24 pt, so nothing drawn is cut.
+let pictureInset = 12.0
+let pictureTopInset = 2.0
+
+/// 8 bit RGBA in sRGB, premultiplied, the form `Shot` and ImageIO give.
+struct Picture {
+    let width: Int, height: Int
+    let rgba: [UInt8]
+
+    func png() -> Data? {
+        var bytes = rgba
+        let image: CGImage? = bytes.withUnsafeMutableBytes { buffer in
+            guard let ctx = CGContext(data: buffer.baseAddress, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                                      space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+            return ctx.makeImage()
+        }
+        guard let image else { return nil }
+        let data = NSMutableData()
+        guard let dest = CGImageDestinationCreateWithData(data, "public.png" as CFString, 1, nil) else { return nil }
+        CGImageDestinationAddImage(dest, image, nil)
+        return CGImageDestinationFinalize(dest) ? data as Data : nil
+    }
+
+    static func read(_ url: URL) -> Picture? {
+        guard let src = CGImageSourceCreateWithURL(url as CFURL, nil), let img = CGImageSourceCreateImageAtIndex(src, 0, nil) else { return nil }
+        var data = [UInt8](repeating: 0, count: img.width * img.height * 4)
+        data.withUnsafeMutableBytes { buf in
+            let ctx = CGContext(data: buf.baseAddress, width: img.width, height: img.height, bitsPerComponent: 8, bytesPerRow: img.width * 4,
+                                space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            ctx.draw(img, in: CGRect(x: 0, y: 0, width: img.width, height: img.height))
+        }
+        return Picture(width: img.width, height: img.height, rgba: data)
+    }
+}
+
+/// The window's content as a picture: the capture without the title bar, and without the outer margin.
+func contentPicture(_ shot: Shot, content: CGSize) -> Picture {
+    let windowHeight = Double(shot.height) / shot.scale
+    let x0 = Int((pictureInset * shot.scale).rounded()), x1 = Int(((content.width - pictureInset) * shot.scale).rounded())
+    let y0 = Int(((windowHeight - content.height + pictureTopInset) * shot.scale).rounded()), y1 = Int(((windowHeight - pictureInset) * shot.scale).rounded())
+    let width = x1 - x0, height = y1 - y0
+    var out = [UInt8](repeating: 0, count: width * height * 4)
+    for y in 0..<height {
+        let from = ((y0 + y) * shot.width + x0) * 4
+        out.replaceSubrange((y * width * 4)..<((y + 1) * width * 4), with: shot.rgba[from..<(from + width * 4)])
+    }
+    return Picture(width: width, height: height, rgba: out)
+}
+
+/// How many pixels differ by more than the tolerance, the largest step, and the diff picture (red where they differ).
+func comparePictures(_ new: Picture, _ old: Picture) -> (differing: Int, total: Int, worst: Int, diff: Picture) {
+    var differing = 0, worst = 0
+    var diff = [UInt8](repeating: 255, count: new.rgba.count)
+    for pixel in 0..<(new.width * new.height) {
+        var largest = 0
+        for channel in 0..<4 { largest = max(largest, abs(Int(new.rgba[pixel * 4 + channel]) - Int(old.rgba[pixel * 4 + channel]))) }
+        worst = max(worst, largest)
+        let different = largest > pictureChannelTolerance
+        if different { differing += 1 }
+        diff[pixel * 4] = different ? 255 : 0; diff[pixel * 4 + 1] = 0; diff[pixel * 4 + 2] = 0
+    }
+    return (differing, new.width * new.height, worst, Picture(width: new.width, height: new.height, rgba: diff))
+}
+
+/// The share of a box's pixels that differ from its commonest colour (its ground) by more than the tolerance, the box shrunk by
+/// `inset` points so the control's own outline is left out: what is left is the control's words and icons. A control drawn empty
+/// (the `ImageRenderer` and unordered-window failure) is a flat box here and reads 0.
+func drawnShare(_ shot: Shot, _ rect: CGRect, inset: Double = 6) -> Double {
+    let box = rect.insetBy(dx: inset, dy: inset)
+    let p = shot.pixel(box.origin), q = shot.pixel(CGPoint(x: box.maxX, y: box.maxY))
+    // A box that reaches past the capture reads only what is inside it.
+    let a = (x: max(p.x, 0), y: max(p.y, 0)), b = (x: min(q.x, shot.width), y: min(q.y, shot.height))
+    guard b.x > a.x, b.y > a.y else { return 0 }
+    var counts: [UInt32: Int] = [:]
+    var cells: [(Int, Int, Int)] = []
+    for y in a.y..<b.y { for x in a.x..<b.x {
+        let i = (y * shot.width + x) * 4
+        let c = (Int(shot.rgba[i]), Int(shot.rgba[i + 1]), Int(shot.rgba[i + 2]))
+        cells.append(c)
+        counts[UInt32(c.0 << 16 | c.1 << 8 | c.2), default: 0] += 1
+    } }
+    guard let top = counts.max(by: { $0.value < $1.value })?.key else { return 0 }
+    let g = (Int(top >> 16), Int((top >> 8) & 255), Int(top & 255))
+    let differing = cells.filter { max(abs($0.0 - g.0), abs($0.1 - g.1), abs($0.2 - g.2)) > pictureChannelTolerance }.count
+    return Double(differing) / Double(cells.count)
+}
+
+func pictureMode(_ t: Target) {
+    let theme = t.theme
+    guard let spec = t.scene.picture else {
+        FileHandle.standardError.write(Data("scene \(t.scene.name) has no picture mode\n".utf8))
+        exit(2)
+    }
+    if ProcessInfo.processInfo.environment["GLAMOR_WINDOW_TREE"] == "1" { for line in treeLines(t.window) { emit("TREE\t\(line)") } }
+    // Let the window settle (the scene clears its first responder after 0.4 s), then take two captures apart in time: a caret that
+    // blinks or a control that is still animating makes them differ, and a picture that is not still is not a baseline.
+    Thread.sleep(forTimeInterval: 1.0)
+    let first = capture(t, name: "\(t.scene.name)-\(theme)-window")
+    Thread.sleep(forTimeInterval: 0.7)
+    let second = capture(t, name: "\(t.scene.name)-\(theme)-window-again")
+    let one = contentPicture(first, content: spec.content), two = contentPicture(second, content: spec.content)
+    note("picture", theme, "\(t.out.path)/\(t.scene.name)-\(theme)-window.png, window \(first.width)x\(first.height) px, scale \(f2(first.scale)), content \(one.width)x\(one.height) px")
+    guard one.width == two.width, one.height == two.height else {
+        check("picture-still", theme, "two captures 0.7 s apart have one size", "\(one.width)x\(one.height) and \(two.width)x\(two.height)", "equal", false); return
+    }
+    let still = comparePictures(one, two)
+    check("picture-still", theme, "two captures 0.7 s apart", "\(still.differing) of \(still.total) pixels differ, largest step \(still.worst) of 255", "no pixel over \(pictureChannelTolerance) steps",
+          still.differing == 0)
+
+    // Each of the four controls must hold drawing, not one flat colour: the failure of an unordered window.
+    for (name, find) in spec.controls {
+        guard let frame = find(t) else {
+            check("picture-drawn", theme, "\(name) is in the accessibility tree", "not found", "found", false); continue
+        }
+        let share = drawnShare(first, frame)
+        check("picture-drawn", theme, "\(name) (\(frameText(frame))) holds drawing inside its outline", "\(f2(share * 100)) % of its pixels differ from its ground",
+              ">= 1 %", share >= 0.01)
+    }
+
+    let file = SnapshotFile.url(scene: t.scene.name, theme: theme)
+    guard let rendered = one.png() else {
+        check("picture-baseline", theme, "the picture can be written as a PNG", "no", "yes", false); return
+    }
+    try? rendered.write(to: t.out.appendingPathComponent("\(t.scene.name)-\(theme).png"))
+    if ProcessInfo.processInfo.environment["GLAMOR_WINDOW_RECORD"] == "1" {
+        guard still.differing == 0 else {
+            check("picture-baseline", theme, "a baseline is recorded only from a still picture", "not still", "still", false); return
+        }
+        try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? rendered.write(to: file)
+        note("picture-baseline", theme, "recorded \(file.path) (\(rendered.count) bytes): open it and look before you commit it")
+        return
+    }
+    guard let old = Picture.read(file) else {
+        check("picture-baseline", theme, "a stored baseline exists", "none at \(file.path)", "record it with GLAMOR_WINDOW_RECORD=1 scripts/check-window.sh", false); return
+    }
+    // A display with another pixel density gives another size: that cannot be compared and is not a change of the look.
+    guard old.width == one.width, old.height == one.height else {
+        unproven("picture-baseline", theme, "the picture is \(one.width)x\(one.height) px and the baseline \(old.width)x\(old.height) px (this display draws \(f2(first.scale)) px to a point): not compared; record on the display the gate runs on")
+        return
+    }
+    let result = comparePictures(one, old)
+    let share = Double(result.differing) / Double(result.total)
+    let what = "\(t.scene.name) picture against \(file.lastPathComponent)"
+    let value = "\(result.differing) of \(result.total) pixels differ (\(String(format: "%.3f", share * 100)) %), largest step \(result.worst) of 255"
+    check("picture-baseline", theme, what, value, "<= \(pictureDifferingShare * 100) % of pixels over \(pictureChannelTolerance) steps", share <= pictureDifferingShare)
+    if share > pictureDifferingShare {
+        try? result.diff.png()?.write(to: t.out.appendingPathComponent("\(t.scene.name)-\(theme)-diff.png"))
+        note("picture-baseline", theme, "the new picture and a diff (red where pixels differ) are in \(t.out.path): look at both before you decide whether it is a bug or the new look")
+    }
+}
+
+enum SnapshotFile {
+    /// Tests/GlamorTests/Baselines/mac-<scene>-<theme>.png, from the repository root the script runs in.
+    static func url(scene: String, theme: String) -> URL {
+        URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent("Tests/GlamorTests/Baselines/mac-\(scene)-\(theme).png")
+    }
+}
+
 let args = CommandLine.arguments
 func sceneNamed(_ name: String?) -> SceneSpec {
     guard let spec = scenes[name ?? "components"] else {
@@ -1432,7 +1628,7 @@ if args.count >= 3, args.count <= 4, args[1] == "ready", let pid = Int32(args[2]
     exit(buttons >= spec.readyButtons && texts >= spec.readyTexts && listed ? 0 : 1)
 }
 guard args.count == 5 || args.count == 6, let pidValue = Int32(args[2]) else {
-    FileHandle.standardError.write(Data("usage: windowcheck pixels|strings|keys|sheet|ring <pid> <theme> <out-dir> [scene] | ready <pid> [scene]\n".utf8))
+    FileHandle.standardError.write(Data("usage: windowcheck pixels|strings|keys|sheet|ring|picture <pid> <theme> <out-dir> [scene] | ready <pid> [scene]\n".utf8))
     exit(2)
 }
 guard AXIsProcessTrusted() else {
@@ -1454,6 +1650,7 @@ case "strings": stringsMode(target)
 case "keys": keysMode(target)
 case "ring": ringMode(target)
 case "sheet": run("sheet", target.scene.sheet)
+case "picture": pictureMode(target)
 default: exit(2)
 }
 let tsvName = target.scene.name == "components" ? "\(args[1])-\(target.theme).tsv" : "\(target.scene.name)-\(args[1])-\(target.theme).tsv"

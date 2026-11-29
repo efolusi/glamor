@@ -2,6 +2,8 @@
 
 PNGs of the gallery scenes that `SnapshotTests` (macOS) and `SnapshotTestsIOS` (iOS) render, kept here so a run can compare a new render with them (GL83). The comparison is `SnapshotBaseline` in `Tests/GlamorTests/SnapshotBaseline.swift`; `scripts/release-gate.sh` runs it as its step `snapshots`.
 
+Two kinds of picture live here: the scenes drawn by `ImageRenderer` (no window, below), and the pictures of the four AppKit-drawn controls taken from a real window (GL100, section "AppKit-drawn controls").
+
 ## Files
 
 `<system>-<scene>-<mode>-<width>.png`, for example `mac-kit-dark-phone.png`.
@@ -13,7 +15,7 @@ PNGs of the gallery scenes that `SnapshotTests` (macOS) and `SnapshotTestsIOS` (
 | mode | `light`, `dark` |
 | width | `phone` (390 points), `desktop` (960 points, Mac), `tablet` (820 points, iPad, iOS) |
 
-Eight Mac files (144 KB in all, the largest 25 KB) and four iOS files (130 KB in all, the largest 37 KB). The Mac scenes are drawn at one pixel to a point, the iOS scenes at two. Together 274 KB: there is no budget for the repository's size (`scripts/check-budget.sh` limits the library and the web bundle only), so keep the PNGs this small: no more scenes at two pixels to a point on the Mac.
+Eight Mac files (144 KB in all, the largest 25 KB) and four iOS files (130 KB in all, the largest 37 KB). The Mac scenes are drawn at one pixel to a point, the iOS scenes at two. Together 274 KB, and 71 KB more for the two window pictures of the AppKit-drawn controls (the largest 38 KB): there is no budget for the repository's size (`scripts/check-budget.sh` limits the library and the web bundle only), so keep the PNGs this small: no more scenes at two pixels to a point on the Mac.
 
 ## What a baseline covers, and what it leaves out
 
@@ -26,7 +28,43 @@ The scenes are drawn with SwiftUI's `ImageRenderer`: no window, no display neede
 | Segmented control (`SegmentedControl`) | The same |
 | Theme switch (`ThemeSwitch`) | The same |
 
-The last three came out blank when they were the first thing rendered in the process, so a baseline that held them depended on the order the cases ran in. Nothing tests how those four look in a picture (`glamor/gaps.md` GL100). The window check (`scripts/check-window.sh`) reads their words, Tab order and contrast in a real window. An `NSWindow` that is never ordered in does not draw them either (tried on 2026-11-29: the controls came out empty and the search field as a bare outline).
+The last three came out blank when they were the first thing rendered in the process, so a baseline that held them depended on the order the cases ran in. An `NSWindow` that is never ordered in does not draw them either (tried on 2026-11-29: the controls came out empty and the search field as a bare outline). They are pictured another way, from a real window: see the next section.
+
+## AppKit-drawn controls
+
+Four controls are drawn by AppKit, and only a window that is on screen draws them (GL100). The window check takes their picture (`scripts/check-window.sh`, scene `appkit`, mode `picture`) and `scripts/release-gate.sh` runs it as its step `window-check`.
+
+| Control | In the picture |
+|---|---|
+| Deploy glass button (`glassMainAction`) | the copper capsule with its label |
+| Segmented control (`SegmentedControl`) | Day, Week (selected), Month |
+| Theme switch (`ThemeSwitch`) | the moon on the switch's box |
+| Search field (`SearchBar`) | the magnifier and the placeholder, no focus ring, no caret |
+
+| File | What it is |
+|---|---|
+| `mac-appkit-light.png` | the scene's content in the light appearance, 872 by 272 pixels (2 pixels to a point) |
+| `mac-appkit-dark.png` | the same in the dark appearance |
+
+How it is taken:
+
+- The gallery shows the scene `appkit` (`Sources/GlamorGallery/Scenes/AppKitScene.swift`) in a window that is brought to the front. Nothing is focused: the scene takes keyboard focus off the Deploy button, so the picture holds no focus ring and no caret.
+- The check captures the window by its id (`screencapture -l`), cuts off the title bar and a 12 point margin (the window's rounded corners), and keeps the content only.
+- It takes two captures 0.7 seconds apart. They must not differ in any pixel over the tolerance (`picture-still`): a picture that moves is not a baseline. Measured on 2026-11-29: 0 of 237,184 pixels differ.
+- Each control's box must hold drawing (`picture-drawn`): at least 1% of the pixels inside its outline differ from its ground. A control drawn empty is a flat box and fails. Measured: Deploy 21%, segmented control 28% (light) and 54% (dark), theme switch 7%, search field 3.5% (light) and 2.7% (dark). Mutation check: a box moved onto bare ground reads 0.00% and fails in both modes.
+- The picture is compared with the baseline by the same threshold as the other scenes (more than 8 of 255 in a channel, more than 0.2% of the pixels; `picture-baseline`). A failure leaves the new picture and a diff picture (red where pixels differ) in `GLAMOR_WINDOW_OUT` (default `.build/window-check`). Mutation check, 2026-11-29: with the dark baseline stored as the light one, the light comparison fails (97.041% of the pixels differ, largest step 227 of 255) and the dark one still passes.
+- A display with another pixel density gives another size. The check then prints an UNPROVEN line (not a pass, not a failure) and does not compare. Record on the display the gate runs on: a Retina display, 2 pixels to a point.
+
+Run only this scene, or record the baselines again (open both PNGs and look before you commit):
+
+```
+GLAMOR_WINDOW_ONLY=appkit scripts/check-window.sh
+GLAMOR_WINDOW_RECORD=1 GLAMOR_WINDOW_ONLY=appkit scripts/check-window.sh
+```
+
+It needs a logged-in macOS 26 session that is not locked, with Accessibility and Screen Recording permission for the app that runs it. CI does not run it. `AppKitPictureTests` runs in every `swift test` and keeps the scene, the check, the run lines, these two files and this section in step; it does not draw anything.
+
+What the two pictures show that is wrong (found when they were first looked at, 2026-11-29): the search field's placeholder, "Search hosts", is drawn in the system's own grey, not in `G.placeholder`. Measured in the picture: 1.65:1 against the field in light and 1.18:1 in dark, under the 4.5:1 that `G.placeholder` promises. The window check's `placeholder` line did not see it: its box starts at the field's left edge and reads the magnifier icon, which is darker. The baselines hold this look as it is; when the placeholder is fixed they change on purpose and are recorded again.
 
 Every picture in this folder was opened and looked at when it was recorded; do the same after each `--record`.
 
