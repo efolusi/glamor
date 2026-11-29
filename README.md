@@ -14,7 +14,8 @@ Native design system for Mac, iPhone, and iPad, by [Efolusi](https://efolusi.com
 | `guidelines/` | Overview, iconography, ecosystem, quality review. komando's journeys and UX review live in efolusi/komando-apps `design/`. |
 | `Package.swift` | The `Glamor` library for macOS 15 and iOS 18 |
 | `Sources/Glamor/` | SwiftUI tokens (`G`) and components: `macOS/`, `iOS/`, `Places/` (the place registry: one list for the sidebar, ⌘K and the phone tabs; Foundation only, the app holds the data), `Text/`, `Decor/` (backdrops), `Haptics/`; `Resources/Localizable.xcstrings` holds the words the library says itself, in English and Indonesian (`scripts/generate-strings.py` writes the `.lproj` files the target ships) |
-| `scripts/` | Preview build, color / size / motion checks, the window checks (`check-window.sh`) and the release gate (`release-gate.sh`) |
+| `Tests/` | `GlamorTests` (`swift test`) and `Consumer/`, a small Mac app that depends on Glamor by path; the release gate builds it on the candidate |
+| `scripts/` | Preview build, color / size / motion checks, the window checks (`check-window.sh`), the consumer build (`check-consumer.sh`) and the release gate (`release-gate.sh`) |
 
 ## Principles
 
@@ -112,8 +113,9 @@ scripts/release-gate.sh            # --strict also fails on UNPROVEN window line
 ```
 
 Runs what CI runs (vendored tokens, colour, size and motion checks, `swift test`, the generic iOS build, the iOS tests on a simulator), then
-`scripts/check-window.sh`. Every step runs; each prints `PASS` or `FAIL`, and the window check adds its own
-`PASS`, `FAIL` and `UNPROVEN` counts. The window check needs a logged-in macOS 26 session with Accessibility and
+`scripts/check-consumer.sh` (builds `Tests/Consumer`, a small Mac app that depends on Glamor by path and uses only its public API,
+and runs its self-check), then `scripts/check-window.sh`. Every step runs; each prints `PASS` or `FAIL`, and the window check adds its own
+`PASS`, `FAIL` and `UNPROVEN` counts. The release report, `release-report.md` in `GLAMOR_GATE_OUT`, lists the candidate commit, every step and the consumer build's result line. The window check needs a logged-in macOS 26 session with Accessibility and
 Screen Recording permission, so CI does not run it: run the gate on a Mac before a tag, with the 1-minute load
 (`uptime`) under 10. Logs go to `GLAMOR_GATE_OUT` (default `.build/release-gate`).
 
