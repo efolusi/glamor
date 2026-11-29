@@ -63,6 +63,7 @@ jobs:
         run: xcodebuild build-for-testing -scheme Glamor -destination 'generic/platform=iOS' -quiet
 
       - name: Size budgets (the Glamor object files and components/bundle.js stay under their limits)
+        # --build-system native: the check reads .build/release/Glamor.build, which only the native build system writes (Swift 6.4 defaults to swiftbuild and writes none; GL94).
         run: |
-          swift build -c release
+          swift build -c release --build-system native
           scripts/check-budget.sh

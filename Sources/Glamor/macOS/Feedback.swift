@@ -263,15 +263,26 @@ public struct DelayedProgress: View {
     }
 }
 
-/// Skeleton: a still `subtle` placeholder for a line of text (12 for caption, 16 for body) or a tile.
-/// No shimmer (owner decision 2026-11-15). Put it inside DelayedLoading so a fast load shows nothing.
+/// Skeleton: a `subtle` placeholder for a line of text (12 for caption, 16 for body) or a tile, with a band over it sweeping
+/// left to right, linearly, one turn per `G.Motion.skeletonPeriod`. With Reduce Motion nothing travels: the bar pulses its
+/// opacity in place, slowly, and is never still (decision MD122). Put it inside DelayedLoading so a fast load shows nothing,
+/// and the shimmer starts only when the skeleton does (after delay-spinner, 300 ms). It is hidden from VoiceOver.
 public struct Skeleton: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     public let width: CGFloat
     public var height: CGFloat = G.Space.s12
     public var body: some View {
-        RoundedRectangle(cornerRadius: G.Radius.r4, style: .continuous).fill(G.subtle)
-            .frame(width: width, height: height)
-            .accessibilityHidden(true)
+        let motion = SkeletonMotion.resolved(reduceMotion: reduceMotion)
+        Group {
+            if motion == .still {
+                SkeletonFace(motion: motion, phase: 0, width: width, height: height)
+            } else {
+                TimelineView(.animation) { context in
+                    SkeletonFace(motion: motion, phase: motion.phase(at: context.date), width: width, height: height)
+                }
+            }
+        }
+        .accessibilityHidden(true)
     }
 
     public init(width: CGFloat, height: CGFloat = G.Space.s12) {
