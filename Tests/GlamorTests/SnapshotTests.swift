@@ -4,14 +4,51 @@ import Glamor
 import SwiftUI
 import Testing
 
-/// Renders a few components to PNG for a person to look at: a list with a selected and a focused row,
-/// a focused primary button and a ProgressBar, in light and dark. It runs only when
-/// GLAMOR_SNAPSHOT_DIR names a folder, so a normal `swift test` skips it.
+/// Renders the gallery scenes to PNG, in light and dark, at a phone and a desktop width (GL83), and checks each against its
+/// baseline in Tests/GlamorTests/Baselines (see SnapshotBaseline for the three switches and Baselines/README.md).
+/// Scenes: `kit` is a list with a selected and a focused row, a focused primary button, a segmented control and a
+/// ProgressBar; `marks` is the Pro and Soon marks on the window ground and on a card. A normal `swift test` skips all of it.
 @MainActor
 struct SnapshotTests {
-    private var folder: URL? { ProcessInfo.processInfo.environment["GLAMOR_SNAPSHOT_DIR"].map { URL(fileURLWithPath: $0) } }
+    /// The two widths, in points: a phone (390, the width of an iPhone 12 to 16) and a window.
+    static let widths: [(name: String, points: CGFloat)] = [("phone", 390), ("desktop", 960)]
+    static let scenes = ["kit", "marks"]
 
-    private var gallery: some View {
+    /// One look of a scene: light or dark, at a width. Swift Testing takes two argument lists, so the two go in one value.
+    struct Look: Sendable, CustomTestStringConvertible {
+        var dark: Bool
+        var width: String
+        var testDescription: String { "\(dark ? "dark" : "light"), \(width)" }
+    }
+    static let looks = [false, true].flatMap { dark in widths.map { Look(dark: dark, width: $0.name) } }
+
+    private func scene(_ name: String, width: CGFloat) -> AnyView {
+        switch name {
+        case "marks": AnyView(marks(width: width))
+        default: AnyView(kit(width: width))
+        }
+    }
+
+    private func marks(width: CGFloat) -> some View {
+        @ViewBuilder var rows: some View {
+            HStack(spacing: G.Space.s8) { Text("Sync"); Pill(mark: .pro) }
+            HStack(spacing: G.Space.s8) { Text("Approvals"); Pill(mark: .soon) }
+        }
+        return VStack(alignment: .leading, spacing: G.Space.s16) {
+            rows
+            VStack(alignment: .leading, spacing: G.Space.s16) { rows }
+                .padding(G.Space.s16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .card()
+        }
+        .textStyle(.body)
+        .foregroundStyle(G.text)
+        .padding(G.Space.s24)
+        .frame(width: width, alignment: .topLeading)
+        .background(G.panel)
+    }
+
+    private func kit(width: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: G.Space.s16) {
             CardList {
                 ListRow(action: {}) { Text("web-1") }
@@ -40,22 +77,24 @@ struct SnapshotTests {
         .textStyle(.body)
         .foregroundStyle(G.text)
         .padding(G.Space.s24)
-        .frame(width: 420)
+        .frame(width: width)
         .background(G.panel)
     }
 
-    @Test(.enabled(if: ProcessInfo.processInfo.environment["GLAMOR_SNAPSHOT_DIR"] != nil), arguments: [false, true])
-    func gallery(dark: Bool) throws {
-        let folder = try #require(folder)
+    @Test(.enabled(if: SnapshotBaseline.wanted), arguments: SnapshotTests.scenes, SnapshotTests.looks)
+    func gallery(scene name: String, look: Look) throws {
+        let dark = look.dark, width = look.width
+        let points = try #require(Self.widths.first { $0.name == width }).points
         var data: Data?
         NSAppearance(named: dark ? .darkAqua : .aqua)!.performAsCurrentDrawingAppearance {
-            let renderer = ImageRenderer(content: gallery.environment(\.colorScheme, dark ? .dark : .light))
-            renderer.scale = 2
+            let renderer = ImageRenderer(content: scene(name, width: points).environment(\.colorScheme, dark ? .dark : .light))
+            // One pixel to a point: the baselines stay small (Baselines/README.md).
+            renderer.scale = 1
             if let image = renderer.nsImage, let tiff = image.tiffRepresentation {
                 data = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:])
             }
         }
-        try #require(data).write(to: folder.appendingPathComponent("glamor-mac-\(dark ? "dark" : "light").png"))
+        try SnapshotBaseline.check(try #require(data), named: "mac-\(name)-\(dark ? "dark" : "light")-\(width)")
     }
 }
 #endif

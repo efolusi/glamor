@@ -4,11 +4,16 @@ import SwiftUI
 import Testing
 import UIKit
 
-/// The iOS gallery for a person to look at: icon tiles, status dots, pills and severity marks in light
-/// and dark. It runs only when GLAMOR_SNAPSHOT_DIR names a folder (pass it with SIMCTL_CHILD_ in front).
+/// The iOS gallery scene: icon tiles, status dots, pills and severity marks, in light and dark, at a phone and a tablet
+/// width (GL83), each checked against its baseline in Tests/GlamorTests/Baselines (see SnapshotBaseline and
+/// Baselines/README.md). It runs only when one of the snapshot switches is set; on a simulator pass them with
+/// SIMCTL_CHILD_ in front, which scripts/check-snapshots.sh --ios does.
 @MainActor
 struct SnapshotTestsIOS {
-    private var gallery: some View {
+    /// A phone (390, the width of an iPhone 12 to 16) and an iPad (820, the width of an iPad Air 11-inch in portrait).
+    static let widths: [(name: String, points: CGFloat)] = [("phone", 390), ("tablet", 820)]
+
+    private func gallery(width: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: G.Space.s12) {
             HStack(spacing: G.Space.s12) {
                 IconTile(symbol: "server.rack")
@@ -27,19 +32,20 @@ struct SnapshotTestsIOS {
             }
         }
         .padding(G.Space.s12)
-        .frame(width: 360, alignment: .leading)
+        .frame(width: width, alignment: .leading)
         .background(G.card)
     }
 
-    @Test(.enabled(if: ProcessInfo.processInfo.environment["GLAMOR_SNAPSHOT_DIR"] != nil), arguments: [false, true])
-    func gallery(dark: Bool) throws {
-        let folder = URL(fileURLWithPath: try #require(ProcessInfo.processInfo.environment["GLAMOR_SNAPSHOT_DIR"]))
-        let renderer = ImageRenderer(content: gallery.environment(\.colorScheme, dark ? .dark : .light))
-        renderer.scale = 3
+    @Test(.enabled(if: SnapshotBaseline.wanted), arguments: [false, true], SnapshotTestsIOS.widths.map(\.name))
+    func gallery(dark: Bool, width: String) throws {
+        let points = try #require(Self.widths.first { $0.name == width }).points
+        let renderer = ImageRenderer(content: gallery(width: points).environment(\.colorScheme, dark ? .dark : .light))
+        // Two pixels to a point: a baseline is about 100 KB at most (Baselines/README.md).
+        renderer.scale = 2
         let traits = UITraitCollection { $0.userInterfaceStyle = dark ? .dark : .light }
         var png: Data?
         traits.performAsCurrent { png = renderer.uiImage?.pngData() }
-        try #require(png).write(to: folder.appendingPathComponent("glamor-ios-\(dark ? "dark" : "light").png"))
+        try SnapshotBaseline.check(try #require(png), named: "ios-gallery-\(dark ? "dark" : "light")-\(width)")
     }
 }
 #endif

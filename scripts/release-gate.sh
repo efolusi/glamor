@@ -34,6 +34,7 @@ step check-sizes scripts/check-sizes.sh
 step check-motion scripts/check-motion.sh
 step swift-test swift test
 step ios-build xcodebuild build -scheme Glamor -destination 'generic/platform=iOS' -quiet
+step snapshots scripts/check-snapshots.sh
 
 if [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ]; then
     step window-check scripts/check-window.sh ${STRICT[@]+"${STRICT[@]}"}

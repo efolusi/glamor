@@ -193,11 +193,14 @@ struct LocalisationTests {
         #expect(GlamorText.string(.splitHint, language: "id", 272) == "Tekan Kembalikan untuk mengatur ulang ke 272.")
     }
 
+    // ThemeSwitch is a Mac view: its words do not exist on iOS.
+    #if os(macOS)
     @Test func theThemeSwitchPresetsAreTheCatalogsWords() {
         #expect(ThemeSwitchWords.english == ThemeSwitchWords(toDark: "Switch to dark theme", toLight: "Switch to light theme"))
         #expect(ThemeSwitchWords.indonesian == ThemeSwitchWords(toDark: "Ganti ke tema gelap", toLight: "Ganti ke tema terang"))
         #expect([ThemeSwitchWords.english, .indonesian].contains(ThemeSwitchWords.current))
     }
+    #endif
 
     #if os(macOS)
     @Test func aDividerSpeaksItsSizeInBothLanguages() {
