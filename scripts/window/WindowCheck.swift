@@ -358,7 +358,10 @@ func pixelsMode(_ t: Target) {
     // 1a. Search placeholder against the field ground (4.5:1).
     let hostFrame = axFrame(host) ?? .zero
     let bar = CGRect(x: hostFrame.minX + 24, y: field.frame.midY - 20, width: hostFrame.width - 48, height: 40)
-    let ph = readInk(shot, rect: CGRect(x: field.frame.minX, y: field.frame.minY - 2, width: 110, height: field.frame.height + 4))
+    // The text field's accessibility frame starts at the magnifier (GL103): its box began on the icon, which is dark on the
+    // field, so the line passed on the icon's ink while the placeholder drew in the system grey. The box starts after the
+    // 16 pt icon and its 8 pt gap and reads the placeholder's words only.
+    let ph = readInk(shot, rect: CGRect(x: field.frame.minX + 24, y: field.frame.minY - 2, width: 90, height: field.frame.height + 4))
     check("placeholder", theme, "search placeholder ink \(hex(ph.ink)) on field \(hex(ph.ground))", f2(ph.typical) + ":1", ">= 4.5:1", ph.typical >= 4.5)
     if ph.worst < 4.5 { note("placeholder", theme, "against the weakest ground pixel the ratio is \(f2(ph.worst)):1") }
 
