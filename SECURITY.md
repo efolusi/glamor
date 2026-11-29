@@ -13,7 +13,7 @@ Older tags (`v0.3.1`, `v0.3.0`, `v0.2.0`, `v0.1.0`, `v0.0.1`) get no fixes. Each
 
 Glamor is tokens, HTML previews, and SwiftUI sources. It has no hosted backend, no telemetry, and collects no data. Issues still matter: XSS in a preview card that loads CDN scripts, a malicious asset, or a compromised package once publishing exists.
 
-Report privately via [GitHub private vulnerability reporting](https://github.com/efolusi/glamor/security/advisories/new) or to **security@efolusi.com**. Do not open a public issue. Include the file, a reproduction, and impact. We aim to acknowledge within 72 hours and patch within 14 days (same contact and timing as Meridian).
+Report privately to **hi@efolusi.com**. Do not open a public issue. Include the file, a reproduction, and impact. We read every report and answer as soon as we can.
 
 ## Scope
 
