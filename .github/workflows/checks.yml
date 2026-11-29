@@ -59,8 +59,12 @@ jobs:
       - name: Generic iOS build
         run: xcodebuild build -scheme Glamor -destination 'generic/platform=iOS' -quiet
 
-      - name: Generic iOS test build (the iOS-only tests compile; they are not run)
-        run: xcodebuild build-for-testing -scheme Glamor -destination 'generic/platform=iOS' -quiet
+      # The iOS tests (*+iOS.swift and the tests both systems share) build and run on a simulator (GL81). With no simulator on the runner
+      # the script refuses and the job fails. This replaces the step "Generic iOS test build": `build-for-testing -scheme Glamor` built
+      # the library only (the scheme Glamor has no test action), so the iOS test target had not compiled in CI; `scripts/test-ios.sh`
+      # uses the scheme Glamor-Package, which holds it.
+      - name: iOS tests on a simulator
+        run: scripts/test-ios.sh
 
       - name: Size budgets (the Glamor object files and components/bundle.js stay under their limits)
         run: |
