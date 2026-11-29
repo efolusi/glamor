@@ -40,8 +40,25 @@ private struct PlaceholderInk: NSViewRepresentable {
             }
         }
 
+        /// The field this view colours, and the two observers that tell it when SwiftUI sets the placeholder again (GL104): SwiftUI
+        /// sets the field's placeholder string whenever its text changes, which gives the cell back its system colour.
+        private weak var observed: NSTextField?
+        private var observers: [NSKeyValueObservation] = []
+
+        private func watch(_ field: NSTextField) {
+            guard observed !== field else { return }
+            observed = field
+            observers = [
+                field.observe(\.placeholderString) { [weak self] _, _ in DispatchQueue.main.async { self?.paint() } },
+                field.observe(\.placeholderAttributedString) { [weak self] _, _ in DispatchQueue.main.async { self?.paint() } },
+            ]
+        }
+
         private func paint() {
             guard let content = window?.contentView, let field = Self.field(under: content, matching: self) else { return }
+            watch(field)
+            if let drawn = field.placeholderAttributedString, drawn.length > 0,
+               let current = drawn.attribute(.foregroundColor, at: 0, effectiveRange: nil) as? NSColor, current == ink { return }
             let placeholder = NSMutableAttributedString(attributedString: field.placeholderAttributedString
                 ?? NSAttributedString(string: field.placeholderString ?? "", attributes: [.font: field.font ?? NSFont.systemFont(ofSize: NSFont.systemFontSize)]))
             guard placeholder.length > 0 else { return }

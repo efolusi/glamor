@@ -62,6 +62,8 @@ public struct TextFieldBox: View {
             Group {
                 if secure { SecureField(placeholder, text: $text) } else { TextField(placeholder, text: $text) }
             }
+            // The placeholder is drawn in G.placeholder, not the system grey (GL104, as GL103).
+            .placeholderInk(G.placeholder)
             .textStyle(mono ? .monoL : .body)
             .focused($focused)
             .accessibilityLabel(label)
