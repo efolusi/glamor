@@ -112,7 +112,7 @@ go to `GLAMOR_WINDOW_OUT` (default `.build/window-check`). Run it with the Mac i
 scripts/release-gate.sh            # --strict also fails on UNPROVEN window lines
 ```
 
-Runs what CI runs (vendored tokens, colour, size and motion checks, `swift test`, the generic iOS build), then
+Runs what CI runs (vendored tokens, colour, size and motion checks, `swift test`, the generic iOS build, the iOS tests on a simulator), then
 `scripts/check-consumer.sh` (builds `Tests/Consumer`, a small Mac app that depends on Glamor by path and uses only its public API,
 and runs its self-check), then `scripts/check-window.sh`. Every step runs; each prints `PASS` or `FAIL`, and the window check adds its own
 `PASS`, `FAIL` and `UNPROVEN` counts. The release report, `release-report.md` in `GLAMOR_GATE_OUT`, lists the candidate commit, every step and the consumer build's result line. The window check needs a logged-in macOS 26 session with Accessibility and
@@ -136,7 +136,7 @@ The release gate (`scripts/release-gate.sh`) runs `scripts/check-window.sh`, whi
 | The system Reduce Transparency and Increase Contrast settings | A unit test of `GlassPath.choose` for the solid path. A debug palette switch draws the increased-contrast colours in the window, and they are measured |
 | Real mouse clicks, including on the button padding | The accessibility frame covers the whole button (at least 24x24, Deploy 68x32) |
 | The solid path on macOS 15 and iOS 18 | `#available` checks and unit tests; not run on those systems |
-| iOS at run time, including the 44 high `SidebarItem` | iOS is built in CI and in the gate (`generic/platform=iOS`), and CI builds the iOS tests (`build-for-testing`) without running them; the row is source-pinned. It is not run in a simulator or on a device, and not measured in a window |
+| iOS on a device, and iOS in a window | iOS is built in CI and in the gate (`generic/platform=iOS`), and since GL81 the iOS-only tests run on an iOS simulator (`scripts/test-ios.sh`, in CI and in the gate), including the 44 high `SidebarItem` mounted in a `UIHostingController` and read from its accessibility tree. It is not run on a device, and not measured in a window |
 | The scenes `sidebar-a`, `sidebar-b`, `profile` and `marks`, the ToggleCard switch, `button-shape` | Unit and source tests for the sizes, names and contrast. Their window-check lines run only in the owner's run of `check-window.sh --strict`, which the v0.4.0 tag waits for |
 | `SidebarSearch` typing | Not built: it is a button that opens the app's own command palette; nothing filters the sidebar |
 | Indonesian in a window | `LocalisationTests`: every catalog string has `en` and `id` with the same placeholders, the shipped `.lproj` files equal the catalog, and the language falls back to English. The window check reads the English names |
