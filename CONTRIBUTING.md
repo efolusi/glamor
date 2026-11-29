@@ -19,6 +19,7 @@ scripts/check-sizes.sh
 scripts/check-motion.sh
 scripts/vendor-tokens.sh --check
 swift test
+scripts/test-ios.sh   # the iOS-only tests on a simulator; it refuses (exit 2) when this Mac has none
 ```
 
 To see the components in a real Mac window, run `swift run GlamorGallery`: a CardList with a selected row, buttons, the menus, a ProgressBar and a ToggleCard switch. The gallery is not one window any more: `--scene <name>` picks the scene it shows (`components` when you give none; the names are in `Sources/GlamorGallery/Scenes/GalleryScenes.swift`), and a scene needs its own list of controls in `scripts/window/WindowCheck.swift`. With `GLAMOR_GALLERY_SHOTS=/tmp/shots` it saves the window in light and dark, as `glamor-app-<scene>-<mode>.png`, and quits. Turn on Full Keyboard Access (System Settings › Keyboard › Keyboard navigation) to Tab through the focus rings.

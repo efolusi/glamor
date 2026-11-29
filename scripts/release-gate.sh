@@ -34,6 +34,8 @@ step check-sizes scripts/check-sizes.sh
 step check-motion scripts/check-motion.sh
 step swift-test swift test
 step ios-build xcodebuild build -scheme Glamor -destination 'generic/platform=iOS' -quiet
+# The iOS-only tests on a simulator (GL81). With no simulator on this Mac the step FAILS with the reason: it never skips.
+step ios-test scripts/test-ios.sh
 
 if [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ]; then
     step window-check scripts/check-window.sh ${STRICT[@]+"${STRICT[@]}"}
