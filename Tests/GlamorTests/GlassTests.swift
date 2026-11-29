@@ -208,7 +208,8 @@ struct SearchPlaceholderSourceTests {
         let start = try #require(text.range(of: "public struct SearchBar"))
         let end = try #require(text.range(of: "public struct MenuPicker"))
         let bar = String(text[start.lowerBound..<end.lowerBound])
-        #expect(bar.contains("prompt: Text(placeholder).foregroundStyle(G.placeholder)"))
+        // GL103: SwiftUI drops a colour on the prompt, so the cell is given the token (SearchBarPlaceholderTests reads it off the real field).
+        #expect(bar.contains(".placeholderInk(G.placeholder)"))
     }
 
     @Test func theFilterFieldPromptsInThePlaceholderToken() throws {

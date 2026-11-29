@@ -268,8 +268,10 @@ public struct SearchBar<Accessory: View>: View {
             Image(systemName: "magnifyingglass").icon(G.Icon.md).foregroundStyle(G.text3)
                 .accessibilityHidden(true)
             // The placeholder is drawn in G.placeholder: the system's colour is nearly invisible on glass (GL18).
+            // SwiftUI ignores a colour on the prompt, so the field's cell is given it (GL103).
             // The label keeps the same words for VoiceOver.
-            TextField(text: $text, prompt: Text(placeholder).foregroundStyle(G.placeholder)) { Text(placeholder) }
+            TextField(text: $text, prompt: Text(placeholder)) { Text(placeholder) }
+                .placeholderInk(G.placeholder)
                 .textFieldStyle(.plain)
                 .textStyle(.body)
                 .accessibilityLabel(placeholder)
