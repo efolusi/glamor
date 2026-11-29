@@ -208,7 +208,8 @@ struct SearchPlaceholderSourceTests {
         let start = try #require(text.range(of: "public struct SearchBar"))
         let end = try #require(text.range(of: "public struct MenuPicker"))
         let bar = String(text[start.lowerBound..<end.lowerBound])
-        #expect(bar.contains("prompt: Text(placeholder).foregroundStyle(G.placeholder)"))
+        // GL103: SwiftUI drops a colour on the prompt, so the cell is given the token (FieldPlaceholderTests reads it off the real field).
+        #expect(bar.contains(".placeholderInk(G.placeholder)"))
     }
 
     @Test func theFilterFieldPromptsInThePlaceholderToken() throws {
@@ -216,7 +217,17 @@ struct SearchPlaceholderSourceTests {
         let start = try #require(text.range(of: "public struct FilterField"))
         let end = try #require(text.range(of: "public enum MoreMenuWords"))
         let field = String(text[start.lowerBound..<end.lowerBound])
-        #expect(field.contains("prompt: Text(placeholder).foregroundStyle(G.placeholder)"))
+        // GL104: SwiftUI turns a colour on the prompt into one fixed colour, so the cell is given the token (FieldPlaceholderTests reads it off the real field).
+        #expect(field.contains(".placeholderInk(G.placeholder)"))
+    }
+
+    @Test func theTextFieldBoxPromptsInThePlaceholderToken() throws {
+        let text = try source("Controls.swift")
+        let start = try #require(text.range(of: "public struct TextFieldBox"))
+        let end = try #require(text.range(of: "public struct ToggleCard"))
+        let field = String(text[start.lowerBound..<end.lowerBound])
+        // GL104: it set no placeholder colour at all, so the cell drew the system grey.
+        #expect(field.contains(".placeholderInk(G.placeholder)"))
     }
 
     @Test func thePlaceholderIsTheMutedTextToken() throws {
