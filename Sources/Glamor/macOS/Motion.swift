@@ -23,6 +23,10 @@ public extension G {
         public static let spinnerDelay: Duration = .seconds(GlamorTokens.Duration.holdSpinnerDelay)
         /// hold-spinner: once shown, the shortest time it stays.
         public static let spinnerHold: Duration = .seconds(GlamorTokens.Duration.holdSpinnerMin)
+        /// skeleton-period: one turn of the skeleton's band, and each way of its Reduce Motion pulse (twice this for the whole pulse).
+        /// 1.6 s, as Meridian's skeleton. Glamor's own for now: design-tokens has no loop-duration token yet (GL95 waits on that
+        /// row), and when it ships this reads it from `GlamorTokens.Duration` like the others.
+        public static let skeletonPeriod: Duration = .milliseconds(1600)
         /// hold-confirm: how long the copied check stays.
         public static let confirmHold: Duration = .seconds(GlamorTokens.Duration.holdConfirm)
         /// hold-notice: how long a success notice stays.

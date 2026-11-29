@@ -13,8 +13,10 @@
 #   web bundle      56,675 bytes                                                                ->     69,000
 # CI's Swift 6.3.3 can give another sum; the first CI line is the number to compare with. Past a limit: find what
 # grew. Raise a limit only with the reason in CHANGELOG.md, in the same change.
-# Swift 6.4 builds with its own build system by default and writes no Glamor.build directory: build with
-# `swift build -c release --build-system native` there.
+# Build with `swift build -c release --build-system native`, as checks.yml does (GL94). The script reads
+# .build/release/Glamor.build, a directory only the native build system writes: Swift 6.3.3 (CI) defaults to native, but
+# Swift 6.4 defaults to swiftbuild and writes no such directory, so a plain `swift build -c release` would break this check
+# silently after a toolchain change.
 #
 # Usage: scripts/check-budget.sh [--no-library] [objects-directory]
 set -euo pipefail
@@ -48,7 +50,7 @@ if (( check_library )); then
         while IFS= read -r f; do files+=("$f"); done < <(find "$OBJECTS" -name '*.o')
     fi
     if (( ${#files[@]} == 0 )); then
-        echo "library: no object files in $OBJECTS (build first: swift build -c release; on Swift 6.4 add --build-system native)" >&2
+        echo "library: no object files in $OBJECTS (build first: swift build -c release --build-system native)" >&2
         failed=1
     else
         report "library" "$(cat "${files[@]}" | wc -c | tr -d ' ')" "$LIBRARY_LIMIT" "${#files[@]} object files in $OBJECTS"

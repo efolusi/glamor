@@ -22,7 +22,7 @@ public struct FailureLine: View {
 }
 
 /// A loading row that shows only after 300 ms, so a quick answer never flashes one (owner's motion
-/// decision, 2026-11-15). Static: the system spinner and the words, no shimmer.
+/// decision, 2026-11-15). The system spinner and the words: it has no band, a spinner row is not a skeleton.
 public struct DelayedProgress: View {
     public let text: String
     @State private var shown = false
