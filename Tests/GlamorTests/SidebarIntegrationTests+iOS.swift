@@ -43,6 +43,12 @@ struct SidebarIntegrationTestsIOS {
         controller.loadViewIfNeeded()
         controller.view.frame = window.bounds
         await settle(window)
+        // SwiftUI publishes its accessibility elements only on a device where an assistive technology or automation is enabled
+        // (the simulator settings ApplicationAccessibilityEnabled and AutomationEnabled). A fresh simulator has neither, so the
+        // tree reads empty whatever the rows are: say so, instead of letting the first check fail with an empty tree.
+        if controller.view.accessibilityElements?.isEmpty ?? true, controller.view.accessibilityElementCount() <= 0 {
+            Issue.record("SwiftUI published no accessibility elements: this simulator has ApplicationAccessibilityEnabled and AutomationEnabled off (scripts/test-ios.sh sets them on a fresh one)")
+        }
         return (window, controller)
     }
 
