@@ -12,7 +12,12 @@ enum GalleryScenes {
         NSHostingView(rootView: MarksScene())
     }
 
-    static let all = [components, sidebarA, sidebarB, profile, marks]
+    /// The four AppKit-drawn controls, held still for a picture (GL100).
+    static let appKit = GalleryScene(name: "appkit", size: CGSize(width: 460, height: 150)) {
+        NSHostingView(rootView: AppKitScene())
+    }
+
+    static let all = [components, sidebarA, sidebarB, profile, marks, appKit]
 
     /// The scene a launch with no `--scene` shows.
     static let fallback = components

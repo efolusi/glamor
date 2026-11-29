@@ -52,8 +52,8 @@ struct SnapshotTests {
     /// field. ImageRenderer cannot draw them reliably: the search field comes out as its yellow "cannot draw this" bar with a
     /// no-entry sign, and the other three come out as empty boxes or not at all when they are the first thing rendered in the
     /// process. A baseline that holds the renderer's error picture, or that changes with the order of the cases, proves nothing.
-    /// Nothing else tests how those four look: the window check proves their words, order and contrast in a real window, and
-    /// glamor/gaps.md GL100 holds the gap.
+    /// They are pictured in a real window instead (GL100): scripts/check-window.sh, scene `appkit`, mode `picture`, with
+    /// Baselines/mac-appkit-light.png and mac-appkit-dark.png (see Baselines/README.md).
     private func kit(width: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: G.Space.s16) {
             CardList {
