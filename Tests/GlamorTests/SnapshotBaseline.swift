@@ -17,8 +17,8 @@ import Testing
 ///                       steps (of 255) from the baseline's. Two renders on one Mac differ by 1 step at most (measured), so 8
 ///                       steps (3%) is eight times that noise; a changed token colour, a moved edge or a missing ring
 ///                       moves a pixel by far more.
-///   `differingShare`    the comparison fails when more than this share of the pixels differ. 0.2% is some 340 pixels of a
-///                       390 by 443 point scene: a moved row, a lost ring or a changed block of colour fails it, a text edge
+///   `differingShare`    the comparison fails when more than this share of the pixels differ. 0.2% is some 260 pixels of a
+///                       390 by 339 point scene: a moved row, a lost ring or a changed block of colour fails it, a text edge
 ///                       that shifts by a pixel after an OS update does not.
 enum SnapshotBaseline {
     static let channelTolerance = 8

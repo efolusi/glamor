@@ -6,8 +6,8 @@ import Testing
 
 /// Renders the gallery scenes to PNG, in light and dark, at a phone and a desktop width (GL83), and checks each against its
 /// baseline in Tests/GlamorTests/Baselines (see SnapshotBaseline for the three switches and Baselines/README.md).
-/// Scenes: `kit` is a list with a selected and a focused row, a focused primary button, a segmented control and a
-/// ProgressBar; `marks` is the Pro and Soon marks on the window ground and on a card. A normal `swift test` skips all of it.
+/// Scenes: `kit` is a list with a selected and a focused row, a focused primary button, the Pro, Soon and Up
+/// marks and three ProgressBars; `marks` is the Pro and Soon marks on the window ground and on a card. A normal `swift test` skips all of it.
 @MainActor
 struct SnapshotTests {
     /// The two widths, in points: a phone (390, the width of an iPhone 12 to 16) and a window.
@@ -48,6 +48,12 @@ struct SnapshotTests {
         .background(G.panel)
     }
 
+    /// What this scene leaves out on purpose: the Deploy glass button, the segmented control, the theme switch and the search
+    /// field. ImageRenderer cannot draw them reliably: the search field comes out as its yellow "cannot draw this" bar with a
+    /// no-entry sign, and the other three come out as empty boxes or not at all when they are the first thing rendered in the
+    /// process. A baseline that holds the renderer's error picture, or that changes with the order of the cases, proves nothing.
+    /// Nothing else tests how those four look: the window check proves their words, order and contrast in a real window, and
+    /// glamor/gaps.md GL100 holds the gap.
     private func kit(width: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: G.Space.s16) {
             CardList {
@@ -61,13 +67,7 @@ struct SnapshotTests {
                     .focusRingCapsule(isFocused: true)
                 Button("Cancel") {}.secondaryButton()
             }
-            HStack(spacing: G.Space.s16) {
-                Button("Deploy") {}.glassMainAction()
-                SegmentedControl(items: ["Day", "Week", "Month"], selection: .constant(1))
-                ThemeSwitch(appearance: .constant(.light), words: .english)
-            }
             HStack(spacing: G.Space.s8) { Pill(mark: .pro); Pill(mark: .soon); Pill(text: "Up", color: G.ok) }
-            SearchBar(placeholder: "Search hosts", text: .constant(""))
             VStack(alignment: .leading, spacing: G.Space.s8) {
                 ProgressBar(value: 0.6)
                 ProgressBar(value: 0.9, tone: G.warn)
