@@ -32,6 +32,19 @@ private struct PlaceholderInk: NSViewRepresentable {
             apply()
         }
 
+        /// A field that is laid out late (a lazy row, a sheet that animates in, a heavy first frame) has no frame when the timed
+        /// attempts below run, so it is found as soon as this view is laid out with it (GL104).
+        override func layout() {
+            super.layout()
+            paint()
+        }
+
+        /// The window changed appearance (the theme switch, Increase contrast).
+        override func viewDidChangeEffectiveAppearance() {
+            super.viewDidChangeEffectiveAppearance()
+            paint()
+        }
+
         /// SwiftUI builds the field and sets its prompt after this view is updated, so the colour is applied on the next
         /// turns of the run loop as well, and again whenever SwiftUI updates this view (a new prompt, a new language).
         func apply() {
