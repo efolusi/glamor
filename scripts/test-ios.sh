@@ -59,10 +59,19 @@ for key in ApplicationAccessibilityEnabled AutomationEnabled; do
         refuse "could not switch $key on in the simulator $NAME"
 done
 
-xcodebuild test -scheme Glamor-Package -destination "id=$UDID" >"$OUT/xcodebuild.log" 2>&1
+# The accessibility services read the two preferences when the simulator starts: start it again after writing them.
+xcrun simctl shutdown "$UDID" >>"$OUT/boot.log" 2>&1
+xcrun simctl boot "$UDID" >>"$OUT/boot.log" 2>&1 || refuse "the simulator $NAME did not boot again (see $OUT/boot.log)"
+xcrun simctl bootstatus "$UDID" >>"$OUT/boot.log" 2>&1
+echo "test-ios: accessibility in the simulator: $(xcrun simctl spawn "$UDID" defaults read com.apple.Accessibility ApplicationAccessibilityEnabled 2>&1 | tail -1) $(xcrun simctl spawn "$UDID" defaults read com.apple.Accessibility AutomationEnabled 2>&1 | tail -1)"
+
+# No parallel testing: xcodebuild would run the tests on clones of the simulator, which do not carry the preferences.
+xcodebuild test -scheme Glamor-Package -destination "id=$UDID" -parallel-testing-enabled NO >"$OUT/xcodebuild.log" 2>&1
 STATUS=$?
+grep -iE "Clone [0-9]+ of|Testing started|Test Suite .* started on" "$OUT/xcodebuild.log" | head -5
 
 [ "$STATE" = "Shutdown" ] && xcrun simctl shutdown "$UDID" >/dev/null 2>&1
+[ "$STATE" = "Booted" ] && xcrun simctl boot "$UDID" >/dev/null 2>&1
 
 if [ "$STATUS" -ne 0 ]; then
     echo "test-ios: FAIL, xcodebuild test exited $STATUS (see $OUT/xcodebuild.log)" >&2
