@@ -49,6 +49,16 @@ STATE="${REST%% *}"
 NAME="${REST#* }"
 echo "test-ios: simulator $NAME ($UDID), $STATE"
 
+# SwiftUI publishes accessibility elements only when the simulator has these two preferences on, as VoiceOver
+# turns them on for a person. A fresh simulator has them off, so the tree tests would read an empty tree.
+# They are preferences of this one simulator, not of the Mac; the script leaves them on.
+[ "$STATE" = "Booted" ] || xcrun simctl boot "$UDID" >"$OUT/boot.log" 2>&1 || refuse "the simulator $NAME did not boot (see $OUT/boot.log)"
+xcrun simctl bootstatus "$UDID" >>"$OUT/boot.log" 2>&1
+for key in ApplicationAccessibilityEnabled AutomationEnabled; do
+    xcrun simctl spawn "$UDID" defaults write com.apple.Accessibility "$key" -bool true ||
+        refuse "could not switch $key on in the simulator $NAME"
+done
+
 xcodebuild test -scheme Glamor-Package -destination "id=$UDID" >"$OUT/xcodebuild.log" 2>&1
 STATUS=$?
 
