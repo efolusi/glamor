@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# The local release gate: the checks CI runs (.github/workflows/checks.yml), then the window check.
+# The local release gate: the checks CI runs (.github/workflows/checks.yml), a build of a consumer of the candidate
+# (scripts/check-consumer.sh, GL86), then the window check.
 # The window check needs a logged-in macOS 26 session with Accessibility and Screen Recording permission,
 # so CI does not run it; this script is the one place that does, before a tag.
 # Every step runs even when an earlier one fails. Exit 0: every step passed. Exit 1: a step failed.
 # Output of each step goes to GLAMOR_GATE_OUT (default .build/release-gate); the summary goes to the terminal.
+# The release report, release-report.md in the same folder, lists every step and what the consumer build proved.
 #
 # Usage: scripts/release-gate.sh [--strict]    # --strict also fails the window check on UNPROVEN lines
 set -uo pipefail
@@ -18,13 +20,16 @@ RUN=()
 [ -x "$HOME/.claude/bin/when-runner-idle" ] && RUN=("$HOME/.claude/bin/when-runner-idle")
 
 FAILED=0
+RESULTS=()   # one "PASS name" or "FAIL name" per step, for the release report
 step() {
     local name="$1"; shift
     if "${RUN[@]}" "$@" >"$OUT/$name.log" 2>&1; then
         echo "PASS   $name"
+        RESULTS+=("PASS|$name")
     else
         echo "FAIL   $name (exit $?, see $OUT/$name.log)"
         FAILED=$((FAILED + 1))
+        RESULTS+=("FAIL|$name")
     fi
 }
 
@@ -34,6 +39,8 @@ step check-sizes scripts/check-sizes.sh
 step check-motion scripts/check-motion.sh
 step swift-test swift test
 step ios-build xcodebuild build -scheme Glamor -destination 'generic/platform=iOS' -quiet
+# A consumer of the candidate (GL86): builds Tests/Consumer against this checkout and runs its self-check. macOS only.
+step consumer-build scripts/check-consumer.sh
 
 if [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ]; then
     step window-check scripts/check-window.sh ${STRICT[@]+"${STRICT[@]}"}
@@ -43,7 +50,31 @@ if [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ]; then
 else
     echo "FAIL   window-check (needs macOS 26 or later)"
     FAILED=$((FAILED + 1))
+    RESULTS+=("FAIL|window-check")
 fi
+
+# The release report: the candidate, every step with its result, and what the consumer build proved.
+REPORT="$OUT/release-report.md"
+{
+    echo "# Glamor release gate"
+    echo
+    echo "- Candidate: $(git rev-parse HEAD)$([ -z "$(git status --porcelain)" ] || echo " (uncommitted changes)")"
+    echo "- Date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    echo "- Result: $([ "$FAILED" -eq 0 ] && echo "every step passed" || echo "$FAILED step(s) failed")"
+    echo
+    echo "| Step | Result |"
+    echo "|---|---|"
+    for r in ${RESULTS[@]+"${RESULTS[@]}"}; do echo "| ${r#*|} | ${r%%|*} |"; done
+    echo
+    echo "## Consumer build (GL86)"
+    echo
+    echo "A small Mac app (Tests/Consumer, Swift 6 language mode) that depends on Glamor by path and uses its public API only."
+    echo
+    echo '```'
+    if [ -f "$OUT/consumer-build.log" ]; then grep -E '^(consumer:|self-check)' "$OUT/consumer-build.log" || echo "no result line: see consumer-build.log"; else echo "the step did not run"; fi
+    echo '```'
+} >"$REPORT"
+echo "       release report: $REPORT"
 
 [ "$FAILED" -eq 0 ] && { echo "release gate: every step passed"; exit 0; }
 echo "release gate: $FAILED step(s) failed"
