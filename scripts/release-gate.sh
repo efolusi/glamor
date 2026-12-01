@@ -34,6 +34,7 @@ step() {
 }
 
 step vendor-tokens scripts/vendor-tokens.sh --check
+step tokens-latest scripts/vendor-tokens.sh --latest
 step check-colors scripts/check-colors.sh
 step check-sizes scripts/check-sizes.sh
 step check-motion scripts/check-motion.sh

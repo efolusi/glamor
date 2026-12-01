@@ -8,7 +8,7 @@ Released (tags `v0.0.1` on 2026-11-18, `v0.1.0` on 2026-11-23, `v0.2.0` on 2026-
 
 - One Swift package, one library `Glamor` (macOS 15, iOS 18). Tokens live in `enum G`; Mac files in `Sources/Glamor/macOS/`, iPhone and iPad files in `Sources/Glamor/iOS/` (named `<Name>+iOS.swift`), shared text cleaning in `Sources/Glamor/Text/`.
 - No Komando imports. The Komando logo, terminal palette and ANSI colors stay in komando-apps.
-- Colors and sizes come from design-tokens through `scripts/vendor-tokens.sh` (v0.8.0 at v0.3.0: the owl's copper accent and `G.accentEdge`); the brand is the same as Meridian's.
+- Colors and sizes come from design-tokens through `scripts/vendor-tokens.sh` (v0.10.0 at the next release; v0.8.0 at v0.3.0: the owl's copper accent and `G.accentEdge`); the brand is the same as Meridian's.
 - Warm glass on bars, sheets, the theme switch, segments, the search field and the main action. Reduce Transparency, Increase Contrast, macOS 15 and iOS 18 draw the solid path.
 - Localisation in English and Indonesian, from one String Catalog, checked by `LocalisationTests`.
 - CI on every pull request and push to `main` (`.github/workflows/checks.yml`): vendored tokens, color, motion and size checks, `swift test`, generic iOS build.

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+Semver level: MINOR when released (the vendored file adds five public constants, `public-api.txt` has five more lines; none is removed or changed). Nothing visible changes.
+
+- **Changed: Glamor vendors design-tokens v0.10.0 (GL111).** It pinned v0.8.0 while Meridian is on v0.10.0, against the rule that both pin the same tag. The vendored file differs by six lines against v0.8.0: five constants are new (`surfaceElevated`, `durModal` 0.4, `shiftXl` 32, `motionEnterScaleSm` 0.97, `motionEnterScaleLg` 0.98) and `Curve.easeExit` changes from the ease-in `(0.5, 0, 0.75, 0)` to the ease-out `(0.22, 1, 0.36, 1)`. No Glamor source reads any of the six (searched `Sources/` and `Tests/` outside `Generated/`), so no rendered colour, size or curve changes: the proof is the diff of resolved values in the pull request text. The raised-surface token is for the next component that needs it.
+- **New: the release gate refuses an old pin (GL111).** `scripts/vendor-tokens.sh --latest` fails when design-tokens has a newer release tag than `TOKENS_VERSION`; `release-gate.sh` runs it as the step `tokens-latest`.
+
 ## v0.4.1 - 2026-11-29
 
 Semver level: PATCH (v0.4.1). No public symbol changes.

@@ -588,6 +588,7 @@ GlamorTokens.Color :: public static let surfaceBrandHover
 GlamorTokens.Color :: public static let surfaceCard
 GlamorTokens.Color :: public static let surfaceCardHover
 GlamorTokens.Color :: public static let surfaceCode
+GlamorTokens.Color :: public static let surfaceElevated
 GlamorTokens.Color :: public static let surfaceInverse
 GlamorTokens.Color :: public static let surfaceInverseActive
 GlamorTokens.Color :: public static let surfaceInverseHover
@@ -639,6 +640,7 @@ GlamorTokens.Duration :: public static let durBase: Double
 GlamorTokens.Duration :: public static let durFast: Double
 GlamorTokens.Duration :: public static let durLoop: Double
 GlamorTokens.Duration :: public static let durLoopSlow: Double
+GlamorTokens.Duration :: public static let durModal: Double
 GlamorTokens.Duration :: public static let durProgress: Double
 GlamorTokens.Duration :: public static let durSlow: Double
 GlamorTokens.Duration :: public static let guardClick: Double
@@ -679,6 +681,7 @@ GlamorTokens.Length :: public static let radiusXsPlus: Double
 GlamorTokens.Length :: public static let shiftLg: Double
 GlamorTokens.Length :: public static let shiftMd: Double
 GlamorTokens.Length :: public static let shiftSm: Double
+GlamorTokens.Length :: public static let shiftXl: Double
 GlamorTokens.Length :: public static let sidebarWidth: Double
 GlamorTokens.Length :: public static let sidebarWidthIcon: Double
 GlamorTokens.Length :: public static let space05: Double
@@ -733,6 +736,8 @@ GlamorTokens.Number :: public static let materialSpecLow: Double
 GlamorTokens.Number :: public static let materialSpecLowDark: Double
 GlamorTokens.Number :: public static let materialThick: Double
 GlamorTokens.Number :: public static let materialThickDark: Double
+GlamorTokens.Number :: public static let motionEnterScaleLg: Double
+GlamorTokens.Number :: public static let motionEnterScaleSm: Double
 GlamorTokens.Number :: public static let motionLift: Double
 GlamorTokens.Number :: public static let motionPress: Double
 GlamorTokens.Number :: public static let opacityAttention: Double
