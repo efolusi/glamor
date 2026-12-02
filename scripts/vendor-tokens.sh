@@ -2,14 +2,26 @@
 # Copies design-tokens' generated Swift values into Sources/Glamor/Generated/GlamorTokens.swift.
 # The version is pinned in TOKENS_VERSION. With --check, fails when the copy differs from that version.
 #
-# Usage: scripts/vendor-tokens.sh [--check]
+# With --latest, fails when design-tokens has a newer release tag than TOKENS_VERSION (the release gate runs it: Glamor and Meridian pin the same tag, docs/consumers.md step 6).
+#
+# Usage: scripts/vendor-tokens.sh [--check | --latest]
 set -euo pipefail
 cd "$(dirname "$0")/.."
-TOKENS_VERSION="v0.8.0"
+TOKENS_VERSION="v0.11.0"
 # The commit that tag points at. A moved tag fails here instead of changing the tokens.
-TOKENS_COMMIT="8e6c031deeca57aa3df535d10d138cf32dd3186f"
+TOKENS_COMMIT="76f156863bb1c8d16ca8348ab8495eb5262544cb"
 URL="https://raw.githubusercontent.com/efolusi/design-tokens/$TOKENS_COMMIT/tokens/native/GlamorTokens.swift"
 OUT="Sources/Glamor/Generated/GlamorTokens.swift"
+
+if [ "${1:-}" = "--latest" ]; then
+    newest=$(git ls-remote --tags --refs https://github.com/efolusi/design-tokens 'refs/tags/v*' | sed 's#.*refs/tags/##' | grep -v -- '-' | sort -V | tail -1)
+    if [ "$newest" != "$TOKENS_VERSION" ]; then
+        echo "design-tokens $newest is out; Glamor pins $TOKENS_VERSION. Run scripts/vendor-tokens.sh with the new tag, or say why not." >&2
+        exit 1
+    fi
+    echo "Tokens: $TOKENS_VERSION is the newest design-tokens release."
+    exit 0
+fi
 
 tagged=$(git ls-remote https://github.com/efolusi/design-tokens "refs/tags/$TOKENS_VERSION^{}" | cut -f1)
 if [ "$tagged" != "$TOKENS_COMMIT" ]; then
