@@ -654,6 +654,10 @@ GlamorTokens.Em :: public static let trackingWide: Double
 GlamorTokens.Length :: public static let avatarLg: Double
 GlamorTokens.Length :: public static let avatarMd: Double
 GlamorTokens.Length :: public static let avatarSm: Double
+GlamorTokens.Length :: public static let breakpointLg: Double
+GlamorTokens.Length :: public static let breakpointMd: Double
+GlamorTokens.Length :: public static let breakpointSm: Double
+GlamorTokens.Length :: public static let breakpointXs: Double
 GlamorTokens.Length :: public static let containerMax: Double
 GlamorTokens.Length :: public static let containerText: Double
 GlamorTokens.Length :: public static let controlHLg: Double

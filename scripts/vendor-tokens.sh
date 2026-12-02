@@ -7,14 +7,14 @@
 # Usage: scripts/vendor-tokens.sh [--check | --latest]
 set -euo pipefail
 cd "$(dirname "$0")/.."
-TOKENS_VERSION="v0.10.0"
+TOKENS_VERSION="v0.11.0"
 # The commit that tag points at. A moved tag fails here instead of changing the tokens.
-TOKENS_COMMIT="d782d05c079cd0f66d1610982e5be3bb7753bb3b"
+TOKENS_COMMIT="76f156863bb1c8d16ca8348ab8495eb5262544cb"
 URL="https://raw.githubusercontent.com/efolusi/design-tokens/$TOKENS_COMMIT/tokens/native/GlamorTokens.swift"
 OUT="Sources/Glamor/Generated/GlamorTokens.swift"
 
 if [ "${1:-}" = "--latest" ]; then
-    newest=$(git ls-remote --tags --refs https://github.com/efolusi/design-tokens 'refs/tags/v*' | sed 's#.*refs/tags/##' | sort -V | tail -1)
+    newest=$(git ls-remote --tags --refs https://github.com/efolusi/design-tokens 'refs/tags/v*' | sed 's#.*refs/tags/##' | grep -v -- '-' | sort -V | tail -1)
     if [ "$newest" != "$TOKENS_VERSION" ]; then
         echo "design-tokens $newest is out; Glamor pins $TOKENS_VERSION. Run scripts/vendor-tokens.sh with the new tag, or say why not." >&2
         exit 1
