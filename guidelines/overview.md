@@ -84,7 +84,8 @@ Every screen follows these rules; a design that breaks one needs a reason writte
 
 ### Type
 
-- Use SF Pro and SF Mono through `Font.system`. Ship no font files, because the system provides them.
+- Use the brand type in the Mac app (decided 2026-12-08): Figtree for text (`font.sans`), JetBrains Mono for code (`font.mono`), Bricolage Grotesque on page titles only (`font.display`). Ship the variable font files in the app bundle with their SIL OFL texts, and register them when the app starts.
+- Keep the system font where the platform draws the text itself: menus, alerts, the title bar, and any glyph the brand fonts lack (⌘, ⇧, ✓, braille). A style that asks for a brand font falls back to the system font for those glyphs.
 - Use six sizes and nothing else: 11 (`small`, `section-label`, `mono-s`), 12 (`caption`, `mono`), 13 (`body`, `body-medium`, `body-strong`, `mono-l`), 15 (`title-s`), 17 (`title-m`, `input-l`) and 20 (`title-l`). No half sizes and, on the Mac, no system text styles.
 - **iPhone and iPad use iOS text styles** (owner decision 2026-11-12), so every size grows with Dynamic Type. At the default text size they land on the same six sizes: `ios-title` 20 (`.title3` semibold, `G.title`), `ios-headline` 17 (`.headline`), `ios-body` 15 (`.subheadline`), `ios-small` 13 (`.footnote`), `ios-caption` 12 (`.caption`) and `ios-tiny` 11 (`.caption2`); mono is the same style with `design: .monospaced`. Line heights are the system's. The Mac keeps fixed sizes, because macOS text styles change with its own settings.
 - Emphasise with weight before size. A selected sidebar row or tab changes from regular to semibold and from `text2` to `text`, with no other change.
