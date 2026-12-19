@@ -28,7 +28,7 @@ How Komando moves, and when it doesn't. Motion only explains a change: *what cha
 - `DelayedProgress(isBusy:)`: the spinner that waits 300 ms and stays 500 ms.
 - `CopyButton`: the copy icon with its check.
 - `ProgressBar`: it eases by itself.
-- `Skeleton`: still.
+- `Skeleton`: a shimmer band, one turn per `dur-loop-slow` (1.6 s); with Reduce Motion an opacity pulse in place over the same time.
 - `.clickGuard()`: for a card that arrives on its own.
 
 `scripts/check-motion.sh` (part of `make lint`) fails on a literal curve, `withAnimation` or `.repeatForever` outside `Motion.swift`.

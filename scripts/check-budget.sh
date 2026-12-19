@@ -13,7 +13,7 @@
 #   web bundle      56,675 bytes                                                                ->     69,000
 # CI's Swift 6.3.3 can give another sum; the first CI line is the number to compare with. Past a limit: find what
 # grew. Raise a limit only with the reason in CHANGELOG.md, in the same change.
-# Build with `swift build -c release --build-system native`, as checks.yml does (GL94). The script reads
+# Build with `swift build -c release --build-system native`, as checks.yml does. The script reads
 # .build/release/Glamor.build, a directory only the native build system writes: Swift 6.3.3 (CI) defaults to native, but
 # Swift 6.4 defaults to swiftbuild and writes no such directory, so a plain `swift build -c release` would break this check
 # silently after a toolchain change.
