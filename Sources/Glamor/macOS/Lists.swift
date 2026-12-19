@@ -274,7 +274,10 @@ public struct FilterField: View {
             HStack(spacing: G.Space.labelIcon) {
                 Image(systemName: Self.symbol).icon(G.Icon.sm).foregroundStyle(G.text3)
                     .accessibilityHidden(true)
-                TextField(text: $text, prompt: Text(placeholder).foregroundStyle(G.placeholder)) { Text(placeholder) }
+                // The placeholder is drawn in G.placeholder. SwiftUI turns a colour on the prompt into one fixed colour, the
+                // theme at the moment the prompt was built, so the cell is given the token itself (GL104, as GL103).
+                TextField(text: $text, prompt: Text(placeholder)) { Text(placeholder) }
+                    .placeholderInk(G.placeholder)
                     .textStyle(.body).accessibilityLabel(placeholder).focused($focused)
                 if !text.isEmpty {
                     Button { text = "" } label: { Image(systemName: "xmark.circle.fill").icon(G.Icon.sm) }

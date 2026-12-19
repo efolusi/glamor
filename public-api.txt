@@ -491,12 +491,22 @@ GlamorTokens.Color :: public static let brand800
 GlamorTokens.Color :: public static let brand900
 GlamorTokens.Color :: public static let brand950
 GlamorTokens.Color :: public static let caramel500
+GlamorTokens.Color :: public static let category1
+GlamorTokens.Color :: public static let category2
+GlamorTokens.Color :: public static let category3
+GlamorTokens.Color :: public static let category4
+GlamorTokens.Color :: public static let category5
+GlamorTokens.Color :: public static let category6
+GlamorTokens.Color :: public static let category7
+GlamorTokens.Color :: public static let category8
+GlamorTokens.Color :: public static let category9
 GlamorTokens.Color :: public static let chart1
 GlamorTokens.Color :: public static let chart2
 GlamorTokens.Color :: public static let chart3
 GlamorTokens.Color :: public static let chart4
 GlamorTokens.Color :: public static let chart5
 GlamorTokens.Color :: public static let cocoa700
+GlamorTokens.Color :: public static let cocoa800
 GlamorTokens.Color :: public static let cocoa900
 GlamorTokens.Color :: public static let cocoa950
 GlamorTokens.Color :: public static let codeDivider
@@ -537,6 +547,8 @@ GlamorTokens.Color :: public static let mediaBackdropDot
 GlamorTokens.Color :: public static let mediaScrim
 GlamorTokens.Color :: public static let mediaScrimSoft
 GlamorTokens.Color :: public static let mediaScrimStrong
+GlamorTokens.Color :: public static let olive700
+GlamorTokens.Color :: public static let olive800
 GlamorTokens.Color :: public static let overlayScrim
 GlamorTokens.Color :: public static let peach200
 GlamorTokens.Color :: public static let sand100
@@ -589,6 +601,7 @@ GlamorTokens.Color :: public static let surfaceBrandHover
 GlamorTokens.Color :: public static let surfaceCard
 GlamorTokens.Color :: public static let surfaceCardHover
 GlamorTokens.Color :: public static let surfaceCode
+GlamorTokens.Color :: public static let surfaceElevated
 GlamorTokens.Color :: public static let surfaceInverse
 GlamorTokens.Color :: public static let surfaceInverseActive
 GlamorTokens.Color :: public static let surfaceInverseHover
@@ -597,6 +610,27 @@ GlamorTokens.Color :: public static let surfacePanel
 GlamorTokens.Color :: public static let surfaceSubtle
 GlamorTokens.Color :: public static let surfaceSunken
 GlamorTokens.Color :: public static let surfaceTrack
+GlamorTokens.Color :: public static let terminalBg
+GlamorTokens.Color :: public static let terminalBlack
+GlamorTokens.Color :: public static let terminalBlue
+GlamorTokens.Color :: public static let terminalBrightBlack
+GlamorTokens.Color :: public static let terminalBrightBlue
+GlamorTokens.Color :: public static let terminalBrightCyan
+GlamorTokens.Color :: public static let terminalBrightGreen
+GlamorTokens.Color :: public static let terminalBrightMagenta
+GlamorTokens.Color :: public static let terminalBrightRed
+GlamorTokens.Color :: public static let terminalBrightWhite
+GlamorTokens.Color :: public static let terminalBrightYellow
+GlamorTokens.Color :: public static let terminalCursor
+GlamorTokens.Color :: public static let terminalCyan
+GlamorTokens.Color :: public static let terminalDim
+GlamorTokens.Color :: public static let terminalFg
+GlamorTokens.Color :: public static let terminalGreen
+GlamorTokens.Color :: public static let terminalMagenta
+GlamorTokens.Color :: public static let terminalRed
+GlamorTokens.Color :: public static let terminalSelection
+GlamorTokens.Color :: public static let terminalWhite
+GlamorTokens.Color :: public static let terminalYellow
 GlamorTokens.Color :: public static let textCode
 GlamorTokens.Color :: public static let textDisabled
 GlamorTokens.Color :: public static let textInverse
@@ -614,8 +648,42 @@ GlamorTokens.Color :: public static let toneAmberFill
 GlamorTokens.Color :: public static let toneAmberOnFill
 GlamorTokens.Color :: public static let toneBandFill
 GlamorTokens.Color :: public static let toneBandOnFill
+GlamorTokens.Color :: public static let toneBandStrongAction
+GlamorTokens.Color :: public static let toneBandStrongEdge
+GlamorTokens.Color :: public static let toneBandStrongFill
+GlamorTokens.Color :: public static let toneBandStrongMuted
+GlamorTokens.Color :: public static let toneBandStrongOnAction
+GlamorTokens.Color :: public static let toneBandStrongOnFill
+GlamorTokens.Color :: public static let toneCocoaDisc
+GlamorTokens.Color :: public static let toneCocoaEdge
+GlamorTokens.Color :: public static let toneCocoaFill
+GlamorTokens.Color :: public static let toneCocoaMuted
+GlamorTokens.Color :: public static let toneCocoaOnDisc
+GlamorTokens.Color :: public static let toneCocoaOnFill
+GlamorTokens.Color :: public static let toneCocoaOutline
+GlamorTokens.Color :: public static let toneCopperDisc
+GlamorTokens.Color :: public static let toneCopperEdge
+GlamorTokens.Color :: public static let toneCopperFill
+GlamorTokens.Color :: public static let toneCopperMuted
+GlamorTokens.Color :: public static let toneCopperOnDisc
+GlamorTokens.Color :: public static let toneCopperOnFill
+GlamorTokens.Color :: public static let toneCopperOutline
+GlamorTokens.Color :: public static let toneOliveDisc
+GlamorTokens.Color :: public static let toneOliveEdge
+GlamorTokens.Color :: public static let toneOliveFill
+GlamorTokens.Color :: public static let toneOliveMuted
+GlamorTokens.Color :: public static let toneOliveOnDisc
+GlamorTokens.Color :: public static let toneOliveOnFill
+GlamorTokens.Color :: public static let toneOliveOutline
 GlamorTokens.Color :: public static let tonePeachFill
 GlamorTokens.Color :: public static let tonePeachOnFill
+GlamorTokens.Color :: public static let toneSandDisc
+GlamorTokens.Color :: public static let toneSandEdge
+GlamorTokens.Color :: public static let toneSandFill
+GlamorTokens.Color :: public static let toneSandMuted
+GlamorTokens.Color :: public static let toneSandOnDisc
+GlamorTokens.Color :: public static let toneSandOnFill
+GlamorTokens.Color :: public static let toneSandOutline
 GlamorTokens.Color :: public static let warning100
 GlamorTokens.Color :: public static let warning300
 GlamorTokens.Color :: public static let warning600
@@ -640,8 +708,10 @@ GlamorTokens.Duration :: public static let durBase: Double
 GlamorTokens.Duration :: public static let durFast: Double
 GlamorTokens.Duration :: public static let durLoop: Double
 GlamorTokens.Duration :: public static let durLoopSlow: Double
+GlamorTokens.Duration :: public static let durModal: Double
 GlamorTokens.Duration :: public static let durProgress: Double
 GlamorTokens.Duration :: public static let durSlow: Double
+GlamorTokens.Duration :: public static let durSpin: Double
 GlamorTokens.Duration :: public static let guardClick: Double
 GlamorTokens.Duration :: public static let holdConfirm: Double
 GlamorTokens.Duration :: public static let holdNotice: Double
@@ -653,6 +723,10 @@ GlamorTokens.Em :: public static let trackingWide: Double
 GlamorTokens.Length :: public static let avatarLg: Double
 GlamorTokens.Length :: public static let avatarMd: Double
 GlamorTokens.Length :: public static let avatarSm: Double
+GlamorTokens.Length :: public static let breakpointLg: Double
+GlamorTokens.Length :: public static let breakpointMd: Double
+GlamorTokens.Length :: public static let breakpointSm: Double
+GlamorTokens.Length :: public static let breakpointXs: Double
 GlamorTokens.Length :: public static let containerMax: Double
 GlamorTokens.Length :: public static let containerText: Double
 GlamorTokens.Length :: public static let controlHLg: Double
@@ -673,15 +747,19 @@ GlamorTokens.Length :: public static let materialBlurThick: Double
 GlamorTokens.Length :: public static let radiusFull: Double
 GlamorTokens.Length :: public static let radiusLg: Double
 GlamorTokens.Length :: public static let radiusMd: Double
+GlamorTokens.Length :: public static let radiusMdMinus: Double
 GlamorTokens.Length :: public static let radiusSm: Double
+GlamorTokens.Length :: public static let radiusSmMinus: Double
 GlamorTokens.Length :: public static let radiusXl: Double
 GlamorTokens.Length :: public static let radiusXs: Double
 GlamorTokens.Length :: public static let radiusXsPlus: Double
 GlamorTokens.Length :: public static let shiftLg: Double
 GlamorTokens.Length :: public static let shiftMd: Double
 GlamorTokens.Length :: public static let shiftSm: Double
+GlamorTokens.Length :: public static let shiftXl: Double
 GlamorTokens.Length :: public static let sidebarWidth: Double
 GlamorTokens.Length :: public static let sidebarWidthIcon: Double
+GlamorTokens.Length :: public static let sidebarWidthRail: Double
 GlamorTokens.Length :: public static let space05: Double
 GlamorTokens.Length :: public static let space0: Double
 GlamorTokens.Length :: public static let space10: Double
@@ -734,8 +812,8 @@ GlamorTokens.Number :: public static let materialSpecLow: Double
 GlamorTokens.Number :: public static let materialSpecLowDark: Double
 GlamorTokens.Number :: public static let materialThick: Double
 GlamorTokens.Number :: public static let materialThickDark: Double
-GlamorTokens.Number :: public static let motionLift: Double
-GlamorTokens.Number :: public static let motionPress: Double
+GlamorTokens.Number :: public static let motionEnterScaleLg: Double
+GlamorTokens.Number :: public static let motionEnterScaleSm: Double
 GlamorTokens.Number :: public static let opacityAttention: Double
 GlamorTokens.Number :: public static let opacityAttentionEdge: Double
 GlamorTokens.Number :: public static let opacityBanner: Double

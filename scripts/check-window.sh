@@ -6,6 +6,9 @@
 #   after typing, the sheet title as a heading, the unlabelled spinner "Working"); Tab order, Space and Return.
 #   The focus ring (ring mode): after a real Tab key a Primary button and a sidebar row draw it, read from the pixels of their frames, light and dark.
 #   The button shape (a Button is a capsule: its corner reads the ground) and the Pro and Soon marks (the marks scene) too.
+#   Pictures (the appkit scene, GL100): the Deploy glass button, the segmented control, the theme switch and the search field
+#   drawn in the real window, in light and dark, compared with Tests/GlamorTests/Baselines/mac-appkit-<mode>.png (the same
+#   threshold as the snapshot baselines). GLAMOR_WINDOW_RECORD=1 writes those baselines instead of comparing: open them and look.
 # The gallery shows one scene per run (--scene <name>); each scene has its own list of controls in
 # scripts/window/WindowCheck.swift. The run lines at the end say which scene each one uses.
 # Only that window is captured. Light and dark are the gallery's own appearance (a launch argument); the
@@ -17,6 +20,7 @@
 # Screenshots and tables: GLAMOR_WINDOW_OUT (default .build/window-check).
 #
 # Usage: scripts/check-window.sh [--strict]
+#        GLAMOR_WINDOW_ONLY=<scene> scripts/check-window.sh    run one scene only (for example appkit, to record or look at its pictures)
 set -uo pipefail
 cd "$(dirname "$0")/.."
 OUT="$(mkdir -p "${GLAMOR_WINDOW_OUT:-.build/window-check}" && cd "${GLAMOR_WINDOW_OUT:-.build/window-check}" && pwd)"
@@ -65,12 +69,14 @@ unproven=0
 # scene <name>: the gallery scene the run lines after it use (the gallery's --scene, the name of its list in WindowCheck.swift).
 SCENE=components
 scene() { SCENE=$1; }
+ONLY="${GLAMOR_WINDOW_ONLY:-}"
 # run <scenario> <mode> <gallery args...>: launch the gallery, run one mode against its PID, stop that PID.
 # The gallery runs in English (-AppleLanguages): WindowCheck.swift looks controls up by their English names
 # ("Daily", "Deploy"), so a Mac set to Indonesian would otherwise fail every lookup.
 run() {
     local scenario=$1 mode=$2
     shift 2
+    [ -z "$ONLY" ] || [ "$ONLY" = "$SCENE" ] || return 0
     # The window can miss its first launch (run 8 of v0.4.0: "marks / dark" never showed one, and 8 checks were gone with no FAIL line):
     # launch twice before giving up, and give up with a FAIL line that is counted like any other.
     local attempt
@@ -154,6 +160,11 @@ run dark pixels --appearance dark
 run light-increased pixels --appearance light --increase-contrast
 run dark-increased pixels --appearance dark --increase-contrast
 run light strings --appearance light
+
+# The four AppKit-drawn controls as a picture (GL100): ImageRenderer cannot draw them, a real window can.
+scene appkit
+run light picture --appearance light
+run dark picture --appearance dark
 
 echo "== screenshots and tables: $OUT"
 [ "$failed" -eq 0 ] || { echo "FAILED: see the FAIL lines above"; exit 1; }

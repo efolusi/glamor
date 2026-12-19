@@ -28,9 +28,9 @@ struct GlassTests {
     }
 }
 
-/// design-tokens v0.8.0 is what Glamor vendors: the warm glass direction with the copper accent.
+/// design-tokens v0.15.0 is what Glamor vendors. The glass values below are unchanged since v0.11.0: the warm glass direction with the copper accent, the modal duration and the raised surface.
 struct VendoredGlassTokensTests {
-    @Test func glassValuesComeFromV080() {
+    @Test func glassValuesComeFromV0110() {
         #expect(GlamorTokens.Number.glassStrength == 0.33)
         #expect(GlamorTokens.Number.materialThickDark == 0.9472)
         let tint = GlamorTokens.Color.materialTint
@@ -38,10 +38,10 @@ struct VendoredGlassTokensTests {
         #expect(tint.dark == GlamorTokens.RGBA(0.149, 0.1255, 0.1059, 1.0))
     }
 
-    @Test func theScriptPinsV080() throws {
+    @Test func theScriptPinsV0150() throws {
         let script = try repoFile("scripts/vendor-tokens.sh")
-        #expect(script.contains("TOKENS_VERSION=\"v0.8.0\""))
-        #expect(script.contains("TOKENS_COMMIT=\"8e6c031deeca57aa3df535d10d138cf32dd3186f\""))
+        #expect(script.contains("TOKENS_VERSION=\"v0.15.0\""))
+        #expect(script.contains("TOKENS_COMMIT=\"8c31aeb4d6ed06123f9a5f1b818309f328506b3e\""))
     }
 
     @Test func thereIsNoGlowToken() throws {
@@ -208,7 +208,8 @@ struct SearchPlaceholderSourceTests {
         let start = try #require(text.range(of: "public struct SearchBar"))
         let end = try #require(text.range(of: "public struct MenuPicker"))
         let bar = String(text[start.lowerBound..<end.lowerBound])
-        #expect(bar.contains("prompt: Text(placeholder).foregroundStyle(G.placeholder)"))
+        // GL103: SwiftUI drops a colour on the prompt, so the cell is given the token (FieldPlaceholderTests reads it off the real field).
+        #expect(bar.contains(".placeholderInk(G.placeholder)"))
     }
 
     @Test func theFilterFieldPromptsInThePlaceholderToken() throws {
@@ -216,7 +217,17 @@ struct SearchPlaceholderSourceTests {
         let start = try #require(text.range(of: "public struct FilterField"))
         let end = try #require(text.range(of: "public enum MoreMenuWords"))
         let field = String(text[start.lowerBound..<end.lowerBound])
-        #expect(field.contains("prompt: Text(placeholder).foregroundStyle(G.placeholder)"))
+        // GL104: SwiftUI turns a colour on the prompt into one fixed colour, so the cell is given the token (FieldPlaceholderTests reads it off the real field).
+        #expect(field.contains(".placeholderInk(G.placeholder)"))
+    }
+
+    @Test func theTextFieldBoxPromptsInThePlaceholderToken() throws {
+        let text = try source("Controls.swift")
+        let start = try #require(text.range(of: "public struct TextFieldBox"))
+        let end = try #require(text.range(of: "public struct ToggleCard"))
+        let field = String(text[start.lowerBound..<end.lowerBound])
+        // GL104: it set no placeholder colour at all, so the cell drew the system grey.
+        #expect(field.contains(".placeholderInk(G.placeholder)"))
     }
 
     @Test func thePlaceholderIsTheMutedTextToken() throws {

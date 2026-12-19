@@ -5,15 +5,15 @@
 | Version | Supported |
 |---|---|
 | `main` | Yes. Fixes land here first |
-| The newest tag (`v0.4.0`) | Yes, for security fixes |
+| The newest tag (`v0.4.1`) | Yes, for security fixes |
 
-Older tags (`v0.3.1`, `v0.3.0`, `v0.2.0`, `v0.1.0`, `v0.0.1`) get no fixes. Each new tag takes the place of the one above.
+Older tags (`v0.4.0`, `v0.3.1`, `v0.3.0`, `v0.2.0`, `v0.1.0`, `v0.0.1`) get no fixes. Each new tag takes the place of the one above.
 
 ## Reporting a vulnerability
 
 Glamor is tokens, HTML previews, and SwiftUI sources. It has no hosted backend, no telemetry, and collects no data. Issues still matter: XSS in a preview card that loads CDN scripts, a malicious asset, or a compromised package once publishing exists.
 
-Report privately via [GitHub private vulnerability reporting](https://github.com/efolusi/glamor/security/advisories/new) or to **security@efolusi.com**. Do not open a public issue. Include the file, a reproduction, and impact. We aim to acknowledge within 72 hours and patch within 14 days (same contact and timing as Meridian).
+Report privately via [GitHub private vulnerability reporting](https://github.com/efolusi/glamor/security/advisories/new). If you cannot use GitHub, write to **security@efolusi.com**. Do not open a public issue. Include the file, a reproduction, and impact. We read every report and answer as soon as we can.
 
 ## Scope
 
