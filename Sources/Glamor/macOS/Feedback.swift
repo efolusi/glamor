@@ -263,29 +263,18 @@ public struct DelayedProgress: View {
     }
 }
 
-/// Skeleton: a `subtle` placeholder for a line of text (12 for caption, 16 for body) or a tile, with a band over it sweeping
-/// left to right, linearly, one turn per `G.Motion.skeletonPeriod`. With Reduce Motion nothing travels: the bar pulses its
+/// Skeleton: a `subtle` placeholder for a line of text (12 for caption, 16 for body) or a tile, with a band of the border colour
+/// over it sweeping in the reading direction, linearly, one turn per `G.Motion.skeletonPeriod`. With Reduce Motion nothing travels: the bar pulses its
 /// opacity in place over the same period and is never still. Put it inside DelayedLoading so a fast load shows nothing, and
 /// the shimmer starts only when the skeleton does (after delay-spinner, 300 ms). The loop pauses while its window cannot be
 /// seen and stops when the skeleton leaves. It is hidden from VoiceOver.
 public struct Skeleton: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var onScreen = false
     public let width: CGFloat
     public var height: CGFloat = G.Space.s12
     public var body: some View {
-        let motion = SkeletonMotion.resolved(reduceMotion: reduceMotion)
-        Group {
-            if motion == .still {
-                SkeletonFace(motion: motion, phase: 0, width: width, height: height)
-            } else {
-                TimelineView(G.Motion.loopClock(paused: !onScreen)) { context in
-                    SkeletonFace(motion: motion, phase: motion.phase(at: context.date), width: width, height: height)
-                }
-                .background(WindowVisibility(isVisible: $onScreen))
-            }
-        }
-        .accessibilityHidden(true)
+        SkeletonLoop(motion: SkeletonMotion.resolved(reduceMotion: reduceMotion), width: width, height: height)
+            .accessibilityHidden(true)
     }
 
     public init(width: CGFloat, height: CGFloat = G.Space.s12) {

@@ -68,8 +68,9 @@ struct SkeletonShimmerTests {
     private let size = CGSize(width: 120, height: 16)
 
     /// RGBA of a render, 2 pixels to the point, top left first.
-    private func rgba(_ view: some View, scheme: ColorScheme) throws -> (pixels: [UInt8], width: Int, height: Int) {
-        let renderer = ImageRenderer(content: view.environment(\.colorScheme, scheme))
+    private func rgba(_ view: some View, scheme: ColorScheme, direction: LayoutDirection = .leftToRight) throws
+        -> (pixels: [UInt8], width: Int, height: Int) {
+        let renderer = ImageRenderer(content: view.environment(\.colorScheme, scheme).environment(\.layoutDirection, direction))
         renderer.scale = 2
         let image = try #require(renderer.cgImage)
         let width = image.width, height = image.height
@@ -85,26 +86,31 @@ struct SkeletonShimmerTests {
         return (pixels, width, height)
     }
 
-    private func frame(_ motion: SkeletonMotion, _ phase: Double, scheme: ColorScheme) throws -> [Int] {
+    private func frame(_ motion: SkeletonMotion, _ phase: Double, scheme: ColorScheme,
+                       direction: LayoutDirection = .leftToRight) throws -> [Int] {
         // The middle row, one RGBA sum per column: red + green + blue + alpha.
-        let image = try rgba(SkeletonFace(motion: motion, phase: phase, width: size.width, height: size.height), scheme: scheme)
+        let image = try rgba(SkeletonFace(motion: motion, phase: phase, width: size.width, height: size.height), scheme: scheme,
+                             direction: direction)
         let row = image.height / 2
         return (0..<image.width).map { x in (0..<4).map { Int(image.pixels[(row * image.width + x) * 4 + $0]) }.reduce(0, +) }
     }
 
-    @Test(arguments: [ColorScheme.light, .dark])
-    func theBandIsAVisibleLightingOfTheBarThatTravelsLeftToRight(scheme: ColorScheme) throws {
-        let rest = try frame(.sweep, 0, scheme: scheme)
-        #expect(try frame(.sweep, 1, scheme: scheme) == rest, "the loop starts and ends on the plain bar")
+    /// The band travels in the reading direction, as a progress indicator does (Apple HIG, Right to left: flip controls that
+    /// show progress): left to right in English, right to left in Arabic or Hebrew.
+    @Test(arguments: [ColorScheme.light, .dark], [LayoutDirection.leftToRight, .rightToLeft])
+    func theBandIsVisibleOverTheBarAndTravelsInTheReadingDirection(scheme: ColorScheme, direction: LayoutDirection) throws {
+        let rest = try frame(.sweep, 0, scheme: scheme, direction: direction)
+        #expect(try frame(.sweep, 1, scheme: scheme, direction: direction) == rest, "the loop starts and ends on the plain bar")
         func brightest(_ phase: Double) throws -> (column: Int, by: Int) {
-            let now = try frame(.sweep, phase, scheme: scheme)
+            let now = try frame(.sweep, phase, scheme: scheme, direction: direction)
             let diffs = zip(now, rest).map { abs($0 - $1) }
             let top = diffs.max()!
             return (diffs.firstIndex(of: top)!, top)
         }
         let early = try brightest(0.3), late = try brightest(0.7)
         #expect(early.by >= 6 && late.by >= 6, "the band shows over subtle: \(early.by), \(late.by) (RGBA sum of a column)")
-        #expect(late.column - early.column > rest.count / 4, "the band moved right: column \(early.column) to \(late.column) of \(rest.count)")
+        let travel = direction == .leftToRight ? late.column - early.column : early.column - late.column
+        #expect(travel > rest.count / 4, "\(direction): the band went from column \(early.column) to \(late.column) of \(rest.count)")
     }
 
     @Test(arguments: [ColorScheme.light, .dark])
@@ -119,14 +125,29 @@ struct SkeletonShimmerTests {
         #expect(drops.max()! - drops.min()! <= 4, "the same change in every column, so nothing travels: \(drops.min()!) to \(drops.max()!)")
     }
 
-    // MARK: Inside DelayedLoading
+    // MARK: Waiting in a parallel run
     //
-    // These run beside suites that hold the main actor for long stretches (the mounted-window tests), so a wall-clock wait in
-    // the test is not the time the view saw. Each run measures how long the view was busy, from the harness's first appearance
-    // to the update that gave DelayedLoading `isBusy: false`, and is judged by that.
+    // In a parallel `swift test` the other suites hold the main actor for seconds at a time: a 20 ms sleep in this suite came back
+    // after 4.4 s and after 5.35 s. A wait bounded by wall time then closes before the view under test has had a single frame.
+    // So the waits below count turns of the main actor, and the DelayedLoading tests judge each run by the time the view saw.
+
+    /// Gives the main actor up to `turns` turns (a 20 ms sleep, then layout and drawing of `host`), stopping early when `done`
+    /// holds. Each turn lasts 20 ms or more, so 50 turns are at least a second.
+    private func wait(turns: Int, _ host: NSView, until done: () -> Bool = { false }) async {
+        var left = turns
+        while left > 0, !done() {
+            left -= 1
+            try? await Task.sleep(for: .milliseconds(20))
+            host.layoutSubtreeIfNeeded()
+            host.displayIfNeeded()
+        }
+    }
+
+    // MARK: Inside DelayedLoading
 
     @MainActor private final class Seen {
         var appeared = 0
+        var disappeared = 0
         var started: ContinuousClock.Instant?
         var ended: ContinuousClock.Instant?
         var busy: Duration? { started.flatMap { s in ended.map { s.duration(to: $0) } } }
@@ -138,40 +159,34 @@ struct SkeletonShimmerTests {
         @State private var busy = true
         var body: some View {
             let _ = noteEnd()
-            DelayedLoading(isBusy: busy) { Skeleton(width: 80).onAppear { seen.appeared += 1 } }
-                .frame(width: 120, height: 40)
-                .onAppear { seen.started = .now; setBusy { busy = $0 } }
+            DelayedLoading(isBusy: busy) {
+                Skeleton(width: 80).onAppear { seen.appeared += 1 }.onDisappear { seen.disappeared += 1 }
+            }
+            .frame(width: 120, height: 40)
+            .onAppear { seen.started = .now; setBusy { busy = $0 } }
         }
 
         /// The update that hands DelayedLoading `isBusy: false`: from here its wait is cancelled.
         private func noteEnd() { if !busy, seen.ended == nil { seen.ended = .now } }
     }
 
-    /// Passes time on the main actor, laying out and drawing `host`, until `done` holds or `limit` passes.
-    private func wait(upTo limit: Duration, _ host: NSView, until done: () -> Bool) async {
-        let clock = ContinuousClock(), end = clock.now + limit
-        while !done(), clock.now < end {
-            try? await Task.sleep(for: .milliseconds(20))
-            host.layoutSubtreeIfNeeded()
-            host.displayIfNeeded()
-        }
-    }
-
     /// Hosts a skeleton in DelayedLoading, ends the work `busyFor` after the harness appears, lets the hold pass, and says
-    /// how often the skeleton appeared and how long the view was busy.
-    private func appearances(busyFor: Duration) async -> (count: Int, busy: Duration?) {
+    /// how often the skeleton appeared and left and how long the view was busy.
+    private func appearances(busyFor: Duration) async -> (count: Int, gone: Int, busy: Duration?) {
         let seen = Seen()
         var setBusy: ((Bool) -> Void)?
         let host = NSHostingView(rootView: Harness(seen: seen) { setBusy = $0 })
         let window = hiddenWindow(host, size: CGSize(width: 120, height: 40))
-        await wait(upTo: .seconds(5), host) { setBusy != nil }
+        await wait(turns: 250, host) { setBusy != nil }
         try? await Task.sleep(for: busyFor)
         setBusy?(false)
-        await wait(upTo: .seconds(5), host) { seen.ended != nil }
-        // A skeleton that showed stays at least hold-spinner (500 ms); give it that, and its appearance, time to land.
-        await wait(upTo: .seconds(1), host) { false }
+        await wait(turns: 250, host) { seen.ended != nil }
+        // A skeleton that showed stays at least hold-spinner (500 ms) and then leaves; one that did not show has 50 turns
+        // (a second or more) to show by mistake.
+        await wait(turns: 250, host) { seen.disappeared > 0 }
+        await wait(turns: 50, host)
         window.contentView = nil
-        return (seen.appeared, seen.busy)
+        return (seen.appeared, seen.disappeared, seen.busy)
     }
 
     @Test func aLoadShorterThanTheDelayShowsNoSkeletonAndSoNoShimmer() async {
@@ -189,14 +204,15 @@ struct SkeletonShimmerTests {
         Issue.record("no run ended its load before the delay; the main actor was held each time: \(samples)")
     }
 
-    @Test func aLongLoadShowsTheSkeletonOnce() async throws {
+    @Test func aLongLoadShowsTheSkeletonOnceAndHidesItAfterTheWork() async throws {
         let run = await appearances(busyFor: .milliseconds(700))
         let busy = try #require(run.busy)
         #expect(busy >= LoadingTiming.delay)
         #expect(run.count == 1, "busy \(busy): the skeleton appeared \(run.count) times")
+        #expect(run.gone == 1, "the work ended, so the skeleton left after the hold: it left \(run.gone) times")
     }
 
-    // MARK: Nobody sees it, it costs nothing
+    // MARK: It moves while it can be seen, and costs nothing when it cannot
 
     @MainActor private final class Ticks { var count = 0 }
 
@@ -220,25 +236,16 @@ struct SkeletonShimmerTests {
         return window
     }
 
-    private func pass(_ time: Duration, _ host: NSView) async {
-        let clock = ContinuousClock(), end = clock.now + time
-        while clock.now < end {
-            try? await Task.sleep(for: .milliseconds(50))
-            host.layoutSubtreeIfNeeded()
-            host.displayIfNeeded()
-        }
-    }
-
     @Test func theLoopClockTicksWhileItRunsAndStopsWhenItsViewLeaves() async {
         let ticks = Ticks()
         let host = NSHostingView(rootView: AnyView(Ticking(ticks: ticks, paused: false)))
         let window = hiddenWindow(host, size: CGSize(width: 200, height: 40))
-        await wait(upTo: .seconds(5), host) { ticks.count >= 10 }
-        #expect(ticks.count >= 10, "a running loop keeps giving new dates: \(ticks.count) in 5 s")
+        await wait(turns: 250, host) { ticks.count >= 10 }
+        #expect(ticks.count >= 10, "a running loop keeps giving new dates: \(ticks.count) in 250 turns of the main actor")
         host.rootView = AnyView(EmptyView())
-        await pass(.milliseconds(100), host)
+        await wait(turns: 5, host)
         let gone = ticks.count
-        await pass(.milliseconds(500), host)
+        await wait(turns: 25, host)
         #expect(ticks.count == gone, "the view left, so its clock stopped: \(gone) then \(ticks.count)")
         window.contentView = nil
     }
@@ -247,14 +254,14 @@ struct SkeletonShimmerTests {
         let ticks = Ticks()
         let host = NSHostingView(rootView: Ticking(ticks: ticks, paused: true))
         let window = hiddenWindow(host, size: CGSize(width: 200, height: 40))
-        await pass(.milliseconds(200), host)
+        await wait(turns: 10, host)
         let first = ticks.count
-        await pass(.milliseconds(500), host)
+        await wait(turns: 25, host)
         #expect(ticks.count == first, "paused: one frame, then nothing: \(first) then \(ticks.count)")
         window.contentView = nil
     }
 
-    /// The window's own drawing of the view, RGBA bytes.
+    /// The window's own drawing of the view, RGBA bytes, and its pixels per point.
     private func shot(_ host: NSView) throws -> [UInt8] {
         let rep = try #require(host.bitmapImageRepForCachingDisplay(in: host.bounds))
         host.cacheDisplay(in: host.bounds, to: rep)
@@ -262,9 +269,90 @@ struct SkeletonShimmerTests {
         return Array(UnsafeBufferPointer(start: data, count: rep.bytesPerRow * rep.pixelsHigh))
     }
 
-    /// The sweep and the Reduce Motion pulse read the same clock, so one of them shows that the clock pauses. Beside it, in a
-    /// second window that is not on screen either, the same face on a clock that is not paused must move in the same time, so
-    /// a run where nothing was drawn at all cannot pass.
+    /// Waits until the drawing of `host` differs from `before`, for up to `turns` turns. True when it changed.
+    private func changes(_ host: NSView, from before: [UInt8], turns: Int = 250) async -> Bool {
+        var changed = false
+        await wait(turns: turns, host) {
+            changed = ((try? shot(host)) ?? before) != before
+            return changed
+        }
+        return changed
+    }
+
+    /// Says whether a window can be seen, as the test sets it, so a test decides what the skeleton's window watcher reads.
+    private final class TestSight: WindowSight {
+        var seen: Bool
+        init(seen: Bool) { self.seen = seen }
+        override func isSeen(_ window: NSWindow) -> Bool { seen }
+    }
+
+    /// Mounts `view` in a hidden window with `sight` as the window watcher's source.
+    private func mount(_ view: some View, sight: WindowSight) -> (host: NSHostingView<AnyView>, window: NSWindow) {
+        let host = NSHostingView(rootView: AnyView(view.padding(4).environment(\.windowSight, sight)))
+        return (host, hiddenWindow(host, size: CGSize(width: 128, height: 24)))
+    }
+
+    /// Tells the skeleton's watcher that the window's occlusion changed, as AppKit does when a window is shown, covered or minimised.
+    private func occlusionChanged(_ window: NSWindow) {
+        NotificationCenter.default.post(name: NSWindow.didChangeOcclusionStateNotification, object: window)
+    }
+
+    @Test func aSkeletonInAWindowThatCanBeSeenSweeps() async throws {
+        let (host, window) = mount(Skeleton(width: 120, height: 16), sight: TestSight(seen: true))
+        await wait(turns: 10, host)
+        let before = try shot(host)
+        #expect(Set(before).count > 2, "the bar is drawn")
+        #expect(await changes(host, from: before), "seen, so the band moves")
+        window.contentView = nil
+    }
+
+    @Test func aSkeletonPausesWhileItsWindowCannotBeSeenAndGoesOnWhenItCanAgain() async throws {
+        let sight = TestSight(seen: false)
+        let (host, window) = mount(Skeleton(width: 120, height: 16), sight: sight)
+        await wait(turns: 10, host)
+        let hidden = try shot(host)
+        #expect(!(await changes(host, from: hidden, turns: 30)), "not seen, so it does not move")
+
+        sight.seen = true
+        occlusionChanged(window)
+        #expect(await changes(host, from: hidden), "seen again, so it moves again")
+
+        sight.seen = false
+        occlusionChanged(window)
+        await wait(turns: 5, host)
+        let paused = try shot(host)
+        #expect(!(await changes(host, from: paused, turns: 30)), "not seen any more, so it stops again")
+        window.contentView = nil
+    }
+
+    /// The Reduce Motion loop, mounted: the bar changes as a whole, column by column the same, and no band travels.
+    @Test func underReduceMotionAMountedSkeletonPulsesInPlace() async throws {
+        let (host, window) = mount(SkeletonLoop(motion: .pulse, width: 120, height: 16), sight: TestSight(seen: true))
+        await wait(turns: 10, host)
+        let before = try shot(host)
+        var after = before
+        await wait(turns: 250, host) {
+            after = (try? shot(host)) ?? before
+            return Self.difference(before, after) >= 3
+        }
+        let rep = try #require(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+        let scale = rep.pixelsWide / Int(host.bounds.width), row = rep.pixelsHigh / 2
+        func level(_ pixels: [UInt8], _ x: Int) -> Int { (0..<3).map { Int(pixels[row * rep.bytesPerRow + x * 4 + $0]) }.reduce(0, +) }
+        // Inside the bar, away from its rounded ends (the bar runs from 4 to 124 pt).
+        let columns = (10 * scale)..<(118 * scale)
+        let changes = columns.map { level(after, $0) - level(before, $0) }
+        #expect(changes.allSatisfy { $0 != 0 }, "the pulse changed every column of the bar")
+        #expect(changes.max()! - changes.min()! <= 4, "one level for the whole bar, so nothing travels: \(changes.min()!) to \(changes.max()!)")
+        window.contentView = nil
+    }
+
+    /// The largest change of a colour channel between two drawings.
+    private static func difference(_ a: [UInt8], _ b: [UInt8]) -> Int {
+        zip(a, b).map { abs(Int($0) - Int($1)) }.max() ?? 0
+    }
+
+    /// With the system's own sight, a window that is never ordered on screen is not seen, so its skeleton does not move. Beside
+    /// it, in a second such window, the same face on a clock that is not paused must move, so a run that drew nothing cannot pass.
     @Test func aSkeletonInAWindowThatIsNotOnScreenDoesNotMove() async throws {
         let size = CGSize(width: 128, height: 24)
         let host = NSHostingView(rootView: Skeleton(width: 120, height: 16).padding(4))
@@ -274,17 +362,10 @@ struct SkeletonShimmerTests {
         })
         let controlWindow = hiddenWindow(control, size: size)
         #expect(!window.occlusionState.contains(.visible), "the window is not on screen")
-        await pass(.milliseconds(300), host)
-        let before = try shot(host), controlBefore = try shot(control)
-        let clock = ContinuousClock(), start = clock.now
-        var controlMoved = false
-        await wait(upTo: .seconds(5), control) {
-            controlMoved = controlMoved || ((try? shot(control)) ?? controlBefore) != controlBefore
-            return controlMoved && start.duration(to: clock.now) >= .milliseconds(400)
-        }
-        try #require(controlMoved, "the clock that is not paused moved in the same window kind, so frames were drawn")
-        host.layoutSubtreeIfNeeded()
-        host.displayIfNeeded()
+        await wait(turns: 10, host)
+        let before = try shot(host)
+        try #require(await changes(control, from: try shot(control)), "the clock that is not paused moved, so frames were drawn")
+        await wait(turns: 10, host)
         let after = try shot(host)
         #expect(Set(before).count > 2, "the bar is drawn")
         let moved = zip(before, after).filter { $0 != $1 }.count

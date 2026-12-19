@@ -4,7 +4,8 @@ import SwiftUI
 /// How a `Skeleton` moves. A phase from 0 to 1 says where one loop is, so the motion is a plain function of it and a test
 /// reads any frame without a clock.
 enum SkeletonMotion: Equatable {
-    /// A band over `subtle` sweeping across the bar, left to right, linearly.
+    /// A band over `subtle` sweeping across the bar, linearly, in the reading direction (left to right in English, right to left
+    /// in Arabic or Hebrew), as a progress indicator runs (Apple HIG, Right to left).
     case sweep
     /// Reduce Motion: the whole bar pulses its opacity in place. It is never still, because a still loader reads as a hung one,
     /// and nothing travels.
@@ -59,7 +60,8 @@ struct SkeletonFace: View {
             .opacity(motion.opacity(phase: phase))
     }
 
-    /// The border colour, fading in and out across the bar's width (its mask is the fade): a lighting of `subtle`, not a second shape.
+    /// The border colour, fading in and out across the bar's width (its mask is the fade): darker than `subtle` in light, lighter
+    /// in dark, and never a second shape. Its offset follows the layout direction, so it runs the way the text reads.
     @ViewBuilder private var band: some View {
         if let centre = motion.bandCentre(phase: phase) {
             Rectangle().fill(G.borderFill)
@@ -71,21 +73,62 @@ struct SkeletonFace: View {
     }
 }
 
-/// Tells whether the window that holds this view can be seen: its occlusion state, which says "not visible" while the window is
-/// minimised, hidden with its app, fully covered or never shown. A skeleton pauses its loop then, so it costs nothing.
+/// The moving part of a `Skeleton`: its face on the loop's clock, paused while its window cannot be seen.
+struct SkeletonLoop: View {
+    let motion: SkeletonMotion
+    let width: CGFloat
+    let height: CGFloat
+    @Environment(\.windowSight) private var sight
+    @State private var onScreen = false
+
+    var body: some View {
+        if motion == .still {
+            SkeletonFace(motion: motion, phase: 0, width: width, height: height)
+        } else {
+            TimelineView(G.Motion.loopClock(paused: !onScreen)) { context in
+                SkeletonFace(motion: motion, phase: motion.phase(at: context.date), width: width, height: height)
+            }
+            .background(WindowVisibility(isVisible: $onScreen, sight: sight))
+        }
+    }
+}
+
+/// Says whether a window can be seen. The system's answer is its occlusion state, which says "not visible" while the window is
+/// minimised, hidden with its app, fully covered or never shown. A test gives its own answer through `windowSight`.
+class WindowSight {
+    @MainActor func isSeen(_ window: NSWindow) -> Bool { window.occlusionState.contains(.visible) }
+}
+
+private struct WindowSightKey: EnvironmentKey {
+    static let defaultValue = WindowSight()
+}
+
+extension EnvironmentValues {
+    /// Where a skeleton learns whether its window can be seen.
+    var windowSight: WindowSight {
+        get { self[WindowSightKey.self] }
+        set { self[WindowSightKey.self] = newValue }
+    }
+}
+
+/// Tells whether the window that holds this view can be seen, when it moves to a window and whenever the window's occlusion
+/// changes. A skeleton pauses its loop while it cannot, so it costs nothing.
 struct WindowVisibility: NSViewRepresentable {
     @Binding var isVisible: Bool
+    let sight: WindowSight
 
     func makeNSView(context: Context) -> Watcher { Watcher() }
 
     func updateNSView(_ watcher: Watcher, context: Context) {
         let binding = $isVisible
         watcher.report = { visible in if binding.wrappedValue != visible { binding.wrappedValue = visible } }
+        watcher.sight = sight
         watcher.check()
     }
 
     final class Watcher: NSView {
         var report: (Bool) -> Void = { _ in }
+        var sight = WindowSight()
         private var observer: NSObjectProtocol?
 
         override func viewDidMoveToWindow() {
@@ -101,7 +144,7 @@ struct WindowVisibility: NSViewRepresentable {
 
         /// Reports on the next turn of the run loop: SwiftUI may be updating its views when AppKit calls in here.
         func check() {
-            let visible = window?.occlusionState.contains(.visible) ?? false
+            let visible = window.map { sight.isSeen($0) } ?? false
             DispatchQueue.main.async { [weak self] in self?.report(visible) }
         }
 
