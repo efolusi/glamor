@@ -185,8 +185,10 @@ struct SkeletonShimmerTests {
         // (a second or more) to show by mistake.
         await wait(turns: 250, host) { seen.disappeared > 0 }
         await wait(turns: 50, host)
+        // Read before the window goes: taking the view out of it makes the skeleton disappear too.
+        let result = (seen.appeared, seen.disappeared, seen.busy)
         window.contentView = nil
-        return (seen.appeared, seen.disappeared, seen.busy)
+        return result
     }
 
     @Test func aLoadShorterThanTheDelayShowsNoSkeletonAndSoNoShimmer() async {
