@@ -28,7 +28,7 @@ struct GlassTests {
     }
 }
 
-/// design-tokens v0.11.0 is what Glamor vendors: the warm glass direction with the copper accent, the modal duration and the raised surface.
+/// design-tokens v0.15.0 is what Glamor vendors. The glass values below are unchanged since v0.11.0: the warm glass direction with the copper accent, the modal duration and the raised surface.
 struct VendoredGlassTokensTests {
     @Test func glassValuesComeFromV0110() {
         #expect(GlamorTokens.Number.glassStrength == 0.33)
@@ -38,10 +38,10 @@ struct VendoredGlassTokensTests {
         #expect(tint.dark == GlamorTokens.RGBA(0.149, 0.1255, 0.1059, 1.0))
     }
 
-    @Test func theScriptPinsV0110() throws {
+    @Test func theScriptPinsV0150() throws {
         let script = try repoFile("scripts/vendor-tokens.sh")
-        #expect(script.contains("TOKENS_VERSION=\"v0.11.0\""))
-        #expect(script.contains("TOKENS_COMMIT=\"76f156863bb1c8d16ca8348ab8495eb5262544cb\""))
+        #expect(script.contains("TOKENS_VERSION=\"v0.15.0\""))
+        #expect(script.contains("TOKENS_COMMIT=\"8c31aeb4d6ed06123f9a5f1b818309f328506b3e\""))
     }
 
     @Test func thereIsNoGlowToken() throws {
