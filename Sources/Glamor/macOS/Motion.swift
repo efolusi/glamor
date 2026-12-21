@@ -23,6 +23,11 @@ public extension G {
         public static let spinnerDelay: Duration = .seconds(GlamorTokens.Duration.holdSpinnerDelay)
         /// hold-spinner: once shown, the shortest time it stays.
         public static let spinnerHold: Duration = .seconds(GlamorTokens.Duration.holdSpinnerMin)
+        /// dur-loop-slow: one turn of the skeleton's band, and the whole of its Reduce Motion pulse, down and back (1.6 s).
+        public static let skeletonPeriod: Duration = .seconds(GlamorTokens.Duration.durLoopSlow)
+        /// The clock of a loop that says "still working" (the skeleton): a new date every display frame, none while `paused`.
+        /// The loop's view pauses it when nobody can see it, and the clock stops when the view leaves.
+        static func loopClock(paused: Bool) -> AnimationTimelineSchedule { .animation(minimumInterval: nil, paused: paused) }
         /// hold-confirm: how long the copied check stays.
         public static let confirmHold: Duration = .seconds(GlamorTokens.Duration.holdConfirm)
         /// hold-notice: how long a success notice stays.
