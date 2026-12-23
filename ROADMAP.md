@@ -47,6 +47,14 @@ What waits on what:
 6. The check scripts (`check-colors.sh`, `check-sizes.sh`, `check-motion.sh`) move to Glamor or read Glamor's names.
 7. iPad uses the iOS target with size classes; no separate app.
 
+## iOS parts asked for
+
+Most parts are Mac parts today ([guidelines/consuming.md](guidelines/consuming.md)). An app that needs a part on iPhone or iPad asks for it here instead of drawing its own; Glamor builds them in the order of demand. One row per part: the part, the apps that asked, the date of the first ask.
+
+| Part | Asked by | First asked |
+|---|---|---|
+| (none yet) | | |
+
 ## Planned work
 
 | # | Item | Repo | Status | Waits on |
