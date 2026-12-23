@@ -2,6 +2,11 @@
 
 For an Apple app (macOS, iPhone, iPad) that takes its native UI from Glamor. One page, read before the first view.
 
+**Two rules first:**
+
+1. **Pin an exact tag, never a commit.** `.package(url: "https://github.com/efolusi/glamor", exact: "0.4.1")`. Code on `main` after the newest tag is not released.
+2. **A part two apps need goes into Glamor first.** An app never hand-draws a Glamor part or keeps its own token values; a missing part is asked for, then used.
+
 ## Pin it
 
 ```swift
