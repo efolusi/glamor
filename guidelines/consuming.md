@@ -28,7 +28,7 @@ Use these; do not draw your own. Most parts are Mac parts today; iPhone and iPad
 | Shell | `Sidebar`, `SidebarColumn`, `SidebarRail`, `SidebarSection`, `SidebarItem`, `SidebarSearch`, `SplitDivider`, `WindowDragArea`, `SheetLayout`, `Page`, `PageSection` | `SidebarItem` |
 | Controls | `SegmentedControl`, `ThemeSwitch`, `SearchBar`, `FilterField`, `TextFieldBox`, `FieldBox`, `MenuPicker`, `MoreMenu`, `ToggleCard`, `CopyButton`, `LinkButton`, `UnderlineTabs`, the button styles and the glass main action | none yet |
 | Lists and content | `ListRow`, `CardList`, `InfoRow`, `ChipRow`, `IconTile`, `ProfileCard`, `HoverCard`, `SectionTitle`, `OutputText`, `ShortcutBadge` | `IconTile` |
-| States | `EmptyState`, `Banner`, `ErrorBanner`, `ProgressBar`, `BusyLine`, `Skeleton`, the delayed spinner and loading timing, `StatusDot` | `FailureLine`, `ListSkeleton`, `StatusDot`, `SeverityMark` |
+| States | `EmptyState`, `Banner`, `ErrorBanner`, `ProgressBar`, `BusyLine`, `Skeleton`, the delayed spinner and loading timing, `StatusDot` | `FailureLine`, `ListSkeleton`, `StatusDot`, `SeverityMark`, `DelayedSpinner`, `DelayedProgress` |
 | Feel | `FocusRing`, hover grounds, motion that honours Reduce Motion | `GHaptic`, motion that honours Reduce Motion |
 | On both | `DisplayText`, `SidebarCount`, `PlanMark` (Pro and Soon), Glamor's own words in English and Indonesian | |
 
@@ -39,7 +39,7 @@ Not in Glamor, kept by the app: the product's logo and brand art, product-only v
 ## Setup
 
 - **Fonts:** the Mac app ships the brand fonts in its own bundle, with their SIL OFL texts, and registers them when it starts: Figtree (text), JetBrains Mono (code), Bricolage Grotesque (page titles only). Glamor does not bundle font files; without them its type falls back to the system font. The system font stays where the platform draws text itself (menus, alerts, the title bar).
-- **Theme:** Glamor follows the system appearance; `ThemeSwitch` and `Appearance` let the person choose light or dark and keep it.
+- **Theme:** Glamor follows the system appearance. On the Mac, `ThemeSwitch` and `Appearance` let the person choose light or dark and keep it; on iPhone and iPad the system setting decides.
 - **Tokens:** nothing to install. Glamor vendors them from design-tokens; an app never reads design-tokens directly.
 - **Language:** to get Glamor's words in Indonesian, the app offers Indonesian itself (`id.lproj` or `CFBundleLocalizations`). See the README, section Language.
 
