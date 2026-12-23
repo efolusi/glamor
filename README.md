@@ -11,7 +11,7 @@ Native design system for Mac, iPhone, and iPad, by [Efolusi](https://efolusi.com
 | `tokens.json` | Authored tokens (color, type, space, motion, …) |
 | `assets/` | Brand files: `glamor.svg`, the logo (one colour, shape only; paint it through a CSS mask). The same file is `public/glamor.svg` on efolusi.com. The marks of all Efolusi products come from `efolusi/efolusi` (`public/<product>.svg`) |
 | `components/` | Flat HTML preview cards (`components/<Name>/`) |
-| `guidelines/` | Overview, iconography, ecosystem, quality review. komando's journeys and UX review live in efolusi/komando-apps `design/`. |
+| `guidelines/` | Overview, iconography, ecosystem, quality review, and [consuming.md](guidelines/consuming.md) for an app that uses Glamor. komando's journeys and UX review live in efolusi/komando-apps `design/`. |
 | `Package.swift` | The `Glamor` library for macOS 15 and iOS 18 |
 | `Sources/Glamor/` | SwiftUI tokens (`G`) and components: `macOS/`, `iOS/`, `Places/` (the place registry: one list for the sidebar, ⌘K and the phone tabs; Foundation only, the app holds the data), `Text/`, `Decor/` (backdrops), `Haptics/`; `Resources/Localizable.xcstrings` holds the words the library says itself, in English and Indonesian (`scripts/generate-strings.py` writes the `.lproj` files the target ships) |
 | `Tests/` | `GlamorTests` (`swift test`) and `Consumer/`, a small Mac app that depends on Glamor by path; the release gate builds it on the candidate |
@@ -45,7 +45,7 @@ Add Glamor to `Package.swift`, pinned to a tag:
 .package(url: "https://github.com/efolusi/glamor", exact: "0.4.1"),
 ```
 
-Then add `"Glamor"` to your target's dependencies and `import Glamor`. The newest tag and what changed are in [CHANGELOG.md](CHANGELOG.md).
+Then add `"Glamor"` to your target's dependencies and `import Glamor`. What Glamor owns, what an app keeps and the setup (fonts, theme, language): [guidelines/consuming.md](guidelines/consuming.md). The newest tag and what changed are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Language
 
