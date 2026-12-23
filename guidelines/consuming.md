@@ -15,22 +15,24 @@ For an Apple app (macOS, iPhone, iPad) that takes its native UI from Glamor. One
 
 - Pin an exact tag, never a branch or a range. The newest tag and what changed are in [CHANGELOG.md](../CHANGELOG.md).
 - Add `"Glamor"` to the target's dependencies and `import Glamor`.
-- One product: the library `Glamor`. Platforms: macOS 15 and iOS 18 or later. Mac parts and iPhone or iPad parts sit behind `#if os(...)`; iPad is the iOS target with size classes.
+- One product: the library `Glamor`. Platforms: macOS 15 and iOS 18 or later. iPad is the iOS target with size classes.
 - A tag is cut only after the release gate passes, the window check on a real Mac included. Code on `main` after the newest tag is not released: do not depend on a commit.
 
 ## What Glamor owns
 
-Use these; do not draw your own. The full list of public symbols is [public-api.txt](../public-api.txt).
+Use these; do not draw your own. Most parts are Mac parts today; iPhone and iPad have a smaller set. The platform of every public symbol is in [public-api.txt](../public-api.txt) (`[os(macOS)]`, `[os(iOS)]`, or none for both).
 
-| Area | Parts |
-|---|---|
-| Tokens | `G` (colours, spacing, radius, type, motion, shadows, opacity) over the vendored `GlamorTokens`; light, dark and Increase Contrast |
-| Shell | `Sidebar`, `SidebarColumn`, `SidebarRail`, `SidebarSection`, `SidebarItem`, `SidebarSearch`, `SidebarCount`, `SplitDivider`, `WindowDragArea`, `SheetLayout`, `Page`, `PageSection` |
-| Controls | `SegmentedControl`, `ThemeSwitch`, `SearchBar`, `FilterField`, `TextFieldBox`, `FieldBox`, `MenuPicker`, `MoreMenu`, `ToggleCard`, `CopyButton`, `LinkButton`, `UnderlineTabs`, the button styles and the glass main action |
-| Lists and content | `ListRow`, `CardList`, `InfoRow`, `ChipRow`, `IconTile`, `ProfileCard`, `HoverCard`, `SectionTitle`, `DisplayText`, `OutputText`, `ShortcutBadge` |
-| States | `EmptyState`, `Banner`, `ErrorBanner`, `FailureLine`, `ProgressBar`, `BusyLine`, `Skeleton`, `ListSkeleton`, the delayed spinner and loading timing, `StatusDot`, `SeverityMark`, `PlanMark` (Pro and Soon) |
-| Feel | `FocusRing`, hover grounds, `GHaptic`, motion tokens that honour Reduce Motion |
-| Words | Glamor's own words (VoiceOver names, tooltips, defaults) in English and Indonesian, from the app's languages |
+| Area | Mac (macOS) | iPhone and iPad (iOS) |
+|---|---|---|
+| Tokens | `G` (colours, spacing, radius, type, motion, shadows, opacity); light, dark and Increase Contrast | `G`, the same names, sized for touch |
+| Shell | `Sidebar`, `SidebarColumn`, `SidebarRail`, `SidebarSection`, `SidebarItem`, `SidebarSearch`, `SplitDivider`, `WindowDragArea`, `SheetLayout`, `Page`, `PageSection` | `SidebarItem` |
+| Controls | `SegmentedControl`, `ThemeSwitch`, `SearchBar`, `FilterField`, `TextFieldBox`, `FieldBox`, `MenuPicker`, `MoreMenu`, `ToggleCard`, `CopyButton`, `LinkButton`, `UnderlineTabs`, the button styles and the glass main action | none yet |
+| Lists and content | `ListRow`, `CardList`, `InfoRow`, `ChipRow`, `IconTile`, `ProfileCard`, `HoverCard`, `SectionTitle`, `OutputText`, `ShortcutBadge` | `IconTile` |
+| States | `EmptyState`, `Banner`, `ErrorBanner`, `ProgressBar`, `BusyLine`, `Skeleton`, the delayed spinner and loading timing, `StatusDot` | `FailureLine`, `ListSkeleton`, `StatusDot`, `SeverityMark` |
+| Feel | `FocusRing`, hover grounds, motion that honours Reduce Motion | `GHaptic`, motion that honours Reduce Motion |
+| On both | `DisplayText`, `SidebarCount`, `PlanMark` (Pro and Soon), Glamor's own words in English and Indonesian | |
+
+An iPhone or iPad screen that needs a part only the Mac has today asks for it first (rule 2); the iOS part comes into Glamor, then the app uses it.
 
 Not in Glamor, kept by the app: the product's logo and brand art, product-only views (for example a terminal and its colours), and business logic. A part two apps both need goes into Glamor first, then both use it.
 
