@@ -32,7 +32,7 @@ Use these; do not draw your own. Most parts are Mac parts today; iPhone and iPad
 | Feel | `FocusRing`, hover grounds, motion that honours Reduce Motion | `GHaptic`, motion that honours Reduce Motion |
 | On both | `DisplayText`, `SidebarCount`, `PlanMark` (Pro and Soon), Glamor's own words in English and Indonesian | |
 
-An iPhone or iPad screen that needs a part only the Mac has today asks for it first (rule 2); the iOS part comes into Glamor, then the app uses it.
+An iPhone or iPad screen that needs a part only the Mac has today asks for it first (rule 2): add a row to [iOS parts asked for](../ROADMAP.md#ios-parts-asked-for), or ask the design system coordinator to. The iOS part comes into Glamor in the order of demand, then the app uses it.
 
 Not in Glamor, kept by the app: the product's logo and brand art, product-only views (for example a terminal and its colours), and business logic. A part two apps both need goes into Glamor first, then both use it.
 
