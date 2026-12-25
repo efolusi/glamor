@@ -61,6 +61,7 @@ public enum GlamorTokens {
         public static let cocoa700 = ColorPair(light: RGBA(0.2824, 0.1569, 0.0941, 1.0), dark: RGBA(0.2824, 0.1569, 0.0941, 1.0))
         public static let cocoa800 = ColorPair(light: RGBA(0.2275, 0.1412, 0.0941, 1.0), dark: RGBA(0.2275, 0.1412, 0.0941, 1.0))
         public static let cocoa900 = ColorPair(light: RGBA(0.2275, 0.1255, 0.0706, 1.0), dark: RGBA(0.2275, 0.1255, 0.0706, 1.0))
+        public static let cocoa925 = ColorPair(light: RGBA(0.1647, 0.102, 0.0706, 1.0), dark: RGBA(0.1647, 0.102, 0.0706, 1.0))
         public static let cocoa950 = ColorPair(light: RGBA(0.1725, 0.0902, 0.0353, 1.0), dark: RGBA(0.1725, 0.0902, 0.0353, 1.0))
         public static let olive700 = ColorPair(light: RGBA(0.3294, 0.3529, 0.1647, 1.0), dark: RGBA(0.3294, 0.3529, 0.1647, 1.0))
         public static let olive800 = ColorPair(light: RGBA(0.2353, 0.2549, 0.0627, 1.0), dark: RGBA(0.2353, 0.2549, 0.0627, 1.0))
@@ -136,6 +137,7 @@ public enum GlamorTokens {
         public static let surfaceCode = ColorPair(light: RGBA(0.0784, 0.0667, 0.0431, 1.0), dark: RGBA(0.0784, 0.0667, 0.0431, 1.0))
         public static let surfaceTrack = ColorPair(light: RGBA(0.9059, 0.8902, 0.851, 1.0), dark: RGBA(0.2275, 0.1961, 0.1608, 1.0))
         public static let surfaceBrandHover = ColorPair(light: RGBA(0.9373, 0.8118, 0.6745, 1.0), dark: RGBA(0.2667, 0.1608, 0.1059, 1.0))
+        public static let surfaceStage = ColorPair(light: RGBA(0.9569, 0.9137, 0.8235, 1.0), dark: RGBA(0.1647, 0.1137, 0.0824, 1.0))
         public static let field0 = ColorPair(light: RGBA(0.9882, 0.9843, 0.9765, 1.0), dark: RGBA(0.1098, 0.0941, 0.0784, 1.0))
         public static let field1 = ColorPair(light: RGBA(0.9569, 0.9137, 0.8235, 1.0), dark: RGBA(0.2275, 0.1412, 0.0941, 1.0))
         public static let field2 = ColorPair(light: RGBA(0.9373, 0.8118, 0.6745, 1.0), dark: RGBA(0.2667, 0.1608, 0.1059, 1.0))
@@ -256,6 +258,19 @@ public enum GlamorTokens {
         public static let toneBandStrongEdge = ColorPair(light: RGBA(0.2667, 0.2392, 0.1961, 1.0), dark: RGBA(0.5804, 0.5412, 0.4549, 1.0))
         public static let toneBandStrongAction = ColorPair(light: RGBA(0.1176, 0.102, 0.0784, 1.0), dark: RGBA(0.8039, 0.5608, 0.4118, 1.0))
         public static let toneBandStrongOnAction = ColorPair(light: RGBA(0.9569, 0.9137, 0.8235, 1.0), dark: RGBA(0.1176, 0.102, 0.0784, 1.0))
+        public static let toneBandDarkFill = ColorPair(light: RGBA(0.2275, 0.1412, 0.0941, 1.0), dark: RGBA(0.1647, 0.102, 0.0706, 1.0))
+        public static let toneBandDarkOnFill = ColorPair(light: RGBA(0.9569, 0.9137, 0.8235, 1.0), dark: RGBA(0.9569, 0.9137, 0.8235, 1.0))
+        public static let toneBandDarkMuted = ColorPair(light: RGBA(0.8588, 0.6471, 0.5098, 1.0), dark: RGBA(0.8588, 0.6471, 0.5098, 1.0))
+        public static let toneBandDarkEdge = ColorPair(light: RGBA(0.8588, 0.6471, 0.5098, 1.0), dark: RGBA(0.8588, 0.6471, 0.5098, 1.0))
+        public static let toneBandDarkAction = ColorPair(light: RGBA(0.9569, 0.9137, 0.8235, 1.0), dark: RGBA(0.9569, 0.9137, 0.8235, 1.0))
+        public static let toneBandDarkOnAction = ColorPair(light: RGBA(0.2275, 0.1412, 0.0941, 1.0), dark: RGBA(0.2275, 0.1412, 0.0941, 1.0))
+        public static let illustrationInk = ColorPair(light: RGBA(0.1176, 0.102, 0.0784, 1.0), dark: RGBA(0.9529, 0.9373, 0.9059, 1.0))
+        public static let illustrationFaceTop = ColorPair(light: RGBA(1.0, 1.0, 1.0, 1.0), dark: RGBA(0.149, 0.1255, 0.1059, 1.0))
+        public static let illustrationFaceLeft = ColorPair(light: RGBA(0.9294, 0.9137, 0.8824, 1.0), dark: RGBA(0.2275, 0.1961, 0.1647, 1.0))
+        public static let illustrationFaceRight = ColorPair(light: RGBA(0.8353, 0.8118, 0.7529, 1.0), dark: RGBA(0.2706, 0.2353, 0.1922, 1.0))
+        public static let illustrationAccentTop = ColorPair(light: RGBA(0.9059, 0.7059, 0.5882, 1.0), dark: RGBA(0.9059, 0.7059, 0.5882, 1.0))
+        public static let illustrationAccentLeft = ColorPair(light: RGBA(0.8039, 0.5608, 0.4118, 1.0), dark: RGBA(0.8039, 0.5608, 0.4118, 1.0))
+        public static let illustrationAccentRight = ColorPair(light: RGBA(0.4784, 0.3059, 0.1686, 1.0), dark: RGBA(0.4784, 0.3059, 0.1686, 1.0))
         public static let materialTint = ColorPair(light: RGBA(1.0, 0.9922, 0.9765, 1.0), dark: RGBA(0.149, 0.1255, 0.1059, 1.0))
     }
 
@@ -293,11 +308,14 @@ public enum GlamorTokens {
         public static let space24: Double = 96.0
         public static let space32: Double = 128.0
         public static let space05: Double = 2.0
+        public static let space15: Double = 6.0
+        public static let space25: Double = 10.0
         public static let radiusXs: Double = 4.0
         public static let radiusXsPlus: Double = 6.0
         public static let radiusSmMinus: Double = 8.0
         public static let radiusSm: Double = 10.0
         public static let radiusMdMinus: Double = 12.0
+        public static let radiusDisc: Double = 14.0
         public static let radiusMd: Double = 16.0
         public static let radiusLg: Double = 22.0
         public static let radiusXl: Double = 28.0
@@ -319,6 +337,7 @@ public enum GlamorTokens {
         public static let iconSm: Double = 12.0
         public static let iconMd: Double = 16.0
         public static let iconLg: Double = 20.0
+        public static let iconDisc: Double = 22.0
         public static let iconXl: Double = 24.0
         public static let icon2xl: Double = 32.0
         public static let sidebarWidth: Double = 256.0
