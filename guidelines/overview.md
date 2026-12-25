@@ -1,7 +1,5 @@
 Glamor is the native design system for Efolusi's apps on Mac, iPhone and iPad, built in SwiftUI. Its colours and sizes come from `efolusi/design-tokens`, the same tokens Meridian uses on the web, so both share one brand. The previews here redraw the SwiftUI views in HTML; the Swift names in each guideline are the API to use.
 
-komando's editions, screens and platform notes live in efolusi/komando-apps design/README.md.
-
 ## Layout rules
 
 Every screen follows these rules; a design that breaks one needs a reason written next to it.

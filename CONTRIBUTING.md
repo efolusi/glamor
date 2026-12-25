@@ -1,12 +1,12 @@
 # Contributing to Glamor
 
-Glamor is licensed under Apache-2.0. HTML cards under `components/` run through the preview script. Swift under `Sources/` is the native seed.
+Glamor is licensed under Apache-2.0. HTML cards under `components/` run through the preview script. The SwiftUI library is under `Sources/Glamor/`.
 
 ## Layout
 
 Keep the shallow root. `tokens.json`, `components/`, `assets/`, and `Sources/` are the public contract. Do not reintroduce `design/`.
 
-Authored token file: root `tokens.json`. Keep `Sources/Glamor/macOS/Tokens.swift` and `Sources/Glamor/iOS/Tokens+iOS.swift` in lockstep until `design-tokens` exports land.
+Token values come from Design Tokens: `scripts/vendor-tokens.sh` writes `Sources/Glamor/Generated/GlamorTokens.swift` from a pinned tag, and `Sources/Glamor/macOS/Tokens.swift` and `Sources/Glamor/iOS/Tokens+iOS.swift` turn them into `G`. A shared token is changed in [Design Tokens](https://github.com/efolusi/design-tokens), never here. The root `tokens.json` feeds the HTML preview.
 
 Preview cards stay flat: `components/<Name>/preview.html`.
 
@@ -42,7 +42,7 @@ The same scenes are stored as baselines (`Tests/GlamorTests/Baselines`) and comp
 ## Before a PR
 
 - [ ] `python3 scripts/design-preview.py --no-open` succeeds
-- [ ] Color / size / motion checks pass for trees you touched
+- [ ] Color / size / motion checks, `scripts/vendor-tokens.sh --check` and `swift test` pass
 - [ ] Light and dark still work when the change is theme-sensitive
 - [ ] No secrets or `.env` files
 - [ ] `ARCHITECTURE.md` / `README.md` updated if you moved a public path

@@ -38,7 +38,7 @@ Do not edit files under `build/`. Regenerate them.
 ## Invariants
 
 1. Preview reads `tokens.json`, `design-system.json`, `assets/`, and `components/` from the repo root.
-2. Until `design-tokens` exports feed this repo, keep `tokens.json` aligned with `Sources/**/Tokens.swift` by hand.
+2. Swift reads the token values vendored from Design Tokens (`Sources/Glamor/Generated/GlamorTokens.swift`, written by `scripts/vendor-tokens.sh`). The root `tokens.json` feeds the preview and is kept aligned with them by hand.
 3. Shared token names belong in [design-tokens](https://github.com/efolusi/design-tokens). Web lives in [Meridian](https://github.com/efolusi/meridian). See [guidelines/ecosystem.md](guidelines/ecosystem.md).
 
 ## Check locally
