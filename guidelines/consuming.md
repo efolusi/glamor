@@ -4,13 +4,13 @@ For an Apple app (macOS, iPhone, iPad) that takes its native UI from Glamor. One
 
 **Two rules first:**
 
-1. **Pin an exact tag, never a commit.** `.package(url: "https://github.com/efolusi/glamor", exact: "0.4.1")`. Code on `main` after the newest tag is not released.
+1. **Pin an exact tag, never a commit.** `.package(url: "https://github.com/efolusi/glamor", exact: "0.5.0")`. Code on `main` after the newest tag is not released.
 2. **A part two apps need goes into Glamor first.** An app never hand-draws a Glamor part or keeps its own token values; a missing part is asked for, then used.
 
 ## Pin it
 
 ```swift
-.package(url: "https://github.com/efolusi/glamor", exact: "0.4.1"),
+.package(url: "https://github.com/efolusi/glamor", exact: "0.5.0"),
 ```
 
 - Pin an exact tag, never a branch or a range. The newest tag and what changed are in [CHANGELOG.md](../CHANGELOG.md).
