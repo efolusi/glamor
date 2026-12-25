@@ -97,7 +97,7 @@ run() {
         # later (or a gallery that cannot start) shows up here, and every later run would fail the same way.
         # Stop now with nothing checked instead of failing every scene.
         if [ "$shown" -eq 0 ]; then
-            echo "the first gallery window did not appear: is the screen locked or asleep? nothing was checked" >&2
+            echo "the first gallery window did not appear (the screen locked or asleep, or a gallery that cannot start); nothing was checked" >&2
             exit 2
         fi
         echo "CHECK	setup	$scenario	the gallery window appears for $SCENE / $mode	did not appear in 2 launches	appears	FAIL"

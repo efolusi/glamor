@@ -164,7 +164,8 @@ struct WindowCheckRingReadingTests {
         #expect(script.contains("printed no CHECK and no UNPROVEN line"), "a mode that prints no check line fails")
     }
 
-    /// v0.5.0, first run: the screen was locked, no gallery window appeared in any of the 36 runs, and the script spent
+    /// v0.5.0, first run: the app that ran the script had no Accessibility permission, so no gallery window could be read in any
+    /// of the 36 runs (the window was on screen, its accessibility tree empty), and the script spent
     /// 36 minutes printing 36 setup FAIL lines while checking nothing. A missing first window now stops the run at once.
     @Test func noFirstWindowStopsTheRunWithNothingChecked() throws {
         let script = try String(contentsOf: Self.root.appendingPathComponent("scripts/check-window.sh"), encoding: .utf8)
@@ -176,7 +177,9 @@ struct WindowCheckRingReadingTests {
         let gate = try #require(script.range(of: "if [ \"$shown\" -eq 0 ]"))
         #expect(gate.upperBound < set.lowerBound, "the screen is marked usable only after the missing-window check")
         let check = try String(contentsOf: Self.root.appendingPathComponent("scripts/window/WindowCheck.swift"), encoding: .utf8)
-        #expect(check.contains("args[1] == \"trusted\"") && check.contains("CGPreflightScreenCaptureAccess()"), "the helper can report missing permissions")
+        let probe = try slice(check, from: "args[1] == \"trusted\"", to: "exit(2)")
+        #expect(probe.contains("AXIsProcessTrusted()"), "the probe reports a missing Accessibility permission")
+        #expect(probe.contains("CGPreflightScreenCaptureAccess()"), "the probe reports a missing Screen Recording permission")
         let trusted = try #require(script.range(of: "\"$CHECK\" trusted || exit 2"), "the script asks for the permissions before any launch")
         let firstRun = try #require(script.range(of: "\nrun "), "the run lines follow")
         #expect(trusted.upperBound < firstRun.lowerBound, "the permission check comes before the first launch")
