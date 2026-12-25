@@ -163,5 +163,15 @@ struct WindowCheckRingReadingTests {
         #expect(script.contains("did not appear in 2 launches\tappears\tFAIL") || script.contains("did not appear in 2 launches"), "a launch that fails twice is a CHECK FAIL line")
         #expect(script.contains("printed no CHECK and no UNPROVEN line"), "a mode that prints no check line fails")
     }
+
+    /// v0.5.0, first run: the screen was locked, no gallery window appeared in any of the 36 runs, and the script spent
+    /// 36 minutes printing 36 setup FAIL lines while checking nothing. A missing first window now stops the run at once.
+    @Test func noFirstWindowStopsTheRunWithNothingChecked() throws {
+        let script = try String(contentsOf: Self.root.appendingPathComponent("scripts/check-window.sh"), encoding: .utf8)
+        let missing = try slice(script, from: "if [ -z \"$PID\" ]; then", to: "did not appear in 2 launches")
+        #expect(missing.contains("if [ \"$shown\" -eq 0 ]"), "a missing window before any window appeared is handled apart")
+        #expect(missing.contains("exit 2"), "it stops with exit 2: the run could not check anything")
+        #expect(script.contains("    shown=1\n"), "a window that appeared marks the screen as usable")
+    }
 }
 #endif
