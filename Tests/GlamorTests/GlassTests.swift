@@ -38,7 +38,7 @@ struct VendoredGlassTokensTests {
         #expect(tint.dark == GlamorTokens.RGBA(0.149, 0.1255, 0.1059, 1.0))
     }
 
-    @Test func theScriptPinsV0150() throws {
+    @Test func theScriptPinsTheVendoredTag() throws {
         let script = try repoFile("scripts/vendor-tokens.sh")
         #expect(script.contains("TOKENS_VERSION=\"v0.17.0\""))
         #expect(script.contains("TOKENS_COMMIT=\"a7fa69b9f1094f668980fec66807ce794df8e972\""))
