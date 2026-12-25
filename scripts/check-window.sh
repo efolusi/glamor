@@ -59,6 +59,8 @@ mkdir -p "$OUT/bin"
 "${RUN[@]}" swiftc -O -o "$OUT/bin/windowcheck" scripts/window/WindowCheck.swift >"$OUT/helper-build.log" 2>&1 \
     || { tail -20 "$OUT/helper-build.log" >&2; exit 2; }
 CHECK="$OUT/bin/windowcheck"
+# Stop before 36 launches when the app that runs this script may not read or capture windows.
+"$CHECK" trusted || exit 2
 
 PID=""
 stop() { [ -n "$PID" ] && kill "$PID" 2>/dev/null && wait "$PID" 2>/dev/null; PID=""; }

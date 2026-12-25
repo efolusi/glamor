@@ -175,6 +175,11 @@ struct WindowCheckRingReadingTests {
         let set = try #require(script.range(of: "    shown=1\n"), "a window that appeared marks the screen as usable")
         let gate = try #require(script.range(of: "if [ \"$shown\" -eq 0 ]"))
         #expect(gate.upperBound < set.lowerBound, "the screen is marked usable only after the missing-window check")
+        let check = try String(contentsOf: Self.root.appendingPathComponent("scripts/window/WindowCheck.swift"), encoding: .utf8)
+        #expect(check.contains("args[1] == \"trusted\"") && check.contains("CGPreflightScreenCaptureAccess()"), "the helper can report missing permissions")
+        let trusted = try #require(script.range(of: "\"$CHECK\" trusted || exit 2"), "the script asks for the permissions before any launch")
+        let firstRun = try #require(script.range(of: "\nrun "), "the run lines follow")
+        #expect(trusted.upperBound < firstRun.lowerBound, "the permission check comes before the first launch")
     }
 }
 #endif
