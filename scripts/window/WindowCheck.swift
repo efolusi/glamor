@@ -1598,6 +1598,16 @@ func sceneNamed(_ name: String?) -> SceneSpec {
     }
     return spec
 }
+// Before any launch: the app that runs the script needs Accessibility (to read the window) and Screen Recording (to capture it).
+// Without Accessibility the window is on screen but its accessibility tree is empty, so every launch reads as "did not appear".
+if args.count == 2, args[1] == "trusted" {
+    var missing: [String] = []
+    if !AXIsProcessTrusted() { missing.append("Accessibility") }
+    if !CGPreflightScreenCaptureAccess() { missing.append("Screen Recording") }
+    if missing.isEmpty { exit(0) }
+    FileHandle.standardError.write(Data("permission missing for the app that runs this script: \(missing.joined(separator: " and ")) (System Settings > Privacy & Security)\n".utf8))
+    exit(2)
+}
 // Log only: when the readiness wait fails, print what the window's accessibility tree holds, so one more run shows why
 // (window count, whether the window is listed, the role counts of every descendant and the first two levels).
 if args.count == 3, args[1] == "dump", let pid = Int32(args[2]) {

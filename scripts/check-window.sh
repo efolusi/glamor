@@ -59,6 +59,8 @@ mkdir -p "$OUT/bin"
 "${RUN[@]}" swiftc -O -o "$OUT/bin/windowcheck" scripts/window/WindowCheck.swift >"$OUT/helper-build.log" 2>&1 \
     || { tail -20 "$OUT/helper-build.log" >&2; exit 2; }
 CHECK="$OUT/bin/windowcheck"
+# Stop before 36 launches when the app that runs this script may not read or capture windows.
+"$CHECK" trusted || exit 2
 
 PID=""
 stop() { [ -n "$PID" ] && kill "$PID" 2>/dev/null && wait "$PID" 2>/dev/null; PID=""; }
@@ -66,6 +68,8 @@ trap stop EXIT
 
 failed=0
 unproven=0
+# Set once a gallery window has appeared; until then a missing window means nothing can be checked.
+shown=0
 # scene <name>: the gallery scene the run lines after it use (the gallery's --scene, the name of its list in WindowCheck.swift).
 SCENE=components
 scene() { SCENE=$1; }
@@ -89,10 +93,18 @@ run() {
         echo "the gallery window did not appear" >&2; "$CHECK" dump "$PID" 2>&1 | head -40; stop
     done
     if [ -z "$PID" ]; then
+        # No window on the first run: the lock check above reads the screen only once, before the build, so a screen that locked or slept
+        # later (or a gallery that cannot start) shows up here, and every later run would fail the same way.
+        # Stop now with nothing checked instead of failing every scene.
+        if [ "$shown" -eq 0 ]; then
+            echo "the first gallery window did not appear (the screen locked or asleep, or a gallery that cannot start); nothing was checked" >&2
+            exit 2
+        fi
         echo "CHECK	setup	$scenario	the gallery window appears for $SCENE / $mode	did not appear in 2 launches	appears	FAIL"
         failed=1
         return
     fi
+    shown=1
     # An inactive window gets the system's inactive material (grey, untinted), so the pixel checks must run
     # with the gallery in front: bring that one process forward by PID (no other app is touched).
     osascript -e "tell application \"System Events\" to set frontmost of (first process whose unix id is $PID) to true" >/dev/null 2>&1 || true
