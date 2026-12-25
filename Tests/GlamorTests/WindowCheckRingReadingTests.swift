@@ -171,7 +171,10 @@ struct WindowCheckRingReadingTests {
         let missing = try slice(script, from: "if [ -z \"$PID\" ]; then", to: "did not appear in 2 launches")
         #expect(missing.contains("if [ \"$shown\" -eq 0 ]"), "a missing window before any window appeared is handled apart")
         #expect(missing.contains("exit 2"), "it stops with exit 2: the run could not check anything")
-        #expect(script.contains("    shown=1\n"), "a window that appeared marks the screen as usable")
+        #expect(script.contains("\nshown=0\n"), "no window has appeared when the run starts")
+        let set = try #require(script.range(of: "    shown=1\n"), "a window that appeared marks the screen as usable")
+        let gate = try #require(script.range(of: "if [ \"$shown\" -eq 0 ]"))
+        #expect(gate.upperBound < set.lowerBound, "the screen is marked usable only after the missing-window check")
     }
 }
 #endif

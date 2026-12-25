@@ -91,7 +91,8 @@ run() {
         echo "the gallery window did not appear" >&2; "$CHECK" dump "$PID" 2>&1 | head -40; stop
     done
     if [ -z "$PID" ]; then
-        # No window on the first run: the screen is most likely locked or asleep, and every later run would fail the same way.
+        # No window on the first run: the lock check above reads the screen only once, before the build, so a screen that locked or slept
+        # later (or a gallery that cannot start) shows up here, and every later run would fail the same way.
         # Stop now with nothing checked instead of failing every scene.
         if [ "$shown" -eq 0 ]; then
             echo "the first gallery window did not appear: is the screen locked or asleep? nothing was checked" >&2
