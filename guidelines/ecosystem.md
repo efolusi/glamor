@@ -20,5 +20,4 @@ Glamor's Swift values come from Design Tokens: `scripts/vendor-tokens.sh` copies
 
 - `Sources/`
 - `components/`
-- Product journeys and UX notes under `guidelines/`
 - `scripts/`

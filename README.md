@@ -9,7 +9,7 @@ Glamor is the SwiftUI design system for Mac, iPhone and iPad apps, by [Efolusi](
 | Platform | What ships |
 |---|---|
 | macOS 15 or later | The full set: tokens (`G`), the sidebar shell, controls, lists, states, focus and hover, warm glass with a solid path for Reduce Transparency and Increase Contrast |
-| iOS 18 or later (iPhone and iPad) | The tokens (`G`, sized for touch), `SidebarItem`, `IconTile`, `StatusDot`, the failure, skeleton, spinner and progress states, and haptics |
+| iOS 18 or later (iPhone and iPad) | The tokens (`G`, sized for touch), `SidebarItem`, `IconTile`, `StatusDot`, the failure, skeleton, spinner and progress states, and haptics, among others |
 
 Most parts are Mac only. The platform of every public symbol is in [public-api.txt](public-api.txt), and the part-by-part table is in [guidelines/consuming.md](guidelines/consuming.md#what-glamor-owns). Glamor's own words (VoiceOver names, tooltips, defaults) ship in English and Indonesian.
 
@@ -51,7 +51,7 @@ See [guidelines/ecosystem.md](guidelines/ecosystem.md) and [ARCHITECTURE.md](ARC
 Add Glamor to `Package.swift`, pinned to a tag:
 
 ```swift
-.package(url: "https://github.com/efolusi/glamor", exact: "0.4.1"),
+.package(url: "https://github.com/efolusi/glamor", exact: "0.5.0"),
 ```
 
 Then add `"Glamor"` to your target's dependencies and `import Glamor`. A Mac window with a sidebar and a primary button, from the consumer app the release gate builds (`Tests/Consumer`):
@@ -88,7 +88,7 @@ struct MailView: View {
 }
 ```
 
- What Glamor owns, what an app keeps and the setup (fonts, theme, language): [guidelines/consuming.md](guidelines/consuming.md). The newest tag and what changed are in [CHANGELOG.md](CHANGELOG.md).
+What Glamor owns, what an app keeps and the setup (fonts, theme, language): [guidelines/consuming.md](guidelines/consuming.md). The newest tag and what changed are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Language
 
@@ -162,7 +162,7 @@ On macOS 26, system glass loses its tint when its window is not the key window. 
 
 Glamor does not work around it. A solid fill swapped in while the window is inactive would flicker on every focus change and would no longer be the system's glass. The label colour (`G.onAccent`) does not change, so the text stays readable in both states. Reduce Transparency and Increase Contrast use the solid path, which keeps its colours in every window state.
 
-## Known limits (not machine-proven)
+## Known limits in v0.5.0 (not machine-proven)
 
 The release gate (`scripts/release-gate.sh`) runs `scripts/check-window.sh`, which proves Tab order and Space on every button with Keyboard navigation on (it stops at once with one line when that is off). The rows below are what it does not prove. Each row says what was proven instead.
 
@@ -174,7 +174,7 @@ The release gate (`scripts/release-gate.sh`) runs `scripts/check-window.sh`, whi
 | Real mouse clicks, including on the button padding | The accessibility frame covers the whole button (at least 24x24, Deploy 68x32) |
 | The solid path on macOS 15 and iOS 18 | `#available` checks and unit tests; not run on those systems |
 | iOS on a device, and iOS in a window | iOS is built in CI and in the gate (`generic/platform=iOS`), and the iOS-only tests run on an iOS simulator (`scripts/test-ios.sh`, in CI and in the gate), including the 44 high `SidebarItem` mounted in a `UIHostingController` and read from its accessibility tree. It is not run on a device, and not measured in a window |
-| The scenes `sidebar-a`, `sidebar-b`, `profile` and `marks`, the ToggleCard switch, `button-shape` | Unit and source tests for the sizes, names and contrast. Their window-check lines run only in a manual run of `check-window.sh --strict` on a Mac before a tag |
+| The scenes `sidebar-a`, `sidebar-b`, `profile` and `marks`, the ToggleCard switch, `button-shape` | Unit and source tests for the sizes, names and contrast. Their window-check lines need a real Mac window: they run in `check-window.sh`, which CI does not run |
 | `SidebarSearch` typing | Not built: it is a button that opens the app's own command palette; nothing filters the sidebar |
 | Indonesian in a window | `LocalisationTests`: every catalog string has `en` and `id` with the same placeholders, the shipped `.lproj` files equal the catalog, and the language falls back to English. The window check reads the English names |
 
