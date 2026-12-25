@@ -5,13 +5,12 @@
 | Version | Supported |
 |---|---|
 | `main` | Yes. Fixes land here first |
-| The newest tag (`v0.4.1`) | Yes, for security fixes |
-
-Older tags (`v0.4.0`, `v0.3.1`, `v0.3.0`, `v0.2.0`, `v0.1.0`, `v0.0.1`) get no fixes. Each new tag takes the place of the one above.
+| The newest tag ([releases](https://github.com/efolusi/glamor/tags)) | Yes, for security fixes |
+| Older tags | No. Move to the newest tag |
 
 ## Reporting a vulnerability
 
-Glamor is tokens, HTML previews, and SwiftUI sources. It has no hosted backend, no telemetry, and collects no data. Issues still matter: XSS in a preview card that loads CDN scripts, a malicious asset, or a compromised package once publishing exists.
+Glamor is a Swift package of tokens and SwiftUI sources, plus HTML preview cards. Apps take it with Swift Package Manager from a tag. It has no hosted backend, no telemetry, and collects no data. Issues still matter: XSS in a preview card that loads CDN scripts, a malicious asset, or a tampered tag or release pipeline.
 
 Report privately via [GitHub private vulnerability reporting](https://github.com/efolusi/glamor/security/advisories/new). If you cannot use GitHub, write to **security@efolusi.com**. Do not open a public issue. Include the file, a reproduction, and impact. We read every report and answer as soon as we can.
 
@@ -20,7 +19,7 @@ Report privately via [GitHub private vulnerability reporting](https://github.com
 - `components/`, `assets/`, `tokens.json`
 - `Sources/Glamor/`
 - `scripts/design-preview.py` (loads React from jsDelivr)
-- Future publish and release pipelines once they exist
+- The tags, the CI workflow (`.github/workflows/checks.yml`) and the release gate (`scripts/release-gate.sh`)
 
 Out of scope: consuming apps, browsers, OS frameworks, or the CDN hosts themselves.
 

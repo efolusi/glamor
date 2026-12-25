@@ -1,17 +1,26 @@
 # Glamor
 
-Native design system for Mac, iPhone, and iPad, by [Efolusi](https://efolusi.com), built on SwiftUI. Android, Windows, and Linux are planned (see [ROADMAP.md](ROADMAP.md)).
+Glamor is the SwiftUI design system for Mac, iPhone and iPad apps, by [Efolusi](https://efolusi.com): one Swift package with the tokens, components and words an Apple app draws with.
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-7A4E2B.svg)](LICENSE)
+
+## What works today
+
+| Platform | What ships |
+|---|---|
+| macOS 15 or later | The full set: tokens (`G`), the sidebar shell, controls, lists, states, focus and hover, warm glass with a solid path for Reduce Transparency and Increase Contrast |
+| iOS 18 or later (iPhone and iPad) | The tokens (`G`, sized for touch), `SidebarItem`, `IconTile`, `StatusDot`, the failure, skeleton, spinner and progress states, and haptics, among others |
+
+Most parts are Mac only. The platform of every public symbol is in [public-api.txt](public-api.txt), and the part-by-part table is in [guidelines/consuming.md](guidelines/consuming.md#what-glamor-owns). Glamor's own words (VoiceOver names, tooltips, defaults) ship in English and Indonesian.
 
 ## What's here
 
 | Path | What it is |
 |---|---|
-| `tokens.json` | Authored tokens (color, type, space, motion, …) |
+| `tokens.json` | The tokens the HTML preview cards read (color, type, space, motion); Swift reads the values vendored from Design Tokens in `Sources/Glamor/Generated/` |
 | `assets/` | Brand files: `glamor.svg`, the logo (one colour, shape only; paint it through a CSS mask). The same file is `public/glamor.svg` on efolusi.com. The marks of all Efolusi products come from `efolusi/efolusi` (`public/<product>.svg`) |
 | `components/` | Flat HTML preview cards (`components/<Name>/`) |
-| `guidelines/` | Overview, iconography, ecosystem, quality review, and [consuming.md](guidelines/consuming.md) for an app that uses Glamor. komando's journeys and UX review live in efolusi/komando-apps `design/`. |
+| `guidelines/` | Overview, iconography, ecosystem, quality review, and [consuming.md](guidelines/consuming.md) for an app that uses Glamor |
 | `Package.swift` | The `Glamor` library for macOS 15 and iOS 18 |
 | `Sources/Glamor/` | SwiftUI tokens (`G`) and components: `macOS/`, `iOS/`, `Places/` (the place registry: one list for the sidebar, ⌘K and the phone tabs; Foundation only, the app holds the data), `Text/`, `Decor/` (backdrops), `Haptics/`; `Resources/Localizable.xcstrings` holds the words the library says itself, in English and Indonesian (`scripts/generate-strings.py` writes the `.lproj` files the target ships) |
 | `Tests/` | `GlamorTests` (`swift test`) and `Consumer/`, a small Mac app that depends on Glamor by path; the release gate builds it on the candidate |
@@ -31,7 +40,7 @@ Native design system for Mac, iPhone, and iPad, by [Efolusi](https://efolusi.com
 
 | Repo | Role |
 |---|---|
-| [design-tokens](https://github.com/efolusi/design-tokens) | Shared tokens |
+| [Design Tokens](https://github.com/efolusi/design-tokens) | Shared tokens |
 | [Meridian](https://github.com/efolusi/meridian) | Web (React, CSS, CDN) |
 | **Glamor** (this repo) | Native / SwiftUI |
 
@@ -45,7 +54,41 @@ Add Glamor to `Package.swift`, pinned to a tag:
 .package(url: "https://github.com/efolusi/glamor", exact: "0.5.0"),
 ```
 
-Then add `"Glamor"` to your target's dependencies and `import Glamor`. What Glamor owns, what an app keeps and the setup (fonts, theme, language): [guidelines/consuming.md](guidelines/consuming.md). The newest tag and what changed are in [CHANGELOG.md](CHANGELOG.md).
+Then add `"Glamor"` to your target's dependencies and `import Glamor`. A Mac window with a sidebar and a primary button, from the consumer app the release gate builds (`Tests/Consumer`):
+
+```swift
+import Glamor
+import SwiftUI
+
+struct MailView: View {
+    @State private var width = G.Width.sidebar
+    @State private var selected = "inbox"
+
+    var body: some View {
+        HStack(spacing: 0) {
+            Sidebar(width: $width, onHide: {}) {
+                Text(verbatim: "Mail").textStyle(.titleS).foregroundStyle(G.text)
+            } content: {
+                SidebarSection("Mail", id: "mail") {
+                    SidebarItem("Inbox", symbol: "tray", isSelected: selected == "inbox") { selected = "inbox" }
+                    SidebarItem("Sent", symbol: "paperplane", isSelected: selected == "sent") { selected = "sent" }
+                }
+            } footer: {
+                SidebarItem("Settings", symbol: "gearshape", isSelected: selected == "settings") { selected = "settings" }
+            }
+            VStack(alignment: .leading, spacing: G.Space.s12) {
+                Button("Send") {}.primaryButton(shortcut: "⌘↩")
+                Button("Cancel") {}.secondaryButton()
+            }
+            .padding(G.Space.s24)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(G.window)
+        }
+    }
+}
+```
+
+What Glamor owns, what an app keeps and the setup (fonts, theme, language): [guidelines/consuming.md](guidelines/consuming.md). The newest tag and what changed are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Language
 
@@ -71,12 +114,6 @@ python3 scripts/design-preview.py
 
 Opens `build/design-preview/index.html` (gitignored). Cards live under `components/`. The script loads React 18.3.1 from jsDelivr and needs the network.
 
-## Seed
-
-Seeded from `efolusi/komando-apps` on 2026-11-18: design files lifted to this shallow root; Swift design-system trees merged into one `Glamor` library under `Sources/Glamor/`. `komando-apps` was not modified.
-
-Next work: see [ROADMAP.md](ROADMAP.md).
-
 ## Window checks
 
 ```bash
@@ -88,11 +125,11 @@ captures only that window (`screencapture -l <window id>`) and reads the accessi
 
 | Check | How | Needs |
 |---|---|---|
-| Search placeholder 4.5:1, Deploy label on its glass fill 4.5:1, unfocused search edge 3:1 (GL17), switch-on track 3:1 (GL43) | pixels of the capture, in light, dark and with the Increase contrast colours | Screen Recording |
+| Search placeholder 4.5:1, Deploy label on its glass fill 4.5:1, unfocused search edge 3:1, switch-on track 3:1 | pixels of the capture, in light, dark and with the Increase contrast colours | Screen Recording |
 | Label-to-icon gap on the "Daily" menu button | ink gap in pixels against 8 pt times the backing scale | Screen Recording |
 | VoiceOver strings, role, selected state, value, target size (a small switch: spacing to the nearest target, 24 pt), `AXPress` | accessibility tree | Accessibility |
-| The theme switch is named "Switch to light theme" after the toggle; the search field gets a button named "Clear the search" after typing; the unlabelled spinner is named "Working" (GL30) | accessibility tree, after the presses | Accessibility |
-| The title of a sheet (the gallery opens one with `--open-sheet`) is read as a heading (GL30) | accessibility tree, in its own run | Accessibility |
+| The theme switch is named "Switch to light theme" after the toggle; the search field gets a button named "Clear the search" after typing; the unlabelled spinner is named "Working" | accessibility tree, after the presses | Accessibility |
+| The title of a sheet (the gallery opens one with `--open-sheet`) is read as a heading | accessibility tree, in its own run | Accessibility |
 | Tab order, Space and Return | key events to the gallery's PID | Accessibility |
 
 The gallery shows one scene per run (`--scene <name>`), and the script keeps one list of controls per scene (`scenes` in `scripts/window/WindowCheck.swift`).
@@ -131,22 +168,28 @@ The release gate (`scripts/release-gate.sh`) runs `scripts/check-window.sh`, whi
 
 | Not proven | Proven instead |
 |---|---|
-| Return on buttons (10 controls) | Space presses each button and opens and closes the two menus. On macOS only the default button takes Return; the gallery has none (GL25), so Return is reported as a note |
+| Return on buttons (10 controls) | Space presses each button and opens and closes the two menus. On macOS only the default button takes Return; the gallery has none, so Return is reported as a note |
 | VoiceOver speech | The accessibility label, role, trait and value of every control, read from the tree, with one name per control |
 | The system Reduce Transparency and Increase Contrast settings | A unit test of `GlassPath.choose` for the solid path. A debug palette switch draws the increased-contrast colours in the window, and they are measured |
 | Real mouse clicks, including on the button padding | The accessibility frame covers the whole button (at least 24x24, Deploy 68x32) |
 | The solid path on macOS 15 and iOS 18 | `#available` checks and unit tests; not run on those systems |
-| iOS on a device, and iOS in a window | iOS is built in CI and in the gate (`generic/platform=iOS`), and since GL81 the iOS-only tests run on an iOS simulator (`scripts/test-ios.sh`, in CI and in the gate), including the 44 high `SidebarItem` mounted in a `UIHostingController` and read from its accessibility tree. It is not run on a device, and not measured in a window |
-| The scenes `sidebar-a`, `sidebar-b`, `profile` and `marks`, the ToggleCard switch, `button-shape` | Unit and source tests for the sizes, names and contrast. Their window-check lines run only in the owner's run of `check-window.sh --strict`, which the v0.4.0 tag waits for |
+| iOS on a device, and iOS in a window | iOS is built in CI and in the gate (`generic/platform=iOS`), and the iOS-only tests run on an iOS simulator (`scripts/test-ios.sh`, in CI and in the gate), including the 44 high `SidebarItem` mounted in a `UIHostingController` and read from its accessibility tree. It is not run on a device, and not measured in a window |
+| The scenes `sidebar-a`, `sidebar-b`, `profile` and `marks`, the ToggleCard switch, `button-shape` | Unit and source tests for the sizes, names and contrast. Their window-check lines need a real Mac window: they run in `check-window.sh`, which CI does not run |
 | `SidebarSearch` typing | Not built: it is a button that opens the app's own command palette; nothing filters the sidebar |
 | Indonesian in a window | `LocalisationTests`: every catalog string has `en` and `id` with the same placeholders, the shipped `.lproj` files equal the catalog, and the language falls back to English. The window check reads the English names |
 
+## Documentation and links
+
+- [guidelines/README.md](guidelines/README.md): the guide for an app that uses Glamor, the layout rules, iconography and the ecosystem
+- [CHANGELOG.md](CHANGELOG.md): what each release changed
+- [efolusi.com](https://efolusi.com): every Efolusi product
+
 ## Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md). Security: [SECURITY.md](SECURITY.md).
+[CONTRIBUTING.md](CONTRIBUTING.md) says how to change a part and which checks to run. Report a vulnerability privately, as [SECURITY.md](SECURITY.md) says; never in a public issue. Questions: [SUPPORT.md](SUPPORT.md).
 
 **Minimum release age: 14 days.** A new outside dependency, or a version raise of one, is taken only when that release is at least 14 days old. This repository has no JavaScript package manager to enforce it, so it is followed by hand; a newer security fix is taken with its own note in the pull request.
 
-## License
+## Licence
 
-Apache-2.0. See `LICENSE`.
+Apache License 2.0. See [LICENSE](LICENSE).
