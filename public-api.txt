@@ -508,6 +508,7 @@ GlamorTokens.Color :: public static let chart5
 GlamorTokens.Color :: public static let cocoa700
 GlamorTokens.Color :: public static let cocoa800
 GlamorTokens.Color :: public static let cocoa900
+GlamorTokens.Color :: public static let cocoa925
 GlamorTokens.Color :: public static let cocoa950
 GlamorTokens.Color :: public static let codeDivider
 GlamorTokens.Color :: public static let codeEdge
@@ -536,6 +537,13 @@ GlamorTokens.Color :: public static let field2
 GlamorTokens.Color :: public static let field3
 GlamorTokens.Color :: public static let focusRingColor
 GlamorTokens.Color :: public static let focusRingOffset
+GlamorTokens.Color :: public static let illustrationAccentLeft
+GlamorTokens.Color :: public static let illustrationAccentRight
+GlamorTokens.Color :: public static let illustrationAccentTop
+GlamorTokens.Color :: public static let illustrationFaceLeft
+GlamorTokens.Color :: public static let illustrationFaceRight
+GlamorTokens.Color :: public static let illustrationFaceTop
+GlamorTokens.Color :: public static let illustrationInk
 GlamorTokens.Color :: public static let info100
 GlamorTokens.Color :: public static let info300
 GlamorTokens.Color :: public static let info600
@@ -607,6 +615,7 @@ GlamorTokens.Color :: public static let surfaceInverseActive
 GlamorTokens.Color :: public static let surfaceInverseHover
 GlamorTokens.Color :: public static let surfacePage
 GlamorTokens.Color :: public static let surfacePanel
+GlamorTokens.Color :: public static let surfaceStage
 GlamorTokens.Color :: public static let surfaceSubtle
 GlamorTokens.Color :: public static let surfaceSunken
 GlamorTokens.Color :: public static let surfaceTrack
@@ -646,6 +655,12 @@ GlamorTokens.Color :: public static let textPrimary
 GlamorTokens.Color :: public static let textSecondary
 GlamorTokens.Color :: public static let toneAmberFill
 GlamorTokens.Color :: public static let toneAmberOnFill
+GlamorTokens.Color :: public static let toneBandDarkAction
+GlamorTokens.Color :: public static let toneBandDarkEdge
+GlamorTokens.Color :: public static let toneBandDarkFill
+GlamorTokens.Color :: public static let toneBandDarkMuted
+GlamorTokens.Color :: public static let toneBandDarkOnAction
+GlamorTokens.Color :: public static let toneBandDarkOnFill
 GlamorTokens.Color :: public static let toneBandFill
 GlamorTokens.Color :: public static let toneBandOnFill
 GlamorTokens.Color :: public static let toneBandStrongAction
@@ -737,6 +752,7 @@ GlamorTokens.Length :: public static let controlHSmPlus: Double
 GlamorTokens.Length :: public static let controlHXl: Double
 GlamorTokens.Length :: public static let controlHXs: Double
 GlamorTokens.Length :: public static let icon2xl: Double
+GlamorTokens.Length :: public static let iconDisc: Double
 GlamorTokens.Length :: public static let iconLg: Double
 GlamorTokens.Length :: public static let iconMd: Double
 GlamorTokens.Length :: public static let iconSm: Double
@@ -744,6 +760,7 @@ GlamorTokens.Length :: public static let iconXl: Double
 GlamorTokens.Length :: public static let iconXs: Double
 GlamorTokens.Length :: public static let materialBlur: Double
 GlamorTokens.Length :: public static let materialBlurThick: Double
+GlamorTokens.Length :: public static let radiusDisc: Double
 GlamorTokens.Length :: public static let radiusFull: Double
 GlamorTokens.Length :: public static let radiusLg: Double
 GlamorTokens.Length :: public static let radiusMd: Double
@@ -764,10 +781,12 @@ GlamorTokens.Length :: public static let space05: Double
 GlamorTokens.Length :: public static let space0: Double
 GlamorTokens.Length :: public static let space10: Double
 GlamorTokens.Length :: public static let space12: Double
+GlamorTokens.Length :: public static let space15: Double
 GlamorTokens.Length :: public static let space16: Double
 GlamorTokens.Length :: public static let space1: Double
 GlamorTokens.Length :: public static let space20: Double
 GlamorTokens.Length :: public static let space24: Double
+GlamorTokens.Length :: public static let space25: Double
 GlamorTokens.Length :: public static let space2: Double
 GlamorTokens.Length :: public static let space32: Double
 GlamorTokens.Length :: public static let space3: Double
