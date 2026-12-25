@@ -145,6 +145,8 @@ The release gate (`scripts/release-gate.sh`) runs `scripts/check-window.sh`, whi
 
 [CONTRIBUTING.md](CONTRIBUTING.md). Security: [SECURITY.md](SECURITY.md).
 
+**Minimum release age: 14 days.** A new outside dependency, or a version raise of one, is taken only when that release is at least 14 days old. This repository has no JavaScript package manager to enforce it, so it is followed by hand; a newer security fix is taken with its own note in the pull request.
+
 ## License
 
 Apache-2.0. See `LICENSE`.
