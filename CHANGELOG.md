@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New: `destructiveButton(compact:)`** beside primary, secondary and ghost: a `danger` fill with `onDanger` words, 32 high (28 compact), `dangerHover` under the pointer and while pressed, faded when disabled as the primary is. New tokens `G.onDanger` and `G.dangerHover`. Tests: `DestructiveButtonTests`; `FocusRingDrawsTests` and `PillButtonTests` include it.
 - **Changed: Glamor vendors design-tokens v0.18.0, after v0.17.0.** Two copper values change, nothing is renamed or added: `GlamorTokens.Color.accentSubtle` light `#F4E9D2` -> `#F9E7D2` (`terminalSelection` light follows it), and `accentSubtleBorder` dark `#5A3622` -> `#5D3925`. `public-api.txt` is unchanged; `GlassTests` pins the new tag and commit.
 
 ## v0.5.0 - 2026-12-25

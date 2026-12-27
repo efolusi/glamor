@@ -15,7 +15,7 @@ struct FocusRingDrawsTests {
     enum Kind: String, CaseIterable { case ringOnLabel, sidebarItem, sidebarSearch, plainFocus, primary, secondary, ghost
         // `.glassButton` on macOS 26 is the system's `.glass`, which draws the system's own ring and not `FocusRing`: not measured here.
         // The library owns the Button of these, so they feed the focus themselves, with no `focusFed()` here.
-        case glassMainAction, profileCardRow, profileCardAvatar, listRow, chipRow, copyButton }
+        case glassMainAction, profileCardRow, profileCardAvatar, listRow, chipRow, copyButton, destructive }
 
     struct Harness: View {
         let kind: Kind
@@ -54,6 +54,8 @@ struct FocusRingDrawsTests {
                     CopyButton(text: "x")
                 case .secondary:
                     Button(action: {}) { Text(verbatim: "Secondary") }.secondaryButton()
+                case .destructive:
+                    Button(action: {}) { Text(verbatim: "Deny waiver") }.destructiveButton()
                 }
             }
             .focused($focused)
@@ -109,7 +111,7 @@ struct FocusRingDrawsTests {
     /// `primaryButton()`, `secondaryButton()`, `ghostButton()`, `plainFocusButton()`, `rowButton()` or `chipButton()`, which apply the
     /// style and the feed together. Outside the three files that define those modifiers no source names one of the styles.
     @Test func noPublicButtonStyleAndNoRingStyleNamedOutsideItsModifier() throws {
-        let ringStyles = ["PrimaryButtonStyle", "SecondaryButtonStyle", "GhostButtonStyle", "PlainFocusStyle", "RowStyle", "ChipStyle"]
+        let ringStyles = ["PrimaryButtonStyle", "SecondaryButtonStyle", "DestructiveButtonStyle", "GhostButtonStyle", "PlainFocusStyle", "RowStyle", "ChipStyle"]
         let definers: Set<String> = ["Buttons.swift", "Focus.swift", "Lists.swift"]
         for (name, lines) in try sourceFiles() {
             for (i, line) in lines.enumerated() where !line.trimmingCharacters(in: .whitespaces).hasPrefix("//") {
