@@ -36,6 +36,7 @@ public enum G {
     public static let accent = Color(T.accent)                     // the copper fill of the main button; never text, never a shape's only edge
     public static let accentEdge = Color(T.accentEdge)             // the accent as a shape on a light ground: 3:1 or more
     public static let onAccent = Color(T.accentContrast)           // the ink on an accent fill
+    public static let onAccentEdge = Color(T.surfaceCard)          // a glyph on an accentEdge fill (a Checkbox's check), as on the Mac
     /// A chosen row's fill (a count's pill), always with the selected marker; as on the Mac.
     public static let accentSubtle = Color(T.accentSubtle)
     public static let accentFg = Color(T.accentSubtleFg)           // the brand's brown for a glyph on a tint
@@ -76,8 +77,9 @@ public enum G {
         public static func banner(_ contrast: ColorSchemeContrast) -> Double { contrast == .increased ? increased : banner }
     }
 
-    /// Corner radii (radius-8, radius-12): code and chips, cards and bubbles.
+    /// Corner radii (radius-4, radius-8, radius-12): a checkbox, code and chips, cards and bubbles.
     public enum Radius {
+        public static let r4: CGFloat = 4      // a Checkbox's box, as on the Mac
         public static let r8: CGFloat = 8
         public static let r12: CGFloat = 12
     }

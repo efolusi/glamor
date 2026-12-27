@@ -15,7 +15,7 @@ struct FocusRingDrawsTests {
     enum Kind: String, CaseIterable { case ringOnLabel, sidebarItem, sidebarSearch, plainFocus, primary, secondary, ghost
         // `.glassButton` on macOS 26 is the system's `.glass`, which draws the system's own ring and not `FocusRing`: not measured here.
         // The library owns the Button of these, so they feed the focus themselves, with no `focusFed()` here.
-        case glassMainAction, profileCardRow, profileCardAvatar, listRow, chipRow, copyButton }
+        case glassMainAction, profileCardRow, profileCardAvatar, listRow, chipRow, copyButton, switchControl, checkbox }
 
     struct Harness: View {
         let kind: Kind
@@ -54,6 +54,10 @@ struct FocusRingDrawsTests {
                     CopyButton(text: "x")
                 case .secondary:
                     Button(action: {}) { Text(verbatim: "Secondary") }.secondaryButton()
+                case .switchControl:
+                    Switch(title: "Switch", isOn: .constant(true))
+                case .checkbox:
+                    Checkbox("Checkbox", isOn: .constant(true))
                 }
             }
             .focused($focused)

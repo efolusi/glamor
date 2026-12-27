@@ -77,6 +77,11 @@ public enum G {
     public static let ok = Color(T.success600)
     public static let warn = Color(T.warning600)
     public static let danger = Color(T.danger600)
+    /// A glyph on an `accentEdge` fill (the check in a Checkbox): the card's colour, as komando's onAccentEdge.
+    public static let onAccentEdge = Color(T.surfaceCard)
+    /// A Switch's thumb: white in both themes, as komando's Switch card and the system switch. design-tokens has no
+    /// thumb colour yet, so it is written here, the one place a colour may be.
+    public static let switchThumb = Color(nsColor: .white)
     public static let scrim = Color(T.overlayScrim)          // behind sheets, alerts and ⌘K
     public static let avatar = Color(T.avatarBg)
     public static let onAvatar = Color(T.avatarFg)
@@ -155,6 +160,8 @@ public enum G {
         public static let palette = ShadowStyle(color: .black.opacity(0.18), radius: 32, y: 12)
         /// A HoverCard under the pointer: it shows the card can be clicked.
         public static let hover = ShadowStyle(color: .black.opacity(0.06), radius: 8, y: 2)
+        /// A Switch's thumb: 25% black, 1 down, as komando's Switch card (`0 1px 2px`).
+        public static let thumb = ShadowStyle(color: .black.opacity(0.25), radius: 1, y: 1)
         /// No shadow: for a shadow that comes and goes with a state (`hover ? .hover : .none`).
         public static let none = ShadowStyle(color: .clear, radius: 0, y: 0)
     }

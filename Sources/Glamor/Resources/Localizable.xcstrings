@@ -217,6 +217,24 @@
         }
       }
     },
+    "protected.mark": {
+      "comment": "The VoiceOver name and tooltip of the lock that marks a protected item.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protected"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dilindungi"
+          }
+        }
+      }
+    },
     "search.title": {
       "comment": "The sidebar search button: its name and the word it shows (it opens the command palette).",
       "extractionState": "manual",
@@ -681,6 +699,78 @@
           "stringUnit": {
             "state": "translated",
             "value": "Memproses"
+          }
+        }
+      }
+    },
+    "table.open": {
+      "comment": "The VoiceOver action that opens a table row.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka"
+          }
+        }
+      }
+    },
+    "table.sortHint": {
+      "comment": "The VoiceOver hint of a table header. %@ is the column's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorts by %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengurutkan menurut %@"
+          }
+        }
+      }
+    },
+    "table.sortedDown": {
+      "comment": "The VoiceOver value of a table header whose column sorts the rows in descending order.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorted descending"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diurutkan turun"
+          }
+        }
+      }
+    },
+    "table.sortedUp": {
+      "comment": "The VoiceOver value of a table header whose column sorts the rows in ascending order.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorted ascending"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diurutkan naik"
           }
         }
       }

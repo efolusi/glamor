@@ -64,7 +64,25 @@ jobs:
       # the library only (the scheme Glamor has no test action), so the iOS test target had not compiled in CI; `scripts/test-ios.sh`
       # uses the scheme Glamor-Package, which holds it.
       - name: iOS tests on a simulator
+        # TEST_RUNNER_ passes the folder to the tests on the simulator: ReviewShotsTests+iOS writes its pictures there.
+        env:
+          TEST_RUNNER_GLAMOR_REVIEW_SHOTS: ${{ runner.temp }}/review-shots
         run: scripts/test-ios.sh
+
+      # Pictures of the newest parts for a person to look at (ReviewShotsTests): rendered here, since a gallery window on a
+      # person's Mac opens on their screen. Nothing is compared; the folder is uploaded as the artifact `review-shots`.
+      - name: Review pictures (Mac)
+        env:
+          GLAMOR_REVIEW_SHOTS: ${{ runner.temp }}/review-shots
+        run: swift test --filter ReviewShotsTests
+
+      - name: Upload the review pictures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: review-shots
+          path: ${{ runner.temp }}/review-shots
+          if-no-files-found: warn
 
       - name: Size budgets (the Glamor object files and components/bundle.js stay under their limits)
         # --build-system native: the check reads .build/release/Glamor.build, which only the native build system writes (Swift 6.4 defaults to swiftbuild and writes none).
