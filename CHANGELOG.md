@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Changed: Glamor vendors design-tokens v0.18.0, after v0.17.0.** Two copper values change, nothing is renamed or added: `GlamorTokens.Color.accentSubtle` light `#F4E9D2` -> `#F9E7D2` (`terminalSelection` light follows it), and `accentSubtleBorder` dark `#5A3622` -> `#5D3925`. `public-api.txt` is unchanged; `GlassTests` pins the new tag and commit.
+
 ## v0.5.0 - 2026-12-25
 
 Semver level: MINOR (v0.5.0). The vendored file adds public constants and removes two, `GlamorTokens.Number.motionLift` and `GlamorTokens.Number.motionPress`; the Skeleton's look changes for every app that uses it and adds one public symbol, `G.Motion.skeletonPeriod` (`public-api.txt` gains 100 lines and loses 2 against v0.4.1). The removal breaks the API at MINOR level, as in v0.4.0: nothing in Glamor reads them and Glamor is used only inside Efolusi for now.
