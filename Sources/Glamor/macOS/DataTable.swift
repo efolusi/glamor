@@ -2,7 +2,7 @@
 import SwiftUI
 
 /// One column of a `DataTable`: its title, a fixed width (nil takes the room left), how its header and cells align, and whether a
-/// click on its header sorts. The title is also the column's name in a `DataTableSort`.
+/// click on its header sorts. The title is also the column's name in a `DataTableSort` and its identity: titles are unique in one table.
 public struct DataTableColumn {
     public let title: String
     public var width: CGFloat?
