@@ -123,48 +123,6 @@ struct SecondaryButtonStyle: ButtonStyle {
     }
 }
 
-/// The destructive action, beside the primary ("Deny waiver", "Delete host"): a `danger` fill with `onDanger` words, 32 high
-/// (28 compact), `dangerHover` under the pointer and while pressed, 30% when disabled with `text3` words, as the primary fades.
-/// A secondary button with `role: .destructive` stays the quieter choice (danger words on a card) where the action is not the main one.
-struct DestructiveButtonStyle: ButtonStyle {
-    var compact: Bool = false
-    @Environment(\.isEnabled) private var enabled
-    @Environment(\.controlSize) private var controlSize
-    @State private var hover = false
-
-    /// Which fill the button shows.
-    enum Fill: Equatable { case rest, hover, disabled }
-
-    /// The fill for a state: disabled wins, then the pointer or a press.
-    static func fill(enabled: Bool, hover: Bool, pressed: Bool) -> Fill {
-        !enabled ? .disabled : (hover || pressed ? .hover : .rest)
-    }
-
-    func makeBody(configuration: Configuration) -> some View {
-        let m = ButtonMetrics(compact, controlSize)
-        let fill: Color = switch Self.fill(enabled: enabled, hover: hover, pressed: configuration.isPressed) {
-        case .rest: G.danger
-        case .hover: G.dangerHover
-        case .disabled: G.danger.opacity(G.Opacity.disabled)
-        }
-        configuration.label
-            .lineLimit(1)
-            .textStyle(.bodyStrong)
-            .labelStyle(ButtonLabelStyle(icon: m.icon, weight: .semibold))
-            .foregroundStyle(enabled ? G.onDanger : G.text3)
-            .padding(.horizontal, G.Space.s12)
-            .frame(height: m.height)
-            .background(fill, in: G.controlShape)
-            .shadow(enabled ? G.Shadow.control : G.Shadow.none)
-            .focusRingCapsule()
-            .onHover { hover = $0 }
-    }
-
-    init(compact: Bool = false) {
-        self.compact = compact
-    }
-}
-
 /// Text that gains a fill under the pointer, in a capsule. `square` makes an icon-only button as wide as it is
 /// high, so a circle; `size` sets that side (24 inside rows); `wide` fills the width, as a menu row, and a menu row
 /// keeps the row's rounded corner (r8, r6 when compact) instead of the capsule.
@@ -229,11 +187,6 @@ public extension View {
     /// A raised card capsule with a hairline, for the action beside the main one.
     func secondaryButton(compact: Bool = false) -> some View {
         buttonStyle(SecondaryButtonStyle(compact: compact)).focusFed()
-    }
-
-    /// The destructive action: a danger capsule, 32 high (28 with `compact` or `.controlSize(.small)`).
-    func destructiveButton(compact: Bool = false) -> some View {
-        buttonStyle(DestructiveButtonStyle(compact: compact)).focusFed()
     }
 
     /// Text that gains a fill under the pointer. `square` is an icon-only circle of `size`; `wide` is a menu row.

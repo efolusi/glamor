@@ -89,7 +89,7 @@ enum DataTableMetric {
 /// built lazily so a table of thousands scrolls. A click selects, a double click or Return opens, ↑ ↓ Home End Page Up Page Down move
 /// the selection and scroll to it. With `sort`, a click on a header sorts by it. The table takes keyboard focus as one stop and draws
 /// a 2 pt copper line inside its edge while it has it. VoiceOver reads each header as a heading (with its sort state when it sorts)
-/// and each row as one button with an Open action.
+/// and each row as one button with an Open action. It draws no card: the caller puts it in one (radius 12, a border), as komando does.
 public struct DataTable<Item: Identifiable, Cells: View>: View {
     public let columns: [DataTableColumn]
     public let items: [Item]
@@ -115,7 +115,7 @@ public struct DataTable<Item: Identifiable, Cells: View>: View {
     public var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 0) {
-                ForEach(Array(columns.enumerated()), id: \.offset) { _, column in header(column) }
+                ForEach(columns, id: \.title) { column in header(column) }
             }
             .textStyle(.small).foregroundStyle(G.text2)
             .frame(height: DataTableMetric.header)

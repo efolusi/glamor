@@ -77,10 +77,6 @@ public enum G {
     public static let ok = Color(T.success600)
     public static let warn = Color(T.warning600)
     public static let danger = Color(T.danger600)
-    /// The label on a danger fill (the destructive button): white in light, ink in dark, 4.5:1 or more on `danger` and `dangerHover`.
-    public static let onDanger = Color(T.dangerContrast)
-    /// A danger fill under the pointer or pressed: one step further from the ground than `danger`.
-    public static let dangerHover = Color(T.danger700)
     /// A glyph on an `accentEdge` fill (the check in a Checkbox): the card's colour, as komando's onAccentEdge.
     public static let onAccentEdge = Color(T.surfaceCard)
     /// A Switch's thumb: white in both themes, as komando's Switch card and the system switch. design-tokens has no
