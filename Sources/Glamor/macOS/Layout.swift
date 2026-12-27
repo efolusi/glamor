@@ -81,18 +81,19 @@ public struct FormHeader: View {
     public let symbol: String
     public let tint: Color
     public let title: String
-    public let subtitle: String
+    /// None on an Edit page, where the form under it already says what the thing is.
+    public let subtitle: String?
     public var body: some View {
         HStack(spacing: G.Space.s12) {
             IconTile(symbol: symbol, tint: tint, size: G.Tile.t48)
             VStack(alignment: .leading, spacing: G.Space.s2) {
                 Text(title).textStyle(.titleL).accessibilityAddTraits(.isHeader)
-                Text(subtitle).textStyle(.body).foregroundStyle(G.text2)
+                if let subtitle { Text(subtitle).textStyle(.body).foregroundStyle(G.text2) }
             }
         }
     }
 
-    public init(symbol: String, tint: Color, title: String, subtitle: String) {
+    public init(symbol: String, tint: Color, title: String, subtitle: String? = nil) {
         self.symbol = symbol
         self.tint = tint
         self.title = title

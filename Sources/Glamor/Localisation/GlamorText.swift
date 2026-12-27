@@ -24,6 +24,8 @@ enum GlamorText {
         case sidebarLabel = "sidebar.label", sidebarHide = "sidebar.hide", sidebarWidth = "sidebar.width"
         case sidebarExpanded = "sidebar.expanded", sidebarCollapsed = "sidebar.collapsed", searchTitle = "search.title"
         case sidebarCollapsedSelected = "sidebar.collapsedSelected", sidebarSectionHint = "sidebar.sectionHint"
+        case protectedMark = "protected.mark"
+        case tableSortedUp = "table.sortedUp", tableSortedDown = "table.sortedDown", tableSortHint = "table.sortHint", tableOpen = "table.open"
     }
 
     /// The languages the catalog ships.

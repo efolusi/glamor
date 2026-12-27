@@ -26,8 +26,8 @@ Use these; do not draw your own. Most parts are Mac parts today; iPhone and iPad
 |---|---|---|
 | Tokens | `G` (colours, spacing, radius, type, motion, shadows, opacity); light, dark and Increase Contrast | `G`, the same names, sized for touch |
 | Shell | `Sidebar`, `SidebarColumn`, `SidebarRail`, `SidebarSection`, `SidebarItem`, `SidebarSearch`, `SplitDivider`, `WindowDragArea`, `SheetLayout`, `Page`, `PageSection` | `SidebarItem` |
-| Controls | `SegmentedControl`, `ThemeSwitch`, `SearchBar`, `FilterField`, `TextFieldBox`, `FieldBox`, `MenuPicker`, `MoreMenu`, `ToggleCard`, `CopyButton`, `LinkButton`, `UnderlineTabs`, the button styles and the glass main action | none yet |
-| Lists and content | `ListRow`, `CardList`, `InfoRow`, `ChipRow`, `IconTile`, `ProfileCard`, `HoverCard`, `SectionTitle`, `OutputText`, `ShortcutBadge` | `IconTile` |
+| Controls | `SegmentedControl`, `ThemeSwitch`, `SearchBar`, `FilterField`, `TextFieldBox`, `FieldBox`, `MenuPicker`, `MoreMenu`, `ToggleCard`, `Switch`, `Checkbox`, `CopyButton`, `LinkButton`, `UnderlineTabs`, the button styles (primary, secondary, destructive, ghost) and the glass main action | `Switch`, `Checkbox` |
+| Lists and content | `ListRow`, `CardList`, `DataTable`, `InfoRow`, `ChipRow`, `IconTile`, `ProtectedMark`, `FormHeader`, `ProfileCard`, `HoverCard`, `SectionTitle`, `OutputText`, `ShortcutBadge` | `IconTile`, `ProtectedMark`, `FormHeader` |
 | States | `EmptyState`, `Banner`, `ErrorBanner`, `ProgressBar`, `BusyLine`, `Skeleton`, the delayed spinner and loading timing, `StatusDot` | `FailureLine`, `ListSkeleton`, `StatusDot`, `SeverityMark`, `DelayedSpinner`, `DelayedProgress` |
 | Feel | `FocusRing`, hover grounds, motion that honours Reduce Motion | `GHaptic`, motion that honours Reduce Motion |
 | On both | `DisplayText`, `SidebarCount`, `PlanMark` (Pro and Soon), Glamor's own words in English and Indonesian | |

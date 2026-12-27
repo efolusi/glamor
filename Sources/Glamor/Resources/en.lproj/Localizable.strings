@@ -36,6 +36,9 @@
 /* A progress bar's value for VoiceOver. %lld is 0 to 100. */
 "progress.percent" = "%lld percent";
 
+/* The VoiceOver name and tooltip of the lock that marks a protected item. */
+"protected.mark" = "Protected";
+
 /* The sidebar search button: its name and the word it shows (it opens the command palette). */
 "search.title" = "Search";
 
@@ -113,6 +116,18 @@
 
 /* A spinner's name while something runs. */
 "status.working" = "Working";
+
+/* The VoiceOver action that opens a table row. */
+"table.open" = "Open";
+
+/* The VoiceOver hint of a table header. %@ is the column's name. */
+"table.sortHint" = "Sorts by %@";
+
+/* The VoiceOver value of a table header whose column sorts the rows in descending order. */
+"table.sortedDown" = "Sorted descending";
+
+/* The VoiceOver value of a table header whose column sorts the rows in ascending order. */
+"table.sortedUp" = "Sorted ascending";
 
 /* The theme switch's name while the theme is light. */
 "theme.toDark" = "Switch to dark theme";
