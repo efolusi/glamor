@@ -5,6 +5,7 @@ import SwiftUI
 /// click on its header sorts. The title is also the column's name in a `DataTableSort` and its identity: titles are unique in one table.
 public struct DataTableColumn {
     public let title: String
+    /// The whole cell, its 12 of padding on each side included (a 16 lock column is 16 + 24).
     public var width: CGFloat?
     public var alignment: Alignment
     /// False for a column a click on the header must not sort (an icon column, the ⋯ column).

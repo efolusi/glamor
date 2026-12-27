@@ -44,7 +44,7 @@ struct ReviewShotsTests {
                     HStack(spacing: G.Space.s8) { Text(verbatim: "prod-db"); ProtectedMark() }
                 }
                 DataTable(columns: [DataTableColumn(title: "Name"), DataTableColumn(title: "State", width: 120),
-                                    DataTableColumn(title: "Lock", width: 48, sortable: false)],
+                                    DataTableColumn(title: "", width: ProtectedMark.slot + 2 * G.Space.s12, sortable: false)],
                           items: rows, selection: .constant(3), sort: .constant(DataTableSort(column: "Name"))) { row in
                     Text(verbatim: row.name)
                     HStack(spacing: G.Space.s8) { StatusDot(color: row.state == "Running" ? G.ok : G.danger); Text(verbatim: row.state) }
