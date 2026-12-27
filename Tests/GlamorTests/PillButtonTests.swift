@@ -135,7 +135,7 @@ struct PillButtonTests {
         let buttons = try source("macOS/Buttons.swift")
         #expect(!buttons.contains("cornerRadius: m.radius"), "a button's shape is a Capsule: no metrics radius")
         #expect(!buttons.contains("var radius: CGFloat { compact"), "ButtonMetrics has no radius any more")
-        for style in [("PrimaryButtonStyle", "SecondaryButtonStyle"), ("SecondaryButtonStyle", "GhostButtonStyle")] {
+        for style in [("PrimaryButtonStyle", "SecondaryButtonStyle"), ("SecondaryButtonStyle", "DestructiveButtonStyle"), ("DestructiveButtonStyle", "GhostButtonStyle")] {
             let body = try part(buttons, from: "struct \(style.0)", to: "struct \(style.1)")
             #expect(body.contains("G.controlShape"), "\(style.0) fills, rims and rings the shared control shape")
             #expect(!body.contains("RoundedRectangle"), "\(style.0) has no rounded rectangle left")
