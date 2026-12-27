@@ -177,7 +177,7 @@ public struct DataTable<Item: Identifiable, Cells: View>: View {
             Button {
                 sort.wrappedValue = sort.wrappedValue?.toggled(column.title) ?? DataTableSort(column: column.title)
             } label: {
-                cell(HStack(spacing: G.Space.s4) {
+                cell(HStack(spacing: G.Space.labelIcon) {
                     Text(column.title)
                     if on {
                         Image(systemName: up ? "chevron.up" : "chevron.down")
@@ -190,7 +190,7 @@ public struct DataTable<Item: Identifiable, Cells: View>: View {
             }
             .plainFocusButton(G.Radius.r4)
             .accessibilityLabel(column.title)
-            .accessibilityValue(on ? GlamorText.string(up ? .tableSortedUp : .tableSortedDown) : "")
+            .accessibilityValue(on ? (up ? GlamorText.string(.tableSortedUp) : GlamorText.string(.tableSortedDown)) : "")
             .accessibilityHint(GlamorText.string(.tableSortHint, column.title))
             .accessibilityAddTraits(on ? [.isHeader, .isSelected] : .isHeader)
         } else {
