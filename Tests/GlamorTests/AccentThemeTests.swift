@@ -118,6 +118,40 @@ struct AccentThemeTests {
         }
     }
 
+    /// design-tokens v0.20.0's olive selection tint (CHANGELOG): the light tint turns less near the success hue.
+    @Test func theOliveTintMatchesDesignTokens() {
+        func hex(_ c: RGBA) -> String {
+            String(format: "#%02X%02X%02X", Int((c.red * 255).rounded()), Int((c.green * 255).rounded()), Int((c.blue * 255).rounded()))
+        }
+        #expect(hex(Self.olive.family.subtle.light) == "#E9EDDA")
+        #expect(hex(Self.olive.family.subtleBorder.light) == "#D3DAB9")
+    }
+
+    /// A selected row does not read as success: the tint and its border stay 30 degrees or more from success.600's hue.
+    @Test func theTintKeepsAwayFromSuccess() {
+        for (name, theme) in Self.themes {
+            for dark in [false, true] {
+                let success = AccentTheme.oklch(pick(T.success600, dark: dark)).2
+                for (pair, part) in [(theme.family.subtle, "subtle"), (theme.family.subtleBorder, "subtle-border")] {
+                    let h = AccentTheme.oklch(pick(pair, dark: dark)).2
+                    let gap = min(abs(h - success), 360 - abs(h - success))
+                    #expect(gap >= 30, "\(name) \(part) dark=\(dark): \(gap) degrees from success")
+                }
+            }
+        }
+    }
+
+    /// The turn: full for most hues, 0 at the success end, full again above 166 degrees.
+    @Test func theTurnShrinksNearSuccess() {
+        let m = AccentTheme.mixes[2].light
+        #expect(m.turn(40) == 18)
+        #expect(m.turn(99) == 18)
+        #expect(m.turn(117) == 0)
+        #expect(m.turn(148) == 0)
+        #expect(m.turn(157) == 9)
+        #expect(m.turn(200) == 18)
+    }
+
     @Test func theOliveIsNotTheCopper() {
         #expect(Self.olive != .copper)
         #expect(Self.olive.family.fill.light == RGBA(0x3c / 255.0, 0x41 / 255.0, 0x10 / 255.0, 1))

@@ -61,14 +61,24 @@ public struct AccentTheme: Equatable, Sendable {
         focus: T.focusRingColor, onFill: T.accentContrast)
 
     /// A member: a fixed lightness, or the accent's own moved by `step`; chroma times `k`; hue turned by `n` degrees.
-    struct Mix { var l: Double?; var step = 0.0; var k: Double; var n: Double }
+    /// With `away`, the turn shrinks near the success hue: `n - clamp(0, h - away, n) + clamp(0, h - 148, n)`, as in design-tokens.
+    struct Mix {
+        var l: Double?; var step = 0.0; var k: Double; var n: Double; var away: Double? = nil
 
-    /// design-tokens' tokens.json, accent family, v0.19.0. `nil` dark: the light mix applies in dark too.
+        /// The hue turn for an accent of hue `h`, in degrees.
+        func turn(_ h: Double) -> Double {
+            guard let away else { return n }
+            func clamp(_ x: Double) -> Double { min(max(x, 0), n) }
+            return n - clamp(h - away) + clamp(h - 148)
+        }
+    }
+
+    /// design-tokens' tokens.json, accent family, v0.20.0. `nil` dark: the light mix applies in dark too.
     static let mixes: [(light: Mix, dark: Mix?)] = [
         (Mix(l: nil, step: 0.061, k: 0.87, n: 2), nil),                       // hover
         (Mix(l: nil, step: -0.049, k: 1.01, n: 0), nil),                      // active
-        (Mix(l: 0.937, k: 0.37, n: 18), Mix(l: 0.285, k: 0.43, n: -4)),      // subtle
-        (Mix(l: 0.873, k: 0.64, n: 17), Mix(l: 0.382, k: 0.66, n: -3)),      // subtle-border
+        (Mix(l: 0.937, k: 0.37, n: 18, away: 99), Mix(l: 0.285, k: 0.43, n: -4)),      // subtle
+        (Mix(l: 0.873, k: 0.64, n: 17, away: 100), Mix(l: 0.382, k: 0.66, n: -3)),      // subtle-border
         (Mix(l: 0.382, k: 0.68, n: 5), Mix(l: 0.873, k: 0.64, n: 17)),       // subtle-fg
         (Mix(l: 0.52, k: 1, n: 0), Mix(l: 0.78, k: 1, n: 0)),                // text
         (Mix(l: 0.57, k: 1.02, n: 6), Mix(l: nil, k: 1, n: 0)),              // edge; dark: the accent itself
@@ -106,7 +116,7 @@ public struct AccentTheme: Equatable, Sendable {
 
     static func apply(_ m: Mix, to c: RGBA) -> RGBA {
         let (L, C, H) = oklch(c)
-        return rgba(oklchL: m.l ?? (L + m.step), c: C * m.k, h: (H + m.n + 360).truncatingRemainder(dividingBy: 360))
+        return rgba(oklchL: m.l ?? (L + m.step), c: C * m.k, h: (H + m.turn(H) + 360).truncatingRemainder(dividingBy: 360))
     }
 
     // MARK: Colour maths (the same as design-tokens scripts/build.mjs)

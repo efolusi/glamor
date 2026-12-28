@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Changed: Glamor vendors design-tokens v0.20.0, after v0.19.0.** Light `success600` goes `#2F7A40` to `#1E6E32` (its Increase contrast value moves too) and light `warning600` goes `#B05109` to `#A84A00`. The copper keeps every value. `GlassTests` pins the new tag and commit.
+- **Changed: a product theme's light selection tint keeps away from success green.** `AccentTheme` turns the light `subtle` hue by `18 - clamp(0, h - 99, 18) + clamp(0, h - 148, 18)` and `subtleBorder` by `17 - clamp(0, h - 100, 17) + clamp(0, h - 148, 17)`, as design-tokens does, so the turn shrinks to 0 near the success hue. The olive sample's tint is now `#E9EDDA` and its border `#D3DAB9`. `AccentThemeTests` pins both, checks a 30 degree gap from `success600` in light and dark, and checks the turn at fixed hues.
+
 ## v0.7.0 - 2026-12-28
 
 Semver level: MINOR. New public API, nothing removed: `AccentTheme`, `EnvironmentValues.accentTheme` and `View.accentTheme(_:)`; `G.accentText` and `GlamorTokens.Color.accentText`. Four widened signatures still compile for every existing call: `IconTile` (Mac and iOS) and `SheetLayout` take `tint: Color? = nil`, `ProgressBar` takes `tone: Color? = nil`; nil means the product's accent. Code that reads `IconTile.tint`, `SheetLayout.tint` or `ProgressBar.tone` now gets a `Color?`.
