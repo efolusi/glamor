@@ -28,7 +28,7 @@ enum ColorMeasure {
         return out
     }
 
-    static func luminance(_ c: (Double, Double, Double)) -> Double {
+    nonisolated static func luminance(_ c: (Double, Double, Double)) -> Double {
         func lin(_ v: Double) -> Double { v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4) }
         return 0.2126 * lin(c.0) + 0.7152 * lin(c.1) + 0.0722 * lin(c.2)
     }
