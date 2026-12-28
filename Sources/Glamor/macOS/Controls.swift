@@ -93,6 +93,7 @@ public struct ToggleCard<Extra: View>: View {
     public let help: String
     @Binding public var isOn: Bool
     @ViewBuilder public var extra: () -> Extra
+    @FocusState private var focused: Bool
     public var body: some View {
         VStack(alignment: .leading, spacing: G.Space.s12) {
             HStack(alignment: .center, spacing: G.Space.s12) {
@@ -104,6 +105,10 @@ public struct ToggleCard<Extra: View>: View {
                 Toggle(title, isOn: $isOn).toggleStyle(.switch).labelsHidden().controlSize(.small)
                     .tint(G.accentEdge)
                     .accessibilityHint(help)
+                    .focused($focused)
+                    .focusEffectDisabled()   // the capsule ring around the switch is the one ring (glamor#194)
+                    .systemRingOff()         // and AppKit's own ring on the PlatformSwitch under it
+                    .focusRingCapsule(isFocused: focused)
             }
             if isOn { extra() }
         }

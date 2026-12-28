@@ -31,6 +31,31 @@ struct WindowCheckRingSingleTests {
         #expect(script.contains("rings: sidebarARings"))
     }
 
+    /// The short run's arguments: `--print-args` stops before the build and prints how they were read, so this runs no window.
+    private func parse(_ arguments: [String]) throws -> (status: Int32, out: String) {
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/bin/bash")
+        p.arguments = [Self.root.appendingPathComponent("scripts/check-window.sh").path, "--print-args"] + arguments
+        let pipe = Pipe()
+        p.standardOutput = pipe
+        p.standardError = pipe
+        try p.run()
+        p.waitUntilExit()
+        return (p.terminationStatus, String(decoding: pipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self))
+    }
+
+    @Test func theShortRunReadsOnePartInOneScene() throws {
+        let one = try parse(["--scene", "components", "--only-ring", "Send reports"])
+        #expect(one.status == 0 && one.out == "strict=0\tscene=components\tonly-ring=Send reports\n", "\(one)")
+        #expect(try parse(["--strict"]).out == "strict=1\tscene=\tonly-ring=\n")
+        #expect(try parse(["--only-ring", "Save"]).status == 2, "--only-ring without --scene")
+        #expect(try parse(["--scene", "marks", "--only-ring", "Save"]).status == 2, "a scene with no ring mode")
+        #expect(try parse(["--only-ring"]).status == 2, "--only-ring with no name")
+        #expect(try parse(["--bogus"]).status == 2)
+        let script = try read("scripts/window/WindowCheck.swift")
+        #expect(script.contains("case \"ring-single\": ringSingleMode(target)"))
+    }
+
     // MARK: ring-single on synthetic pictures (RingSingleReading.swift, the code the window check runs)
 
     private static let ground: Ink = (1, 1, 1)
@@ -134,21 +159,21 @@ struct WindowCheckRingSingleTests {
         #expect(r.outside > 0, "outside \(r.outside)")
     }
 
-    /// The parts the v0.6.1 window check caught with a system ring: AppKit's ring on a Menu's NSPopUpButton, which
-    /// `.focusEffectDisabled()` does not reach, and the Switch, whose focus sat inside its accessibility representation.
-    @Test func theMenusAndTheSwitchSwitchTheSystemRingOff() throws {
+    /// The parts the v0.6.1 window check caught with a system ring: AppKit controls under a Menu (NSPopUpButton) and under
+    /// ToggleCard's `.switch` Toggle (PlatformSwitch), which `.focusEffectDisabled()` does not reach.
+    @Test func theMenusAndTheToggleCardSwitchTheSystemRingOff() throws {
         let probe = try read("Sources/Glamor/macOS/SystemRingOff.swift")
-        #expect(probe.contains("button.focusRingType = .none"))
-        for file in ["Controls.swift", "Lists.swift"] {
+        #expect(probe.contains("control.focusRingType = .none"))
+        for file in ["Lists.swift"] {   // Controls.swift: below, with its switch
             let source = try read("Sources/Glamor/macOS/\(file)")
             let menus = source.components(separatedBy: ".menuStyle(.borderlessButton)").count - 1
             let off = source.components(separatedBy: ".systemRingOff()").count - 1
             #expect(menus > 0 && off == menus, "\(file): \(menus) menus, \(off) with systemRingOff()")
         }
-        let switchSource = try read("Sources/Glamor/macOS/Switch.swift")
-        let represent = try #require(switchSource.range(of: ".accessibilityRepresentation"))
-        let fed = try #require(switchSource.range(of: ".focusFed()"))
-        #expect(represent.lowerBound < fed.lowerBound, "focusFed() must sit outside accessibilityRepresentation")
+        let controls = try read("Sources/Glamor/macOS/Controls.swift")
+        let switches = controls.components(separatedBy: ".toggleStyle(.switch)").count - 1
+        #expect(switches > 0 && controls.components(separatedBy: ".systemRingOff()").count - 1 == switches + 1,
+                "every .switch Toggle and the menu picker in Controls.swift take systemRingOff()")
     }
 
     /// The modifiers that sit on the `Button` switch the system ring off; inside a style it reaches only the label.

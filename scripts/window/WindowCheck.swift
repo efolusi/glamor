@@ -636,11 +636,10 @@ let componentsRings: [RingShape] = [
     RingShape(name: "Search hosts", radius: 12, box: (top: 12, leading: 36, bottom: 12, trailing: 12)),
 ]
 
-/// The sidebar's focusable parts: the search and hide buttons (capsule), the places (ring inside, radius 8) and the profile
-/// card (inside, radius 12).
+/// The sidebar's focusable parts: the search and hide buttons (capsule) and the places (ring inside, radius 8). The profile
+/// card is not in this scene (its footer is Settings); it is drawn in sidebar-b and profile, which have no ring mode yet.
 let sidebarARings: [RingShape] = [
     RingShape(name: "Search"), RingShape(name: "Hide sidebar"), RingShape(name: "Home", radius: 8, reach: 0),
-    RingShape(name: profileSpoken, radius: 12, reach: 0),
 ]
 
 let scenes: [String: SceneSpec] = [
@@ -1446,15 +1445,35 @@ func ringMode(_ t: Target) {
 
 // MARK: One ring (glamor#194)
 
+/// The short run (`check-window.sh --scene <name> --only-ring "<part>"`): only `ring-single`, only the part named in
+/// GLAMOR_ONLY_RING (every listed part when it is empty), from the scene's ring start.
+func ringSingleMode(_ t: Target) {
+    guard let spec = t.scene.ring else {
+        FileHandle.standardError.write(Data("scene \(t.scene.name) has no ring mode\n".utf8))
+        exit(2)
+    }
+    guard NSApplication.shared.isFullKeyboardAccessEnabled else {
+        unproven("ring-single", t.theme, "with Keyboard navigation off Tab cannot walk the scene; rerun after turning it on yourself")
+        return
+    }
+    let only = ProcessInfo.processInfo.environment["GLAMOR_ONLY_RING"] ?? ""
+    ringSingle(t, from: spec.before, only: only.isEmpty ? nil : only)
+}
+
 /// `ring-single`: Tab walks the scene from `ring.before`; every listed part the walk reaches is captured before and after it takes
 /// focus, and must show exactly one ring: nothing but G.focus (and its blend with the ground) changes, and nothing changes more
 /// than 1 px outside the shape its ring may take. macOS's own square blue ring fails both.
-func ringSingle(_ t: Target, from start: String) {
+/// With `only`, the walk reads that one part and no other (the short run, `--only-ring`).
+func ringSingle(_ t: Target, from start: String, only: String? = nil) {
     let theme = t.theme
+    let listed = t.scene.rings.filter { only == nil || $0.name == only }
+    guard !listed.isEmpty else {
+        check("ring-single", theme, "\"\(only ?? "")\" is a listed part of \(t.scene.name)", "not listed", "listed", false); return
+    }
     guard let focus = focusInk[theme], let first = t.control(start), t.focus(first) else {
         unproven("ring-single", theme, "\"\(start)\" took no focus, so the walk could not start"); return
     }
-    var left = Dictionary(uniqueKeysWithValues: t.scene.rings.map { ($0.name, $0) })
+    var left = Dictionary(uniqueKeysWithValues: listed.map { ($0.name, $0) })
     var before = capture(t, name: "\(t.scene.name)-ring-single-\(theme)-0")
     for step in 1...(t.scene.rings.count + t.controls.count + 4) where !left.isEmpty {
         t.press(48)
@@ -1721,6 +1740,7 @@ case "pixels": run("pixels", target.scene.pixels)
 case "strings": stringsMode(target)
 case "keys": keysMode(target)
 case "ring": ringMode(target)
+case "ring-single": ringSingleMode(target)
 case "sheet": run("sheet", target.scene.sheet)
 case "picture": pictureMode(target)
 default: exit(2)

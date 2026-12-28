@@ -10,14 +10,11 @@ public struct Switch: View {
     public let title: String
     @Binding public var isOn: Bool
 
-    /// `focusFed()` sits outside `accessibilityRepresentation`: inside it, the focus and the system ring's switch-off sat on the
-    /// Button while macOS gave keyboard focus to the view the representation stands for, so the system ring drew and Glamor's
-    /// never did (glamor#194).
     public var body: some View {
         Button { isOn.toggle() } label: { Color.clear }
             .buttonStyle(SwitchStyle(isOn: isOn))
+            .focusFed()
             .accessibilityRepresentation { Toggle(title, isOn: $isOn) }
-            .focusFed()   // outside the representation, see `body`
     }
 
     public init(title: String, isOn: Binding<Bool>) {
