@@ -19,6 +19,15 @@ struct SwitchTests {
         #expect(SwitchMetric.thumbOffset(on: true) == 14)
     }
 
+    /// ToggleCard's switch keeps the approved 32 by 18 track of the system small switch, with a 14 thumb 2 in.
+    @Test func theCardSizeIs32By18WithA14Thumb() {
+        #expect(SwitchMetric.track(.card) == CGSize(width: 32, height: 18))
+        #expect(SwitchMetric.thumb(.card) == 14)
+        #expect(SwitchMetric.thumbOffset(on: false, size: .card) == 2)
+        #expect(SwitchMetric.thumbOffset(on: true, size: .card) == 16)
+        #expect(SwitchMetric.track(.regular) == CGSize(width: 28, height: 16))
+    }
+
     @Test func thePointerFindsA28HighLine() {
         #expect(SwitchMetric.hitHeight == G.Height.control28)
     }
@@ -28,13 +37,31 @@ struct SwitchTests {
         #expect(SwitchMetric.hoverMix(on: true) == 0.12)
     }
 
-    /// The on track is the copper edge, 3:1 or more on a card in every mode, so on is seen as on (WCAG 1.4.11);
-    /// the off track is the control edge, 3:1 too.
-    @Test func bothTracksStandOutFromTheCardInEveryMode() {
-        for (dark, high) in ColorMeasure.allModes {
-            #expect(ColorMeasure.ratio(G.accentEdge, G.card, dark: dark, high: high) >= 3, "on dark=\(dark) high=\(high)")
-            #expect(ColorMeasure.ratio(G.controlEdge, G.card, dark: dark, high: high) >= 3, "off dark=\(dark) high=\(high)")
+    /// GL156: in copper and the olive sample, in all four modes, each track stands 3:1 or more off the card (the off track by
+    /// its outline, WCAG 1.4.11), and in dark and dark Increase contrast on stands 2:1 or more off the inside of the off track.
+    @Test(arguments: AccentThemeTests.allModes) func theTracksStandOffTheCardAndApartInDark(dark: Bool, high: Bool) {
+        for (name, theme) in AccentThemeTests.themes {
+            let on = SwitchLook.onTrack(theme)
+            #expect(Self.ratio(on, GlamorTokens.Color.surfaceCard, dark, high) >= 3, "\(name) on/card dark=\(dark) high=\(high)")
+            #expect(Self.ratio(SwitchLook.offEdge, GlamorTokens.Color.surfaceCard, dark, high) >= 3, "\(name) off/card dark=\(dark) high=\(high)")
+            if dark {
+                #expect(Self.ratio(on, SwitchLook.offFill, dark, high) >= 2, "\(name) on/off dark=\(dark) high=\(high)")
+            }
         }
+    }
+
+    /// In dark the on track is the primary button's fill; in light it is the accent edge (the fill is under 3:1 on a light card).
+    @Test func theOnTrackIsTheFillInDarkAndTheEdgeInLight() {
+        for (_, theme) in AccentThemeTests.themes {
+            let on = SwitchLook.onTrack(theme), f = theme.family
+            #expect(on.dark == f.fill.dark && on.increasedDark == f.fill.increasedDark)
+            #expect(on.light == f.edge.light && on.increasedLight == f.edge.increasedLight)
+        }
+    }
+
+    static func ratio(_ a: GlamorTokens.ColorPair, _ b: GlamorTokens.ColorPair, _ dark: Bool, _ high: Bool) -> Double {
+        func pick(_ p: GlamorTokens.ColorPair) -> GlamorTokens.RGBA { dark ? (high ? p.increasedDark : p.dark) : (high ? p.increasedLight : p.light) }
+        return AccentTheme.contrast(pick(a), pick(b))
     }
 
     struct Host: View {
@@ -57,6 +84,19 @@ struct SwitchTests {
         #expect(scene.press(toggle))
         await scene.settle()
         #expect(scene.node(named: "state: on") != nil, "the tree:\n\(scene.dump())")
+    }
+
+    /// ToggleCard's switch reads as the system switch did: AXCheckBox, subrole AXToggle, its name, value 1 when on.
+    @MainActor
+    @Test func theToggleCardSwitchIsAnAXToggleWithItsName() async throws {
+        let card = ToggleCard(title: "Send reports", help: "Reports arrive each morning.", isOn: .constant(true)) { EmptyView() }
+        let scene = HostedScene(card.frame(width: 320), size: CGSize(width: 360, height: 160))
+        await scene.settle()
+        let toggle = try #require(scene.nodes().first { $0.label == "Send reports" && $0.role == NSAccessibility.Role.checkBox.rawValue },
+                                  "the tree:\n\(scene.dump())")
+        #expect(toggle.subrole == NSAccessibility.Subrole.toggle.rawValue, "the tree:\n\(scene.dump())")
+        #expect(toggle.value == "1")
+        #expect(abs(toggle.frame.width - 32) < 0.5, "\(toggle.frame)")
     }
 
     @MainActor
