@@ -7,12 +7,12 @@ import Testing
 /// Renders the gallery scenes to PNG, in light and dark, at a phone and a desktop width (GL83), and checks each against its
 /// baseline in Tests/GlamorTests/Baselines (see SnapshotBaseline for the three switches and Baselines/README.md).
 /// Scenes: `kit` is a list with a selected and a focused row, a focused primary button, the Pro, Soon and Up
-/// marks and three ProgressBars; `marks` is the Pro and Soon marks on the window ground and on a card. A normal `swift test` skips all of it.
+/// marks and three ProgressBars; `marks` is the Pro and Soon marks on the window ground and on a card; `verdict` is VerdictPill in its row states. A normal `swift test` skips all of it.
 @MainActor
 struct SnapshotTests {
     /// The two widths, in points: a phone (390, the width of an iPhone 12 to 16) and a window.
     static let widths: [(name: String, points: CGFloat)] = [("phone", 390), ("desktop", 960)]
-    static let scenes = ["kit", "marks"]
+    static let scenes = ["kit", "marks", "verdict"]
 
     /// One look of a scene: light or dark, at a width. Swift Testing takes two argument lists, so the two go in one value.
     struct Look: Sendable, CustomTestStringConvertible {
@@ -25,6 +25,7 @@ struct SnapshotTests {
     private func scene(_ name: String, width: CGFloat) -> AnyView {
         switch name {
         case "marks": AnyView(marks(width: width))
+        case "verdict": AnyView(verdict(width: width))
         default: AnyView(kit(width: width))
         }
     }
@@ -43,6 +44,40 @@ struct SnapshotTests {
         }
         .textStyle(.body)
         .foregroundStyle(G.text)
+        .padding(G.Space.s24)
+        .frame(width: width, alignment: .topLeading)
+        .background(G.panel)
+    }
+
+    /// The verdict pill as its sheet shows it: a selected row (copper subtle and marker), a hovered row, a row at rest,
+    /// a caption cut in a 152 cell, and a pill with no caption.
+    private func verdict(width: CGFloat) -> some View {
+        func row(_ v: VerdictPill.Verdict, _ caption: String, _ ground: Color, marker: Bool = false) -> some View {
+            VerdictPill(v, caption: caption)
+                .padding(.horizontal, G.Space.s16)
+                .frame(maxWidth: .infinity, minHeight: G.Height.row40, alignment: .leading)
+                .background(ground)
+                .overlay(alignment: .leading) {
+                    if marker { Capsule().fill(G.selectedMarker).frame(width: G.Line.strong).padding(.vertical, G.Space.s8) }
+                }
+        }
+        return VStack(alignment: .leading, spacing: G.Space.s16) {
+            VStack(alignment: .leading, spacing: 0) {
+                row(.denied, "rule 1", G.accentSubtle, marker: true)
+                row(.allowed, "no rule", G.Hover.onCard)
+                row(.allowed, "built-in: DNS", G.card)
+            }
+            // The rows' grounds stay inside the card's corners, as a table's do.
+            .clipShape(RoundedRectangle(cornerRadius: G.radius, style: .continuous))
+            .card()
+            HStack(spacing: G.Space.s16) {
+                VerdictPill(.allowed, caption: "service was down").frame(width: 152, alignment: .leading)
+                VerdictPill(.allowed)
+            }
+            .padding(G.Space.s16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .card()
+        }
         .padding(G.Space.s24)
         .frame(width: width, alignment: .topLeading)
         .background(G.panel)

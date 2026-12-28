@@ -26,7 +26,7 @@ struct LabelIconGapTests {
     @Test func everyTextAndIconPairingInTheLibraryUsesTheToken() throws {
         var found = [String]()
         for file in try sourceFiles() {
-            for violation in LabelIconGap.violations(in: file.text) { found.append("\(file.name): \(violation)") }
+            for violation in LabelIconGap.violations(in: file.text, mark: LabelIconGap.markFiles.contains(file.name)) { found.append("\(file.name): \(violation)") }
         }
         #expect(found.isEmpty, "use HStack(spacing: G.Space.labelIcon) for text and icon: \(found)")
     }
@@ -41,6 +41,16 @@ struct LabelIconGapTests {
     @Test func theScannerFlagsAnotherTokenThanTheLabelIconOne() {
         let code = #"HStack(spacing: G.Space.s4) { Text(title); Image(systemName: "chevron.right") }"#
         #expect(LabelIconGap.violations(in: code).count == 1)
+    }
+
+    @Test func theMarkGapIsFourAndOnlyMarksMayUseIt() {
+        #expect(G.Space.markIcon == 4)
+        #expect(LabelIconGap.markFiles == ["VerdictPill.swift"])
+        let code = #"HStack(spacing: G.Space.markIcon) { Image(systemName: "nosign"); Text(word) }"#
+        #expect(LabelIconGap.violations(in: code, mark: true).isEmpty)
+        #expect(LabelIconGap.violations(in: code).count == 1, "a control may not take the mark gap")
+        let other = #"HStack(spacing: G.Space.s4) { Image(systemName: "nosign"); Text(word) }"#
+        #expect(LabelIconGap.violations(in: other, mark: true).count == 1, "a mark takes its token, not any 4")
     }
 
     @Test func theScannerFlagsTheSwiftUIDefault() {
@@ -93,8 +103,11 @@ struct LabelIconGapTests {
 enum LabelIconGap {
     private static let icon = ["Image(systemName", "configuration.icon"]
     private static let text = ["Text(", "TextField(", "configuration.title"]
+    /// The mark types (not controls) that pair an icon and a word at `G.Space.markIcon` instead of `labelIcon`.
+    static let markFiles: Set<String> = ["VerdictPill.swift"]
 
-    static func violations(in raw: String) -> [String] {
+    /// `mark`: the file is one of `markFiles`, so `G.Space.markIcon` (alone, or scaled by a Dynamic Type factor) is the gap.
+    static func violations(in raw: String, mark: Bool = false) -> [String] {
         let code = raw.split(separator: "\n", omittingEmptySubsequences: false)
             .map { $0.trimmingCharacters(in: .whitespaces).hasPrefix("//") ? "" : String($0) }.joined(separator: "\n")
         let chars = Array(code)
@@ -114,7 +127,8 @@ enum LabelIconGap {
                 inner = String(chars[(open + 1)..<end])
             }
             guard icon.contains(where: inner.contains), text.contains(where: inner.contains) else { continue }
-            if !arguments.contains("spacing: G.Space.labelIcon") {
+            let token = mark ? "spacing: G.Space.markIcon" : "spacing: G.Space.labelIcon"
+            if !arguments.contains(token) {
                 found.append("HStack(\(arguments.trimmingCharacters(in: .whitespacesAndNewlines))) pairs text and an icon")
             }
         }
