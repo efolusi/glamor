@@ -25,9 +25,11 @@ struct WindowCheckRingReadingTests {
         let file = dir.appendingPathComponent("main.swift")
         try ("import Foundation\nimport CoreGraphics\n" + shot + reading + driver).write(to: file, atomically: true, encoding: .utf8)
         let binary = dir.appendingPathComponent("ring")
+        // `Shot` reads into an `InkGrid` (ring-single's pixel logic): compiled beside it, as scripts/check-window.sh does.
+        let ringSingle = Self.root.appendingPathComponent("scripts/window/RingSingleReading.swift")
         let build = Process()
         build.executableURL = URL(fileURLWithPath: "/usr/bin/nice")
-        build.arguments = ["-n", "10", "/usr/bin/swiftc", "-O", "-o", binary.path, file.path]
+        build.arguments = ["-n", "10", "/usr/bin/swiftc", "-O", "-o", binary.path, file.path, ringSingle.path]
         let errors = Pipe()
         build.standardError = errors
         try build.run(); build.waitUntilExit()
