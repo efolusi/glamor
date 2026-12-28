@@ -69,6 +69,8 @@ public enum G {
     public static let accentSubtle = Color(T.accentSubtle)
     /// The brand's brown for a glyph or word on a light tint: icon tiles, an info banner.
     public static let accentFg = Color(T.accentSubtleFg)
+    /// The accent as words (accent-text): 4.5:1 or more on every ground. A product with its own accent reads `AccentTheme.text`.
+    public static let accentText = Color(T.accentText)
     /// The keyboard focus ring (focus): copper brown, 3:1 or more against every ground.
     public static let focus = Color(T.focusRingColor)
     /// The one mark of a chosen item (selected-marker), so selection never rests on a fill alone.

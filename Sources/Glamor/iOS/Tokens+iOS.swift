@@ -40,6 +40,8 @@ public enum G {
     /// A chosen row's fill (a count's pill), always with the selected marker; as on the Mac.
     public static let accentSubtle = Color(T.accentSubtle)
     public static let accentFg = Color(T.accentSubtleFg)           // the brand's brown for a glyph on a tint
+    /// The accent as words (accent-text): 4.5:1 or more on every ground. A product with its own accent reads `AccentTheme.text`.
+    public static let accentText = Color(T.accentText)
     /// The one mark of a chosen item, so selection never rests on a fill alone; as on the Mac.
     public static let selectedMarker = Color(T.accentSubtleFg)
     public static let ok = Color(T.success600)

@@ -102,9 +102,9 @@ struct SidebarItemTests {
     /// Copper as text is 2.72:1 on a card: a count reads in `accentFg` on `accentSubtle`, never in `accent`.
     @Test func theCountIsAccentFgOnAccentSubtleAndNeverAccentText() throws {
         let text = try source("macOS/SidebarItem.swift")
-        #expect(text.contains("G.accentFg"))
-        #expect(text.contains("G.accentSubtle"))
-        #expect(!text.contains("G.accent)"))
+        #expect(text.contains("accent.subtleFg"))
+        #expect(text.contains("accent.subtle"))
+        #expect(!text.contains("accent.fill"))
         #expect(text.contains("monospacedDigit()"), "a count is tabular")
         #expect(text.contains("G.Height.pill"))
     }

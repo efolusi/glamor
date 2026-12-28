@@ -64,6 +64,7 @@ public extension InfoRow where Value == Text {
 /// The highlight behind a selectable row. Use `.rowButton(...)` for a row that is a Button; use
 /// this for a row that handles its own clicks (a double click, a drag).
 public struct RowHighlight: ViewModifier {
+    @Environment(\.accentTheme) private var accent
     public var selected: Bool = false
     public var hover: Bool = false
     public var pressed: Bool = false
@@ -77,9 +78,9 @@ public struct RowHighlight: ViewModifier {
         let focused = isFocused || fedFocus || showFocus
         let shape = RoundedRectangle(cornerRadius: G.Row.radius, style: .continuous)
         content
-            .background(selected ? G.accentSubtle
+            .background(selected ? accent.subtle
                         : G.Hover.item(hover: hover, pressed: pressed, on: ground), in: shape)
-            .overlay { if focused { shape.strokeBorder(G.focus, lineWidth: G.Line.strong).allowsHitTesting(false) } }
+            .overlay { if focused { shape.strokeBorder(accent.focus, lineWidth: G.Line.strong).allowsHitTesting(false) } }
             .selectedMarker(selected)
             .focusEffectDisabled()
     }
@@ -208,6 +209,7 @@ public struct ListRow<Content: View>: View {
 /// A rounded word that is either chosen or not, like a filter chip (design system: Chip). Only the chosen
 /// one has the ring, so a chip under the pointer never looks chosen.
 struct ChipStyle: ButtonStyle {
+    @Environment(\.accentTheme) private var accent
     let selected: Bool
     @State private var hover = false
     @Environment(\.hoverGround) private var ground
@@ -222,7 +224,7 @@ struct ChipStyle: ButtonStyle {
             .frame(height: G.Height.control28)
             .background(fill, in: Capsule())
             // selected-marker: a 1-pt accent ring, 4.8:1 or more (at 60% it was 2.7:1).
-            .overlay(Capsule().strokeBorder(selected ? G.selectedMarker : G.border))
+            .overlay(Capsule().strokeBorder(selected ? accent.selectedMarker : G.border))
             .contentShape(Capsule())
             .focusRingCapsule()
             .onHover { hover = $0 }

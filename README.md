@@ -88,7 +88,19 @@ struct MailView: View {
 }
 ```
 
-What Glamor owns, what an app keeps and the setup (fonts, theme, language): [guidelines/consuming.md](guidelines/consuming.md). The newest tag and what changed are in [CHANGELOG.md](CHANGELOG.md).
+### A product's own accent
+
+Glamor draws in the Efolusi copper. A product with its own accent sets it once, at the app root:
+
+```swift
+let olive = AccentTheme(lightHex: "#3c4110", darkHex: "#c3c88a")!
+
+WindowGroup { ContentView().accentTheme(olive) }
+```
+
+Every Glamor part then takes the accent family from it in light and dark: the fill, hover and pressed, `edge` (controls, 3:1), `text` (words, 4.5:1), `subtle` and `subtleFg`, the focus ring and the label on the fill. The family is worked out as design-tokens works out `--accent` on the web (its docs/consumers.md, "The accent family"); the Increase contrast edge takes the copper's fixed lightness in the theme's own hue, so no copper value shows in another theme. Your own views read it with `@Environment(\.accentTheme) private var accent`, then `accent.edge`, `accent.text` and so on. `AccentThemeTests` checks the copper and the olive on every ground. The gallery shows the olive with `swift run GlamorGallery --accent olive`.
+
+What Glamor owns, what an app keeps and the setup (fonts, theme, language, accent): [guidelines/consuming.md](guidelines/consuming.md). The newest tag and what changed are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Language
 
@@ -118,6 +130,12 @@ Opens `build/design-preview/index.html` (gitignored). Cards live under `componen
 
 ```bash
 scripts/check-window.sh            # --strict also fails on UNPROVEN lines
+```
+
+A product's accent theme, in a short run of three windows (four with `--increase-contrast`, about a minute): the components scene's strings in light and the named parts' ring check in light and dark, each ring window saved whole as `components-<accent>-<mode>-full.png`:
+
+```bash
+scripts/check-window.sh --accent olive --only-ring "Send reports" --only-ring "Auto update" --increase-contrast
 ```
 
 Runs `GlamorGallery` on a Mac with macOS 26 and checks the real window, with no person at the keyboard. It

@@ -79,9 +79,9 @@ struct SidebarSectionTests {
     @Test func aFoldedSectionThatHoldsTheChosenPlaceDrawsAHiddenMarkerDotOnItsHeader() throws {
         let text = try source("macOS/SidebarSectionBody.swift")
         #expect(text.contains("!isExpanded && containsSelection"))
-        #expect(text.contains("Circle().fill(G.selectedMarker)"))
+        #expect(text.contains("Circle().fill(accent.selectedMarker)"))
         #expect(text.contains("G.Dot.d8"))
-        let start = try #require(text.range(of: "Circle().fill(G.selectedMarker)"))
+        let start = try #require(text.range(of: "Circle().fill(accent.selectedMarker)"))
         #expect(text[start.upperBound...].prefix(120).contains(".accessibilityHidden(true)"), "VoiceOver gets the words, not the dot")
         #expect(text.contains("headerValue(isExpanded: isExpanded"))
     }

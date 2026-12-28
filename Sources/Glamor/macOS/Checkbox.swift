@@ -10,6 +10,8 @@ struct CheckboxLook: Equatable {
     let on: Bool
     let hover: Bool
     let enabled: Bool
+    /// The product's accent: the box that is on is its edge colour.
+    var accent: AccentTheme = .copper
 
     /// The box: 16 square, radius 4.
     static let box = G.Height.control16
@@ -36,7 +38,7 @@ struct CheckboxLook: Equatable {
         switch fill {
         case .field: G.field
         case .hover: G.Hover.onPanel
-        case .accent: G.accentEdge
+        case .accent: accent.edge
         }
     }
 }
@@ -48,10 +50,11 @@ public struct Checkbox: View {
     public let title: String
     @Binding public var isOn: Bool
     @Environment(\.isEnabled) private var enabled
+    @Environment(\.accentTheme) private var accent
     @State private var hover = false
 
     public var body: some View {
-        let look = CheckboxLook(on: isOn, hover: hover, enabled: enabled)
+        let look = CheckboxLook(on: isOn, hover: hover, enabled: enabled, accent: accent)
         Button { isOn.toggle() } label: {
             HStack(alignment: .top, spacing: CheckboxLook.gap) {
                 box(look).frame(height: G.Height.line16)   // centred on the label's first line

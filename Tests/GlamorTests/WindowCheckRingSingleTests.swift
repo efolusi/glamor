@@ -24,6 +24,27 @@ struct WindowCheckRingSingleTests {
         #expect(script.contains(dark), "focusInk dark must be \(dark)")
     }
 
+    /// The no-copper check of the accent short run reads design-tokens' copper accent values; this pins its list to the tokens.
+    @Test func theWindowCheckKnowsTheCopperValues() throws {
+        let script = try read("scripts/window/WindowCheck.swift")
+        func hex(_ c: GlamorTokens.RGBA) -> String {
+            String(format: "#%02X%02X%02X", Int((c.red * 255).rounded()), Int((c.green * 255).rounded()), Int((c.blue * 255).rounded()))
+        }
+        let T = GlamorTokens.Color.self
+        for (name, value) in [("accent.light", T.accent.light), ("accentHover.light", T.accentHover.light), ("accentActive.light", T.accentActive.light),
+                              ("accentEdge.light", T.accentEdge.light), ("accentEdge.dark", T.accentEdge.dark), ("accentEdge.increasedDark", T.accentEdge.increasedDark),
+                              ("accentText.light", T.accentText.light), ("accentText.dark", T.accentText.dark), ("accentSubtleFg.light", T.accentSubtleFg.light),
+                              ("accentSubtleFg.dark", T.accentSubtleFg.dark), ("focusRingColor.light", T.focusRingColor.light), ("focusRingColor.dark", T.focusRingColor.dark)] {
+            #expect(script.contains("(\"\(name)\", \"\(hex(value))\")"), "copperInk must hold \(name) \(hex(value))")
+        }
+        // ring-single reads the gallery's ring colour, and a mode such as dark-increased reads as dark.
+        #expect(script.contains("ProcessInfo.processInfo.environment[\"GLAMOR_FOCUS_INK\"]"))
+        #expect(script.contains("focusInk[theme.hasPrefix(\"dark\") ? \"dark\" : \"light\"]"))
+        let shell = try read("scripts/check-window.sh")
+        #expect(shell.contains("GLAMOR_FOCUS_INK=\"$ink\""))
+        #expect(shell.contains("sed -n 's/^accent-focus: //p'"))
+    }
+
     @Test func ringModeRunsTheOneRingWalk() throws {
         let script = try read("scripts/window/WindowCheck.swift")
         #expect(script.contains("ringSingle(t, from: spec.before)"))
@@ -46,23 +67,37 @@ struct WindowCheckRingSingleTests {
 
     @Test func theShortRunReadsOnePartInOneScene() throws {
         let one = try parse(["--scene", "components", "--only-ring", "Send reports"])
-        #expect(one.status == 0 && one.out == "strict=0\tscene=components\tonly-ring=Send reports\tstrings=0\n", "\(one)")
-        #expect(try parse(["--strict"]).out == "strict=1\tscene=\tonly-ring=\tstrings=0\n")
+        #expect(one.status == 0 && one.out == "strict=0\tscene=components\tonly-ring=Send reports\tstrings=0\taccent=\tincrease-contrast=0\n", "\(one)")
+        #expect(try parse(["--strict"]).out == "strict=1\tscene=\tonly-ring=\tstrings=0\taccent=\tincrease-contrast=0\n")
         #expect(try parse(["--only-ring", "Save"]).status == 2, "--only-ring without --scene")
         #expect(try parse(["--scene", "marks", "--only-ring", "Save"]).status == 2, "a scene with no ring mode")
         let two = try parse(["--scene", "components", "--only-ring", "Send reports", "--only-ring", "Auto update"])
-        #expect(two.out == "strict=0\tscene=components\tonly-ring=Send reports | Auto update\tstrings=0\n", "\(two)")
+        #expect(two.out == "strict=0\tscene=components\tonly-ring=Send reports | Auto update\tstrings=0\taccent=\tincrease-contrast=0\n", "\(two)")
         let comma = try parse(["--scene", "sidebar-a", "--only-ring", "Alex Morgan, Local · on this Mac"])
-        #expect(comma.out == "strict=0\tscene=sidebar-a\tonly-ring=Alex Morgan, Local · on this Mac\tstrings=0\n", "a comma is part of a name")
+        #expect(comma.out == "strict=0\tscene=sidebar-a\tonly-ring=Alex Morgan, Local · on this Mac\tstrings=0\taccent=\tincrease-contrast=0\n", "a comma is part of a name")
         #expect(try parse(["--only-ring"]).status == 2, "--only-ring with no name")
         #expect(try parse(["--scene", "components", "--only-ring", ""]).status == 2, "--only-ring with an empty name")
         #expect(try parse(["--bogus"]).status == 2)
         let strings = try parse(["--scene", "components", "--strings", "--only-ring", "Send reports"])
-        #expect(strings.out == "strict=0\tscene=components\tonly-ring=Send reports\tstrings=1\n", "\(strings)")
+        #expect(strings.out == "strict=0\tscene=components\tonly-ring=Send reports\tstrings=1\taccent=\tincrease-contrast=0\n", "\(strings)")
         #expect(try parse(["--scene", "profile", "--strings"]).status == 0, "--strings alone works on any scene")
         #expect(try parse(["--strings"]).status == 2, "--strings without --scene")
         #expect(try parse(["--scene", "components"]).status == 2, "--scene alone runs nothing")
+    }
+
+    /// `--accent` runs the components scene's strings and the named rings in the gallery's accent theme; a wrong value exits 2.
+    @Test func theAccentShortRunReadsItsTheme() throws {
+        let olive = try parse(["--accent", "olive", "--only-ring", "Send reports"])
+        #expect(olive.out == "strict=0\tscene=components\tonly-ring=Send reports\tstrings=1\taccent=olive\tincrease-contrast=0\n", "\(olive)")
+        let high = try parse(["--accent", "copper", "--only-ring", "Save", "--increase-contrast"])
+        #expect(high.out == "strict=0\tscene=components\tonly-ring=Save\tstrings=1\taccent=copper\tincrease-contrast=1\n", "\(high)")
+        #expect(try parse(["--accent", "teal", "--only-ring", "Save"]).status == 2, "an accent the gallery does not know")
+        #expect(try parse(["--accent"]).status == 2, "--accent with no name")
+        #expect(try parse(["--accent", "olive"]).status == 2, "--accent with no ring part")
+        #expect(try parse(["--accent", "olive", "--scene", "marks", "--only-ring", "Save"]).status == 2, "another scene")
+        #expect(try parse(["--increase-contrast"]).status == 2, "--increase-contrast without --accent")
         let script = try read("scripts/window/WindowCheck.swift")
+        #expect(script.contains("case \"shot\":"))
         #expect(script.contains("case \"ring-single\": ringSingleMode(target)"))
     }
 

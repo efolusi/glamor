@@ -5,6 +5,7 @@ import SwiftUI
 
 /// An input with a focus ring in the accent colour.
 public struct FieldBox<Content: View>: View {
+    @Environment(\.accentTheme) private var accent
     public var focused: Bool = false
     public var compact: Bool = false
     @ViewBuilder public var content: () -> Content
@@ -16,7 +17,7 @@ public struct FieldBox<Content: View>: View {
             .frame(height: compact ? G.Height.control28 : G.Height.control32)
             .background(G.field, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous)
-                .strokeBorder(focused ? G.focus.opacity(G.Opacity.ring) : G.controlEdge, lineWidth: focused ? G.Line.strong : G.Line.hair))
+                .strokeBorder(focused ? accent.focus.opacity(G.Opacity.ring) : G.controlEdge, lineWidth: focused ? G.Line.strong : G.Line.hair))
     }
 
     public init(focused: Bool = false, compact: Bool = false, @ViewBuilder content: @escaping () -> Content) {
@@ -89,6 +90,7 @@ public struct TextFieldBox: View {
 /// by its spacing exception (no other target within 24 pt), which the window check measures. VoiceOver reads it as an
 /// AXCheckBox with subrole AXToggle.
 public struct ToggleCard<Extra: View>: View {
+    @Environment(\.accentTheme) private var accent
     public let title: String
     public let help: String
     @Binding public var isOn: Bool
@@ -103,7 +105,7 @@ public struct ToggleCard<Extra: View>: View {
                 }
                 Spacer()
                 Toggle(title, isOn: $isOn).toggleStyle(.switch).labelsHidden().controlSize(.small)
-                    .tint(G.accentEdge)
+                    .tint(accent.edge)
                     .accessibilityHint(help)
                     .focused($focused)
                     .focusEffectDisabled()   // the capsule ring around the switch is the one ring (glamor#194)
@@ -180,12 +182,13 @@ public struct Pill: View {
     /// Set by `init(mark:)`: the mark is outlined instead of tinted, and VoiceOver says what it means.
     public let mark: PlanMark?
     @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.accentTheme) private var accent
     @ViewBuilder public var body: some View {
         let word = Text(text).textStyle(.small).lineLimit(1)
             .padding(.horizontal, G.Space.s8)
             .frame(height: G.Height.pill)
         if let mark {
-            word.foregroundStyle(mark.label)
+            word.foregroundStyle(mark.label(accent))
                 .overlay(PlanMarkEdge(mark: mark))
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(mark.spoken())
@@ -208,7 +211,7 @@ public struct Pill: View {
     /// The Pro or Soon mark (GL36): the word and its outline from `PlanMark`, in the person's language.
     public init(mark: PlanMark) {
         self.text = mark.word()
-        self.color = mark.label
+        self.color = mark.label()
         self.mark = mark
     }
 }
@@ -258,6 +261,7 @@ public struct LinkButton: View {
 /// On glass its edge is promised 3:1 against the surface tokens only; over photos, video or pure black or white
 /// content the caller puts a scrim behind it.
 public struct SearchBar<Accessory: View>: View {
+    @Environment(\.accentTheme) private var accent
     public let placeholder: String
     @Binding public var text: String
     public var actionTitle: String?
@@ -304,7 +308,7 @@ public struct SearchBar<Accessory: View>: View {
         .overlay {
             if focused {
                 RoundedRectangle(cornerRadius: G.Radius.r12, style: .continuous)
-                    .strokeBorder(G.focus.opacity(G.Opacity.ring), lineWidth: G.Line.strong)
+                    .strokeBorder(accent.focus.opacity(G.Opacity.ring), lineWidth: G.Line.strong)
             }
         }
     }

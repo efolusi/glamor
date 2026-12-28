@@ -9,7 +9,7 @@ public extension View {
         overlay(alignment: .leading) {
             if on {
                 GeometryReader { row in
-                    Capsule().fill(G.selectedMarker)
+                    SelectedMarkerCapsule()
                         .frame(width: G.Row.markerWidth, height: row.size.height * G.Row.markerHeight)
                         .frame(maxHeight: .infinity)
                         .padding(.leading, G.Row.markerInset)

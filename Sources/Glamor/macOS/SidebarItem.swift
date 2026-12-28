@@ -7,6 +7,7 @@ import SwiftUI
 /// one the name is the tooltip of the (clipped) text alone: on macOS a tooltip is the row's AXHelp, so the name as the
 /// row's tooltip would be read a second time.
 public struct SidebarItem: View {
+    @Environment(\.accentTheme) private var accent
     let title: String
     let symbol: String
     let isSelected: Bool
@@ -70,10 +71,10 @@ public struct SidebarItem: View {
     private func countPill(_ count: SidebarCount) -> some View {
         Text(count.value, format: .number)
             .textStyle(.small).monospacedDigit()
-            .foregroundStyle(G.accentFg)
+            .foregroundStyle(accent.subtleFg)
             .padding(.horizontal, G.Space.s8)
             .frame(height: G.Height.pill)
-            .background(G.accentSubtle, in: Capsule())
+            .background(accent.subtle, in: Capsule())
             .accessibilityHidden(true)
     }
 }

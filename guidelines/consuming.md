@@ -40,6 +40,7 @@ Not in Glamor, kept by the app: the product's logo and brand art, product-only v
 
 - **Fonts:** the Mac app ships the brand fonts in its own bundle, with their SIL OFL texts, and registers them when it starts: Figtree (text), JetBrains Mono (code), Bricolage Grotesque (page titles only). Glamor does not bundle font files; without them its type falls back to the system font. The system font stays where the platform draws text itself (menus, alerts, the title bar).
 - **Theme:** Glamor follows the system appearance. On the Mac, `ThemeSwitch` and `Appearance` let the person choose light or dark and keep it; on iPhone and iPad the system setting decides.
+- **Accent:** a product with its own accent sets `.accentTheme(AccentTheme(lightHex:darkHex:))` once at the app root; every Glamor part follows it. Without it the accent is copper. See the README, section "A product's own accent".
 - **Tokens:** nothing to install. Glamor vendors them from design-tokens; an app never reads design-tokens directly.
 - **Language:** to get Glamor's words in Indonesian, the app offers Indonesian itself (`id.lproj` or `CFBundleLocalizations`). See the README, section Language.
 

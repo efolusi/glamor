@@ -5,22 +5,24 @@ import SwiftUI
 /// and Smart Invert leaves its colors alone.
 public struct IconTile: View {
     public let symbol: String
-    public var tint: Color = G.accentFg
+    /// Nil: the product's accent (`AccentTheme.subtleFg`).
+    public var tint: Color?
     public var size: CGFloat = G.Tile.t32
+    @Environment(\.accentTheme) private var accent
     @ScaledMetric(relativeTo: .body) private var scale: CGFloat = 1
     @Environment(\.colorSchemeContrast) private var contrast
     public var body: some View {
         let side = size * scale
         Image(systemName: symbol)
             .font(.system(size: G.Tile.glyph(size) * scale, weight: .medium))
-            .foregroundStyle(tint)
+            .foregroundStyle(tint ?? accent.subtleFg)
             .frame(width: side, height: side)
-            .background(tint.opacity(G.Opacity.tint(contrast)), in: RoundedRectangle(cornerRadius: side * G.Tile.radiusRatio, style: .continuous))
+            .background((tint ?? accent.subtleFg).opacity(G.Opacity.tint(contrast)), in: RoundedRectangle(cornerRadius: side * G.Tile.radiusRatio, style: .continuous))
             .accessibilityIgnoresInvertColors()
             .accessibilityHidden(true)   // decorative: the row's own text names the thing
     }
 
-    public init(symbol: String, tint: Color = G.accentFg, size: CGFloat = G.Tile.t32) {
+    public init(symbol: String, tint: Color? = nil, size: CGFloat = G.Tile.t32) {
         self.symbol = symbol
         self.tint = tint
         self.size = size
@@ -45,12 +47,13 @@ public struct Pill: View {
     /// Set by `init(mark:)`: the mark is outlined instead of tinted, and VoiceOver says what it means.
     public let mark: PlanMark?
     @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.accentTheme) private var accent
     @ViewBuilder public var body: some View {
         // caption2 (11 at default) grows with Dynamic Type; padding instead of a fixed height so it never clips.
         let word = Text(DisplayText.line(text)).font(G.tiny.weight(.medium))
             .padding(.horizontal, G.Space.s8).padding(.vertical, G.Space.s4)
         if let mark {
-            word.foregroundStyle(mark.label)
+            word.foregroundStyle(mark.label(accent))
                 .overlay(PlanMarkEdge(mark: mark))
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(mark.spoken())
@@ -72,7 +75,7 @@ public struct Pill: View {
     /// The Pro or Soon mark (GL36): the word and its outline from `PlanMark`, in the person's language.
     public init(mark: PlanMark) {
         self.text = mark.word()
-        self.color = mark.label
+        self.color = mark.label()
         self.mark = mark
     }
 }

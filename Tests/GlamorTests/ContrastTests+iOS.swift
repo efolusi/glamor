@@ -52,11 +52,11 @@ struct ContrastTestsIOS {
     func theProAndSoonMarksReadOnEveryGroundAMarkSitsOn(dark: Bool, high: Bool) {
         for mark in PlanMark.allCases {
             for ground in [G.window, G.card, G.subtle] {
-                #expect(ratio(mark.label, ground, dark: dark, high: high) >= 4.5, "\(mark) dark=\(dark) high=\(high)")
+                #expect(ratio(mark.label(), ground, dark: dark, high: high) >= 4.5, "\(mark) dark=\(dark) high=\(high)")
             }
         }
         for ground in [G.window, G.card, G.subtle] {
-            #expect(ratio(PlanMark.pro.edge, ground, dark: dark, high: high) >= 3, "dark=\(dark) high=\(high)")
+            #expect(ratio(PlanMark.pro.edge(), ground, dark: dark, high: high) >= 3, "dark=\(dark) high=\(high)")
         }
     }
 

@@ -12,14 +12,15 @@ import SwiftUI
 /// ink at 30% on that fill was 1.7 to 2.0:1 in dark (GL28).
 @available(iOS 26, macOS 26, *)
 struct GlassMainActionStyle: ButtonStyle {
+    @Environment(\.accentTheme) private var accent
     @Environment(\.isEnabled) private var enabled
 
     func makeBody(configuration: Configuration) -> some View {
         let shape = G.controlShape
-        let tint = enabled ? G.accent : G.accent.opacity(G.Opacity.disabled)
+        let tint = enabled ? accent.fill : accent.fill.opacity(G.Opacity.disabled)
         let label = configuration.label
             .lineLimit(1)
-            .foregroundStyle(enabled ? G.onAccent : G.text3)
+            .foregroundStyle(enabled ? accent.onFill : G.text3)
             .padding(.horizontal, G.Space.s12)
         #if os(macOS)
         label
@@ -27,14 +28,14 @@ struct GlassMainActionStyle: ButtonStyle {
             .frame(height: G.Height.control32)
             .contentShape(shape)    // the whole button is the hit and accessibility area, not the label's 16 pt
             .glassEffect(.regular.tint(tint), in: shape)
-            .overlay(shape.strokeBorder(G.accentEdge.opacity(enabled ? 1 : G.Opacity.disabled), lineWidth: G.Line.hair))
+            .overlay(shape.strokeBorder(accent.edge.opacity(enabled ? 1 : G.Opacity.disabled), lineWidth: G.Line.hair))
             .focusRingCapsule()
         #else
         label
             .font(G.bodyStrong)
             .frame(minHeight: G.touch)
             .glassEffect(.regular.tint(tint).interactive(), in: shape)
-            .overlay(shape.strokeBorder(G.accentEdge.opacity(enabled ? 1 : G.Opacity.disabled), lineWidth: G.Line.hair))
+            .overlay(shape.strokeBorder(accent.edge.opacity(enabled ? 1 : G.Opacity.disabled), lineWidth: G.Line.hair))
         #endif
     }
 }

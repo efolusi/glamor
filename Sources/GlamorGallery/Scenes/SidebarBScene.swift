@@ -36,7 +36,7 @@ struct SidebarBScene: View {
 extension GalleryScenes {
     /// 256 by 680, as `sidebar-a`: the rail's 72 and the column's 184 fill the default sidebar width.
     static let sidebarB = GalleryScene(name: "sidebar-b", size: CGSize(width: G.Width.sidebar, height: G.Height.windowMin)) {
-        NSHostingView(rootView: SidebarBScene())
+        NSHostingView(rootView: SidebarBScene().accentTheme(Options.accent))
     }
 }
 #endif

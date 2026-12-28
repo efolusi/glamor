@@ -1,5 +1,6 @@
 #if os(macOS)
 import Foundation
+import Glamor
 import Testing
 @testable import GlamorGallery
 
@@ -51,6 +52,23 @@ struct GalleryOptionsTests {
         for scene in GalleryScenes.all {
             #expect(check.contains("\"\(scene.name)\": SceneSpec(name: \"\(scene.name)\""), "\(scene.name) has no SceneSpec in WindowCheck.swift")
         }
+    }
+
+    /// `--accent olive` draws the gallery in the olive sample theme, so a window check can picture it.
+    @Test func theAccentArgumentPicksATheme() {
+        #expect(AccentArgument.parse([binary]) == nil)
+        #expect(AccentArgument.parse([binary, "--accent", "olive"]) == AccentArgument.olive)
+        #expect(AccentArgument.parse([binary, "--accent", "copper"]) == .copper)
+    }
+
+    /// The gallery logs the ring colour it draws, so the window check reads the theme's own ring, in every mode.
+    @Test func theGalleryNamesItsRingColour() {
+        #expect(AccentArgument.focusHex(.copper, dark: false, increased: false) == "#7A4E2B")
+        #expect(AccentArgument.focusHex(.copper, dark: true, increased: true) == "#DBA582")
+        let olive = AccentArgument.olive.family.focus
+        #expect(AccentArgument.focusHex(AccentArgument.olive, dark: true, increased: false)
+                == String(format: "#%02X%02X%02X", Int((olive.dark.red * 255).rounded()), Int((olive.dark.green * 255).rounded()), Int((olive.dark.blue * 255).rounded())))
+        #expect(AccentArgument.focusHex(AccentArgument.olive, dark: false, increased: false) != "#7A4E2B")
     }
 }
 #endif

@@ -53,7 +53,7 @@ struct SidebarSourceTestsIOS {
     @Test func theCountPillKeepsItsWidthWhenALongNameWraps() throws {
         let item = try files.code("iOS/SidebarItem+iOS.swift")
         let pill = try #require(item.range(of: "Text(count.value, format: .number)"))
-        let background = try #require(item.range(of: ".background(G.accentSubtle", range: pill.upperBound..<item.endIndex))
+        let background = try #require(item.range(of: ".background(accent.subtle", range: pill.upperBound..<item.endIndex))
         #expect(item[pill.upperBound..<background.lowerBound].contains(".fixedSize()"))
     }
 

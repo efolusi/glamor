@@ -92,6 +92,7 @@ enum DataTableMetric {
 /// a 2 pt copper line inside its edge while it has it. VoiceOver reads each header as a heading (with its sort state when it sorts)
 /// and each row as one button with an Open action. It draws no card: the caller puts it in one (radius 12, a border), as komando does.
 public struct DataTable<Item: Identifiable, Cells: View>: View {
+    @Environment(\.accentTheme) private var accent
     public let columns: [DataTableColumn]
     public let items: [Item]
     @Binding public var selection: Item.ID?
@@ -132,7 +133,7 @@ public struct DataTable<Item: Identifiable, Cells: View>: View {
                 .focusEffectDisabled()
                 .focused($focused)
                 .overlay {
-                    if focused { Rectangle().strokeBorder(G.accentEdge, lineWidth: G.Line.strong).allowsHitTesting(false) }
+                    if focused { Rectangle().strokeBorder(accent.edge, lineWidth: G.Line.strong).allowsHitTesting(false) }
                 }
                 .onKeyPress(keys: [.upArrow, .downArrow, .home, .end, .pageUp, .pageDown, .return]) { press in
                     guard press.modifiers.isDisjoint(with: [.command, .option, .control, .shift]) else { return .ignored }
@@ -224,6 +225,7 @@ public struct DataTable<Item: Identifiable, Cells: View>: View {
 
 /// A row's ground: the selection tint with its marker, the card's hover, and the soft hairline under it.
 private struct DataTableRow<Content: View>: View {
+    @Environment(\.accentTheme) private var accent
     let selected: Bool
     let last: Bool
     let height: CGFloat
@@ -234,7 +236,7 @@ private struct DataTableRow<Content: View>: View {
         content()
             .textStyle(.body).foregroundStyle(G.text)
             .frame(maxWidth: .infinity, minHeight: height, maxHeight: height, alignment: .leading)
-            .background(selected ? G.accentSubtle : (hover ? G.Hover.onCard : .clear))
+            .background(selected ? accent.subtle : (hover ? G.Hover.onCard : .clear))
             .selectedMarker(selected)
             .overlay(alignment: .bottom) {
                 if !last { Rectangle().fill(G.border.opacity(G.Opacity.softHairline)).frame(height: G.Line.hair) }

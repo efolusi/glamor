@@ -24,20 +24,20 @@ public enum PlanMark: Sendable, CaseIterable {
         }
     }
 
-    /// The word's colour: the brand's brown for Pro, `text2` for Soon. Both are 4.5:1 or more on every ground a mark
+    /// The word's colour in the product's accent: the brand's brown for Pro, `text2` for Soon. Both are 4.5:1 or more on every ground a mark
     /// sits on (ContrastTests).
-    var label: Color {
+    func label(_ accent: AccentTheme = .copper) -> Color {
         switch self {
-        case .pro: G.accentFg
+        case .pro: accent.subtleFg
         case .soon: G.text2
         }
     }
 
     /// The outline's colour: `accentEdge` (3:1 as a shape) for Pro. The border colour for Soon: 1.10 to 1.40:1,
     /// a quiet frame that nobody has to see, because the word says Soon.
-    var edge: Color {
+    func edge(_ accent: AccentTheme = .copper) -> Color {
         switch self {
-        case .pro: G.accentEdge
+        case .pro: accent.edge
         case .soon: G.border
         }
     }
