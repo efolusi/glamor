@@ -2,8 +2,10 @@
 import SwiftUI
 
 // Keyboard focus (WCAG 2.4.7, design system: focus, focus-offset). With Keyboard navigation on, Tab moves
-// through the buttons, and the focused one draws a 2-pt `focus` ring 2 outside its shape. macOS's own
-// rectangle is off: it ignores rounded shapes, and a CardList's clip cuts it.
+// through the buttons, and the focused one draws a 2-pt `focus` ring 2 outside its shape. A focused control shows exactly one
+// ring: macOS's own (square, blue) is switched off on the focusable view itself, the `Button` (`focusFed()`, `revealWhenFocused()`)
+// or the view `focusRing` sits on. `.focusEffectDisabled()` inside a ButtonStyle reaches only the label, never the button, so
+// there it switches nothing off (glamor#194).
 
 public struct FocusRing: ViewModifier {
     @Environment(\.isFocused) private var environmentFocused
@@ -76,12 +78,12 @@ extension EnvironmentValues {
 }
 
 /// Reads the button's focus with `@FocusState`, which is true when the button has keyboard focus, and feeds it to the ring its
-/// style draws.
+/// style draws. It sits on the `Button`, so it is also where the system ring is switched off.
 struct FocusFed: ViewModifier {
     @FocusState private var isFocused: Bool
 
     func body(content: Content) -> some View {
-        content.focused($isFocused).environment(\.fedFocus, isFocused)
+        content.focused($isFocused).environment(\.fedFocus, isFocused).focusEffectDisabled()
     }
 }
 

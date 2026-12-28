@@ -56,7 +56,10 @@ done
 "${RUN[@]}" swift build --product GlamorGallery >"$OUT/build.log" 2>&1 || { tail -20 "$OUT/build.log" >&2; exit 2; }
 GALLERY="$(swift build --show-bin-path)/GlamorGallery"
 mkdir -p "$OUT/bin"
-"${RUN[@]}" swiftc -O -o "$OUT/bin/windowcheck" scripts/window/WindowCheck.swift >"$OUT/helper-build.log" 2>&1 \
+# Top-level code is allowed only in a file named main.swift when swiftc compiles more than one file, so the helper is built
+# from a copy under that name, with the pure pixel logic of ring-single beside it.
+cp scripts/window/WindowCheck.swift "$OUT/bin/main.swift"
+"${RUN[@]}" swiftc -O -o "$OUT/bin/windowcheck" "$OUT/bin/main.swift" scripts/window/RingSingleReading.swift >"$OUT/helper-build.log" 2>&1 \
     || { tail -20 "$OUT/helper-build.log" >&2; exit 2; }
 CHECK="$OUT/bin/windowcheck"
 # Stop before 36 launches when the app that runs this script may not read or capture windows.

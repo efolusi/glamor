@@ -279,6 +279,7 @@ public struct FilterField: View {
                 TextField(text: $text, prompt: Text(placeholder)) { Text(placeholder) }
                     .placeholderInk(G.placeholder)
                     .textStyle(.body).accessibilityLabel(placeholder).focused($focused)
+                    .focusEffectDisabled()   // the box's own `focus` border is the one ring (glamor#194)
                 if !text.isEmpty {
                     Button { text = "" } label: { Image(systemName: "xmark.circle.fill").icon(G.Icon.sm) }
                         .plainFocusButton(G.Radius.r4).foregroundStyle(G.text3)
@@ -333,6 +334,7 @@ public struct MoreMenu<Items: View>: View {
                     .frame(width: size, height: size)
                     .contentShape(G.controlShape)
                     .focused($focused)
+                    .focusEffectDisabled()   // the capsule ring around the ⋯ is the one ring (glamor#194)
                     .help(help)
                     .accessibilityLabel(MoreMenuWords.label(label))
             }
