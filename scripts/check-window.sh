@@ -27,6 +27,10 @@
 #            comma list, since a name may hold a comma ("Alex Morgan, Local · on this Mac"). Only scenes with a ring mode
 #            (components, sidebar-a).
 #            Example: scripts/check-window.sh --scene components --only-ring "Send reports" --only-ring "Auto update"
+#        scripts/check-window.sh --scene <scene> --strings [--only-ring "<part>" ...]
+#            the short run with the scene's strings mode in light (one more window): the VoiceOver names, roles and values,
+#            the presses and target-row. Alone, or beside --only-ring.
+#            Example: scripts/check-window.sh --scene components --strings --only-ring "Send reports" --only-ring "Auto update"
 #        scripts/check-window.sh --print-args ...   print how the arguments were read and stop (WindowCheckRingSingleTests)
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -34,6 +38,7 @@ STRICT=0
 SCENE_ARG=""
 ONLY_RING=""
 PRINT_ARGS=0
+STRINGS=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --strict) STRICT=1 ;;
@@ -41,16 +46,20 @@ while [ $# -gt 0 ]; do
         --only-ring) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--only-ring needs a part's name" >&2; exit 2; }
             ONLY_RING="${ONLY_RING:+$ONLY_RING$'\n'}$2"; shift ;;
         --print-args) PRINT_ARGS=1 ;;
+        --strings) STRINGS=1 ;;
         *) echo "unknown argument: $1" >&2; exit 2 ;;
     esac
     shift
 done
-if [ -n "$ONLY_RING" ] || [ -n "$SCENE_ARG" ]; then
-    [ -n "$ONLY_RING" ] && [ -n "$SCENE_ARG" ] || { echo "--scene and --only-ring go together" >&2; exit 2; }
-    case "$SCENE_ARG" in components|sidebar-a) ;; *) echo "scene $SCENE_ARG has no ring mode (components, sidebar-a)" >&2; exit 2 ;; esac
+if [ -n "$ONLY_RING" ] || [ -n "$SCENE_ARG" ] || [ "$STRINGS" = 1 ]; then
+    [ -n "$SCENE_ARG" ] && { [ -n "$ONLY_RING" ] || [ "$STRINGS" = 1 ]; } \
+        || { echo "--scene goes with --only-ring or --strings, and they need --scene" >&2; exit 2; }
+    if [ -n "$ONLY_RING" ]; then
+        case "$SCENE_ARG" in components|sidebar-a) ;; *) echo "scene $SCENE_ARG has no ring mode (components, sidebar-a)" >&2; exit 2 ;; esac
+    fi
 fi
 if [ "$PRINT_ARGS" = 1 ]; then
-    printf 'strict=%s\tscene=%s\tonly-ring=%s\n' "$STRICT" "$SCENE_ARG" "${ONLY_RING//$'\n'/ | }"
+    printf 'strict=%s\tscene=%s\tonly-ring=%s\tstrings=%s\n' "$STRICT" "$SCENE_ARG" "${ONLY_RING//$'\n'/ | }" "$STRINGS"
     exit 0
 fi
 OUT="$(mkdir -p "${GLAMOR_WINDOW_OUT:-.build/window-check}" && cd "${GLAMOR_WINDOW_OUT:-.build/window-check}" && pwd)"
@@ -165,12 +174,16 @@ finish() {
     exit 0
 }
 
-# The short run: the named parts' ring-single, light and dark (GLAMOR_ONLY_RING holds one name per line).
-if [ -n "$ONLY_RING" ]; then
-    export GLAMOR_ONLY_RING="$ONLY_RING"
+# The short run: the named parts' ring-single, light and dark (GLAMOR_ONLY_RING holds one name per line), and with --strings
+# the scene's strings mode in light.
+if [ -n "$SCENE_ARG" ]; then
     scene "$SCENE_ARG"
-    run light ring-single --appearance light
-    run dark ring-single --appearance dark
+    [ "$STRINGS" = 1 ] && run light strings --appearance light
+    if [ -n "$ONLY_RING" ]; then
+        export GLAMOR_ONLY_RING="$ONLY_RING"
+        run light ring-single --appearance light
+        run dark ring-single --appearance dark
+    fi
     finish
 fi
 

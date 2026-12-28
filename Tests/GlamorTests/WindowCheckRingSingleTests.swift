@@ -46,19 +46,40 @@ struct WindowCheckRingSingleTests {
 
     @Test func theShortRunReadsOnePartInOneScene() throws {
         let one = try parse(["--scene", "components", "--only-ring", "Send reports"])
-        #expect(one.status == 0 && one.out == "strict=0\tscene=components\tonly-ring=Send reports\n", "\(one)")
-        #expect(try parse(["--strict"]).out == "strict=1\tscene=\tonly-ring=\n")
+        #expect(one.status == 0 && one.out == "strict=0\tscene=components\tonly-ring=Send reports\tstrings=0\n", "\(one)")
+        #expect(try parse(["--strict"]).out == "strict=1\tscene=\tonly-ring=\tstrings=0\n")
         #expect(try parse(["--only-ring", "Save"]).status == 2, "--only-ring without --scene")
         #expect(try parse(["--scene", "marks", "--only-ring", "Save"]).status == 2, "a scene with no ring mode")
         let two = try parse(["--scene", "components", "--only-ring", "Send reports", "--only-ring", "Auto update"])
-        #expect(two.out == "strict=0\tscene=components\tonly-ring=Send reports | Auto update\n", "\(two)")
+        #expect(two.out == "strict=0\tscene=components\tonly-ring=Send reports | Auto update\tstrings=0\n", "\(two)")
         let comma = try parse(["--scene", "sidebar-a", "--only-ring", "Alex Morgan, Local · on this Mac"])
-        #expect(comma.out == "strict=0\tscene=sidebar-a\tonly-ring=Alex Morgan, Local · on this Mac\n", "a comma is part of a name")
+        #expect(comma.out == "strict=0\tscene=sidebar-a\tonly-ring=Alex Morgan, Local · on this Mac\tstrings=0\n", "a comma is part of a name")
         #expect(try parse(["--only-ring"]).status == 2, "--only-ring with no name")
         #expect(try parse(["--scene", "components", "--only-ring", ""]).status == 2, "--only-ring with an empty name")
         #expect(try parse(["--bogus"]).status == 2)
+        let strings = try parse(["--scene", "components", "--strings", "--only-ring", "Send reports"])
+        #expect(strings.out == "strict=0\tscene=components\tonly-ring=Send reports\tstrings=1\n", "\(strings)")
+        #expect(try parse(["--scene", "profile", "--strings"]).status == 0, "--strings alone works on any scene")
+        #expect(try parse(["--strings"]).status == 2, "--strings without --scene")
+        #expect(try parse(["--scene", "components"]).status == 2, "--scene alone runs nothing")
         let script = try read("scripts/window/WindowCheck.swift")
         #expect(script.contains("case \"ring-single\": ringSingleMode(target)"))
+    }
+
+    /// target-row measures the ToggleCard's row only: run 3 of v0.6.1 read the bare "Auto update" switch as the card row, because
+    /// the block chose every expected AXCheckBox. Exactly one entry, the card's "Send reports", is marked `cardRow`, and the
+    /// block reads that mark, not the role.
+    @Test func onlyTheToggleCardSwitchIsReadAsTheCardRow() throws {
+        let script = try read("scripts/window/WindowCheck.swift")
+        let marked = script.components(separatedBy: "\n").filter { $0.contains("Expected(") && $0.contains("cardRow: true") }
+        #expect(marked.count == 1 && marked[0].contains("Expected(name: switchName,"), "\(marked)")
+        #expect(script.contains("let switchName = \"Send reports\""))
+        let bare = try #require(script.components(separatedBy: "\n").first { $0.contains("Expected(name: switchBareName,") })
+        #expect(!bare.contains("cardRow"), "the bare Switch has no card row")
+        let block = try #require(script.range(of: "// The card's row: the title, the help line and the switch together."))
+        let before = script[script.index(block.lowerBound, offsetBy: -60)..<block.lowerBound]
+        #expect(before.contains("if e.cardRow {"), "target-row must be chosen by the card mark, not by role: \(before)")
+        #expect(!script.contains("if e.role == \"AXCheckBox\" {\n            // The card's row"))
     }
 
     // MARK: ring-single on synthetic pictures (RingSingleReading.swift, the code the window check runs)

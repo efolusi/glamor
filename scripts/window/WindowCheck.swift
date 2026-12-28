@@ -483,6 +483,9 @@ struct Expected {
     var value: String? = nil
     /// A row with no explicit `help`: its tooltip must not become a second, spoken name (AXHelp stays empty).
     var hasNoHelp = false
+    /// The switch of a ToggleCard: `target-row` measures its card row (title, help line and switch). Only that entry sets it,
+    /// so a bare Switch (no card, no help line) is never read as the card row (run 3 of v0.6.1).
+    var cardRow = false
 }
 
 /// What one gallery scene (`GlamorGallery --scene <name>`) must show, and the checks that belong to it alone.
@@ -560,7 +563,7 @@ let componentsControls: [Expected] = [
     Expected(name: "Search hosts", role: "AXTextField", selected: false, pressEvent: nil),
     // Read in run 3 of v0.4.0: role AXCheckBox, subrole AXToggle, role description "toggle button", AXValue "1", AXHelp the card's help line,
     // frame 32x18. The NOTE switch-ax prints the same on every run.
-    Expected(name: switchName, role: "AXCheckBox", subrole: "AXToggle", selected: false, pressEvent: "switch false", value: "1"),
+    Expected(name: switchName, role: "AXCheckBox", subrole: "AXToggle", selected: false, pressEvent: "switch false", value: "1", cardRow: true),
 ]
 
 /// The sidebar-a scene (GL31 to GL34, GL40): Home, four sections of places, Settings in the footer, in reading order.
@@ -695,7 +698,7 @@ func stringsMode(_ t: Target) {
         if e.role == "AXCheckBox" {
             note("switch-ax", theme, "\"\(e.name)\" read as role \(c.role), subrole \"\(c.subrole)\", role description \"\(c.roleDescription)\", AXValue \"\(c.value)\", AXDescription \"\(c.description)\", AXTitle \"\(c.title)\", AXHelp \"\(c.help)\", frame \(Int(c.frame.minX)),\(Int(c.frame.minY)) \(Int(c.frame.width))x\(Int(c.frame.height)), window \(axFrame(t.window).map { "\(Int($0.minX)),\(Int($0.minY)) \(Int($0.width))x\(Int($0.height))" } ?? "?")")
         }
-        if e.role == "AXCheckBox" {
+        if e.cardRow {
             // The card's row: the title, the help line and the switch together. ToggleCard draws no contentShape and no tap on its row,
             // so the pointer target is the switch alone (the spacing line below stands for it); the row is measured, not called the target.
             let texts = descendants(t.window).filter { text($0, "AXRole") == "AXStaticText" }
