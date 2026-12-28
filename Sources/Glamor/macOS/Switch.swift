@@ -13,13 +13,13 @@ public struct Switch: View {
     public let title: String
     @Binding public var isOn: Bool
     /// `.regular` for a bare switch, `.card` for the one in a ToggleCard.
-    public var size: SwitchSize = .regular
+    public let size: SwitchSize
 
     public var body: some View {
         Button { isOn.toggle() } label: { Color.clear }
             .buttonStyle(SwitchStyle(isOn: isOn, size: size))
             .focusFed()
-            .accessibilityRepresentation { Toggle(title, isOn: $isOn).toggleStyle(.switch) }
+            .accessibilityRepresentation { Toggle(title, isOn: $isOn) }
     }
 
     public init(title: String, isOn: Binding<Bool>, size: SwitchSize = .regular) {
