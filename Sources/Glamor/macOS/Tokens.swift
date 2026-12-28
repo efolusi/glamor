@@ -235,6 +235,10 @@ public enum G {
         public static let control24: CGFloat = 24   // icon-only buttons inside rows
         public static let control28: CGFloat = 28   // compact: toolbars, cards, table rows, chips
         public static let control32: CGFloat = 32   // standard: every button and field on a page or in a form
+        /// ToggleCard's switch track (32 wide) and its thumb: the system small switch it drew before Glamor drew it, an
+        /// approved look, so it stays off the 4-point scale.
+        public static let switchCard: CGFloat = 18
+        public static let switchCardThumb: CGFloat = 14
         public static let control40: CGFloat = 40   // the search bar and the command bar line
         public static let row32: CGFloat = 32       // sidebar places, list and table rows, menu items
         public static let row40: CGFloat = 40       // palette, info, inventory, group rows, activity lines

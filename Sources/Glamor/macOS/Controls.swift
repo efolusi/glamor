@@ -83,19 +83,16 @@ public struct TextFieldBox: View {
 }
 
 /// A bordered card with a title, a line of help and a switch, as for "Reach through a server or VPN".
-/// The switch is the system `Toggle`, tinted with `G.accentEdge` so its on state is the same copper edge as the web
-/// switch (3:1 or more on a card in light, dark and Increase contrast; plain copper is 2.7:1 on a light card). A
-/// `Toggle` you draw yourself takes the app's `AccentColor`: do not set that to copper, tint it with `G.accentEdge`.
-/// Only the switch is the pointer target: 32 by 18 at `.small`, with no `contentShape` or tap on the row. WCAG 2.5.8 AA holds
-/// by its spacing exception (no other target within 24 pt), which the window check measures. VoiceOver reads it as an
-/// AXCheckBox with subrole AXToggle.
+/// The switch is Glamor's `Switch` at `.card` size (32 by 18, the size the system small switch had here), so its on and off
+/// tracks are the bare Switch's: 3:1 or more on the card in every mode and 2:1 or more apart in dark (`SwitchLook`).
+/// Only the switch is the pointer target, with no `contentShape` or tap on the row. WCAG 2.5.8 AA holds by its spacing exception (no other target
+/// within 24 pt), which the window check measures. VoiceOver reads it as an AXCheckBox with subrole AXToggle, its help line as
+/// the hint. One ring: the Switch's own capsule ring.
 public struct ToggleCard<Extra: View>: View {
-    @Environment(\.accentTheme) private var accent
     public let title: String
     public let help: String
     @Binding public var isOn: Bool
     @ViewBuilder public var extra: () -> Extra
-    @FocusState private var focused: Bool
     public var body: some View {
         VStack(alignment: .leading, spacing: G.Space.s12) {
             HStack(alignment: .center, spacing: G.Space.s12) {
@@ -104,13 +101,8 @@ public struct ToggleCard<Extra: View>: View {
                     Text(help).textStyle(.caption).foregroundStyle(G.text2)
                 }
                 Spacer()
-                Toggle(title, isOn: $isOn).toggleStyle(.switch).labelsHidden().controlSize(.small)
-                    .tint(accent.edge)
+                Switch(title: title, isOn: $isOn, size: .card)
                     .accessibilityHint(help)
-                    .focused($focused)
-                    .focusEffectDisabled()   // the capsule ring around the switch is the one ring (glamor#194)
-                    .systemRingOff()         // and AppKit's own ring on the PlatformSwitch under it
-                    .focusRingCapsule(isFocused: focused)
             }
             if isOn { extra() }
         }
