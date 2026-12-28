@@ -11,11 +11,11 @@ Two kinds of picture live here: the scenes drawn by `ImageRenderer` (no window, 
 | Part | Values |
 |---|---|
 | system | `mac`, `ios` |
-| scene | `kit` (a list with a selected and a focused row, two buttons, the Pro, Soon and Up marks, three progress bars), `marks` (the Pro and Soon marks on the window and on a card); `gallery` on iOS (icon tiles, status dots, pills, severity marks) |
+| scene | `kit` (a list with a selected and a focused row, two buttons, the Pro, Soon and Up marks, three progress bars), `marks` (the Pro and Soon marks on the window and on a card), `verdict` (VerdictPill on a selected, a hovered and a resting row, a cut caption, a pill with no caption); `gallery` on iOS (icon tiles, status dots, pills, severity marks) |
 | mode | `light`, `dark` |
 | width | `phone` (390 points), `desktop` (960 points, Mac), `tablet` (820 points, iPad, iOS) |
 
-Eight Mac files (144 KB in all, the largest 25 KB) and four iOS files (130 KB in all, the largest 37 KB). The Mac scenes are drawn at one pixel to a point, the iOS scenes at two. Together 274 KB, and 71 KB more for the two window pictures of the AppKit-drawn controls (the largest 38 KB): there is no budget for the repository's size (`scripts/check-budget.sh` limits the library and the web bundle only), so keep the PNGs this small: no more scenes at two pixels to a point on the Mac.
+Twelve Mac files (208 KB in all, the largest 25 KB) and four iOS files (130 KB in all, the largest 37 KB). The Mac scenes are drawn at one pixel to a point, the iOS scenes at two. Together 274 KB, and 71 KB more for the two window pictures of the AppKit-drawn controls (the largest 38 KB): there is no budget for the repository's size (`scripts/check-budget.sh` limits the library and the web bundle only), so keep the PNGs this small: no more scenes at two pixels to a point on the Mac.
 
 ## What a baseline covers, and what it leaves out
 

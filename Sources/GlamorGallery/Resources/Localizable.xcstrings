@@ -594,6 +594,78 @@
           }
         }
       }
+    },
+    "verdict.rule": {
+      "comment": "A verdict's caption: the rule that decided it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rule 1"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aturan 1"
+          }
+        }
+      }
+    },
+    "verdict.noRule": {
+      "comment": "A verdict's caption: no rule matched.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no rule"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tanpa aturan"
+          }
+        }
+      }
+    },
+    "verdict.builtIn": {
+      "comment": "A verdict's caption: the built-in list decided.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "built-in: DNS"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bawaan: DNS"
+          }
+        }
+      }
+    },
+    "verdict.serviceDown": {
+      "comment": "A verdict's caption: the service was down.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "service was down"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "layanan mati"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

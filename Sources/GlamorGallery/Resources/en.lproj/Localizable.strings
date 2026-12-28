@@ -84,17 +84,29 @@
 /* The first section title of the sidebar demo. The window check reads it by this English name. */
 "sidebar.targets" = "Targets";
 
+/* The bare Switch in the demo. The window check reads it by this English name. */
+"switch.title" = "Auto update";
+
 /* The help line under the ToggleCard's title in the demo. */
 "toggle.help" = "Reports arrive each morning.";
 
 /* The ToggleCard title in the demo. The window check reads it by this English name. */
 "toggle.title" = "Send reports";
 
-/* The bare Switch in the demo. The window check reads it by this English name. */
-"switch.title" = "Auto update";
-
 /* Demo glass bar text. */
 "toolbar.title" = "Toolbar";
+
+/* A verdict's caption: the built-in list decided. */
+"verdict.builtIn" = "built-in: DNS";
+
+/* A verdict's caption: no rule matched. */
+"verdict.noRule" = "no rule";
+
+/* A verdict's caption: the rule that decided it. */
+"verdict.rule" = "rule 1";
+
+/* A verdict's caption: the service was down. */
+"verdict.serviceDown" = "service was down";
 
 /* The gallery window's title. */
 "window.title" = "Glamor gallery";

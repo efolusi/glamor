@@ -94,6 +94,11 @@ public enum G {
         public static let s12 = CGFloat(GlamorTokens.Length.space3)
         /// The gap between a label and its icon, as on the Mac: design-tokens space-2.
         public static let labelIcon = CGFloat(GlamorTokens.Length.space2)
+        /// Icon to word inside a mark (VerdictPill): 4. A mark is not a control, so the controls' `labelIcon` (8) does not
+        /// apply; only the mark types `LabelIconGapTests` names may use this gap.
+        public static let markIcon: CGFloat = 4
+        /// A capsule's padding on its icon side (VerdictPill), as on the Mac: s8 less 2 (better-ui, optical).
+        public static let pillIconSide: CGFloat = 6
     }
 
     /// Symbol boxes, from the vendored tokens (icon.sm to icon.lg), with the Mac's names.

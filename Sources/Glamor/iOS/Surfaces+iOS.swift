@@ -59,7 +59,7 @@ public struct Pill: View {
                 .accessibilityLabel(mark.spoken())
         } else {
             // A 10% tint on an opaque card ground, so the row behind never shows through: every status color
-            // reads 4.6:1 or more in both themes (G.Opacity.pill, as on the Mac).
+            // reads 4.5:1 or more in both themes (warning in light, 4.54:1, is the lowest) (G.Opacity.pill, as on the Mac).
             word.foregroundStyle(color)
                 .background(color.opacity(G.Opacity.pill(contrast)), in: Capsule())
                 .background(G.card, in: Capsule())

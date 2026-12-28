@@ -129,7 +129,7 @@ struct WindowCheckReadingTests {
 
     // MARK: The tree, for the next sitting
 
-    @Test func theStringsRunOfTheComponentsAndMarksScenesPrintsTheWholeTree() throws {
+    @Test func theStringsRunOfTheComponentsMarksAndVerdictScenesPrintsTheWholeTree() throws {
         let check = try read("scripts/window/WindowCheck.swift")
         #expect(check.contains("func treeLines("))
         #expect(check.contains("var dumpsTree: Bool"))
@@ -138,7 +138,7 @@ struct WindowCheckReadingTests {
         #expect(strings.contains(#""TREE\t"#))
         let start = try #require(check.range(of: "let scenes: [String: SceneSpec]"))
         let list = String(check[start.lowerBound...].prefix(1800))
-        #expect(list.components(separatedBy: "dumpsTree: true").count == 3, "components and marks, no other scene")
+        #expect(list.components(separatedBy: "dumpsTree: true").count == 4, "components, marks and verdict, no other scene")
     }
 
     // MARK: The buttons (GL41)
