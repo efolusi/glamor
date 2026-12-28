@@ -24,7 +24,7 @@ struct ProtectedMarkTests {
         #expect(ProtectedMark().label == GlamorText.string(.protectedMark))
     }
 
-    @Test func theLockReadsOnACardInEveryMode() {
+    @MainActor @Test func theLockReadsOnACardInEveryMode() {
         for (dark, high) in ColorMeasure.allModes {
             #expect(ColorMeasure.ratio(G.warn, G.card, dark: dark, high: high) >= 3, "dark=\(dark) high=\(high)")
         }

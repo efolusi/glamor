@@ -46,7 +46,7 @@ struct CheckboxTests {
         #expect(CheckboxLook(on: true, hover: false, enabled: true).opacity == 1)
     }
 
-    @Test func theCheckReadsOnTheCopperBoxInEveryMode() {
+    @MainActor @Test func theCheckReadsOnTheCopperBoxInEveryMode() {
         for (dark, high) in ColorMeasure.allModes {
             #expect(ColorMeasure.ratio(CheckboxLook.mark, G.accentEdge, dark: dark, high: high) >= 3, "dark=\(dark) high=\(high)")
         }

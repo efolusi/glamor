@@ -1,22 +1,27 @@
 #if os(macOS)
 import AppKit
+@testable import Glamor
 import SwiftUI
 
 /// A colour as the screen shows it in one of the four modes, and the WCAG contrast between two of them.
-/// `ContrastTests` keeps private copies of the same arithmetic; the sidebar tests share this one.
+/// Every contrast test that loops the four modes measures through this one.
+///
+/// macOS will not make a high-contrast appearance by name: `NSAppearance(named: .accessibilityHighContrastAqua)`
+/// gives plain Aqua back, so a colour resolved in it is the normal one. The Increase contrast modes therefore
+/// set the gallery's debug flag (`IncreasedContrast.forced`) while they resolve, and put it back after.
+/// Invariant for that shared flag: it is set and cleared inside one synchronous call on the main actor, so no
+/// other main-actor test can resolve a colour in between. So a test that resolves a token colour must be `@MainActor`.
+@MainActor
 enum ColorMeasure {
     /// Light, dark, light with Increase contrast, dark with Increase contrast: (dark, high).
     nonisolated static let allModes = [(false, false), (true, false), (false, true), (true, true)]
 
     static func rgb(_ color: Color, dark: Bool, high: Bool) -> (Double, Double, Double) {
         var out = (0.0, 0.0, 0.0)
-        let name: NSAppearance.Name = switch (dark, high) {
-        case (false, false): .aqua
-        case (true, false): .darkAqua
-        case (false, true): .accessibilityHighContrastAqua
-        case (true, true): .accessibilityHighContrastDarkAqua
-        }
-        NSAppearance(named: name)!.performAsCurrentDrawingAppearance {
+        let was = IncreasedContrast.forced
+        IncreasedContrast.forced = high
+        defer { IncreasedContrast.forced = was }
+        NSAppearance(named: dark ? .darkAqua : .aqua)!.performAsCurrentDrawingAppearance {
             let c = NSColor(color).usingColorSpace(.sRGB)!
             out = (Double(c.redComponent), Double(c.greenComponent), Double(c.blueComponent))
         }
