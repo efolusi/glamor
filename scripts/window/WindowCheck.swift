@@ -511,6 +511,8 @@ struct SceneSpec {
     var revealsFocus: Bool = false
     /// The control the `ring` mode reads the focus ring on: focus is put on `before`, one real Tab moves it to `target`.
     var ring: RingSpec? = nil
+    /// Every focusable part of the scene, by its spoken name, with the shape its one ring may take (`ring-single`, glamor#194).
+    var rings: [RingShape] = []
     /// The `picture` mode (GL100): the scene's content size in points (the window is that plus its title bar) and the controls whose
     /// boxes must hold drawing in the picture, each by how it is found in the accessibility tree.
     var picture: PictureSpec? = nil
@@ -526,6 +528,19 @@ struct RingSpec {
     let before: String
     let target: String
 }
+
+/// Where a focused part's one ring may draw: the part's accessibility frame grown by `reach` points, with corner radius
+/// `radius` + `reach` (a capsule when `radius` is nil). A button: capsule, reach 4 (focus-offset 2 + line 2). A list row: its
+/// own radius, reach 0 (the ring is inside). A field: the box's radius, reach = the box's padding around the text frame.
+struct RingShape {
+    let name: String
+    var radius: CGFloat? = nil
+    var reach: CGFloat = 4
+}
+
+/// G.focus (tokens.json focus-ring-color) in each theme. The script is compiled by itself, so it keeps its own copy;
+/// WindowCheckRingSingleTests pins it to the token.
+let focusInk: [String: RGB] = ["light": (0.4784, 0.3059, 0.1686), "dark": (0.8588, 0.6471, 0.5098)]
 
 /// The switch of the components scene (GL43). Not translated: the script runs the gallery in English.
 let switchName = "Send reports"
@@ -615,17 +630,36 @@ let appKitPicture = PictureSpec(content: CGSize(width: 460, height: 150), contro
     }),
 ])
 
+/// The components scene's focusable parts: list rows (ring inside, radius 8), chips and buttons (capsule), the menus (capsule),
+/// the segmented control (radius 6), the switch (capsule), the theme toggle (capsule) and the search field (its 12 box, which
+/// reaches 12 past the text frame on the leading side).
+let componentsRings: [RingShape] = [
+    RingShape(name: "web-1", radius: 8, reach: 0), RingShape(name: "db-primary (selected)", radius: 8, reach: 0),
+    RingShape(name: "queue-3"), RingShape(name: "Save"), RingShape(name: "Cancel"),
+    RingShape(name: "Daily"), RingShape(name: "More for web-1"), RingShape(name: "Deploy"),
+    RingShape(name: "Day", radius: 6), RingShape(name: "Week", radius: 6), RingShape(name: "Month", radius: 6),
+    RingShape(name: switchName), RingShape(name: "Switch to dark theme"),
+    RingShape(name: "Search hosts", radius: 12, reach: 14),
+]
+
+/// The sidebar's focusable parts: the search and hide buttons (capsule), the places (ring inside, radius 8) and the profile
+/// card (inside, radius 12).
+let sidebarARings: [RingShape] = [
+    RingShape(name: "Search"), RingShape(name: "Hide sidebar"), RingShape(name: "Home", radius: 8, reach: 0),
+    RingShape(name: profileSpoken, radius: 12, reach: 0),
+]
+
 let scenes: [String: SceneSpec] = [
     "components": SceneSpec(name: "components", readyButtons: 10, readyTexts: 0, expected: componentsControls,
                             pixels: pixelsMode, afterActions: afterActionStrings, sheet: sheetMode, dumpsTree: true,
-                            ring: RingSpec(before: "queue-3", target: "Save")),
+                            ring: RingSpec(before: "queue-3", target: "Save"), rings: componentsRings),
     // The marks have no control: nothing to wait for but the window, and the strings and pixels read static texts.
     "marks": SceneSpec(name: "marks", readyButtons: 0, readyTexts: 4, expected: [],
                        pixels: marksPixels, afterActions: marksStrings, sheet: nil, dumpsTree: true),
     "sidebar-a": SceneSpec(name: "sidebar-a", readyButtons: 27, readyTexts: 0, expected: sidebarAControls,
                            pixels: sidebarAPixels, afterActions: sidebarAAfterActions, sheet: nil, keys: sidebarAKeys,
                            lastStop: sidebarDividerName, startsOn: "Home", revealsFocus: true,
-                           ring: RingSpec(before: "Search", target: "Home")),
+                           ring: RingSpec(before: "Search", target: "Home"), rings: sidebarARings),
     "sidebar-b": SceneSpec(name: "sidebar-b", readyButtons: 17, readyTexts: 0, expected: sidebarBControls,
                            pixels: sidebarBPixels, afterActions: sidebarBAfterActions, sheet: nil, keys: sidebarBKeys),
     "profile": SceneSpec(name: "profile", readyButtons: 1, readyTexts: 0, expected: profileControls,
@@ -1413,6 +1447,87 @@ func ringMode(_ t: Target) {
     check("ring", theme, "after Tab the focus ring is drawn on \"\(spec.target)\" (pixels of its frame that change, and their contrast)",
           "\(reading.changed) pixels change, ring ink \(hex(reading.ink)) on \(hex(reading.ground)) = \(f2(reading.contrast)):1",
           ">= \(need) pixels and >= 3:1", reading.changed >= need && reading.contrast >= 3)
+    ringSingle(t, from: spec.before)
+}
+
+// MARK: One ring (glamor#194)
+
+/// What a focus change drew around one part, against the rule "a focused control shows exactly one ring".
+struct SingleRingReading {
+    /// Changed pixels whose colour is not a blend of the old ground and G.focus within 10% in any channel: another ring's ink
+    /// (macOS's blue one), or anything else that is not Glamor's ring.
+    let foreign: Int
+    /// Changed pixels more than 1 px outside the shape the ring may take (`RingShape`).
+    let outside: Int
+    let sample: RGB
+}
+
+/// Distance in pixels from `p` to a rounded rectangle (negative inside).
+func roundedRectDistance(_ p: CGPoint, _ r: CGRect, radius: CGFloat) -> CGFloat {
+    let k = min(radius, r.width / 2, r.height / 2)
+    let qx = abs(p.x - r.midX) - (r.width / 2 - k), qy = abs(p.y - r.midY) - (r.height / 2 - k)
+    let ox = max(qx, 0), oy = max(qy, 0)
+    return (ox * ox + oy * oy).squareRoot() + min(max(qx, qy), 0) - k
+}
+
+/// A changed pixel is Glamor's ring when it lies on the line from its old colour to `focus` (an edge pixel of the ring is a
+/// blend of the two), within `tolerance` in every channel.
+func isRingInk(_ now: RGB, over was: RGB, focus: RGB, tolerance: Double = 0.10) -> Bool {
+    let d = (focus.r - was.r, focus.g - was.g, focus.b - was.b)
+    let len = d.0 * d.0 + d.1 * d.1 + d.2 * d.2
+    let t = len == 0 ? 1 : max(0, min(1, ((now.r - was.r) * d.0 + (now.g - was.g) * d.1 + (now.b - was.b) * d.2) / len))
+    let blend = (was.r + t * d.0, was.g + t * d.1, was.b + t * d.2)
+    return max(abs(now.r - blend.0), abs(now.g - blend.1), abs(now.b - blend.2)) <= tolerance
+}
+
+/// Reads the frame grown by the ring's reach plus 8 pt (where macOS's square ring lands, about 3 pt out).
+func singleRingReading(before: Shot, after: Shot, rect: CGRect, shape: RingShape, focus: RGB) -> SingleRingReading {
+    let s = after.scale
+    let o = after.pixel(rect.origin), e = after.pixel(CGPoint(x: rect.maxX, y: rect.maxY))
+    let frame = CGRect(x: CGFloat(o.x), y: CGFloat(o.y), width: CGFloat(e.x - o.x), height: CGFloat(e.y - o.y))
+    let allowed = frame.insetBy(dx: -shape.reach * s, dy: -shape.reach * s)
+    let radius = shape.radius.map { ($0 + shape.reach) * s } ?? min(allowed.width, allowed.height) / 2
+    let scan = allowed.insetBy(dx: -8 * s, dy: -8 * s)
+    var foreign = 0, outside = 0
+    var sample: RGB = (0, 0, 0)
+    for y in max(Int(scan.minY), 0)..<min(Int(scan.maxY), min(before.height, after.height)) {
+        for x in max(Int(scan.minX), 0)..<min(Int(scan.maxX), min(before.width, after.width)) {
+            let was = before.px(x, y), now = after.px(x, y)
+            guard max(abs(was.r - now.r), abs(was.g - now.g), abs(was.b - now.b)) > 0.08 else { continue }
+            if roundedRectDistance(CGPoint(x: CGFloat(x) + 0.5, y: CGFloat(y) + 0.5), allowed, radius: radius) > 1 { outside += 1 }
+            if !isRingInk(now, over: was, focus: focus) { foreign += 1; sample = now }
+        }
+    }
+    return SingleRingReading(foreign: foreign, outside: outside, sample: sample)
+}
+
+/// Anti-aliasing allowance: a few pixels where the ring's edge meets a neighbour's own edge.
+let foreignAllowance = 4
+
+/// `ring-single`: Tab walks the scene from `ring.before`; every listed part the walk reaches is captured before and after it takes
+/// focus, and must show exactly one ring: nothing but G.focus (and its blend with the ground) changes, and nothing changes more
+/// than 1 px outside the shape its ring may take. macOS's own square blue ring fails both.
+func ringSingle(_ t: Target, from start: String) {
+    let theme = t.theme
+    guard let focus = focusInk[theme], let first = t.control(start), t.focus(first) else {
+        unproven("ring-single", theme, "\"\(start)\" took no focus, so the walk could not start"); return
+    }
+    var left = Dictionary(uniqueKeysWithValues: t.scene.rings.map { ($0.name, $0) })
+    var before = capture(t, name: "\(t.scene.name)-ring-single-\(theme)-0")
+    for step in 1...(t.scene.rings.count + t.controls.count + 4) where !left.isEmpty {
+        t.press(48)
+        let after = capture(t, name: "\(t.scene.name)-ring-single-\(theme)-\(step)")
+        defer { before = after }
+        guard let held = t.focused, let shape = left[held.name] else { continue }
+        left[held.name] = nil
+        let r = singleRingReading(before: before, after: after, rect: held.frame, shape: shape, focus: focus)
+        check("ring-single", theme, "\"\(shape.name)\" shows exactly one ring: only G.focus changes, and only inside its shape (1 px)",
+              "\(r.foreign) pixels not G.focus (e.g. \(hex(r.sample))), \(r.outside) pixels outside the shape",
+              "<= \(foreignAllowance) and 0", r.foreign <= foreignAllowance && r.outside == 0)
+    }
+    for name in left.keys.sorted() {
+        unproven("ring-single", theme, "Tab never reached \"\(name)\", so its ring was not read")
+    }
 }
 
 /// Whether a focused row sits inside the window in the direction the list scrolls (vertical). Inclusive: a row whose bottom is the window's
