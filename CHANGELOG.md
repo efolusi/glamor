@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Window check: the picture short run takes any scene (#229).** `scripts/check-window.sh --scene <name> --pictures [--accent <copper|olive>]` opens that scene in light, dark and dark Increase contrast and saves each window whole as `<scene>-<accent>-<mode>-full.png` with the helper's `shot` mode. It needs no ring and no focusable part, so a scene of marks only works. For a theme other than copper the `no-copper` check runs on each picture. The `shot` mode now prints a `picture` CHECK line in every theme, so a copper run is not silent. `--accent` with `--only-ring` now also runs on `sidebar-a` (`--scene sidebar-a`); with no `--scene` it stays on components. `--pictures` with `--only-ring`, `--strings` or `--increase-contrast`, or without `--scene`, exits 2. `--print-args` prints a new `pictures=` field. The full run without flags is unchanged.
+
 ## v0.7.0 - 2026-12-28
 
 Semver level: MINOR. New public API, nothing removed: `AccentTheme`, `EnvironmentValues.accentTheme` and `View.accentTheme(_:)`; `G.accentText` and `GlamorTokens.Color.accentText`. Four widened signatures still compile for every existing call: `IconTile` (Mac and iOS) and `SheetLayout` take `tint: Color? = nil`, `ProgressBar` takes `tone: Color? = nil`; nil means the product's accent. Code that reads `IconTile.tint`, `SheetLayout.tint` or `ProgressBar.tone` now gets a `Color?`.

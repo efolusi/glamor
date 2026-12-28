@@ -32,13 +32,21 @@
 #            the presses and target-row. Alone, or beside --only-ring.
 #            Example: scripts/check-window.sh --scene components --strings --only-ring "Send reports" --only-ring "Auto update"
 #        scripts/check-window.sh --accent <copper|olive> --only-ring "<part>" [--only-ring ...] [--increase-contrast]
-#            the short run in that accent theme (the gallery's --accent): the components scene's strings in light and the parts'
+#        scripts/check-window.sh --accent <copper|olive> --scene sidebar-a --only-ring "<part>" ...
+#            the short run in that accent theme (the gallery's --accent): the scene's strings (components when no --scene) in light and the parts'
 #            ring-single in light and dark (against the theme's own ring colour, which the gallery logs), each ring window
 #            saved whole as components-<accent>-<mode>-full.png; for a theme other than copper, a picture fails when any
 #            pixel is within deltaE OK 3 of a copper accent value. It implies
-#            --scene components and --strings. --increase-contrast adds one window: ring-single in dark with the gallery's
+#            --strings, and --scene components when no scene is named; the scene needs a ring mode. --increase-contrast adds one window: ring-single in dark with the gallery's
 #            Increase contrast colours (its debug flag), pictured too. Three windows, or four; about a minute.
 #            Example: scripts/check-window.sh --accent olive --only-ring "Send reports" --only-ring "Auto update" --increase-contrast
+#        scripts/check-window.sh --scene <scene> --pictures [--accent <copper|olive>]
+#            the picture short run: that scene in light, dark and dark with the gallery's Increase contrast colours, each window
+#            saved whole as <scene>-<accent>-<mode>-full.png (<scene>-<mode>-full.png with no --accent), with the helper's shot
+#            mode. It needs no ring and no focusable part, so a scene of marks only works. For a theme other than copper each
+#            picture fails when any pixel is within deltaE OK 3 of a copper accent value. Goes with no --only-ring, --strings
+#            or --increase-contrast. Three windows, about a minute.
+#            Example: scripts/check-window.sh --scene marks --accent olive --pictures
 #        scripts/check-window.sh --print-args ...   print how the arguments were read and stop (WindowCheckRingSingleTests)
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -49,6 +57,7 @@ PRINT_ARGS=0
 STRINGS=0
 ACCENT=""
 INCREASED=0
+PICTURES=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --strict) STRICT=1 ;;
@@ -60,26 +69,30 @@ while [ $# -gt 0 ]; do
         --accent) [ $# -ge 2 ] || { echo "--accent needs copper or olive" >&2; exit 2; }
             case "$2" in copper|olive) ACCENT=$2 ;; *) echo "--accent takes copper or olive, not \"$2\"" >&2; exit 2 ;; esac; shift ;;
         --increase-contrast) INCREASED=1 ;;
+        --pictures) PICTURES=1 ;;
         *) echo "unknown argument: $1" >&2; exit 2 ;;
     esac
     shift
 done
-if [ -n "$ACCENT" ]; then
-    case "$SCENE_ARG" in ""|components) ;; *) echo "--accent runs the components scene only" >&2; exit 2 ;; esac
-    [ -n "$ONLY_RING" ] || { echo "--accent needs at least one --only-ring part" >&2; exit 2; }
-    SCENE_ARG=components
+if [ "$PICTURES" = 1 ]; then
+    [ -n "$SCENE_ARG" ] || { echo "--pictures needs --scene" >&2; exit 2; }
+    [ -z "$ONLY_RING" ] && [ "$STRINGS" = 0 ] && [ "$INCREASED" = 0 ] \
+        || { echo "--pictures goes with no --only-ring, --strings or --increase-contrast (it pictures dark Increase contrast itself)" >&2; exit 2; }
+elif [ -n "$ACCENT" ]; then
+    [ -n "$ONLY_RING" ] || { echo "--accent needs at least one --only-ring part, or --scene and --pictures" >&2; exit 2; }
+    SCENE_ARG=${SCENE_ARG:-components}
     STRINGS=1
 fi
 [ "$INCREASED" = 0 ] || [ -n "$ACCENT" ] || { echo "--increase-contrast goes with --accent" >&2; exit 2; }
-if [ -n "$ONLY_RING" ] || [ -n "$SCENE_ARG" ] || [ "$STRINGS" = 1 ]; then
+if [ "$PICTURES" = 0 ] && { [ -n "$ONLY_RING" ] || [ -n "$SCENE_ARG" ] || [ "$STRINGS" = 1 ]; }; then
     [ -n "$SCENE_ARG" ] && { [ -n "$ONLY_RING" ] || [ "$STRINGS" = 1 ]; } \
-        || { echo "--scene goes with --only-ring or --strings, and they need --scene" >&2; exit 2; }
+        || { echo "--scene goes with --only-ring, --strings or --pictures, and they need --scene" >&2; exit 2; }
     if [ -n "$ONLY_RING" ]; then
         case "$SCENE_ARG" in components|sidebar-a) ;; *) echo "scene $SCENE_ARG has no ring mode (components, sidebar-a)" >&2; exit 2 ;; esac
     fi
 fi
 if [ "$PRINT_ARGS" = 1 ]; then
-    printf 'strict=%s\tscene=%s\tonly-ring=%s\tstrings=%s\taccent=%s\tincrease-contrast=%s\n' "$STRICT" "$SCENE_ARG" "${ONLY_RING//$'\n'/ | }" "$STRINGS" "$ACCENT" "$INCREASED"
+    printf 'strict=%s\tscene=%s\tonly-ring=%s\tstrings=%s\taccent=%s\tincrease-contrast=%s\tpictures=%s\n' "$STRICT" "$SCENE_ARG" "${ONLY_RING//$'\n'/ | }" "$STRINGS" "$ACCENT" "$INCREASED" "$PICTURES"
     exit 0
 fi
 OUT="$(mkdir -p "${GLAMOR_WINDOW_OUT:-.build/window-check}" && cd "${GLAMOR_WINDOW_OUT:-.build/window-check}" && pwd)"
@@ -177,7 +190,7 @@ run() {
     local out status ink
     # The ring colour the gallery says it draws in this launch (its theme, its mode); the helper reads G.focus without it.
     ink=$(sed -n 's/^accent-focus: //p' "$OUT/gallery-$SCENE-$scenario-$mode.log" | head -1)
-    out=$(GLAMOR_FOCUS_INK="$ink" "$CHECK" "$mode" "$PID" "$scenario" "$OUT" "$SCENE"); status=$?
+    out=$(GLAMOR_FOCUS_INK="$ink" GLAMOR_ACCENT="$ACCENT" "$CHECK" "$mode" "$PID" "$scenario" "$OUT" "$SCENE"); status=$?
     echo "$out"
     [ $status -eq 1 ] && failed=1
     # A mode that prints no CHECK and no UNPROVEN line proved nothing: that is a failure, not a pass by silence.
@@ -205,12 +218,20 @@ finish() {
     exit 0
 }
 
-# The short run: the named parts' ring-single, light and dark (GLAMOR_ONLY_RING holds one name per line), and with --strings
+# The short run: with --pictures, three whole windows of the scene; otherwise the named parts' ring-single, light and dark (GLAMOR_ONLY_RING holds one name per line), and with --strings
 # the scene's strings mode in light.
 if [ -n "$SCENE_ARG" ]; then
     scene "$SCENE_ARG"
     THEME=()
     [ -n "$ACCENT" ] && THEME=(--accent "$ACCENT")
+    # The picture short run: the helper's shot mode is the mode, and the scenario is the picture's name.
+    if [ "$PICTURES" = 1 ]; then
+        name="$SCENE${ACCENT:+-$ACCENT}"
+        run "$name-light-full" shot --appearance light ${THEME[@]+"${THEME[@]}"}
+        run "$name-dark-full" shot --appearance dark ${THEME[@]+"${THEME[@]}"}
+        run "$name-dark-increased-full" shot --appearance dark --increase-contrast ${THEME[@]+"${THEME[@]}"}
+        finish
+    fi
     [ "$STRINGS" = 1 ] && run light strings --appearance light ${THEME[@]+"${THEME[@]}"}
     if [ -n "$ONLY_RING" ]; then
         export GLAMOR_ONLY_RING="$ONLY_RING"
