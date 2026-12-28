@@ -21,11 +21,48 @@
 #
 # Usage: scripts/check-window.sh [--strict]
 #        GLAMOR_WINDOW_ONLY=<scene> scripts/check-window.sh    run one scene only (for example appkit, to record or look at its pictures)
+#        scripts/check-window.sh --scene <scene> --only-ring "<part>" [--only-ring "<part>" ...]
+#            the short run: only the ring-single check of those parts (each by its spoken name, as listed in the scene's rings
+#            in WindowCheck.swift), light and dark: two windows, about a minute. Repeat the flag for more parts; there is no
+#            comma list, since a name may hold a comma ("Alex Morgan, Local · on this Mac"). Only scenes with a ring mode
+#            (components, sidebar-a).
+#            Example: scripts/check-window.sh --scene components --only-ring "Send reports" --only-ring "Auto update"
+#        scripts/check-window.sh --scene <scene> --strings [--only-ring "<part>" ...]
+#            the short run with the scene's strings mode in light (one more window): the VoiceOver names, roles and values,
+#            the presses and target-row. Alone, or beside --only-ring.
+#            Example: scripts/check-window.sh --scene components --strings --only-ring "Send reports" --only-ring "Auto update"
+#        scripts/check-window.sh --print-args ...   print how the arguments were read and stop (WindowCheckRingSingleTests)
 set -uo pipefail
 cd "$(dirname "$0")/.."
-OUT="$(mkdir -p "${GLAMOR_WINDOW_OUT:-.build/window-check}" && cd "${GLAMOR_WINDOW_OUT:-.build/window-check}" && pwd)"
 STRICT=0
-[ "${1:-}" = "--strict" ] && STRICT=1
+SCENE_ARG=""
+ONLY_RING=""
+PRINT_ARGS=0
+STRINGS=0
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --strict) STRICT=1 ;;
+        --scene) [ $# -ge 2 ] || { echo "--scene needs a scene name" >&2; exit 2; }; SCENE_ARG=$2; shift ;;
+        --only-ring) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--only-ring needs a part's name" >&2; exit 2; }
+            ONLY_RING="${ONLY_RING:+$ONLY_RING$'\n'}$2"; shift ;;
+        --print-args) PRINT_ARGS=1 ;;
+        --strings) STRINGS=1 ;;
+        *) echo "unknown argument: $1" >&2; exit 2 ;;
+    esac
+    shift
+done
+if [ -n "$ONLY_RING" ] || [ -n "$SCENE_ARG" ] || [ "$STRINGS" = 1 ]; then
+    [ -n "$SCENE_ARG" ] && { [ -n "$ONLY_RING" ] || [ "$STRINGS" = 1 ]; } \
+        || { echo "--scene goes with --only-ring or --strings, and they need --scene" >&2; exit 2; }
+    if [ -n "$ONLY_RING" ]; then
+        case "$SCENE_ARG" in components|sidebar-a) ;; *) echo "scene $SCENE_ARG has no ring mode (components, sidebar-a)" >&2; exit 2 ;; esac
+    fi
+fi
+if [ "$PRINT_ARGS" = 1 ]; then
+    printf 'strict=%s\tscene=%s\tonly-ring=%s\tstrings=%s\n' "$STRICT" "$SCENE_ARG" "${ONLY_RING//$'\n'/ | }" "$STRINGS"
+    exit 0
+fi
+OUT="$(mkdir -p "${GLAMOR_WINDOW_OUT:-.build/window-check}" && cd "${GLAMOR_WINDOW_OUT:-.build/window-check}" && pwd)"
 
 [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ] || { echo "needs macOS 26 or later" >&2; exit 2; }
 
@@ -129,6 +166,27 @@ run() {
     stop
 }
 
+finish() {
+    echo "== screenshots and tables: $OUT"
+    [ "$failed" -eq 0 ] || { echo "FAILED: see the FAIL lines above"; exit 1; }
+    [ "$STRICT" -eq 1 ] && [ "$unproven" -eq 1 ] && { echo "FAILED: --strict and something is UNPROVEN"; exit 1; }
+    echo "no check failed$([ "$unproven" -eq 1 ] && echo '; UNPROVEN lines above were not tested')"
+    exit 0
+}
+
+# The short run: the named parts' ring-single, light and dark (GLAMOR_ONLY_RING holds one name per line), and with --strings
+# the scene's strings mode in light.
+if [ -n "$SCENE_ARG" ]; then
+    scene "$SCENE_ARG"
+    [ "$STRINGS" = 1 ] && run light strings --appearance light
+    if [ -n "$ONLY_RING" ]; then
+        export GLAMOR_ONLY_RING="$ONLY_RING"
+        run light ring-single --appearance light
+        run dark ring-single --appearance dark
+    fi
+    finish
+fi
+
 scene components
 run light pixels --appearance light
 run dark pixels --appearance dark
@@ -181,7 +239,4 @@ scene appkit
 run light picture --appearance light
 run dark picture --appearance dark
 
-echo "== screenshots and tables: $OUT"
-[ "$failed" -eq 0 ] || { echo "FAILED: see the FAIL lines above"; exit 1; }
-[ "$STRICT" -eq 1 ] && [ "$unproven" -eq 1 ] && { echo "FAILED: --strict and something is UNPROVEN"; exit 1; }
-echo "no check failed$([ "$unproven" -eq 1 ] && echo '; UNPROVEN lines above were not tested')"
+finish

@@ -483,6 +483,9 @@ struct Expected {
     var value: String? = nil
     /// A row with no explicit `help`: its tooltip must not become a second, spoken name (AXHelp stays empty).
     var hasNoHelp = false
+    /// The switch of a ToggleCard: `target-row` measures its card row (title, help line and switch). Only that entry sets it,
+    /// so a bare Switch (no card, no help line) is never read as the card row (run 3 of v0.6.1).
+    var cardRow = false
 }
 
 /// What one gallery scene (`GlamorGallery --scene <name>`) must show, and the checks that belong to it alone.
@@ -538,6 +541,8 @@ let focusInk: [String: RGB] = ["light": (0.4784, 0.3059, 0.1686), "dark": (0.858
 
 /// The switch of the components scene (GL43). Not translated: the script runs the gallery in English.
 let switchName = "Send reports"
+/// The bare Switch of the components scene (Switch.swift), beside the theme toggle.
+let switchBareName = "Auto update"
 
 let componentsControls: [Expected] = [
     Expected(name: "web-1", role: "AXButton", selected: false, pressEvent: "web-1"),
@@ -552,10 +557,13 @@ let componentsControls: [Expected] = [
     Expected(name: "Week", role: "AXButton", selected: false, pressEvent: "segment 1"),
     Expected(name: "Month", role: "AXButton", selected: false, pressEvent: "segment 2"),
     Expected(name: "Switch to dark theme", role: "AXButton", selected: false, pressEvent: "theme dark"),
+    // The bare Switch (Switch.swift): a Button whose accessibilityRepresentation is a Toggle, 28 by 28. Its subrole is not yet
+    // read from a window; nil asks for none.
+    Expected(name: switchBareName, role: "AXCheckBox", selected: false, pressEvent: "auto update true", value: "0"),
     Expected(name: "Search hosts", role: "AXTextField", selected: false, pressEvent: nil),
     // Read in run 3 of v0.4.0: role AXCheckBox, subrole AXToggle, role description "toggle button", AXValue "1", AXHelp the card's help line,
     // frame 32x18. The NOTE switch-ax prints the same on every run.
-    Expected(name: switchName, role: "AXCheckBox", subrole: "AXToggle", selected: false, pressEvent: "switch false", value: "1"),
+    Expected(name: switchName, role: "AXCheckBox", subrole: "AXToggle", selected: false, pressEvent: "switch false", value: "1", cardRow: true),
 ]
 
 /// The sidebar-a scene (GL31 to GL34, GL40): Home, four sections of places, Settings in the footer, in reading order.
@@ -625,22 +633,23 @@ let appKitPicture = PictureSpec(content: CGSize(width: 460, height: 150), contro
 ])
 
 /// The components scene's focusable parts: list rows (ring inside, radius 8), chips and buttons (capsule), the menus (capsule),
-/// the segmented control (radius 6), the switch (capsule), the theme toggle (capsule) and the search field (its 12 box, which
-/// reaches 12 past the text frame on the leading side).
+/// the segmented control (radius 6), the switch (capsule), the theme toggle (capsule) and the search field (its 12 box, 40 high:
+/// 12 above and below the 16 high text frame, 36 before it (s12 padding, the 16 magnifier, labelIcon 8) and 12 after it).
 let componentsRings: [RingShape] = [
     RingShape(name: "web-1", radius: 8, reach: 0), RingShape(name: "db-primary (selected)", radius: 8, reach: 0),
     RingShape(name: "queue-3"), RingShape(name: "Save"), RingShape(name: "Cancel"),
     RingShape(name: "Daily"), RingShape(name: "More for web-1"), RingShape(name: "Deploy"),
     RingShape(name: "Day", radius: 6), RingShape(name: "Week", radius: 6), RingShape(name: "Month", radius: 6),
     RingShape(name: switchName), RingShape(name: "Switch to dark theme"),
-    RingShape(name: "Search hosts", radius: 12, reach: 14),
+    // The bare Switch: its 28 by 28 line, the ring a capsule 4 outside the 28 by 16 track (radius 12 keeps it inside).
+    RingShape(name: switchBareName, radius: 12),
+    RingShape(name: "Search hosts", radius: 12, box: (top: 12, leading: 36, bottom: 12, trailing: 12)),
 ]
 
-/// The sidebar's focusable parts: the search and hide buttons (capsule), the places (ring inside, radius 8) and the profile
-/// card (inside, radius 12).
+/// The sidebar's focusable parts: the search and hide buttons (capsule) and the places (ring inside, radius 8). The profile
+/// card is not in this scene (its footer is Settings); it is drawn in sidebar-b and profile, which have no ring mode yet.
 let sidebarARings: [RingShape] = [
     RingShape(name: "Search"), RingShape(name: "Hide sidebar"), RingShape(name: "Home", radius: 8, reach: 0),
-    RingShape(name: profileSpoken, radius: 12, reach: 0),
 ]
 
 let scenes: [String: SceneSpec] = [
@@ -689,7 +698,7 @@ func stringsMode(_ t: Target) {
         if e.role == "AXCheckBox" {
             note("switch-ax", theme, "\"\(e.name)\" read as role \(c.role), subrole \"\(c.subrole)\", role description \"\(c.roleDescription)\", AXValue \"\(c.value)\", AXDescription \"\(c.description)\", AXTitle \"\(c.title)\", AXHelp \"\(c.help)\", frame \(Int(c.frame.minX)),\(Int(c.frame.minY)) \(Int(c.frame.width))x\(Int(c.frame.height)), window \(axFrame(t.window).map { "\(Int($0.minX)),\(Int($0.minY)) \(Int($0.width))x\(Int($0.height))" } ?? "?")")
         }
-        if e.role == "AXCheckBox" {
+        if e.cardRow {
             // The card's row: the title, the help line and the switch together. ToggleCard draws no contentShape and no tap on its row,
             // so the pointer target is the switch alone (the spacing line below stands for it); the row is measured, not called the target.
             let texts = descendants(t.window).filter { text($0, "AXRole") == "AXStaticText" }
@@ -1446,15 +1455,36 @@ func ringMode(_ t: Target) {
 
 // MARK: One ring (glamor#194)
 
+/// The short run (`check-window.sh --scene <name> --only-ring "<part>" [--only-ring "<part>" ...]`): only `ring-single`, only the
+/// parts named in GLAMOR_ONLY_RING, one per line (every listed part when it is empty), from the scene's ring start.
+func ringSingleMode(_ t: Target) {
+    guard let spec = t.scene.ring else {
+        FileHandle.standardError.write(Data("scene \(t.scene.name) has no ring mode\n".utf8))
+        exit(2)
+    }
+    guard NSApplication.shared.isFullKeyboardAccessEnabled else {
+        unproven("ring-single", t.theme, "with Keyboard navigation off Tab cannot walk the scene; rerun after turning it on yourself")
+        return
+    }
+    let only = (ProcessInfo.processInfo.environment["GLAMOR_ONLY_RING"] ?? "").split(separator: "\n").map(String.init)
+    ringSingle(t, from: spec.before, only: only.isEmpty ? nil : only)
+}
+
 /// `ring-single`: Tab walks the scene from `ring.before`; every listed part the walk reaches is captured before and after it takes
 /// focus, and must show exactly one ring: nothing but G.focus (and its blend with the ground) changes, and nothing changes more
 /// than 1 px outside the shape its ring may take. macOS's own square blue ring fails both.
-func ringSingle(_ t: Target, from start: String) {
+/// With `only`, the walk reads those parts and no other (the short run, `--only-ring`).
+func ringSingle(_ t: Target, from start: String, only: [String]? = nil) {
     let theme = t.theme
+    let listed = t.scene.rings.filter { only?.contains($0.name) ?? true }
+    for name in only ?? [] where !t.scene.rings.contains(where: { $0.name == name }) {
+        check("ring-single", theme, "\"\(name)\" is a listed part of \(t.scene.name)", "not listed", "listed", false)
+    }
+    guard !listed.isEmpty else { return }
     guard let focus = focusInk[theme], let first = t.control(start), t.focus(first) else {
         unproven("ring-single", theme, "\"\(start)\" took no focus, so the walk could not start"); return
     }
-    var left = Dictionary(uniqueKeysWithValues: t.scene.rings.map { ($0.name, $0) })
+    var left = Dictionary(uniqueKeysWithValues: listed.map { ($0.name, $0) })
     var before = capture(t, name: "\(t.scene.name)-ring-single-\(theme)-0")
     for step in 1...(t.scene.rings.count + t.controls.count + 4) where !left.isEmpty {
         t.press(48)
@@ -1721,6 +1751,7 @@ case "pixels": run("pixels", target.scene.pixels)
 case "strings": stringsMode(target)
 case "keys": keysMode(target)
 case "ring": ringMode(target)
+case "ring-single": ringSingleMode(target)
 case "sheet": run("sheet", target.scene.sheet)
 case "picture": pictureMode(target)
 default: exit(2)

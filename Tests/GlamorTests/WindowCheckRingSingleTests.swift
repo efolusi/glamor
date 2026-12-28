@@ -31,6 +31,57 @@ struct WindowCheckRingSingleTests {
         #expect(script.contains("rings: sidebarARings"))
     }
 
+    /// The short run's arguments: `--print-args` stops before the build and prints how they were read, so this runs no window.
+    private func parse(_ arguments: [String]) throws -> (status: Int32, out: String) {
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/bin/bash")
+        p.arguments = [Self.root.appendingPathComponent("scripts/check-window.sh").path, "--print-args"] + arguments
+        let pipe = Pipe()
+        p.standardOutput = pipe
+        p.standardError = pipe
+        try p.run()
+        p.waitUntilExit()
+        return (p.terminationStatus, String(decoding: pipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self))
+    }
+
+    @Test func theShortRunReadsOnePartInOneScene() throws {
+        let one = try parse(["--scene", "components", "--only-ring", "Send reports"])
+        #expect(one.status == 0 && one.out == "strict=0\tscene=components\tonly-ring=Send reports\tstrings=0\n", "\(one)")
+        #expect(try parse(["--strict"]).out == "strict=1\tscene=\tonly-ring=\tstrings=0\n")
+        #expect(try parse(["--only-ring", "Save"]).status == 2, "--only-ring without --scene")
+        #expect(try parse(["--scene", "marks", "--only-ring", "Save"]).status == 2, "a scene with no ring mode")
+        let two = try parse(["--scene", "components", "--only-ring", "Send reports", "--only-ring", "Auto update"])
+        #expect(two.out == "strict=0\tscene=components\tonly-ring=Send reports | Auto update\tstrings=0\n", "\(two)")
+        let comma = try parse(["--scene", "sidebar-a", "--only-ring", "Alex Morgan, Local · on this Mac"])
+        #expect(comma.out == "strict=0\tscene=sidebar-a\tonly-ring=Alex Morgan, Local · on this Mac\tstrings=0\n", "a comma is part of a name")
+        #expect(try parse(["--only-ring"]).status == 2, "--only-ring with no name")
+        #expect(try parse(["--scene", "components", "--only-ring", ""]).status == 2, "--only-ring with an empty name")
+        #expect(try parse(["--bogus"]).status == 2)
+        let strings = try parse(["--scene", "components", "--strings", "--only-ring", "Send reports"])
+        #expect(strings.out == "strict=0\tscene=components\tonly-ring=Send reports\tstrings=1\n", "\(strings)")
+        #expect(try parse(["--scene", "profile", "--strings"]).status == 0, "--strings alone works on any scene")
+        #expect(try parse(["--strings"]).status == 2, "--strings without --scene")
+        #expect(try parse(["--scene", "components"]).status == 2, "--scene alone runs nothing")
+        let script = try read("scripts/window/WindowCheck.swift")
+        #expect(script.contains("case \"ring-single\": ringSingleMode(target)"))
+    }
+
+    /// target-row measures the ToggleCard's row only: run 3 of v0.6.1 read the bare "Auto update" switch as the card row, because
+    /// the block chose every expected AXCheckBox. Exactly one entry, the card's "Send reports", is marked `cardRow`, and the
+    /// block reads that mark, not the role.
+    @Test func onlyTheToggleCardSwitchIsReadAsTheCardRow() throws {
+        let script = try read("scripts/window/WindowCheck.swift")
+        let marked = script.components(separatedBy: "\n").filter { $0.contains("Expected(") && $0.contains("cardRow: true") }
+        #expect(marked.count == 1 && marked[0].contains("Expected(name: switchName,"), "\(marked)")
+        #expect(script.contains("let switchName = \"Send reports\""))
+        let bare = try #require(script.components(separatedBy: "\n").first { $0.contains("Expected(name: switchBareName,") })
+        #expect(!bare.contains("cardRow"), "the bare Switch has no card row")
+        let block = try #require(script.range(of: "// The card's row: the title, the help line and the switch together."))
+        let before = script[script.index(block.lowerBound, offsetBy: -60)..<block.lowerBound]
+        #expect(before.contains("if e.cardRow {"), "target-row must be chosen by the card mark, not by role: \(before)")
+        #expect(!script.contains("if e.role == \"AXCheckBox\" {\n            // The card's row"))
+    }
+
     // MARK: ring-single on synthetic pictures (RingSingleReading.swift, the code the window check runs)
 
     private static let ground: Ink = (1, 1, 1)
@@ -92,6 +143,63 @@ struct WindowCheckRingSingleTests {
         let r = read(before, after, on: Self.cancel)
         #expect(r.foreign == 0, "foreign \(r.foreign)")
         #expect(r.outside > 0, "outside \(r.outside)")
+    }
+
+    // MARK: a field: the ring is its box's border, the caret blinks in its text frame
+
+    /// The search field at 2x: a 364 by 16 text frame in a 40 high box with radius 12, 36 before the text and 12 on the
+    /// other sides (the components scene's numbers, scaled down to fit: 100 by 16 here).
+    private static let fieldText = CGRect(x: 92, y: 24, width: 200, height: 32)
+    private static let fieldShape = RingShape(name: "Search hosts", radius: 12, box: (top: 12, leading: 36, bottom: 12, trailing: 12))
+    private static var fieldBox: CGRect { CGRect(x: 92 - 72, y: 0, width: 200 + 96, height: 80) }
+
+    private func onBoxRing(_ x: Int, _ y: Int, grow: CGFloat = 0) -> Bool {
+        let a = Self.fieldBox.insetBy(dx: -grow, dy: -grow)
+        let d = roundedRectDistance(CGPoint(x: CGFloat(x) + 0.5, y: CGFloat(y) + 0.5), a, radius: 24 + grow)
+        return d <= 0 && d > -4
+    }
+
+    private func fieldGrid(_ ink: @escaping (Int, Int) -> Ink) -> InkGrid { InkGrid(width: 340, height: 90, px: ink) }
+
+    /// The box's ring plus a blue caret at the start of the text: one ring. The v0.6.1 run read 358 pixels outside and 128 foreign
+    /// here, because the shape was the text frame grown 14 on every side, which leaves out the box's leading 36 and its corners.
+    @Test func aFieldsBoxRingAndCaretAreOneRing() {
+        let before = fieldGrid { _, _ in Self.ground }
+        let after = fieldGrid { x, y in
+            if x >= 92 && x < 95 && y >= 26 && y < 54 { return Self.blue }   // the caret
+            return onBoxRing(x, y) ? Self.focus : Self.ground
+        }
+        let r = singleRingReading(before: before, after: after, frame: Self.fieldText, scale: Self.scale, shape: Self.fieldShape, focus: Self.focus)
+        #expect(r.foreign == 0 && r.outside == 0, "foreign \(r.foreign), outside \(r.outside)")
+        let old = singleRingReading(before: before, after: after, frame: Self.fieldText, scale: Self.scale,
+                                    shape: RingShape(name: "Search hosts", radius: 12, reach: 14), focus: Self.focus)
+        #expect(old.outside > 0, "the old shape left out the box's leading side")
+    }
+
+    /// The system ring around a field's box still fails: it is blue and it sits outside the box.
+    @Test func theSystemRingAroundAFieldFails() {
+        let before = fieldGrid { _, _ in Self.ground }
+        let after = fieldGrid { x, y in onBoxRing(x, y) ? Self.focus : onBoxRing(x, y, grow: 6) ? Self.blue : Self.ground }
+        let r = singleRingReading(before: before, after: after, frame: Self.fieldText, scale: Self.scale, shape: Self.fieldShape, focus: Self.focus)
+        #expect(r.foreign > foreignAllowance, "foreign \(r.foreign)")
+        #expect(r.outside > 0, "outside \(r.outside)")
+    }
+
+    /// The parts the v0.6.1 window check caught with a system ring: AppKit controls under a Menu (NSPopUpButton) and under
+    /// ToggleCard's `.switch` Toggle (PlatformSwitch), which `.focusEffectDisabled()` does not reach.
+    @Test func theMenusAndTheToggleCardSwitchTheSystemRingOff() throws {
+        let probe = try read("Sources/Glamor/macOS/SystemRingOff.swift")
+        #expect(probe.contains("control.focusRingType = .none"))
+        for file in ["Lists.swift"] {   // Controls.swift: below, with its switch
+            let source = try read("Sources/Glamor/macOS/\(file)")
+            let menus = source.components(separatedBy: ".menuStyle(.borderlessButton)").count - 1
+            let off = source.components(separatedBy: ".systemRingOff()").count - 1
+            #expect(menus > 0 && off == menus, "\(file): \(menus) menus, \(off) with systemRingOff()")
+        }
+        let controls = try read("Sources/Glamor/macOS/Controls.swift")
+        let switches = controls.components(separatedBy: ".toggleStyle(.switch)").count - 1
+        #expect(switches > 0 && controls.components(separatedBy: ".systemRingOff()").count - 1 == switches + 1,
+                "every .switch Toggle and the menu picker in Controls.swift take systemRingOff()")
     }
 
     /// The modifiers that sit on the `Button` switch the system ring off; inside a style it reaches only the label.
