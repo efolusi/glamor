@@ -52,10 +52,18 @@ public struct VerdictPill: View {
     /// The status colour of the word and icon.
     static func tone(_ verdict: Verdict) -> Color { verdict == .allowed ? G.ok : G.danger }
     /// SF Symbol; the line set's `checkCircle` and `ban` on other platforms (GL148). The shape differs, not only the colour.
-    static func symbol(_ verdict: Verdict) -> String { verdict == .allowed ? "checkmark.circle" : "nosign" }
+    static func symbol(_ verdict: Verdict) -> String {
+        switch verdict {
+        case .allowed: "checkmark.circle"
+        case .denied: "nosign"
+        }
+    }
 
     static func word(_ verdict: Verdict, language: String? = nil) -> String {
-        GlamorText.string(verdict == .allowed ? .verdictAllowed : .verdictDenied, language: language)
+        switch verdict {
+        case .allowed: GlamorText.string(.verdictAllowed, language: language)
+        case .denied: GlamorText.string(.verdictDenied, language: language)
+        }
     }
 
     /// What VoiceOver says: the word, then the caption after a comma for the pause.

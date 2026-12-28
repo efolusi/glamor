@@ -7,7 +7,7 @@ import Testing
 /// Renders the gallery scenes to PNG, in light and dark, at a phone and a desktop width (GL83), and checks each against its
 /// baseline in Tests/GlamorTests/Baselines (see SnapshotBaseline for the three switches and Baselines/README.md).
 /// Scenes: `kit` is a list with a selected and a focused row, a focused primary button, the Pro, Soon and Up
-/// marks and three ProgressBars; `marks` is the Pro and Soon marks on the window ground and on a card. A normal `swift test` skips all of it.
+/// marks and three ProgressBars; `marks` is the Pro and Soon marks on the window ground and on a card; `verdict` is VerdictPill in its row states. A normal `swift test` skips all of it.
 @MainActor
 struct SnapshotTests {
     /// The two widths, in points: a phone (390, the width of an iPhone 12 to 16) and a window.
@@ -67,6 +67,8 @@ struct SnapshotTests {
                 row(.allowed, "no rule", G.Hover.onCard)
                 row(.allowed, "built-in: DNS", G.card)
             }
+            // The rows' grounds stay inside the card's corners, as a table's do.
+            .clipShape(RoundedRectangle(cornerRadius: G.radius, style: .continuous))
             .card()
             HStack(spacing: G.Space.s16) {
                 VerdictPill(.allowed, caption: "service was down").frame(width: 152, alignment: .leading)

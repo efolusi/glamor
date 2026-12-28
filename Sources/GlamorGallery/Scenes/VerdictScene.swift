@@ -15,6 +15,8 @@ struct VerdictScene: View {
                 row(.allowed, Words.text("verdict.noRule"), ground: G.Hover.onCard)
                 row(.allowed, Words.text("verdict.builtIn"), ground: G.card)
             }
+            // The rows' grounds stay inside the card's corners, as a table's do.
+            .clipShape(RoundedRectangle(cornerRadius: G.radius, style: .continuous))
             .card()
             HStack(spacing: G.Space.s16) {
                 VerdictPill(.allowed, caption: Words.text("verdict.serviceDown")).frame(width: 152, alignment: .leading)
