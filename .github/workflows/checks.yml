@@ -6,6 +6,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions: {}
 
@@ -15,8 +16,12 @@ concurrency:
 
 jobs:
   test:
-    # macOS 26 runner: the glass paths behind #available(iOS 26, macOS 26, *) need the 26 SDK to compile.
-    runs-on: macos-26
+    # macOS 26 runner: the glass paths behind #available(iOS 26, macOS 26, *) need the 26 SDK to compile, so the Intel
+    # label is macos-26-intel (macos-15-intel defaults to an older Xcode). A pull request runs on Intel, since hosted
+    # Apple silicon runners often were not acquired; a push to main and workflow_dispatch run on Apple silicon (macos-26).
+    # A release tag needs this job green on Apple silicon on the tagged commit. The job keeps the id `test`, so the
+    # check name does not change.
+    runs-on: ${{ github.event_name == 'pull_request' && 'macos-26-intel' || 'macos-26' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
