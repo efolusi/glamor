@@ -1,6 +1,6 @@
 # VerdictPill
 
-A connection's verdict (GL143): an icon and a word, **Allowed** or **Denied**, in its status colour on an opaque capsule, and an optional quiet caption beside it that says why. In Swift: `VerdictPill(.denied, caption: "rule 1")`, Mac and iOS.
+A connection's verdict: an icon and a word, **Allowed** or **Denied**, in its status colour on an opaque capsule, and an optional quiet caption beside it that says why. In Swift: `VerdictPill(.denied, caption: "rule 1")`, Mac and iOS.
 
 **Provide:** the verdict and, when there is one, the caption in your own words ("rule 1", "no rule", "built-in: DNS", "service was down"). Glamor says the word itself, in English or Indonesian (Diizinkan, Ditolak).
 
@@ -8,7 +8,7 @@ A connection's verdict (GL143): an icon and a word, **Allowed** or **Denied**, i
 |---|---|---|
 | Pill height | 20 min (`G.Height.pill`), grows with text | padding 4 top and bottom, no fixed height |
 | Padding | 6 icon side (`G.Space.pillIconSide`), 8 word side | same |
-| Icon | 12, `checkmark.circle` / `nosign`, gap 4 | follows `caption2`, gap 4 scaled |
+| Icon | 12, `checkmark.circle` / `nosign`, gap 4 (`G.Space.markIcon`) | follows `caption2`, gap 4 scaled |
 | Word | `small` (11/16 medium), `G.ok` / `G.danger` | `caption2` medium |
 | Pill to caption | 8 | 8; at accessibility sizes the caption goes under the pill, 4 between |
 | Caption | `caption` (12/16), `text3` | `caption`, `text3` |

@@ -195,7 +195,7 @@ public struct Pill: View {
         } else {
             word.foregroundStyle(color)
                 // The tint sits on an opaque card ground, so a hovered row or a subtle panel never shows
-                // through. At the 10% pill tint every status color holds 4.6:1 or more on it in both themes; with
+                // through. At the 10% pill tint every status color holds 4.5:1 or more on it in both themes (warning in light, 4.54:1, is the lowest); with
                 // Increase contrast the tint is 16% and the status colors take their increased pair: 4.5:1 or more (success in light, 4.51:1, is the lowest; VerdictPillTests).
                 .background(color.opacity(G.Opacity.pill(contrast)), in: Capsule())
                 .background(G.card, in: Capsule())

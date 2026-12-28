@@ -211,6 +211,9 @@ public enum G {
         /// (a menu button's chevron, a button's icon, a field's magnifier and clear button): design-tokens
         /// space-2. Never a literal and never SwiftUI's default (LabelIconGapTests).
         public static let labelIcon = CGFloat(GlamorTokens.Length.space2)
+        /// Icon to word inside a mark (VerdictPill): 4. A mark is not a control, so the controls' `labelIcon` (8) does not
+        /// apply; only the mark types `LabelIconGapTests` names may use this gap.
+        public static let markIcon: CGFloat = 4
         /// A capsule's padding on its icon side (VerdictPill): s8 less 2, so the glyph looks centred (better-ui, optical).
         public static let pillIconSide: CGFloat = 6
     }

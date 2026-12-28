@@ -4,8 +4,8 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// The verdict pill (GL143). Expected numbers come from the approved spec
-/// (notes: 2026-12-29-verdict-pill-spec.md, measured on the rendered mock), not from this code.
+/// The verdict pill. Expected numbers come from the approved spec
+/// (measured on the rendered mock of the approved design), not from this code.
 struct VerdictPillTests {
     /// The olive sample accent the gallery uses (Zoyya's).
     static let olive = AccentTheme(lightHex: "#3c4110", darkHex: "#c3c88a")!

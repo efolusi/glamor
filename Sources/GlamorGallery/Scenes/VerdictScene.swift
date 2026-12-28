@@ -2,7 +2,7 @@
 import Glamor
 import SwiftUI
 
-/// The verdict pill (GL143) in the states of its approved sheet: rest, a hovered row, a selected row (the accent theme's
+/// The verdict pill in the states of its approved sheet: rest, a hovered row, a selected row (the accent theme's
 /// subtle ground and marker), a caption cut in a 152 cell, and a pill with no caption. A verdict has no control, so this
 /// scene's list in scripts/window/WindowCheck.swift reads its spoken names and pixels only.
 struct VerdictScene: View {

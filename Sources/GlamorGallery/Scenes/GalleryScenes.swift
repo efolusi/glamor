@@ -12,7 +12,7 @@ enum GalleryScenes {
         NSHostingView(rootView: MarksScene().accentTheme(Options.accent))
     }
 
-    /// The verdict pill (GL143) in its row states.
+    /// The verdict pill in its row states.
     static let verdict = GalleryScene(name: "verdict", size: CGSize(width: 460, height: 260)) {
         NSHostingView(rootView: VerdictScene().accentTheme(Options.accent))
     }

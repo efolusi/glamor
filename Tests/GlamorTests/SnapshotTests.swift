@@ -49,7 +49,7 @@ struct SnapshotTests {
         .background(G.panel)
     }
 
-    /// The verdict pill (GL143) as its sheet shows it: a selected row (copper subtle and marker), a hovered row, a row at rest,
+    /// The verdict pill as its sheet shows it: a selected row (copper subtle and marker), a hovered row, a row at rest,
     /// a caption cut in a 152 cell, and a pill with no caption.
     private func verdict(width: CGFloat) -> some View {
         func row(_ v: VerdictPill.Verdict, _ caption: String, _ ground: Color, marker: Bool = false) -> some View {

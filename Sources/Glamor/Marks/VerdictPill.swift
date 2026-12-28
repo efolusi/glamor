@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A connection's verdict (GL143): an icon and a word, Allowed or Denied, in its status colour on an opaque capsule, and an
+/// A connection's verdict: an icon and a word, Allowed or Denied, in its status colour on an opaque capsule, and an
 /// optional quiet caption beside it that says why ("rule 1", "no rule"). The caption is the caller's words.
 ///
 /// - The word never truncates. On the Mac the caption truncates at its tail on one line and shows whole in the tooltip; on
@@ -21,7 +21,7 @@ public struct VerdictPill: View {
     /// The icon's box.
     public static let iconSide = G.Icon.sm
     /// Icon to word. A mark is not a control, so the `labelIcon` gap (controls only) does not apply.
-    public static let iconGap = G.Space.s4
+    public static let iconGap = G.Space.markIcon
     /// Padding on the icon side and on the word side.
     public static let leadingPadding = G.Space.pillIconSide
     public static let trailingPadding = G.Space.s8
@@ -40,7 +40,7 @@ public struct VerdictPill: View {
     @Environment(\.colorSchemeContrast) private var contrast
     #if os(iOS)
     @Environment(\.dynamicTypeSize) private var typeSize
-    @ScaledMetric(relativeTo: .caption2) private var scaledIconGap: CGFloat = VerdictPill.iconGap
+    @ScaledMetric(relativeTo: .caption2) private var markScale: CGFloat = 1
     @ScaledMetric(relativeTo: .caption2) private var scaledIconSide: CGFloat = VerdictPill.iconSide
     #endif
 
@@ -51,7 +51,7 @@ public struct VerdictPill: View {
 
     /// The status colour of the word and icon.
     static func tone(_ verdict: Verdict) -> Color { verdict == .allowed ? G.ok : G.danger }
-    /// SF Symbol; the line set's `checkCircle` and `ban` on other platforms (GL148). The shape differs, not only the colour.
+    /// SF Symbol; the line set's `checkCircle` and `ban` on other platforms. The shape differs, not only the colour.
     static func symbol(_ verdict: Verdict) -> String {
         switch verdict {
         case .allowed: "checkmark.circle"
@@ -94,7 +94,7 @@ public struct VerdictPill: View {
     }
 
     private var pill: some View {
-        HStack(spacing: Self.iconGap) {
+        HStack(spacing: G.Space.markIcon) {
             Image(systemName: Self.symbol(verdict)).icon(Self.iconSide)
             Text(Self.word(verdict)).textStyle(.small).lineLimit(1)
         }
@@ -120,7 +120,7 @@ public struct VerdictPill: View {
     }
 
     private var pill: some View {
-        HStack(spacing: scaledIconGap) {
+        HStack(spacing: G.Space.markIcon * markScale) {
             Image(systemName: Self.symbol(verdict)).font(G.tiny)
                 .frame(width: scaledIconSide, height: scaledIconSide)
                 .accessibilityHidden(true)
