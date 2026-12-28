@@ -1821,6 +1821,9 @@ case "shot":
     // The whole window as it is now, saved as <theme>.png (the theme argument is the picture's name).
     let shot = capture(target, name: target.theme)
     note("shot", target.theme, "\(target.out.path)/\(target.theme).png, \(shot.width)x\(shot.height) px, scale \(f2(shot.scale))")
+    // One CHECK line in every theme, so a copper picture run is not silent (the script fails a mode that prints none).
+    check("picture", target.theme, "the whole window is saved", "\(shot.width)x\(shot.height) px", "a picture wider and taller than 0 px",
+          shot.width > 0 && shot.height > 0)
     // A product theme draws no copper: the fill, edge, ring, progress and selection come from its own accent.
     if let accent = ProcessInfo.processInfo.environment["GLAMOR_ACCENT"], !accent.isEmpty, accent != "copper" {
         let hits = copperPixels(shot)
