@@ -193,6 +193,7 @@ The release gate (`scripts/release-gate.sh`) runs `scripts/check-window.sh`, whi
 | The solid path on macOS 15 and iOS 18 | `#available` checks and unit tests; not run on those systems |
 | iOS on a device, and iOS in a window | iOS is built in CI and in the gate (`generic/platform=iOS`), and the iOS-only tests run on an iOS simulator (`scripts/test-ios.sh`, in CI and in the gate), including the 44 high `SidebarItem` mounted in a `UIHostingController` and read from its accessibility tree. It is not run on a device, and not measured in a window |
 | The scenes `sidebar-a`, `sidebar-b`, `profile` and `marks`, the ToggleCard switch, `button-shape` | Unit and source tests for the sizes, names and contrast. Their window-check lines need a real Mac window: they run in `check-window.sh`, which CI does not run |
+| A product accent theme in the full window check (the gate runs copper only) | `AccentThemeTests` (contrast in all four modes, no copper value in another theme) and the short run `scripts/check-window.sh --accent olive --only-ring "Send reports" --only-ring "Auto update" --increase-contrast` (one ring, no copper pixel, light, dark and dark Increase contrast) |
 | `SidebarSearch` typing | Not built: it is a button that opens the app's own command palette; nothing filters the sidebar |
 | Indonesian in a window | `LocalisationTests`: every catalog string has `en` and `id` with the same placeholders, the shipped `.lproj` files equal the catalog, and the language falls back to English. The window check reads the English names |
 
