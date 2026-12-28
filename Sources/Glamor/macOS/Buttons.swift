@@ -33,13 +33,14 @@ public struct ButtonLabelStyle: LabelStyle {
 
 /// "⌘N": a 16-point badge with the shortcut in `small`.
 public struct ShortcutBadge: View {
+    @Environment(\.accentTheme) private var accent
     public let text: String
     public var onPrimary: Bool = false
     public var body: some View {
         Text(text).textStyle(.small)
             .padding(.horizontal, G.Space.s4)
             .frame(height: G.Height.control16)
-            .background(onPrimary ? G.onAccent.opacity(G.Opacity.kbd) : .clear, in: RoundedRectangle(cornerRadius: G.Radius.r4))
+            .background(onPrimary ? accent.onFill.opacity(G.Opacity.kbd) : .clear, in: RoundedRectangle(cornerRadius: G.Radius.r4))
             .overlay {
                 if !onPrimary { RoundedRectangle(cornerRadius: G.Radius.r4).strokeBorder(G.border) }
             }
@@ -54,6 +55,7 @@ public struct ShortcutBadge: View {
 /// The main button: a copper fill with an ink label and a 1px `accentEdge` rim (the fill alone is 2.7:1 on a card in
 /// light), with an optional shortcut badge.
 struct PrimaryButtonStyle: ButtonStyle {
+    @Environment(\.accentTheme) private var accent
     var shortcut: String? = nil
     var wide: Bool = false
     var compact: Bool = false
@@ -64,22 +66,22 @@ struct PrimaryButtonStyle: ButtonStyle {
         let m = ButtonMetrics(compact, controlSize)
         // primary at rest, then primaryHover and primaryPressed (opaque, so the ground never shows through);
         // 30% when disabled, with its own label colour: ink on that fill is 1.7 to 2.0:1 in dark (GL28), `text3` is not.
-        let fill: Color = !enabled ? G.accent.opacity(G.Opacity.disabled)
-            : (configuration.isPressed ? G.accentPressed : (hover ? G.accentHover : G.accent))
+        let fill: Color = !enabled ? accent.fill.opacity(G.Opacity.disabled)
+            : (configuration.isPressed ? accent.pressed : (hover ? accent.hover : accent.fill))
         HStack(spacing: G.Space.s8) {
             configuration.label.lineLimit(1)
             if let shortcut { ShortcutBadge(text: shortcut, onPrimary: true) }
         }
         .textStyle(.bodyStrong)
         .labelStyle(ButtonLabelStyle(icon: m.icon, weight: .semibold))
-        .foregroundStyle(enabled ? G.onAccent : G.text3)
+        .foregroundStyle(enabled ? accent.onFill : G.text3)
         .padding(.horizontal, G.Space.s12)
         .frame(height: m.height)
         .frame(maxWidth: wide ? .infinity : nil)
         .background(fill, in: G.controlShape)
         // The rim is the shape's 3:1 edge on a light ground; in dark it is the fill's own colour. It fades with the fill.
         .overlay(G.controlShape
-            .strokeBorder(G.accentEdge.opacity(enabled ? 1 : G.Opacity.disabled), lineWidth: G.Line.hair))
+            .strokeBorder(accent.edge.opacity(enabled ? 1 : G.Opacity.disabled), lineWidth: G.Line.hair))
         // The secondary's shadow: a bigger one made the primary look taller beside it (EmptyState review).
         .shadow(enabled ? G.Shadow.control : G.Shadow.none)
         .focusRingCapsule()

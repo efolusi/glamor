@@ -7,7 +7,8 @@
 #   a raw shadow              .shadow(color:  .shadow(radius:      (use .shadow(G.Shadow.x))
 #   a raw tint on a token     G.x.opacity(0.3)   (use G.Opacity.* on Mac, G.*Opacity on iOS)
 #   a system colour           .foregroundStyle(.white)  Color.white  .fill(.red) ...
-#   the accent as a shape     .fill(G.accent)  .strokeBorder(G.accentHover)  tone: Color = G.accent
+#   the accent as a shape     .fill(G.accent)  .strokeBorder(G.accentHover)  tone: Color = G.accent, and the same
+#                             through the product's theme: .fill(accent.fill)  .strokeBorder(accent.hover)
 #                             (copper is 2.1 to 2.7:1 on a light ground: use G.accentEdge; the main button's fill
 #                             and a glass tint stay G.accent and carry the accentEdge rim)
 #   accent.warm, accent.soft  accentWarm  accentSoft  (2.89 and 1.83:1: text or decoration only, never a control's edge)
@@ -25,6 +26,7 @@ PATTERN+='|\.shadow\(color:|\.shadow\(radius:'
 PATTERN+='|\bG\.[A-Za-z.]+\.opacity\([0-9.]+\)'
 PATTERN+='|(foregroundStyle|fill|background|tint|stroke|strokeBorder)\(\.(white|black|red|green|blue|orange|yellow|gray|purple|pink|mint|teal|cyan|indigo|brown)\b'
 PATTERN+='|\b(fill|stroke|strokeBorder)\(G\.accent(Hover|Pressed)?[,)]'
+PATTERN+='|\b(fill|stroke|strokeBorder)\(accent\.(fill|hover|pressed)[,)]'
 PATTERN+='|\btone[A-Za-z]*: Color = G\.accent([^A-Za-z]|$)'
 PATTERN+='|\baccent(Warm|Soft)\b'
 PATTERN+='|\bColor\.(white|black|red|green|blue|orange|yellow|gray|purple|pink|mint|teal|cyan|indigo|brown)\b'

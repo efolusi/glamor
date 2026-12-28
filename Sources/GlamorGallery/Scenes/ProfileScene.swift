@@ -22,7 +22,7 @@ struct ProfileScene: View {
 extension GalleryScenes {
     /// The sidebar's width, and the height of one card with its padding and a line above.
     static let profile = GalleryScene(name: "profile", size: CGSize(width: G.Width.sidebar, height: G.Height.row64 + G.Height.row32)) {
-        NSHostingView(rootView: ProfileScene())
+        NSHostingView(rootView: ProfileScene().accentTheme(Options.accent))
     }
 }
 #endif

@@ -53,11 +53,12 @@ public struct ProtectedMark: View {
 /// A bare switch: the system switch, its on track tinted `accentEdge` (3:1 or more on a card, as on the Mac), its label hidden so the
 /// caller's words beside it stay where the design puts them. VoiceOver reads the switch by `title`.
 public struct Switch: View {
+    @Environment(\.accentTheme) private var accent
     public let title: String
     @Binding public var isOn: Bool
 
     public var body: some View {
-        Toggle(title, isOn: $isOn).toggleStyle(.switch).labelsHidden().tint(G.accentEdge)
+        Toggle(title, isOn: $isOn).toggleStyle(.switch).labelsHidden().tint(accent.edge)
     }
 
     public init(title: String, isOn: Binding<Bool>) {
@@ -70,6 +71,7 @@ public struct Switch: View {
 /// when off, `accentEdge` with a check when on, 8 before the label. The whole row is the target, at least 44 high. VoiceOver reads it
 /// as a toggle named by its label.
 public struct Checkbox: View {
+    @Environment(\.accentTheme) private var accent
     public let title: String
     @Binding public var isOn: Bool
     @Environment(\.isEnabled) private var enabled
@@ -94,7 +96,7 @@ public struct Checkbox: View {
     private var mark: some View {
         let shape = RoundedRectangle(cornerRadius: G.Radius.r4, style: .continuous)
         return ZStack {
-            shape.fill(isOn ? G.accentEdge : G.field)
+            shape.fill(isOn ? accent.edge : G.field)
             if !isOn { shape.strokeBorder(G.controlEdge, lineWidth: G.Line.hair) }
             if isOn { Image(systemName: "checkmark").font(G.captionStrong).foregroundStyle(G.onAccentEdge) }
         }

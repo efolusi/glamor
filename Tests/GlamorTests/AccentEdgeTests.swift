@@ -16,27 +16,27 @@ struct AccentEdgeSourceTests {
 
     @Test func theSolidMainButtonDrawsTheAccentEdgeAndFadesItWhenDisabled() throws {
         let buttons = try source("Sources/Glamor/macOS/Buttons.swift")
-        #expect(buttons.contains(".strokeBorder(G.accentEdge.opacity(enabled ? 1 : G.Opacity.disabled)"))
+        #expect(buttons.contains(".strokeBorder(accent.edge.opacity(enabled ? 1 : G.Opacity.disabled)"))
     }
 
     @Test func theGlassMainActionDrawsTheAccentEdgeOnMacAndIOS() throws {
         let style = try source("Sources/Glamor/Glass/GlassMainActionStyle.swift")
-        #expect(style.components(separatedBy: ".strokeBorder(G.accentEdge").count - 1 == 2)
+        #expect(style.components(separatedBy: ".strokeBorder(accent.edge").count - 1 == 2)
     }
 
     /// GL27: the ToggleCard's switch is tinted with the accent edge (ContrastTests hold the on state at 3:1 on a card).
     @Test func theToggleCardTintsItsSwitchWithTheAccentEdge() throws {
         let controls = try source("Sources/Glamor/macOS/Controls.swift")
         let toggle = try #require(controls.range(of: "Toggle(title, isOn: $isOn)"))
-        #expect(controls[toggle.lowerBound...].prefix(260).contains(".tint(G.accentEdge)"))
+        #expect(controls[toggle.lowerBound...].prefix(260).contains(".tint(accent.edge)"))
     }
 
     /// GL28: a disabled main action reads in `text3`, not in ink at 30%, and the glass one no longer fades as a whole.
     @Test func theDisabledMainActionHasItsOwnLabelColour() throws {
         let buttons = try source("Sources/Glamor/macOS/Buttons.swift")
-        #expect(buttons.contains(".foregroundStyle(enabled ? G.onAccent : G.text3)"))
+        #expect(buttons.contains(".foregroundStyle(enabled ? accent.onFill : G.text3)"))
         let style = try source("Sources/Glamor/Glass/GlassMainActionStyle.swift")
-        #expect(style.contains(".foregroundStyle(enabled ? G.onAccent : G.text3)"))
+        #expect(style.contains(".foregroundStyle(enabled ? accent.onFill : G.text3)"))
         #expect(!style.contains("\n            .opacity(enabled"), "a whole-view opacity on its own line would fade the label with the tint")
         #expect(style.components(separatedBy: ".tint(tint)").count - 1 == 2)
     }
@@ -50,7 +50,8 @@ struct AccentEdgeSourceTests {
 
     @Test func theProgressBarFillDefaultsToTheAccentEdge() throws {
         let feedback = try source("Sources/Glamor/macOS/Feedback.swift")
-        #expect(feedback.components(separatedBy: "tone: Color = G.accentEdge").count - 1 == 2)
+        #expect(feedback.contains("Capsule().fill(tone ?? accent.edge)"))
+        #expect(feedback.contains("tone: Color? = nil"))
         #expect(!feedback.contains("tone: Color = G.accent)"))
     }
 

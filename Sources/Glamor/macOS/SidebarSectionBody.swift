@@ -8,6 +8,7 @@ import SwiftUI
 /// chosen place go with them: when it holds that place, the header shows a marker-coloured dot and its value names
 /// the place ("collapsed, Host selected"). The hint says what pressing it does.
 struct SidebarSectionBody<Content: View>: View {
+    @Environment(\.accentTheme) private var accent
     let title: String
     @Binding var isExpanded: Bool
     let containsSelection: Bool
@@ -38,7 +39,7 @@ struct SidebarSectionBody<Content: View>: View {
                     Text(title).textStyle(.sectionLabel).textCase(.uppercase).tracking(G.Font.sectionTracking).lineLimit(1)
                     Spacer(minLength: G.Space.s8)
                     if !isExpanded && containsSelection {
-                        Circle().fill(G.selectedMarker).frame(width: G.Dot.d8, height: G.Dot.d8)
+                        Circle().fill(accent.selectedMarker).frame(width: G.Dot.d8, height: G.Dot.d8)
                             .accessibilityHidden(true)
                     }
                     Image(systemName: "chevron.right").icon(G.Icon.xs, weight: .semibold)

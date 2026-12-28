@@ -88,7 +88,19 @@ struct MailView: View {
 }
 ```
 
-What Glamor owns, what an app keeps and the setup (fonts, theme, language): [guidelines/consuming.md](guidelines/consuming.md). The newest tag and what changed are in [CHANGELOG.md](CHANGELOG.md).
+### A product's own accent
+
+Glamor draws in the Efolusi copper. A product with its own accent sets it once, at the app root:
+
+```swift
+let olive = AccentTheme(lightHex: "#3c4110", darkHex: "#c3c88a")!
+
+WindowGroup { ContentView().accentTheme(olive) }
+```
+
+Every Glamor part then takes the accent family from it in light and dark: the fill, hover and pressed, `edge` (controls, 3:1), `text` (words, 4.5:1), `subtle` and `subtleFg`, the focus ring and the label on the fill. The family is worked out as design-tokens works out `--accent` on the web (its docs/consumers.md, "The accent family"); the Increase contrast edge stays fixed. Your own views read it with `@Environment(\.accentTheme) private var accent`, then `accent.edge`, `accent.text` and so on. `AccentThemeTests` checks the copper and the olive on every ground. The gallery shows the olive with `swift run GlamorGallery --accent olive`.
+
+What Glamor owns, what an app keeps and the setup (fonts, theme, language, accent): [guidelines/consuming.md](guidelines/consuming.md). The newest tag and what changed are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Language
 

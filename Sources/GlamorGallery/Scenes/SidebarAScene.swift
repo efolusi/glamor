@@ -58,7 +58,7 @@ extension GalleryScenes {
     /// 256 by 680 (`G.Height.windowMin`): the sidebar's default width in the main window's smallest height, so the
     /// scrolling case is the first thing a person and the window check see.
     static let sidebarA = GalleryScene(name: "sidebar-a", size: CGSize(width: G.Width.sidebar, height: G.Height.windowMin)) {
-        NSHostingView(rootView: SidebarAScene())
+        NSHostingView(rootView: SidebarAScene().accentTheme(Options.accent))
     }
 }
 #endif

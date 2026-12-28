@@ -126,7 +126,7 @@ struct ContrastTests {
 
     /// GL26: a progress bar's default fill is `accentEdge` and holds 3:1 on its track (`border`) in every mode.
     @Test(arguments: ContrastTests.allModes) func theProgressBarDefaultFillHoldsThreeToOneOnItsTrack(dark: Bool, high: Bool) {
-        #expect(ratio(ProgressBar(value: 0.5).tone, G.border, dark: dark, high: high) >= 3, "dark=\(dark) high=\(high)")
+        #expect(ratio((ProgressBar(value: 0.5).tone ?? AccentTheme.copper.edge), G.border, dark: dark, high: high) >= 3, "dark=\(dark) high=\(high)")
     }
 
     /// GL28: every ProgressBar tone (the default `accentEdge` and `ok`, `warn`, `danger`) holds 3:1 on the track the
@@ -134,7 +134,7 @@ struct ContrastTests {
     /// status tones were 1.65 to 1.94:1 in light and dark Increase contrast, because `border` turns mid-tone there.
     @Test(arguments: ContrastTests.allModes) func everyProgressBarToneHoldsThreeToOneOnItsTrack(dark: Bool, high: Bool) {
         let track = Color(GlamorTokens.Color.surfaceTrack)
-        for (name, tone) in [("default", ProgressBar(value: 0).tone), ("ok", G.ok), ("warn", G.warn), ("danger", G.danger)] {
+        for (name, tone) in [("default", ProgressBar(value: 0).tone ?? AccentTheme.copper.edge), ("ok", G.ok), ("warn", G.warn), ("danger", G.danger)] {
             #expect(ratio(tone, track, dark: dark, high: high) >= 3, "\(name) dark=\(dark) high=\(high)")
         }
     }
@@ -162,7 +162,7 @@ struct ContrastTests {
     @Test(arguments: ContrastTests.allModes) func theProAndSoonLabelsReadOnEveryGroundAMarkSitsOn(dark: Bool, high: Bool) {
         for mark in PlanMark.allCases {
             for ground in [G.window, G.panel, G.card, G.subtle, G.cardHover] {
-                #expect(ratio(mark.label, ground, dark: dark, high: high) >= 4.5, "\(mark) dark=\(dark) high=\(high)")
+                #expect(ratio(mark.label(), ground, dark: dark, high: high) >= 4.5, "\(mark) dark=\(dark) high=\(high)")
             }
         }
     }
@@ -172,7 +172,7 @@ struct ContrastTests {
     /// because the word carries the meaning, not the outline. It has no 3:1 claim; the Soon word has 4.5:1 above.
     @Test(arguments: ContrastTests.allModes) func theProOutlineHoldsThreeToOneOnEveryGroundAMarkSitsOn(dark: Bool, high: Bool) {
         for ground in [G.window, G.panel, G.card, G.subtle] {
-            #expect(ratio(PlanMark.pro.edge, ground, dark: dark, high: high) >= 3, "dark=\(dark) high=\(high)")
+            #expect(ratio(PlanMark.pro.edge(), ground, dark: dark, high: high) >= 3, "dark=\(dark) high=\(high)")
         }
     }
 
@@ -185,7 +185,7 @@ struct ContrastTests {
         }
         // A ProgressBar's fill against its track (non-text, 3:1), for the default tone and every status tone.
         // (The default tone in every mode: theAccentAsAShapeHoldsThreeToOneOnEveryGround.)
-        for tone in [ProgressBar(value: 0).tone, G.ok, G.warn, G.danger] {
+        for tone in [ProgressBar(value: 0).tone ?? AccentTheme.copper.edge, G.ok, G.warn, G.danger] {
             #expect(ratio(tone, G.border, dark: dark) >= 3)
         }
         // The brand's brown marks: focus ring, selected marker and tile glyphs, 3:1 or more on every surface.

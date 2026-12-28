@@ -7,6 +7,7 @@ import SwiftUI
 /// `G.text2` stays readable over every pattern; do not put `G.text3` or small light text on it.
 /// Use one pattern per section, and only where the page gains something from it.
 public struct Decor: View {
+    @Environment(\.accentTheme) private var accent
     private let pattern: DecorPattern
     private let fade: Bool
     @Environment(\.colorSchemeContrast) private var contrast
@@ -22,7 +23,7 @@ public struct Decor: View {
     public var body: some View {
         if contrast == .standard {
             Canvas { context, size in
-                Decor.draw(pattern, in: &context, size: size)
+                Decor.draw(pattern, accent: accent, in: &context, size: size)
             }
             .mask {
                 if fade {
@@ -37,13 +38,13 @@ public struct Decor: View {
         }
     }
 
-    private static func draw(_ pattern: DecorPattern, in context: inout GraphicsContext, size: CGSize) {
+    private static func draw(_ pattern: DecorPattern, accent: AccentTheme, in context: inout GraphicsContext, size: CGSize) {
         let top = pattern.strongest
         switch pattern {
         case .mesh:
-            blob(&context, size, at: CGPoint(x: 0.15, y: 0.1), radius: 0.6, color: Color(GlamorTokens.Color.accentSubtle), strength: top)
-            blob(&context, size, at: CGPoint(x: 0.85, y: 0.2), radius: 0.55, color: Color(GlamorTokens.Color.accentSubtle), strength: top * 0.7)
-            blob(&context, size, at: CGPoint(x: 0.5, y: 1), radius: 0.7, color: G.accent, strength: 0.06)
+            blob(&context, size, at: CGPoint(x: 0.15, y: 0.1), radius: 0.6, color: Color(accent.family.subtle), strength: top)
+            blob(&context, size, at: CGPoint(x: 0.85, y: 0.2), radius: 0.55, color: Color(accent.family.subtle), strength: top * 0.7)
+            blob(&context, size, at: CGPoint(x: 0.5, y: 1), radius: 0.7, color: accent.fill, strength: 0.06)
         case .grid:
             let step = 32.0
             var path = Path()

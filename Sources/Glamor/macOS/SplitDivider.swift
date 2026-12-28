@@ -283,16 +283,17 @@ public struct SplitHandle: View {
     public var hairline: Bool = true
     public var tip: String?
     @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.accentTheme) private var accent
 
     /// Increase Contrast draws the grip in `text` instead of `text3`.
     private var gripColor: Color {
-        if state != .rest { return G.focus }
+        if state != .rest { return accent.focus }
         return contrast == .increased || IncreasedContrast.forced ? G.text : G.text3
     }
 
     private var lineColor: Color {
         guard hairline else { return .clear }
-        return state == .dragging ? G.focus : G.border
+        return state == .dragging ? accent.focus : G.border
     }
 
     public var body: some View {
@@ -308,7 +309,7 @@ public struct SplitHandle: View {
                     .overlay {
                         // The 2pt focus ring, 2 out from the grip.
                         if state == .focused {
-                            Capsule().strokeBorder(G.focus, lineWidth: G.Line.strong)
+                            Capsule().strokeBorder(accent.focus, lineWidth: G.Line.strong)
                                 .padding(-(G.Line.focusOffset + G.Line.strong))
                         }
                     }

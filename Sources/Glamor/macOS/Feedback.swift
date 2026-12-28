@@ -13,12 +13,14 @@ public struct Banner<Actions: View>: View {
     public var detail: String?
     @ViewBuilder public var actions: () -> Actions
 
+    @Environment(\.accentTheme) private var accent
+
     private var color: Color {
         switch kind {
         case .success: G.ok
         case .warning: G.warn
         case .danger: G.danger
-        case .info: G.accentFg
+        case .info: accent.subtleFg
         }
     }
 
@@ -174,12 +176,14 @@ public struct OutputText: View {
 public struct ProgressBar: View {
     /// 0…1.
     public let value: Double
-    public var tone: Color = G.accentEdge
+    /// Nil: the product's accent edge.
+    public var tone: Color?
+    @Environment(\.accentTheme) private var accent
     public var body: some View {
         GeometryReader { g in
             ZStack(alignment: .leading) {
                 Capsule().fill(Color(GlamorTokens.Color.surfaceTrack))
-                Capsule().fill(tone).frame(width: g.size.width * min(max(value, 0), 1))
+                Capsule().fill(tone ?? accent.edge).frame(width: g.size.width * min(max(value, 0), 1))
                     .gAnimation(.progress, value: value)   // motion-progress: never jumps (it does with Reduce Motion)
             }
         }
@@ -188,7 +192,7 @@ public struct ProgressBar: View {
         .accessibilityValue(GlamorText.string(.percent, Int((min(max(value, 0), 1) * 100).rounded())))
     }
 
-    public init(value: Double, tone: Color = G.accentEdge) {
+    public init(value: Double, tone: Color? = nil) {
         self.value = value
         self.tone = tone
     }

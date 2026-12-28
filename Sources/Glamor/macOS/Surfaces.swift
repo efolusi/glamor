@@ -7,20 +7,22 @@ import SwiftUI
 /// A rounded square with an icon, tinted softly.
 public struct IconTile: View {
     public let symbol: String
-    public var tint: Color = G.accentFg
+    /// Nil: the product's accent (`AccentTheme.subtleFg`).
+    public var tint: Color?
     public var size: CGFloat = G.Tile.t32
+    @Environment(\.accentTheme) private var accent
     @Environment(\.colorSchemeContrast) private var contrast
     public var body: some View {
         Image(systemName: symbol)
             .font(.system(size: G.Icon.point(G.Tile.glyph(size)), weight: .medium))
-            .foregroundStyle(tint)
+            .foregroundStyle(tint ?? accent.subtleFg)
             .frame(width: size, height: size)
-            .background(tint.opacity(G.Opacity.tint(contrast)),
+            .background((tint ?? accent.subtleFg).opacity(G.Opacity.tint(contrast)),
                         in: RoundedRectangle(cornerRadius: size * G.Radius.tile, style: .continuous))
             .accessibilityHidden(true)    // always beside the words it stands for
     }
 
-    public init(symbol: String, tint: Color = G.accentFg, size: CGFloat = G.Tile.t32) {
+    public init(symbol: String, tint: Color? = nil, size: CGFloat = G.Tile.t32) {
         self.symbol = symbol
         self.tint = tint
         self.size = size

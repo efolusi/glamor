@@ -5,16 +5,16 @@ import SwiftUI
 /// Every scene the gallery can show. A new scene is one file in this folder and one line in `all`.
 enum GalleryScenes {
     static let components = GalleryScene(name: "components", size: CGSize(width: 460, height: 560)) {
-        NSHostingView(rootView: ComponentsScene())
+        NSHostingView(rootView: ComponentsScene().accentTheme(Options.accent))
     }
 
     static let marks = GalleryScene(name: "marks", size: CGSize(width: 460, height: 260)) {
-        NSHostingView(rootView: MarksScene())
+        NSHostingView(rootView: MarksScene().accentTheme(Options.accent))
     }
 
     /// The four AppKit-drawn controls, held still for a picture (GL100).
     static let appKit = GalleryScene(name: "appkit", size: CGSize(width: 460, height: 150)) {
-        NSHostingView(rootView: AppKitScene())
+        NSHostingView(rootView: AppKitScene().accentTheme(Options.accent))
     }
 
     static let all = [components, sidebarA, sidebarB, profile, marks, appKit]

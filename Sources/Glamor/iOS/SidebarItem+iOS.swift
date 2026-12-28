@@ -5,6 +5,7 @@ import SwiftUI
 /// same two inits and the same VoiceOver words as the Mac's `SidebarItem`. The system's `.sidebarAdaptable` draws
 /// its own rows; this one is for the list inside an area (iPhone) and the column of a split view (iPad).
 public struct SidebarItem: View {
+    @Environment(\.accentTheme) private var accent
     let title: String
     let symbol: String
     let isSelected: Bool
@@ -70,9 +71,9 @@ public struct SidebarItem: View {
         Text(count.value, format: .number)
             .font(G.small).monospacedDigit()
             .fixedSize()
-            .foregroundStyle(G.accentFg)
+            .foregroundStyle(accent.subtleFg)
             .padding(.horizontal, G.Space.s8).padding(.vertical, G.Space.s4)
-            .background(G.accentSubtle, in: Capsule())
+            .background(accent.subtle, in: Capsule())
             .accessibilityHidden(true)
     }
 }

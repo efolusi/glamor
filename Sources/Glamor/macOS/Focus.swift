@@ -8,6 +8,7 @@ import SwiftUI
 // there it switches nothing off (glamor#194).
 
 public struct FocusRing: ViewModifier {
+    @Environment(\.accentTheme) private var accent
     @Environment(\.isFocused) private var environmentFocused
     @Environment(\.fedFocus) private var fedFocus
     public let radius: CGFloat
@@ -26,11 +27,11 @@ public struct FocusRing: ViewModifier {
                     Group {
                         if inside {
                             RoundedRectangle(cornerRadius: radius > 0 ? radius : G.Row.radius, style: .continuous)
-                                .strokeBorder(G.focus, lineWidth: G.Line.strong)
-                        } else if capsule { Capsule().strokeBorder(G.focus, lineWidth: G.Line.strong) }
+                                .strokeBorder(accent.focus, lineWidth: G.Line.strong)
+                        } else if capsule { Capsule().strokeBorder(accent.focus, lineWidth: G.Line.strong) }
                         else {
                             RoundedRectangle(cornerRadius: radius + G.Line.focusOffset + G.Line.strong, style: .continuous)
-                                .strokeBorder(G.focus, lineWidth: G.Line.strong)
+                                .strokeBorder(accent.focus, lineWidth: G.Line.strong)
                         }
                     }
                     .padding(inside ? 0 : -(G.Line.focusOffset + G.Line.strong))
@@ -133,7 +134,7 @@ public extension View {
         overlay(alignment: .leading) {
             if on {
                 GeometryReader { row in
-                    Capsule().fill(G.selectedMarker)
+                    SelectedMarkerCapsule()
                         .frame(width: G.Row.markerWidth, height: height ?? row.size.height * G.Row.markerHeight)
                         .frame(maxHeight: .infinity, alignment: height == nil ? .center : .top)
                         .padding(.top, height == nil ? 0 : top)

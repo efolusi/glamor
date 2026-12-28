@@ -1,0 +1,110 @@
+@testable import Glamor
+import SwiftUI
+import Testing
+
+/// A product's own accent (`AccentTheme`): the family follows it in light and dark, as design-tokens' `--accent`
+/// family does on the web, and its contrast holds on every ground for the copper and for an olive sample.
+struct AccentThemeTests {
+    private typealias T = GlamorTokens.Color
+    private typealias RGBA = GlamorTokens.RGBA
+
+    static let olive = AccentTheme(lightHex: "#3c4110", darkHex: "#c3c88a")!
+    static let themes: [(String, AccentTheme)] = [("copper", .copper), ("olive", olive)]
+
+    /// The grounds Glamor parts sit on.
+    static let grounds = [T.surfacePage, T.surfaceCard, T.surfacePanel, T.surfaceSunken, T.surfaceSubtle, T.surfaceCardHover]
+
+    private func pick(_ pair: GlamorTokens.ColorPair, dark: Bool) -> RGBA { dark ? pair.dark : pair.light }
+    private func ratio(_ a: GlamorTokens.ColorPair, _ b: GlamorTokens.ColorPair, dark: Bool) -> Double {
+        AccentTheme.contrast(pick(a, dark: dark), pick(b, dark: dark))
+    }
+
+    @Test func copperIsTheDefaultAndKeepsDesignTokensValues() {
+        #expect(EnvironmentValues().accentTheme == .copper)
+        let f = AccentTheme.copper.family
+        #expect(f.fill == T.accent && f.edge == T.accentEdge && f.text == T.accentText && f.subtleFg == T.accentSubtleFg)
+        #expect(f.subtle == T.accentSubtle && f.focus == T.focusRingColor && f.onFill == T.accentContrast)
+        #expect(f.hover == T.accentHover && f.pressed == T.accentActive && f.subtleBorder == T.accentSubtleBorder)
+    }
+
+    /// The Swift derivation is design-tokens' resolver: from the copper it gives design-tokens' resolved values back,
+    /// to the 8-bit rounding of its hex.
+    @Test func theDerivationMatchesDesignTokens() {
+        let d = AccentTheme.derive(T.accent.light, T.accent.dark)
+        let pairs: [(GlamorTokens.ColorPair, GlamorTokens.ColorPair, String)] = [
+            (d.hover, T.accentHover, "hover"), (d.pressed, T.accentActive, "active"), (d.subtle, T.accentSubtle, "subtle"),
+            (d.subtleBorder, T.accentSubtleBorder, "subtle-border"), (d.subtleFg, T.accentSubtleFg, "subtle-fg"),
+            (d.text, T.accentText, "text"), (d.edge, T.accentEdge, "edge"), (d.focus, T.focusRingColor, "focus"),
+            (d.onFill, T.accentContrast, "contrast"),
+        ]
+        for (mine, theirs, name) in pairs {
+            for (a, b) in [(mine.light, theirs.light), (mine.dark, theirs.dark), (mine.increasedLight, theirs.increasedLight),
+                           (mine.increasedDark, theirs.increasedDark)] {
+                let gap = max(abs(a.red - b.red), abs(a.green - b.green), abs(a.blue - b.blue))
+                #expect(gap <= 1.5 / 255, "\(name): \(a) vs \(b)")
+            }
+        }
+    }
+
+    @Test(arguments: [false, true]) func accentTextReadsOnEveryGround(dark: Bool) {
+        for (name, theme) in Self.themes {
+            for ground in Self.grounds + [theme.family.subtle] {
+                #expect(ratio(theme.family.text, ground, dark: dark) >= 4.5, "\(name) dark=\(dark) \(ground)")
+            }
+        }
+    }
+
+    @Test(arguments: [false, true]) func controlsHoldThreeToOneOnEveryGround(dark: Bool) {
+        for (name, theme) in Self.themes {
+            for ground in Self.grounds + [T.surfaceTrack] {
+                #expect(ratio(theme.family.edge, ground, dark: dark) >= 3, "\(name) edge dark=\(dark) \(ground)")
+                #expect(ratio(theme.family.focus, ground, dark: dark) >= 3, "\(name) focus dark=\(dark) \(ground)")
+            }
+        }
+    }
+
+    @Test(arguments: [false, true]) func wordsOnTheAccentRead(dark: Bool) {
+        for (name, theme) in Self.themes {
+            let f = theme.family
+            #expect(ratio(f.onFill, f.fill, dark: dark) >= 4.5, "\(name) label on fill dark=\(dark)")
+            #expect(ratio(f.subtleFg, f.subtle, dark: dark) >= 4.5, "\(name) subtle-fg on subtle dark=\(dark)")
+            for ground in Self.grounds {
+                #expect(ratio(f.subtleFg, ground, dark: dark) >= 4.5, "\(name) subtle-fg dark=\(dark) \(ground)")
+            }
+            // The check on a box that is on: the card's colour on the edge, 3:1 as a glyph.
+            #expect(ratio(T.surfaceCard, f.edge, dark: dark) >= 3, "\(name) check on edge dark=\(dark)")
+        }
+    }
+
+    /// The drawn hue stays within 20 degrees of the accent (design-tokens' rule).
+    @Test func theFamilyKeepsTheAccentsHue() {
+        let f = Self.olive.family
+        for (pair, name) in [(f.text, "text"), (f.edge, "edge"), (f.subtle, "subtle"), (f.subtleFg, "subtle-fg"), (f.focus, "focus")] {
+            for dark in [false, true] {
+                let accent = AccentTheme.oklch(dark ? Self.olive.dark : Self.olive.light).2
+                let h = AccentTheme.oklch(pick(pair, dark: dark)).2
+                let gap = min(abs(h - accent), 360 - abs(h - accent))
+                #expect(gap <= 20, "\(name) dark=\(dark) \(gap)")
+            }
+        }
+    }
+
+    @Test func theOliveIsNotTheCopper() {
+        #expect(Self.olive != .copper)
+        #expect(Self.olive.family.fill.light == RGBA(0x3c / 255.0, 0x41 / 255.0, 0x10 / 255.0, 1))
+        // Light on a dark fill: the card colour, since the copper's ink would not read.
+        #expect(Self.olive.family.onFill.light == T.surfaceCard.light)
+    }
+
+    @Test func aBadHexGivesNoTheme() {
+        #expect(AccentTheme(lightHex: "#3c41", darkHex: "#c3c88a") == nil)
+        #expect(AccentTheme(lightHex: "zzzzzz", darkHex: "#c3c88a") == nil)
+        #expect(AccentTheme(lightHex: "3c4110", darkHex: "c3c88a") != nil)
+    }
+
+    @Test func theModifierSetsTheEnvironment() {
+        var env = EnvironmentValues()
+        env.accentTheme = Self.olive
+        #expect(env.accentTheme == Self.olive)
+    }
+}

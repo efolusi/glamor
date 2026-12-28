@@ -40,13 +40,14 @@ enum SwitchMetric {
 
 /// The look of a Switch, as a button style so the focus ring and the disabled state come from the Button.
 private struct SwitchStyle: ButtonStyle {
+    @Environment(\.accentTheme) private var accent
     let isOn: Bool
     @State private var hover = false
     @Environment(\.isEnabled) private var enabled
 
     func makeBody(configuration: Configuration) -> some View {
         Capsule()
-            .fill(isOn ? G.accentEdge : G.controlEdge)
+            .fill(isOn ? accent.edge : G.controlEdge)
             .overlay { if hover && enabled { Capsule().fill(G.text.opacity(SwitchMetric.hoverMix(on: isOn))) } }
             .overlay(alignment: .leading) {
                 Circle().fill(G.switchThumb)
