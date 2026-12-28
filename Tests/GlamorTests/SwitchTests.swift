@@ -30,7 +30,7 @@ struct SwitchTests {
 
     /// The on track is the copper edge, 3:1 or more on a card in every mode, so on is seen as on (WCAG 1.4.11);
     /// the off track is the control edge, 3:1 too.
-    @Test func bothTracksStandOutFromTheCardInEveryMode() {
+    @MainActor @Test func bothTracksStandOutFromTheCardInEveryMode() {
         for (dark, high) in ColorMeasure.allModes {
             #expect(ColorMeasure.ratio(G.accentEdge, G.card, dark: dark, high: high) >= 3, "on dark=\(dark) high=\(high)")
             #expect(ColorMeasure.ratio(G.controlEdge, G.card, dark: dark, high: high) >= 3, "off dark=\(dark) high=\(high)")
