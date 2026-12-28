@@ -24,6 +24,14 @@ struct AccentEdgeSourceTests {
         #expect(style.components(separatedBy: ".strokeBorder(accent.edge").count - 1 == 2)
     }
 
+    /// GL156: the drawn switch uses the colours SwitchTests gates: the on track from SwitchLook.onTrack, the off track a
+    /// SwitchLook.offFill field inside a 1 pt SwitchLook.offEdge outline. Breaks if SwitchStyle draws anything else.
+    @Test func theSwitchDrawsTheTestedTrackColours() throws {
+        let style = try source("Sources/Glamor/macOS/Switch.swift")
+        #expect(style.contains(".fill(isOn ? Color(SwitchLook.onTrack(accent)) : Color(SwitchLook.offFill))"))
+        #expect(style.contains(".overlay { if !isOn { Capsule().strokeBorder(Color(SwitchLook.offEdge), lineWidth: G.Line.hair) } }"))
+    }
+
     /// GL27, GL156: the ToggleCard draws Glamor's Switch at card size, so its tracks are the Switch's (SwitchTests gate them).
     @Test func theToggleCardDrawsTheGlamorSwitch() throws {
         let controls = try source("Sources/Glamor/macOS/Controls.swift")

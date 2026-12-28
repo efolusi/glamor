@@ -97,6 +97,10 @@ struct SwitchTests {
         #expect(toggle.subrole == NSAccessibility.Subrole.toggle.rawValue, "the tree:\n\(scene.dump())")
         #expect(toggle.value == "1")
         #expect(abs(toggle.frame.width - 32) < 0.5, "\(toggle.frame)")
+        // The help line is the hint (AXHelp), as the window check reads it.
+        let sel = NSSelectorFromString("accessibilityHelp")
+        let help = toggle.element.responds(to: sel) ? toggle.element.perform(sel)?.takeUnretainedValue() as? String : nil
+        #expect(help == "Reports arrive each morning.", "help \(String(describing: help))")
     }
 
     @MainActor
