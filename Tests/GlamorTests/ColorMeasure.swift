@@ -10,7 +10,7 @@ import SwiftUI
 /// gives plain Aqua back, so a colour resolved in it is the normal one. The Increase contrast modes therefore
 /// set the gallery's debug flag (`IncreasedContrast.forced`) while they resolve, and put it back after.
 /// Invariant for that shared flag: it is set and cleared inside one synchronous call on the main actor, so no
-/// other main-actor test can resolve a colour in between.
+/// other main-actor test can resolve a colour in between. So a test that resolves a token colour must be `@MainActor`.
 @MainActor
 enum ColorMeasure {
     /// Light, dark, light with Increase contrast, dark with Increase contrast: (dark, high).
