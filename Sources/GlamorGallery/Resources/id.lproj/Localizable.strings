@@ -84,17 +84,29 @@
 /* The first section title of the sidebar demo. The window check reads it by this English name. */
 "sidebar.targets" = "Target";
 
+/* The bare Switch in the demo. The window check reads it by this English name. */
+"switch.title" = "Perbarui otomatis";
+
 /* The help line under the ToggleCard's title in the demo. */
 "toggle.help" = "Laporan dikirim setiap pagi.";
 
 /* The ToggleCard title in the demo. The window check reads it by this English name. */
 "toggle.title" = "Kirim laporan";
 
-/* The bare Switch in the demo. The window check reads it by this English name. */
-"switch.title" = "Perbarui otomatis";
-
 /* Demo glass bar text. */
 "toolbar.title" = "Bilah alat";
+
+/* A verdict's caption: the built-in list decided. */
+"verdict.builtIn" = "bawaan: DNS";
+
+/* A verdict's caption: no rule matched. */
+"verdict.noRule" = "tanpa aturan";
+
+/* A verdict's caption: the rule that decided it. */
+"verdict.rule" = "aturan 1";
+
+/* A verdict's caption: the service was down. */
+"verdict.serviceDown" = "layanan mati";
 
 /* The gallery window's title. */
 "window.title" = "Galeri Glamor";

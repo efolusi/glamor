@@ -134,3 +134,9 @@
 
 /* The theme switch's name while the theme is dark. */
 "theme.toLight" = "Switch to light theme";
+
+/* The word on a verdict pill: the connection was let through. */
+"verdict.allowed" = "Allowed";
+
+/* The word on a verdict pill: the connection was blocked. */
+"verdict.denied" = "Denied";

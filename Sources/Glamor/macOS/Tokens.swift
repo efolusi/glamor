@@ -211,6 +211,8 @@ public enum G {
         /// (a menu button's chevron, a button's icon, a field's magnifier and clear button): design-tokens
         /// space-2. Never a literal and never SwiftUI's default (LabelIconGapTests).
         public static let labelIcon = CGFloat(GlamorTokens.Length.space2)
+        /// A capsule's padding on its icon side (VerdictPill): s8 less 2, so the glyph looks centred (better-ui, optical).
+        public static let pillIconSide: CGFloat = 6
     }
 
     /// Corner radii, chosen by the height of the thing. Pills, dots and bars are capsules.

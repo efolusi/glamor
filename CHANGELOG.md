@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+Semver level: MINOR. New public API, nothing removed: `VerdictPill`, `VerdictPill.Verdict`, `G.Space.pillIconSide`.
+
+- **New: `VerdictPill` (Mac and iOS, #200).** A connection's verdict: an icon and Allowed or Denied (Diizinkan, Ditolak) in `G.ok` or `G.danger` on an opaque capsule, and an optional caption in `text3`. The caption truncates on the Mac with the whole text in the tooltip and to VoiceOver; on iOS it wraps, and moves under the pill at the accessibility text sizes. One VoiceOver element ("Denied, rule 1"), never a Tab stop. Doc: `components/VerdictPill/README.md`.
+- **New tests:** `VerdictPillTests` measures the word on its ground in light, dark and both Increase contrast modes and pins the spec's numbers (the lowest is Allowed in light with Increase contrast, 4.51:1); the caption at 4.5:1 or more on the card, a hovered row and a selected row, copper and olive; the sizes; the words in English and Indonesian; the spoken label and that the icon and word are not separate elements.
+- **Fix: the `Pill` comment said 4.61:1 or more with Increase contrast.** The success tone measures 4.51:1 on its 16% ground in light; the comment now says 4.5:1 or more.
+- **Gallery and snapshots:** a scene `verdict` (selected, hovered and resting rows, a cut caption, a pill with no caption) in the gallery, the window check's scene list, and the snapshot baselines (`mac-verdict-*`).
+
 ## v0.7.0 - 2026-12-28
 
 Semver level: MINOR. New public API, nothing removed: `AccentTheme`, `EnvironmentValues.accentTheme` and `View.accentTheme(_:)`; `G.accentText` and `GlamorTokens.Color.accentText`. Four widened signatures still compile for every existing call: `IconTile` (Mac and iOS) and `SheetLayout` take `tint: Color? = nil`, `ProgressBar` takes `tone: Color? = nil`; nil means the product's accent. Code that reads `IconTile.tint`, `SheetLayout.tint` or `ProgressBar.tone` now gets a `Color?`.

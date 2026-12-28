@@ -105,6 +105,7 @@ Everything sits on a 4-point grid. Every height, padding, gap, margin and radius
 | Search bar, command bar line | 40 | 12 | 12 | `body`, `mono-l` |
 | Chip, segmented control | 28 | 12 (segment 8) | full, 8 outer / 6 thumb | `caption` |
 | Pill | 20 | 8 | full | `small` |
+| VerdictPill | 20 | 6 icon side, 8 word side | full | `small`; caption `caption` |
 | Shortcut badge | 16 | 4 | 4 | `small` |
 | Sidebar place, list row, table row, menu item | 32 | 8 (table cells 12) | 8 | `body` |
 | Table header | 28 | 12 | – | `small` |

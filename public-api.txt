@@ -458,6 +458,8 @@ G.ShadowStyle :: public let radius: CGFloat  [os(macOS)]
 G.ShadowStyle :: public let y: CGFloat  [os(macOS)]
 G.Space :: public static let labelIcon  [os(iOS)]
 G.Space :: public static let labelIcon  [os(macOS)]
+G.Space :: public static let pillIconSide: CGFloat  [os(iOS)]
+G.Space :: public static let pillIconSide: CGFloat  [os(macOS)]
 G.Space :: public static let s12  [os(iOS)]
 G.Space :: public static let s12: CGFloat  [os(macOS)]
 G.Space :: public static let s16: CGFloat  [os(macOS)]
@@ -1289,6 +1291,20 @@ UnderlineTabs :: @Binding public var selection: T  [os(macOS)]
 UnderlineTabs :: public init(items: [(T, String)], selection: Binding<T>)  [os(macOS)]
 UnderlineTabs :: public let items: [(T, String)]  [os(macOS)]
 UnderlineTabs :: public var body: some View  [os(macOS)]
+VerdictPill :: public enum Verdict: Sendable, CaseIterable
+VerdictPill :: public init(_ verdict: Verdict, caption: String? = nil)
+VerdictPill :: public let caption: String?
+VerdictPill :: public let verdict: Verdict
+VerdictPill :: public static let captionGap
+VerdictPill :: public static let iconGap
+VerdictPill :: public static let iconSide
+VerdictPill :: public static let leadingPadding
+VerdictPill :: public static let minHeight  [os(macOS)]
+VerdictPill :: public static let stackGap  [!(os(macOS))]
+VerdictPill :: public static let trailingPadding
+VerdictPill :: public static let verticalPadding  [!(os(macOS))]
+VerdictPill :: public var body: some View
+VerdictPill.Verdict :: case allowed, denied
 View :: @ViewBuilder func readableWidth(grouped: Bool = true) -> some View  [os(iOS)]
 View :: @ViewBuilder func textStyle(_ style: TextStyle) -> some View  [os(macOS)]
 View :: func accentTheme(_ theme: AccentTheme) -> some View
@@ -1453,4 +1469,5 @@ public struct ThemeSwitch: View  [os(macOS)]
 public struct ThemeSwitchWords: Equatable, Sendable  [os(macOS)]
 public struct ToggleCard<Extra: View>: View  [os(macOS)]
 public struct UnderlineTabs<T: Hashable>: View  [os(macOS)]
+public struct VerdictPill: View
 public struct WindowDragArea: NSViewRepresentable  [os(macOS)]
