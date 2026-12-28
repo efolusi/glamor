@@ -76,6 +76,9 @@ while [ $# -gt 0 ]; do
 done
 if [ "$PICTURES" = 1 ]; then
     [ -n "$SCENE_ARG" ] || { echo "--pictures needs --scene" >&2; exit 2; }
+    # The scene must be one the helper knows (its scenes list in WindowCheck.swift), or the gallery opens nothing to picture.
+    grep -Eq "^    \"$SCENE_ARG\": SceneSpec\(" scripts/window/WindowCheck.swift \
+        || { echo "unknown scene \"$SCENE_ARG\" (see scenes in scripts/window/WindowCheck.swift)" >&2; exit 2; }
     [ -z "$ONLY_RING" ] && [ "$STRINGS" = 0 ] && [ "$INCREASED" = 0 ] \
         || { echo "--pictures goes with no --only-ring, --strings or --increase-contrast (it pictures dark Increase contrast itself)" >&2; exit 2; }
 elif [ -n "$ACCENT" ]; then

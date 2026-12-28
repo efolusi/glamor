@@ -111,6 +111,8 @@ struct WindowCheckRingSingleTests {
         let plain = try parse(["--scene", "profile", "--pictures"])
         #expect(plain.status == 0 && plain.out == "strict=0\tscene=profile\tonly-ring=\tstrings=0\taccent=\tincrease-contrast=0\tpictures=1\n", "\(plain)")
         #expect(try parse(["--pictures"]).status == 2, "--pictures without --scene")
+        #expect(try parse(["--scene", "nope", "--pictures"]).status == 2, "a scene the helper does not know")
+        #expect(try parse(["--scene", "sidebar-b", "--pictures"]).status == 0, "every known scene, not only the first")
         #expect(try parse(["--accent", "olive", "--pictures"]).status == 2, "--pictures with --accent but no --scene")
         #expect(try parse(["--scene", "components", "--pictures", "--only-ring", "Save"]).status == 2, "--pictures with --only-ring")
         #expect(try parse(["--scene", "components", "--pictures", "--strings"]).status == 2, "--pictures with --strings")
