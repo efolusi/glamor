@@ -66,6 +66,7 @@ public struct TextFieldBox: View {
             .placeholderInk(G.placeholder)
             .textStyle(mono ? .monoL : .body)
             .focused($focused)
+            .focusEffectDisabled()   // the box's own `focus` border is the one ring (glamor#194)
             .accessibilityLabel(label)
         }
     }
@@ -278,6 +279,7 @@ public struct SearchBar<Accessory: View>: View {
                 .textStyle(.body)
                 .accessibilityLabel(placeholder)
                 .focused($focused)
+                .focusEffectDisabled()   // the field's own `focus` border is the one ring (glamor#194)
                 .onSubmit { action?() }
             if !text.isEmpty {
                 Button { text = "" } label: { Image(systemName: "xmark.circle.fill").icon(G.Icon.md) }
@@ -350,6 +352,7 @@ public struct MenuPicker<Value: Hashable, Options: View>: View {
                 .contentShape(shape)
                 .accessibilityLabel(title)
                 .focused($focused)
+                .focusEffectDisabled()   // the capsule ring around the face is the one ring (glamor#194)
         }
         .focusRingCapsule(isFocused: focused)
         .onHover { hover = $0 }
