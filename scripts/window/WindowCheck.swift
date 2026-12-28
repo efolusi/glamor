@@ -625,15 +625,15 @@ let appKitPicture = PictureSpec(content: CGSize(width: 460, height: 150), contro
 ])
 
 /// The components scene's focusable parts: list rows (ring inside, radius 8), chips and buttons (capsule), the menus (capsule),
-/// the segmented control (radius 6), the switch (capsule), the theme toggle (capsule) and the search field (its 12 box, which
-/// reaches 12 past the text frame on the leading side).
+/// the segmented control (radius 6), the switch (capsule), the theme toggle (capsule) and the search field (its 12 box, 40 high:
+/// 12 above and below the 16 high text frame, 36 before it (s12 padding, the 16 magnifier, labelIcon 8) and 12 after it).
 let componentsRings: [RingShape] = [
     RingShape(name: "web-1", radius: 8, reach: 0), RingShape(name: "db-primary (selected)", radius: 8, reach: 0),
     RingShape(name: "queue-3"), RingShape(name: "Save"), RingShape(name: "Cancel"),
     RingShape(name: "Daily"), RingShape(name: "More for web-1"), RingShape(name: "Deploy"),
     RingShape(name: "Day", radius: 6), RingShape(name: "Week", radius: 6), RingShape(name: "Month", radius: 6),
     RingShape(name: switchName), RingShape(name: "Switch to dark theme"),
-    RingShape(name: "Search hosts", radius: 12, reach: 14),
+    RingShape(name: "Search hosts", radius: 12, box: (top: 12, leading: 36, bottom: 12, trailing: 12)),
 ]
 
 /// The sidebar's focusable parts: the search and hide buttons (capsule), the places (ring inside, radius 8) and the profile

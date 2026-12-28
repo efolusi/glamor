@@ -353,6 +353,7 @@ public struct MenuPicker<Value: Hashable, Options: View>: View {
                 .accessibilityLabel(title)
                 .focused($focused)
                 .focusEffectDisabled()   // the capsule ring around the face is the one ring (glamor#194)
+                .systemRingOff()         // and AppKit's own ring on the NSPopUpButton under it
         }
         .focusRingCapsule(isFocused: focused)
         .onHover { hover = $0 }

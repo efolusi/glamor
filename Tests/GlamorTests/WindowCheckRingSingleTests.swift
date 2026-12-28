@@ -94,6 +94,63 @@ struct WindowCheckRingSingleTests {
         #expect(r.outside > 0, "outside \(r.outside)")
     }
 
+    // MARK: a field: the ring is its box's border, the caret blinks in its text frame
+
+    /// The search field at 2x: a 364 by 16 text frame in a 40 high box with radius 12, 36 before the text and 12 on the
+    /// other sides (the components scene's numbers, scaled down to fit: 100 by 16 here).
+    private static let fieldText = CGRect(x: 92, y: 24, width: 200, height: 32)
+    private static let fieldShape = RingShape(name: "Search hosts", radius: 12, box: (top: 12, leading: 36, bottom: 12, trailing: 12))
+    private static var fieldBox: CGRect { CGRect(x: 92 - 72, y: 0, width: 200 + 96, height: 80) }
+
+    private func onBoxRing(_ x: Int, _ y: Int, grow: CGFloat = 0) -> Bool {
+        let a = Self.fieldBox.insetBy(dx: -grow, dy: -grow)
+        let d = roundedRectDistance(CGPoint(x: CGFloat(x) + 0.5, y: CGFloat(y) + 0.5), a, radius: 24 + grow)
+        return d <= 0 && d > -4
+    }
+
+    private func fieldGrid(_ ink: @escaping (Int, Int) -> Ink) -> InkGrid { InkGrid(width: 340, height: 90, px: ink) }
+
+    /// The box's ring plus a blue caret at the start of the text: one ring. The v0.6.1 run read 358 pixels outside and 128 foreign
+    /// here, because the shape was the text frame grown 14 on every side, which leaves out the box's leading 36 and its corners.
+    @Test func aFieldsBoxRingAndCaretAreOneRing() {
+        let before = fieldGrid { _, _ in Self.ground }
+        let after = fieldGrid { x, y in
+            if x >= 92 && x < 95 && y >= 26 && y < 54 { return Self.blue }   // the caret
+            return onBoxRing(x, y) ? Self.focus : Self.ground
+        }
+        let r = singleRingReading(before: before, after: after, frame: Self.fieldText, scale: Self.scale, shape: Self.fieldShape, focus: Self.focus)
+        #expect(r.foreign == 0 && r.outside == 0, "foreign \(r.foreign), outside \(r.outside)")
+        let old = singleRingReading(before: before, after: after, frame: Self.fieldText, scale: Self.scale,
+                                    shape: RingShape(name: "Search hosts", radius: 12, reach: 14), focus: Self.focus)
+        #expect(old.outside > 0, "the old shape left out the box's leading side")
+    }
+
+    /// The system ring around a field's box still fails: it is blue and it sits outside the box.
+    @Test func theSystemRingAroundAFieldFails() {
+        let before = fieldGrid { _, _ in Self.ground }
+        let after = fieldGrid { x, y in onBoxRing(x, y) ? Self.focus : onBoxRing(x, y, grow: 6) ? Self.blue : Self.ground }
+        let r = singleRingReading(before: before, after: after, frame: Self.fieldText, scale: Self.scale, shape: Self.fieldShape, focus: Self.focus)
+        #expect(r.foreign > foreignAllowance, "foreign \(r.foreign)")
+        #expect(r.outside > 0, "outside \(r.outside)")
+    }
+
+    /// The parts the v0.6.1 window check caught with a system ring: AppKit's ring on a Menu's NSPopUpButton, which
+    /// `.focusEffectDisabled()` does not reach, and the Switch, whose focus sat inside its accessibility representation.
+    @Test func theMenusAndTheSwitchSwitchTheSystemRingOff() throws {
+        let probe = try read("Sources/Glamor/macOS/SystemRingOff.swift")
+        #expect(probe.contains("button.focusRingType = .none"))
+        for file in ["Controls.swift", "Lists.swift"] {
+            let source = try read("Sources/Glamor/macOS/\(file)")
+            let menus = source.components(separatedBy: ".menuStyle(.borderlessButton)").count - 1
+            let off = source.components(separatedBy: ".systemRingOff()").count - 1
+            #expect(menus > 0 && off == menus, "\(file): \(menus) menus, \(off) with systemRingOff()")
+        }
+        let switchSource = try read("Sources/Glamor/macOS/Switch.swift")
+        let represent = try #require(switchSource.range(of: ".accessibilityRepresentation"))
+        let fed = try #require(switchSource.range(of: ".focusFed()"))
+        #expect(represent.lowerBound < fed.lowerBound, "focusFed() must sit outside accessibilityRepresentation")
+    }
+
     /// The modifiers that sit on the `Button` switch the system ring off; inside a style it reaches only the label.
     @Test func theSystemRingIsOffOnTheButton() throws {
         let focus = try read("Sources/Glamor/macOS/Focus.swift")

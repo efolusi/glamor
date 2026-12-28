@@ -335,6 +335,7 @@ public struct MoreMenu<Items: View>: View {
                     .contentShape(G.controlShape)
                     .focused($focused)
                     .focusEffectDisabled()   // the capsule ring around the ⋯ is the one ring (glamor#194)
+                    .systemRingOff()         // and AppKit's own ring on the NSPopUpButton under it
                     .help(help)
                     .accessibilityLabel(MoreMenuWords.label(label))
             }
