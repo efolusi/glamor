@@ -55,7 +55,7 @@ struct WindowCheckReadingTests {
         #expect(try read("CHANGELOG.md").contains("role AXCheckBox, subrole AXToggle"))
     }
 
-    /// ToggleCard draws no `contentShape` and no tap on its row: the switch alone is the pointer target (32 by 18 at `.small`). WCAG 2.5.8 AA holds
+    /// ToggleCard draws no `contentShape` and no tap on its row: the switch alone is the pointer target (Glamor's Switch, 32 by 18 at `.card`). WCAG 2.5.8 AA holds
     /// by the spacing exception, which is a CHECK; the row's own frame is measured too, and the line says it is not the target.
     @Test func theSwitchCardsRowIsMeasuredAndTheLineSaysTheSwitchAloneIsTheTarget() throws {
         let check = try read("scripts/window/WindowCheck.swift")

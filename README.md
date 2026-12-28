@@ -138,6 +138,14 @@ A product's accent theme, in a short run of three windows (four with `--increase
 scripts/check-window.sh --accent olive --only-ring "Send reports" --only-ring "Auto update" --increase-contrast
 ```
 
+The same accent on the named parts of another scene with a ring mode: `--accent olive --scene sidebar-a --only-ring "Home"`.
+
+Pictures of any scene in a theme, in three windows (about a minute): light, dark and dark with the Increase contrast colours, each saved whole as `<scene>-<accent>-<mode>-full.png`. It needs no ring and no focusable part, so a scene of marks only works. For a theme other than copper each picture fails when a pixel is near a copper accent value. `--pictures` goes with no `--only-ring`, `--strings` or `--increase-contrast`; a wrong combination exits 2:
+
+```bash
+scripts/check-window.sh --scene marks --accent olive --pictures
+```
+
 Runs `GlamorGallery` on a Mac with macOS 26 and checks the real window, with no person at the keyboard. It
 captures only that window (`screencapture -l <window id>`) and reads the accessibility tree and key events of its PID.
 

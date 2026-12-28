@@ -95,7 +95,7 @@ struct RailAndProfileWindowCheckTests {
 
     @Test func theScriptRunsTheRailSceneInFourPixelModesAndInStringsAndKeys() throws {
         let script = try read("scripts/check-window.sh")
-        let start = try #require(script.range(of: "scene sidebar-b"))
+        let start = try #require(script.range(of: "\nscene sidebar-b\n"))
         let lines = script[start.upperBound...].split(separator: "\n").prefix { !$0.hasPrefix("scene ") && !$0.hasPrefix("echo") }
         let runs = lines.filter { $0.hasPrefix("run ") }
         #expect(runs.count == 6)
@@ -106,7 +106,7 @@ struct RailAndProfileWindowCheckTests {
 
     @Test func theScriptRunsTheProfileSceneInFourPixelModesAndInStringsAndKeys() throws {
         let script = try read("scripts/check-window.sh")
-        let start = try #require(script.range(of: "scene profile"))
+        let start = try #require(script.range(of: "\nscene profile\n"))
         let lines = script[start.upperBound...].split(separator: "\n").prefix { !$0.hasPrefix("scene ") && !$0.hasPrefix("echo") }
         let runs = lines.filter { $0.hasPrefix("run ") }
         #expect(runs.count == 6)
