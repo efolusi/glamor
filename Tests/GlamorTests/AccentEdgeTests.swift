@@ -24,11 +24,19 @@ struct AccentEdgeSourceTests {
         #expect(style.components(separatedBy: ".strokeBorder(accent.edge").count - 1 == 2)
     }
 
-    /// GL27: the ToggleCard's switch is tinted with the accent edge (ContrastTests hold the on state at 3:1 on a card).
-    @Test func theToggleCardTintsItsSwitchWithTheAccentEdge() throws {
+    /// GL156: the drawn switch uses the colours SwitchTests gates: the on track from SwitchLook.onTrack, the off track a
+    /// SwitchLook.offFill field inside a 1 pt SwitchLook.offEdge outline. Breaks if SwitchStyle draws anything else.
+    @Test func theSwitchDrawsTheTestedTrackColours() throws {
+        let style = try source("Sources/Glamor/macOS/Switch.swift")
+        #expect(style.contains(".fill(isOn ? Color(SwitchLook.onTrack(accent)) : Color(SwitchLook.offFill))"))
+        #expect(style.contains(".overlay { if !isOn { Capsule().strokeBorder(Color(SwitchLook.offEdge), lineWidth: G.Line.hair) } }"))
+    }
+
+    /// GL27, GL156: the ToggleCard draws Glamor's Switch at card size, so its tracks are the Switch's (SwitchTests gate them).
+    @Test func theToggleCardDrawsTheGlamorSwitch() throws {
         let controls = try source("Sources/Glamor/macOS/Controls.swift")
-        let toggle = try #require(controls.range(of: "Toggle(title, isOn: $isOn)"))
-        #expect(controls[toggle.lowerBound...].prefix(260).contains(".tint(accent.edge)"))
+        #expect(controls.contains("Switch(title: title, isOn: $isOn, size: .card)"))
+        #expect(!controls.contains(".toggleStyle(.switch)"), "no system switch, whose off track Glamor cannot colour")
     }
 
     /// GL28: a disabled main action reads in `text3`, not in ink at 30%, and the glass one no longer fades as a whole.

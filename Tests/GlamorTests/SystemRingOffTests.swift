@@ -4,16 +4,15 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// glamor#194: ToggleCard's switch and the two menus are AppKit controls under SwiftUI (`PlatformSwitch`, `NSPopUpButton`). They
+/// glamor#194: the two menus are AppKit controls under SwiftUI (`NSPopUpButton`; ToggleCard's switch was `PlatformSwitch` until GL156). They
 /// take first responder and draw macOS's blue ring unless their `focusRingType` is `.none`; `.focusEffectDisabled()` does not
 /// reach them. This hosts each part in a window that is never ordered on screen and reads the AppKit views under it.
 @MainActor
 struct SystemRingOffTests {
-    enum Part: String, CaseIterable { case toggleCard, menuPicker, moreMenu }
+    enum Part: String, CaseIterable { case menuPicker, moreMenu }
 
     @ViewBuilder func view(_ part: Part) -> some View {
         switch part {
-        case .toggleCard: ToggleCard(title: "Send reports", help: "Reports arrive each morning.", isOn: .constant(true))
         case .menuPicker: MenuPicker(title: "Daily", selection: .constant(0)) { Text(verbatim: "Daily").tag(0) }
         case .moreMenu: MoreMenu(label: "web-1") { Button("Open") {} }
         }
