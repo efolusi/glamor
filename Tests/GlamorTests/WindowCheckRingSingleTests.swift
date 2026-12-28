@@ -220,9 +220,9 @@ struct WindowCheckRingSingleTests {
         #expect(r.outside > 0, "outside \(r.outside)")
     }
 
-    /// The parts the v0.6.1 window check caught with a system ring: AppKit controls under a Menu (NSPopUpButton) and under
-    /// ToggleCard's `.switch` Toggle (PlatformSwitch), which `.focusEffectDisabled()` does not reach.
-    @Test func theMenusAndTheToggleCardSwitchTheSystemRingOff() throws {
+    /// The parts the v0.6.1 window check caught with a system ring: AppKit controls under a Menu (NSPopUpButton), which
+    /// `.focusEffectDisabled()` does not reach. ToggleCard's switch is Glamor's Switch since GL156, a Button with one ring.
+    @Test func theMenusSwitchTheSystemRingOff() throws {
         let probe = try read("Sources/Glamor/macOS/SystemRingOff.swift")
         #expect(probe.contains("control.focusRingType = .none"))
         for file in ["Lists.swift"] {   // Controls.swift: below, with its switch
@@ -232,9 +232,8 @@ struct WindowCheckRingSingleTests {
             #expect(menus > 0 && off == menus, "\(file): \(menus) menus, \(off) with systemRingOff()")
         }
         let controls = try read("Sources/Glamor/macOS/Controls.swift")
-        let switches = controls.components(separatedBy: ".toggleStyle(.switch)").count - 1
-        #expect(switches > 0 && controls.components(separatedBy: ".systemRingOff()").count - 1 == switches + 1,
-                "every .switch Toggle and the menu picker in Controls.swift take systemRingOff()")
+        #expect(!controls.contains(".toggleStyle(.switch)"), "a .switch Toggle would bring back PlatformSwitch and its ring")
+        #expect(controls.components(separatedBy: ".systemRingOff()").count - 1 == 1, "the menu picker in Controls.swift takes systemRingOff()")
     }
 
     /// The modifiers that sit on the `Button` switch the system ring off; inside a style it reaches only the label.
