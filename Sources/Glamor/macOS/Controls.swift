@@ -84,8 +84,8 @@ public struct TextFieldBox: View {
 
 /// A bordered card with a title, a line of help and a switch, as for "Reach through a server or VPN".
 /// The switch is Glamor's `Switch` at `.card` size (32 by 18, the size the system small switch had here), so its on and off
-/// tracks are the bare Switch's: 3:1 or more on the card in every mode and 2:1 or more apart in dark (`SwitchLook`). It is the
-/// only pointer target, with no `contentShape` or tap on the row. WCAG 2.5.8 AA holds by its spacing exception (no other target
+/// tracks are the bare Switch's: 3:1 or more on the card in every mode and 2:1 or more apart in dark (`SwitchLook`).
+/// Only the switch is the pointer target, with no `contentShape` or tap on the row. WCAG 2.5.8 AA holds by its spacing exception (no other target
 /// within 24 pt), which the window check measures. VoiceOver reads it as an AXCheckBox with subrole AXToggle, its help line as
 /// the hint. One ring: the Switch's own capsule ring.
 public struct ToggleCard<Extra: View>: View {
