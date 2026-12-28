@@ -90,6 +90,9 @@
 /* The ToggleCard title in the demo. The window check reads it by this English name. */
 "toggle.title" = "Kirim laporan";
 
+/* The bare Switch in the demo. The window check reads it by this English name. */
+"switch.title" = "Perbarui otomatis";
+
 /* Demo glass bar text. */
 "toolbar.title" = "Bilah alat";
 

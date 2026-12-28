@@ -523,6 +523,24 @@
         }
       }
     },
+    "switch.title": {
+      "comment": "The bare Switch in the demo. The window check reads it by this English name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto update"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perbarui otomatis"
+          }
+        }
+      }
+    },
     "toggle.title": {
       "comment": "The ToggleCard title in the demo. The window check reads it by this English name.",
       "extractionState": "manual",

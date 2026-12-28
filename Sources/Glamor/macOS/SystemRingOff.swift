@@ -37,26 +37,37 @@ private struct SystemRingOff: NSViewRepresentable {
             }
         }
 
+        /// The control found once, kept weakly: layout runs on every hover, so the window's tree is walked only until it is found,
+        /// and again only when that control left the window.
+        private weak var found: NSView?
+
         private func switchOff() {
-            guard let content = window?.contentView, let control = Self.control(under: content, matching: self),
-                  control.focusRingType != .none else { return }
+            guard let window else { return }
+            if found?.window !== window { found = window.contentView.flatMap { systemRingTarget(under: $0, matching: self) } }
+            guard let control = found, control.focusRingType != .none else { return }
             control.focusRingType = .none
         }
-
-        /// The AppKit view that takes first responder and overlaps this view the most, in window coordinates.
-        static func control(under root: NSView, matching probe: NSView) -> NSView? {
-            let mine = probe.convert(probe.bounds, to: nil)
-            var best: (control: NSView, area: CGFloat)?
-            var stack = [root]
-            while let view = stack.popLast() {
-                stack.append(contentsOf: view.subviews)
-                guard view !== probe, view.acceptsFirstResponder else { continue }
-                let overlap = view.convert(view.bounds, to: nil).intersection(mine)
-                let area = overlap.isNull ? 0 : overlap.width * overlap.height
-                if area > 0, area > (best?.area ?? 0) { best = (view, area) }
-            }
-            return best?.control
-        }
     }
+}
+
+/// The AppKit view that takes first responder and overlaps `probe` the most, in window coordinates. On a tie the smaller view
+/// wins, and on the same size the deeper one (the walk reaches a child after its parent): a child over its focusable
+/// container, so the container never loses its ring in the child's place.
+func systemRingTarget(under root: NSView, matching probe: NSView) -> NSView? {
+    let mine = probe.convert(probe.bounds, to: nil)
+    var best: (control: NSView, area: CGFloat, size: CGFloat)?
+    var stack = [root]
+    while let view = stack.popLast() {
+        stack.append(contentsOf: view.subviews)
+        guard view !== probe, view.acceptsFirstResponder else { continue }
+        let frame = view.convert(view.bounds, to: nil)
+        let overlap = frame.intersection(mine)
+        let area = overlap.isNull ? 0 : overlap.width * overlap.height
+        let size = frame.width * frame.height
+        guard area > 0 else { continue }
+        if let b = best, area < b.area || (area == b.area && size > b.size) { continue }
+        best = (view, area, size)
+    }
+    return best?.control
 }
 #endif

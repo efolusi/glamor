@@ -538,6 +538,8 @@ let focusInk: [String: RGB] = ["light": (0.4784, 0.3059, 0.1686), "dark": (0.858
 
 /// The switch of the components scene (GL43). Not translated: the script runs the gallery in English.
 let switchName = "Send reports"
+/// The bare Switch of the components scene (Switch.swift), beside the theme toggle.
+let switchBareName = "Auto update"
 
 let componentsControls: [Expected] = [
     Expected(name: "web-1", role: "AXButton", selected: false, pressEvent: "web-1"),
@@ -552,6 +554,9 @@ let componentsControls: [Expected] = [
     Expected(name: "Week", role: "AXButton", selected: false, pressEvent: "segment 1"),
     Expected(name: "Month", role: "AXButton", selected: false, pressEvent: "segment 2"),
     Expected(name: "Switch to dark theme", role: "AXButton", selected: false, pressEvent: "theme dark"),
+    // The bare Switch (Switch.swift): a Button whose accessibilityRepresentation is a Toggle, 28 by 28. Its subrole is not yet
+    // read from a window; nil asks for none.
+    Expected(name: switchBareName, role: "AXCheckBox", selected: false, pressEvent: "auto update true", value: "0"),
     Expected(name: "Search hosts", role: "AXTextField", selected: false, pressEvent: nil),
     // Read in run 3 of v0.4.0: role AXCheckBox, subrole AXToggle, role description "toggle button", AXValue "1", AXHelp the card's help line,
     // frame 32x18. The NOTE switch-ax prints the same on every run.
@@ -633,6 +638,8 @@ let componentsRings: [RingShape] = [
     RingShape(name: "Daily"), RingShape(name: "More for web-1"), RingShape(name: "Deploy"),
     RingShape(name: "Day", radius: 6), RingShape(name: "Week", radius: 6), RingShape(name: "Month", radius: 6),
     RingShape(name: switchName), RingShape(name: "Switch to dark theme"),
+    // The bare Switch: its 28 by 28 line, the ring a capsule 4 outside the 28 by 16 track (radius 12 keeps it inside).
+    RingShape(name: switchBareName, radius: 12),
     RingShape(name: "Search hosts", radius: 12, box: (top: 12, leading: 36, bottom: 12, trailing: 12)),
 ]
 
@@ -1445,8 +1452,8 @@ func ringMode(_ t: Target) {
 
 // MARK: One ring (glamor#194)
 
-/// The short run (`check-window.sh --scene <name> --only-ring "<part>"`): only `ring-single`, only the part named in
-/// GLAMOR_ONLY_RING (every listed part when it is empty), from the scene's ring start.
+/// The short run (`check-window.sh --scene <name> --only-ring "<part>" [--only-ring "<part>" ...]`): only `ring-single`, only the
+/// parts named in GLAMOR_ONLY_RING, one per line (every listed part when it is empty), from the scene's ring start.
 func ringSingleMode(_ t: Target) {
     guard let spec = t.scene.ring else {
         FileHandle.standardError.write(Data("scene \(t.scene.name) has no ring mode\n".utf8))
@@ -1456,20 +1463,21 @@ func ringSingleMode(_ t: Target) {
         unproven("ring-single", t.theme, "with Keyboard navigation off Tab cannot walk the scene; rerun after turning it on yourself")
         return
     }
-    let only = ProcessInfo.processInfo.environment["GLAMOR_ONLY_RING"] ?? ""
+    let only = (ProcessInfo.processInfo.environment["GLAMOR_ONLY_RING"] ?? "").split(separator: "\n").map(String.init)
     ringSingle(t, from: spec.before, only: only.isEmpty ? nil : only)
 }
 
 /// `ring-single`: Tab walks the scene from `ring.before`; every listed part the walk reaches is captured before and after it takes
 /// focus, and must show exactly one ring: nothing but G.focus (and its blend with the ground) changes, and nothing changes more
 /// than 1 px outside the shape its ring may take. macOS's own square blue ring fails both.
-/// With `only`, the walk reads that one part and no other (the short run, `--only-ring`).
-func ringSingle(_ t: Target, from start: String, only: String? = nil) {
+/// With `only`, the walk reads those parts and no other (the short run, `--only-ring`).
+func ringSingle(_ t: Target, from start: String, only: [String]? = nil) {
     let theme = t.theme
-    let listed = t.scene.rings.filter { only == nil || $0.name == only }
-    guard !listed.isEmpty else {
-        check("ring-single", theme, "\"\(only ?? "")\" is a listed part of \(t.scene.name)", "not listed", "listed", false); return
+    let listed = t.scene.rings.filter { only?.contains($0.name) ?? true }
+    for name in only ?? [] where !t.scene.rings.contains(where: { $0.name == name }) {
+        check("ring-single", theme, "\"\(name)\" is a listed part of \(t.scene.name)", "not listed", "listed", false)
     }
+    guard !listed.isEmpty else { return }
     guard let focus = focusInk[theme], let first = t.control(start), t.focus(first) else {
         unproven("ring-single", theme, "\"\(start)\" took no focus, so the walk could not start"); return
     }

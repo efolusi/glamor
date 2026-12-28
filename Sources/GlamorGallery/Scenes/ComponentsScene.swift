@@ -14,6 +14,7 @@ struct ComponentsScene: View {
     @State private var appearance = Appearance.light
     @State private var sheetShown = Options.openSheet
     @State private var reports = true
+    @State private var autoUpdate = false
     @FocusState private var saveFocused: Bool
     var body: some View {
         VStack(alignment: .leading, spacing: G.Space.s16) {
@@ -37,6 +38,9 @@ struct ComponentsScene: View {
                 Button(Words.text("action.deploy")) { activated("Deploy") }.glassMainAction()
                 SegmentedControl(items: ["period.day", "period.week", "period.month"].map(Words.text), selection: $segment)
                 ThemeSwitch(appearance: $appearance, words: .current)
+                // The bare Switch, so the window check reads it in a real window. No words beside it: the row has no room;
+                // VoiceOver reads its title.
+                Switch(title: Words.text("switch.title"), isOn: $autoUpdate)
             }
             SearchBar(placeholder: Words.text("search.hosts"), text: $search)
             Text(Words.text("toolbar.title")).textStyle(.caption).foregroundStyle(G.text2)
@@ -55,6 +59,7 @@ struct ComponentsScene: View {
         .onChange(of: segment) { activated("segment \(segment)") }
         .onChange(of: appearance) { activated("theme \(appearance)") }
         .onChange(of: reports) { activated("switch \(reports)") }
+        .onChange(of: autoUpdate) { activated("auto update \(autoUpdate)") }
         .background(EnvironmentProbe())
         .sheet(isPresented: $sheetShown) {
             SheetLayout(symbol: "desktopcomputer", title: Words.text("sheet.title")) {
