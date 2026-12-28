@@ -69,6 +69,7 @@ func singleRingReading(before: InkGrid, after: InkGrid, frame: CGRect, scale: CG
         for x in minX..<maxX {
             let was = before.px(x, y), now = after.px(x, y)
             guard max(abs(was.r - now.r), abs(was.g - now.g), abs(was.b - now.b)) > 0.08 else { continue }
+            if isRingInk(was, over: now, focus: focus) { continue }   // the previous part's ring leaving
             if roundedRectDistance(CGPoint(x: CGFloat(x) + 0.5, y: CGFloat(y) + 0.5), allowed, radius: radius) > 1 { outside += 1 }
             if !isRingInk(now, over: was, focus: focus) { foreign += 1; sample = now }
         }
