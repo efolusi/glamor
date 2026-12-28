@@ -14,9 +14,14 @@ struct AccentThemeTests {
     /// The grounds Glamor parts sit on.
     static let grounds = [T.surfacePage, T.surfaceCard, T.surfacePanel, T.surfaceSunken, T.surfaceSubtle, T.surfaceCardHover]
 
-    private func pick(_ pair: GlamorTokens.ColorPair, dark: Bool) -> RGBA { dark ? pair.dark : pair.light }
-    private func ratio(_ a: GlamorTokens.ColorPair, _ b: GlamorTokens.ColorPair, dark: Bool) -> Double {
-        AccentTheme.contrast(pick(a, dark: dark), pick(b, dark: dark))
+    /// Light, dark, light with Increase contrast, dark with Increase contrast: (dark, high).
+    static let allModes = [(false, false), (true, false), (false, true), (true, true)]
+
+    private func pick(_ pair: GlamorTokens.ColorPair, dark: Bool, high: Bool = false) -> RGBA {
+        dark ? (high ? pair.increasedDark : pair.dark) : (high ? pair.increasedLight : pair.light)
+    }
+    private func ratio(_ a: GlamorTokens.ColorPair, _ b: GlamorTokens.ColorPair, dark: Bool, high: Bool = false) -> Double {
+        AccentTheme.contrast(pick(a, dark: dark, high: high), pick(b, dark: dark, high: high))
     }
 
     @Test func copperIsTheDefaultAndKeepsDesignTokensValues() {
@@ -46,33 +51,33 @@ struct AccentThemeTests {
         }
     }
 
-    @Test(arguments: [false, true]) func accentTextReadsOnEveryGround(dark: Bool) {
+    @Test(arguments: AccentThemeTests.allModes) func accentTextReadsOnEveryGround(dark: Bool, high: Bool) {
         for (name, theme) in Self.themes {
             for ground in Self.grounds + [theme.family.subtle] {
-                #expect(ratio(theme.family.text, ground, dark: dark) >= 4.5, "\(name) dark=\(dark) \(ground)")
+                #expect(ratio(theme.family.text, ground, dark: dark, high: high) >= 4.5, "\(name) dark=\(dark) high=\(high) \(ground)")
             }
         }
     }
 
-    @Test(arguments: [false, true]) func controlsHoldThreeToOneOnEveryGround(dark: Bool) {
+    @Test(arguments: AccentThemeTests.allModes) func controlsHoldThreeToOneOnEveryGround(dark: Bool, high: Bool) {
         for (name, theme) in Self.themes {
             for ground in Self.grounds + [T.surfaceTrack] {
-                #expect(ratio(theme.family.edge, ground, dark: dark) >= 3, "\(name) edge dark=\(dark) \(ground)")
-                #expect(ratio(theme.family.focus, ground, dark: dark) >= 3, "\(name) focus dark=\(dark) \(ground)")
+                #expect(ratio(theme.family.edge, ground, dark: dark, high: high) >= 3, "\(name) edge dark=\(dark) high=\(high) \(ground)")
+                #expect(ratio(theme.family.focus, ground, dark: dark, high: high) >= 3, "\(name) focus dark=\(dark) high=\(high) \(ground)")
             }
         }
     }
 
-    @Test(arguments: [false, true]) func wordsOnTheAccentRead(dark: Bool) {
+    @Test(arguments: AccentThemeTests.allModes) func wordsOnTheAccentRead(dark: Bool, high: Bool) {
         for (name, theme) in Self.themes {
             let f = theme.family
-            #expect(ratio(f.onFill, f.fill, dark: dark) >= 4.5, "\(name) label on fill dark=\(dark)")
-            #expect(ratio(f.subtleFg, f.subtle, dark: dark) >= 4.5, "\(name) subtle-fg on subtle dark=\(dark)")
+            #expect(ratio(f.onFill, f.fill, dark: dark, high: high) >= 4.5, "\(name) label on fill dark=\(dark) high=\(high)")
+            #expect(ratio(f.subtleFg, f.subtle, dark: dark, high: high) >= 4.5, "\(name) subtle-fg on subtle dark=\(dark) high=\(high)")
             for ground in Self.grounds {
-                #expect(ratio(f.subtleFg, ground, dark: dark) >= 4.5, "\(name) subtle-fg dark=\(dark) \(ground)")
+                #expect(ratio(f.subtleFg, ground, dark: dark, high: high) >= 4.5, "\(name) subtle-fg dark=\(dark) high=\(high) \(ground)")
             }
             // The check on a box that is on: the card's colour on the edge, 3:1 as a glyph.
-            #expect(ratio(T.surfaceCard, f.edge, dark: dark) >= 3, "\(name) check on edge dark=\(dark)")
+            #expect(ratio(T.surfaceCard, f.edge, dark: dark, high: high) >= 3, "\(name) check on edge dark=\(dark) high=\(high)")
         }
     }
 
@@ -99,6 +104,9 @@ struct AccentThemeTests {
     @Test func aBadHexGivesNoTheme() {
         #expect(AccentTheme(lightHex: "#3c41", darkHex: "#c3c88a") == nil)
         #expect(AccentTheme(lightHex: "zzzzzz", darkHex: "#c3c88a") == nil)
+        // UInt32(_:radix:) alone takes a sign: six characters with a sign are not six hex digits.
+        #expect(AccentTheme(lightHex: "+3c411", darkHex: "#c3c88a") == nil)
+        #expect(AccentTheme(lightHex: "#3c4110", darkHex: "-00000") == nil)
         #expect(AccentTheme(lightHex: "3c4110", darkHex: "c3c88a") != nil)
     }
 

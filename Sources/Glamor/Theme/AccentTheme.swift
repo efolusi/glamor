@@ -144,7 +144,7 @@ public struct AccentTheme: Equatable, Sendable {
 
     static func rgba(hex: String) -> RGBA? {
         let h = hex.hasPrefix("#") ? String(hex.dropFirst()) : hex
-        guard h.count == 6, let v = UInt32(h, radix: 16) else { return nil }
+        guard h.count == 6, h.allSatisfy(\.isHexDigit), let v = UInt32(h, radix: 16) else { return nil }
         return RGBA(Double(v >> 16 & 0xFF) / 255, Double(v >> 8 & 0xFF) / 255, Double(v & 0xFF) / 255, 1)
     }
 }
