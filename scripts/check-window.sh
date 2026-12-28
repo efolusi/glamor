@@ -31,6 +31,12 @@
 #            the short run with the scene's strings mode in light (one more window): the VoiceOver names, roles and values,
 #            the presses and target-row. Alone, or beside --only-ring.
 #            Example: scripts/check-window.sh --scene components --strings --only-ring "Send reports" --only-ring "Auto update"
+#        scripts/check-window.sh --accent <copper|olive> --only-ring "<part>" [--only-ring ...] [--increase-contrast]
+#            the short run in that accent theme (the gallery's --accent): the components scene's strings in light and the parts'
+#            ring-single in light and dark, each ring window saved whole as components-<accent>-<mode>-full.png. It implies
+#            --scene components and --strings. --increase-contrast adds one window: ring-single in dark with the gallery's
+#            Increase contrast colours (its debug flag), pictured too. Three windows, or four; about a minute.
+#            Example: scripts/check-window.sh --accent olive --only-ring "Send reports" --only-ring "Auto update" --increase-contrast
 #        scripts/check-window.sh --print-args ...   print how the arguments were read and stop (WindowCheckRingSingleTests)
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -39,6 +45,8 @@ SCENE_ARG=""
 ONLY_RING=""
 PRINT_ARGS=0
 STRINGS=0
+ACCENT=""
+INCREASED=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --strict) STRICT=1 ;;
@@ -47,10 +55,20 @@ while [ $# -gt 0 ]; do
             ONLY_RING="${ONLY_RING:+$ONLY_RING$'\n'}$2"; shift ;;
         --print-args) PRINT_ARGS=1 ;;
         --strings) STRINGS=1 ;;
+        --accent) [ $# -ge 2 ] || { echo "--accent needs copper or olive" >&2; exit 2; }
+            case "$2" in copper|olive) ACCENT=$2 ;; *) echo "--accent takes copper or olive, not \"$2\"" >&2; exit 2 ;; esac; shift ;;
+        --increase-contrast) INCREASED=1 ;;
         *) echo "unknown argument: $1" >&2; exit 2 ;;
     esac
     shift
 done
+if [ -n "$ACCENT" ]; then
+    case "$SCENE_ARG" in ""|components) ;; *) echo "--accent runs the components scene only" >&2; exit 2 ;; esac
+    [ -n "$ONLY_RING" ] || { echo "--accent needs at least one --only-ring part" >&2; exit 2; }
+    SCENE_ARG=components
+    STRINGS=1
+fi
+[ "$INCREASED" = 0 ] || [ -n "$ACCENT" ] || { echo "--increase-contrast goes with --accent" >&2; exit 2; }
 if [ -n "$ONLY_RING" ] || [ -n "$SCENE_ARG" ] || [ "$STRINGS" = 1 ]; then
     [ -n "$SCENE_ARG" ] && { [ -n "$ONLY_RING" ] || [ "$STRINGS" = 1 ]; } \
         || { echo "--scene goes with --only-ring or --strings, and they need --scene" >&2; exit 2; }
@@ -59,7 +77,7 @@ if [ -n "$ONLY_RING" ] || [ -n "$SCENE_ARG" ] || [ "$STRINGS" = 1 ]; then
     fi
 fi
 if [ "$PRINT_ARGS" = 1 ]; then
-    printf 'strict=%s\tscene=%s\tonly-ring=%s\tstrings=%s\n' "$STRICT" "$SCENE_ARG" "${ONLY_RING//$'\n'/ | }" "$STRINGS"
+    printf 'strict=%s\tscene=%s\tonly-ring=%s\tstrings=%s\taccent=%s\tincrease-contrast=%s\n' "$STRICT" "$SCENE_ARG" "${ONLY_RING//$'\n'/ | }" "$STRINGS" "$ACCENT" "$INCREASED"
     exit 0
 fi
 OUT="$(mkdir -p "${GLAMOR_WINDOW_OUT:-.build/window-check}" && cd "${GLAMOR_WINDOW_OUT:-.build/window-check}" && pwd)"
@@ -114,6 +132,8 @@ shown=0
 SCENE=components
 scene() { SCENE=$1; }
 ONLY="${GLAMOR_WINDOW_ONLY:-}"
+# The name of a whole-window picture taken after the mode (the accent short run), or empty.
+SHOT=""
 # run <scenario> <mode> <gallery args...>: launch the gallery, run one mode against its PID, stop that PID.
 # The gallery runs in English (-AppleLanguages): WindowCheck.swift looks controls up by their English names
 # ("Daily", "Deploy"), so a Mac set to Indonesian would otherwise fail every lookup.
@@ -163,6 +183,12 @@ run() {
     fi
     [ $status -ge 2 ] && { echo "windowcheck stopped with status $status" >&2; stop; exit 2; }
     echo "$out" | grep -q '^UNPROVEN' && unproven=1
+    # The accent short run keeps the whole window of each ring run, for a person to look at.
+    if [ -n "$SHOT" ]; then
+        out=$("$CHECK" shot "$PID" "$SHOT" "$OUT" "$SCENE"); status=$?
+        echo "$out"
+        [ $status -eq 0 ] || { echo "windowcheck shot stopped with status $status" >&2; stop; exit 2; }
+    fi
     stop
 }
 
@@ -178,11 +204,20 @@ finish() {
 # the scene's strings mode in light.
 if [ -n "$SCENE_ARG" ]; then
     scene "$SCENE_ARG"
-    [ "$STRINGS" = 1 ] && run light strings --appearance light
+    THEME=()
+    [ -n "$ACCENT" ] && THEME=(--accent "$ACCENT")
+    [ "$STRINGS" = 1 ] && run light strings --appearance light ${THEME[@]+"${THEME[@]}"}
     if [ -n "$ONLY_RING" ]; then
         export GLAMOR_ONLY_RING="$ONLY_RING"
-        run light ring-single --appearance light
-        run dark ring-single --appearance dark
+        [ -n "$ACCENT" ] && SHOT="$SCENE-$ACCENT-light-full"
+        run light ring-single --appearance light ${THEME[@]+"${THEME[@]}"}
+        [ -n "$ACCENT" ] && SHOT="$SCENE-$ACCENT-dark-full"
+        run dark ring-single --appearance dark ${THEME[@]+"${THEME[@]}"}
+        if [ "$INCREASED" = 1 ]; then
+            SHOT="$SCENE-$ACCENT-dark-increased-full"
+            run dark-increased ring-single --appearance dark --increase-contrast ${THEME[@]+"${THEME[@]}"}
+        fi
+        SHOT=""
     fi
     finish
 fi

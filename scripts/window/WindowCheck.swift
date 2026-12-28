@@ -1730,7 +1730,7 @@ if args.count >= 3, args.count <= 4, args[1] == "ready", let pid = Int32(args[2]
     exit(buttons >= spec.readyButtons && texts >= spec.readyTexts && listed ? 0 : 1)
 }
 guard args.count == 5 || args.count == 6, let pidValue = Int32(args[2]) else {
-    FileHandle.standardError.write(Data("usage: windowcheck pixels|strings|keys|sheet|ring|picture <pid> <theme> <out-dir> [scene] | ready <pid> [scene]\n".utf8))
+    FileHandle.standardError.write(Data("usage: windowcheck pixels|strings|keys|sheet|ring|ring-single|picture|shot <pid> <theme> <out-dir> [scene] | ready <pid> [scene]\n".utf8))
     exit(2)
 }
 guard AXIsProcessTrusted() else {
@@ -1754,6 +1754,10 @@ case "ring": ringMode(target)
 case "ring-single": ringSingleMode(target)
 case "sheet": run("sheet", target.scene.sheet)
 case "picture": pictureMode(target)
+case "shot":
+    // The whole window as it is now, saved as <theme>.png (the theme argument is the picture's name).
+    let shot = capture(target, name: target.theme)
+    note("shot", target.theme, "\(target.out.path)/\(target.theme).png, \(shot.width)x\(shot.height) px, scale \(f2(shot.scale))")
 default: exit(2)
 }
 let tsvName = target.scene.name == "components" ? "\(args[1])-\(target.theme).tsv" : "\(target.scene.name)-\(args[1])-\(target.theme).tsv"

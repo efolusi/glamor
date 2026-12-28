@@ -132,6 +132,12 @@ Opens `build/design-preview/index.html` (gitignored). Cards live under `componen
 scripts/check-window.sh            # --strict also fails on UNPROVEN lines
 ```
 
+A product's accent theme, in a short run of three windows (four with `--increase-contrast`, about a minute): the components scene's strings in light and the named parts' ring check in light and dark, each ring window saved whole as `components-<accent>-<mode>-full.png`:
+
+```bash
+scripts/check-window.sh --accent olive --only-ring "Send reports" --only-ring "Auto update" --increase-contrast
+```
+
 Runs `GlamorGallery` on a Mac with macOS 26 and checks the real window, with no person at the keyboard. It
 captures only that window (`screencapture -l <window id>`) and reads the accessibility tree and key events of its PID.
 
