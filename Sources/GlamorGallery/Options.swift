@@ -34,6 +34,13 @@ enum AccentArgument {
     static let olive = AccentTheme(lightHex: "#3c4110", darkHex: "#c3c88a")!
     static let themes: [String: AccentTheme] = ["copper": .copper, "olive": olive]
 
+    /// The theme's focus ring colour in one mode, as #RRGGBB.
+    static func focusHex(_ theme: AccentTheme, dark: Bool, increased: Bool) -> String {
+        let p = theme.family.focus
+        let c = dark ? (increased ? p.increasedDark : p.dark) : (increased ? p.increasedLight : p.light)
+        return String(format: "#%02X%02X%02X", Int((c.red * 255).rounded()), Int((c.green * 255).rounded()), Int((c.blue * 255).rounded()))
+    }
+
     /// Nil when the flag is absent. A flag with an unknown or missing name stops the app (exit 64), so a mistyped
     /// launch never looks like a pass.
     static func parse(_ args: [String]) -> AccentTheme? {

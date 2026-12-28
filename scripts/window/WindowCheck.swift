@@ -539,6 +539,66 @@ struct RingSpec {
 /// WindowCheckRingSingleTests pins it to the token.
 let focusInk: [String: RGB] = ["light": (0.4784, 0.3059, 0.1686), "dark": (0.8588, 0.6471, 0.5098)]
 
+/// The ring colour of this launch: the gallery's own (GLAMOR_FOCUS_INK, #RRGGBB, its accent theme in this mode), else
+/// G.focus for the mode's light or dark. A mode name such as "dark-increased" reads as dark.
+func focusInk(for theme: String) -> RGB? {
+    if let hex = ProcessInfo.processInfo.environment["GLAMOR_FOCUS_INK"], let c = rgb(hex: hex) { return c }
+    return focusInk[theme.hasPrefix("dark") ? "dark" : "light"]
+}
+
+func rgb(hex: String) -> RGB? {
+    let h = hex.hasPrefix("#") ? String(hex.dropFirst()) : hex
+    guard h.count == 6, h.allSatisfy(\.isHexDigit), let v = UInt32(h, radix: 16) else { return nil }
+    return (Double(v >> 16 & 0xFF) / 255, Double(v >> 8 & 0xFF) / 255, Double(v & 0xFF) / 255)
+}
+
+/// The copper accent values (design-tokens: accent, hover, active, edge with its Increase contrast pair, text, subtle-fg,
+/// focus ring), light and dark. A theme other than copper must draw none of them. Left out: the edge's light Increase
+/// contrast value, sand 800, a neutral the gallery also draws as ink. WindowCheckRingSingleTests pins the list.
+let copperInk: [(String, String)] = [
+    ("accent.light", "#CD8F69"),
+    ("accentHover.light", "#DBA582"),
+    ("accentActive.light", "#BD805A"),
+    ("accentEdge.light", "#A0693C"),
+    ("accentEdge.dark", "#CD8F69"),
+    ("accentEdge.increasedDark", "#EFCFAC"),
+    ("accentText.light", "#925934"),
+    ("accentText.dark", "#E7A780"),
+    ("accentSubtleFg.light", "#5C3A1F"),
+    ("accentSubtleFg.dark", "#EFCFAC"),
+    ("focusRingColor.light", "#7A4E2B"),
+    ("focusRingColor.dark", "#DBA582"),
+]
+
+/// deltaE OK (OKLab distance times 100) of two colours.
+func deltaEOK(_ a: RGB, _ b: RGB) -> Double {
+    func lab(_ c: RGB) -> (Double, Double, Double) {
+        func lin(_ v: Double) -> Double { v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4) }
+        let (r, g, b) = (lin(c.r), lin(c.g), lin(c.b))
+        let l = cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
+        let m = cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
+        let s = cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
+        return (0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+                0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s)
+    }
+    let (x, y) = (lab(a), lab(b))
+    return 100 * ((x.0 - y.0) * (x.0 - y.0) + (x.1 - y.1) * (x.1 - y.1) + (x.2 - y.2) * (x.2 - y.2)).squareRoot()
+}
+
+/// The pixels of a picture within deltaE OK 3 of a copper value: how many, and the first one with its copper name.
+func copperPixels(_ shot: Shot) -> (count: Int, sample: String) {
+    let copper = copperInk.compactMap { name, hex in rgb(hex: hex).map { (name, $0) } }
+    var count = 0, sample = ""
+    for y in 0..<shot.height { for x in 0..<shot.width {
+        let p = shot.px(x, y)
+        if let hit = copper.first(where: { deltaEOK(p, $0.1) < 3 }) {
+            count += 1
+            if sample.isEmpty { sample = "\(hex(p)) at \(x),\(y) px, near copper \(hit.0)" }
+        }
+    } }
+    return (count, sample)
+}
+
 /// The switch of the components scene (GL43). Not translated: the script runs the gallery in English.
 let switchName = "Send reports"
 /// The bare Switch of the components scene (Switch.swift), beside the theme toggle.
@@ -1481,7 +1541,10 @@ func ringSingle(_ t: Target, from start: String, only: [String]? = nil) {
         check("ring-single", theme, "\"\(name)\" is a listed part of \(t.scene.name)", "not listed", "listed", false)
     }
     guard !listed.isEmpty else { return }
-    guard let focus = focusInk[theme], let first = t.control(start), t.focus(first) else {
+    guard let focus = focusInk(for: theme) else {
+        unproven("ring-single", theme, "no ring colour for the mode \"\(theme)\", so the walk could not start"); return
+    }
+    guard let first = t.control(start), t.focus(first) else {
         unproven("ring-single", theme, "\"\(start)\" took no focus, so the walk could not start"); return
     }
     var left = Dictionary(uniqueKeysWithValues: listed.map { ($0.name, $0) })
@@ -1758,8 +1821,16 @@ case "shot":
     // The whole window as it is now, saved as <theme>.png (the theme argument is the picture's name).
     let shot = capture(target, name: target.theme)
     note("shot", target.theme, "\(target.out.path)/\(target.theme).png, \(shot.width)x\(shot.height) px, scale \(f2(shot.scale))")
+    // A product theme draws no copper: the fill, edge, ring, progress and selection come from its own accent.
+    if let accent = ProcessInfo.processInfo.environment["GLAMOR_ACCENT"], !accent.isEmpty, accent != "copper" {
+        let hits = copperPixels(shot)
+        check("no-copper", target.theme, "the \(accent) theme draws no copper accent value (deltaE OK 3 or more from each)",
+              hits.count == 0 ? "0 pixels" : "\(hits.count) pixels, e.g. \(hits.sample)", "0 pixels", hits.count == 0)
+    }
 default: exit(2)
 }
 let tsvName = target.scene.name == "components" ? "\(args[1])-\(target.theme).tsv" : "\(target.scene.name)-\(args[1])-\(target.theme).tsv"
-try? log.joined(separator: "\n").appending("\n").write(to: target.out.appendingPathComponent(tsvName), atomically: true, encoding: .utf8)
+if !log.filter({ $0.hasPrefix("CHECK") || $0.hasPrefix("UNPROVEN") }).isEmpty {
+    try? log.joined(separator: "\n").appending("\n").write(to: target.out.appendingPathComponent(tsvName), atomically: true, encoding: .utf8)
+}
 exit(failures == 0 ? 0 : 1)

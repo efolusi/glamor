@@ -24,6 +24,27 @@ struct WindowCheckRingSingleTests {
         #expect(script.contains(dark), "focusInk dark must be \(dark)")
     }
 
+    /// The no-copper check of the accent short run reads design-tokens' copper accent values; this pins its list to the tokens.
+    @Test func theWindowCheckKnowsTheCopperValues() throws {
+        let script = try read("scripts/window/WindowCheck.swift")
+        func hex(_ c: GlamorTokens.RGBA) -> String {
+            String(format: "#%02X%02X%02X", Int((c.red * 255).rounded()), Int((c.green * 255).rounded()), Int((c.blue * 255).rounded()))
+        }
+        let T = GlamorTokens.Color.self
+        for (name, value) in [("accent.light", T.accent.light), ("accentHover.light", T.accentHover.light), ("accentActive.light", T.accentActive.light),
+                              ("accentEdge.light", T.accentEdge.light), ("accentEdge.dark", T.accentEdge.dark), ("accentEdge.increasedDark", T.accentEdge.increasedDark),
+                              ("accentText.light", T.accentText.light), ("accentText.dark", T.accentText.dark), ("accentSubtleFg.light", T.accentSubtleFg.light),
+                              ("accentSubtleFg.dark", T.accentSubtleFg.dark), ("focusRingColor.light", T.focusRingColor.light), ("focusRingColor.dark", T.focusRingColor.dark)] {
+            #expect(script.contains("(\"\(name)\", \"\(hex(value))\")"), "copperInk must hold \(name) \(hex(value))")
+        }
+        // ring-single reads the gallery's ring colour, and a mode such as dark-increased reads as dark.
+        #expect(script.contains("ProcessInfo.processInfo.environment[\"GLAMOR_FOCUS_INK\"]"))
+        #expect(script.contains("focusInk[theme.hasPrefix(\"dark\") ? \"dark\" : \"light\"]"))
+        let shell = try read("scripts/check-window.sh")
+        #expect(shell.contains("GLAMOR_FOCUS_INK=\"$ink\""))
+        #expect(shell.contains("sed -n 's/^accent-focus: //p'"))
+    }
+
     @Test func ringModeRunsTheOneRingWalk() throws {
         let script = try read("scripts/window/WindowCheck.swift")
         #expect(script.contains("ringSingle(t, from: spec.before)"))

@@ -43,8 +43,10 @@ struct AccentThemeTests {
             (d.onFill, T.accentContrast, "contrast"),
         ]
         for (mine, theirs, name) in pairs {
-            for (a, b) in [(mine.light, theirs.light), (mine.dark, theirs.dark), (mine.increasedLight, theirs.increasedLight),
-                           (mine.increasedDark, theirs.increasedDark)] {
+            // The edge's Increase contrast pair is the one member not derived on the web: a theme takes it in its own hue.
+            let modes = name == "edge" ? [(mine.light, theirs.light), (mine.dark, theirs.dark)]
+                : [(mine.light, theirs.light), (mine.dark, theirs.dark), (mine.increasedLight, theirs.increasedLight), (mine.increasedDark, theirs.increasedDark)]
+            for (a, b) in modes {
                 let gap = max(abs(a.red - b.red), abs(a.green - b.green), abs(a.blue - b.blue))
                 #expect(gap <= 1.5 / 255, "\(name): \(a) vs \(b)")
             }
@@ -78,6 +80,28 @@ struct AccentThemeTests {
             }
             // The check on a box that is on: the card's colour on the edge, 3:1 as a glyph.
             #expect(ratio(T.surfaceCard, f.edge, dark: dark, high: high) >= 3, "\(name) check on edge dark=\(dark) high=\(high)")
+        }
+    }
+
+    /// The rule: every accent-derived colour of a product theme comes from that product's accent in every mode, Increase
+    /// contrast included. No olive value equals a copper value, and each keeps the olive's hue (within 20 degrees).
+    /// The label on the fill is left out: it is a neutral ink or the card colour, not an accent colour.
+    @Test(arguments: AccentThemeTests.allModes) func aProductThemeDrawsNoCopper(dark: Bool, high: Bool) {
+        let olive = Self.olive.family, copper = AccentTheme.copper.family
+        let members: [(GlamorTokens.ColorPair, GlamorTokens.ColorPair, String)] = [
+            (olive.fill, copper.fill, "fill"), (olive.hover, copper.hover, "hover"), (olive.pressed, copper.pressed, "pressed"),
+            (olive.subtle, copper.subtle, "subtle"), (olive.subtleBorder, copper.subtleBorder, "subtle-border"),
+            (olive.subtleFg, copper.subtleFg, "subtle-fg"), (olive.text, copper.text, "text"), (olive.edge, copper.edge, "edge"),
+            (olive.focus, copper.focus, "focus"),
+        ]
+        let accent = AccentTheme.oklch(dark ? Self.olive.dark : Self.olive.light).2
+        let copperValues = members.map { pick($0.1, dark: dark, high: high) }
+        for (mine, _, name) in members {
+            let value = pick(mine, dark: dark, high: high)
+            #expect(!copperValues.contains(value), "\(name) dark=\(dark) high=\(high) is a copper value")
+            let h = AccentTheme.oklch(value).2
+            let gap = min(abs(h - accent), 360 - abs(h - accent))
+            #expect(gap <= 20, "\(name) dark=\(dark) high=\(high): hue \(h) is \(gap) degrees from the olive")
         }
     }
 

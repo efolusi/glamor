@@ -25,6 +25,9 @@ final class Delegate: NSObject, NSApplicationDelegate {
         if Options.increaseContrast { IncreasedContrast.forced = true }
         #endif
         if Options.logActivations {
+            // The ring colour this launch draws, for scripts/check-window.sh: the theme's focus in this mode.
+            print("accent-focus: \(AccentArgument.focusHex(Options.accent, dark: Options.appearance == .darkAqua, increased: Options.increaseContrast))")
+            fflush(stdout)
             var count = 0
             NotificationCenter.default.addObserver(forName: .galleryActivated, object: nil, queue: .main) { [weak self] note in
                 count += 1

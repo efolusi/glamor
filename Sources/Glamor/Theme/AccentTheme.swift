@@ -6,7 +6,7 @@ import SwiftUI
 /// The family is derived as design-tokens derives `--accent` on the web (docs/consumers.md, "The accent family"):
 /// each member is `oklch(from accent L calc(c * K) calc(h + N))` with design-tokens' numbers, worked out from the
 /// light accent in light and from the dark accent in dark. The lightness is fixed, so the contrast does not depend
-/// on the accent. The label on the fill is the copper's ink or the card colour, whichever reads better on the fill.
+/// on the accent. The Increase contrast edge keeps the copper's fixed lightness in the accent's hue. The label on the fill is the copper's ink or the card colour, whichever reads better on the fill.
 public struct AccentTheme: Equatable, Sendable {
     public typealias RGBA = GlamorTokens.RGBA
     public typealias ColorPair = GlamorTokens.ColorPair
@@ -79,13 +79,22 @@ public struct AccentTheme: Equatable, Sendable {
         let pairs = mixes.map { m in
             ColorPair(light: apply(m.light, to: light), dark: apply(m.dark ?? m.light, to: dark))
         }
-        // Increase contrast keeps the copper's fixed edge, as on the web.
+        // Increase contrast: the edge at the copper's fixed Increase contrast lightness, with the copper's share of the
+        // accent's chroma, in this accent's own hue. No copper value appears in another theme.
         let edge = ColorPair(light: pairs[6].light, dark: pairs[6].dark,
-                             increasedLight: T.accentEdge.increasedLight, increasedDark: T.accentEdge.increasedDark)
+                             increasedLight: apply(increasedMix(T.accentEdge.increasedLight), to: light),
+                             increasedDark: apply(increasedMix(T.accentEdge.increasedDark), to: dark))
         let fill = ColorPair(light: light, dark: dark)
         return Family(fill: fill, hover: pairs[0], pressed: pairs[1], subtle: pairs[2], subtleBorder: pairs[3],
                       subtleFg: pairs[4], text: pairs[5], edge: edge, focus: pairs[7],
                       onFill: ColorPair(light: label(on: light, dark: false), dark: label(on: dark, dark: true)))
+    }
+
+    /// A copper Increase contrast value as a mix of the accent: its lightness, its chroma as a share of the copper's,
+    /// and no hue turn, so the result keeps the product's hue.
+    static func increasedMix(_ copperValue: RGBA) -> Mix {
+        let (L, C, _) = oklch(copperValue)
+        return Mix(l: L, k: C / oklch(copperFill.light).1, n: 0)
     }
 
     /// The copper's ink or the card colour, whichever has more contrast on the fill.

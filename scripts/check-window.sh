@@ -33,7 +33,9 @@
 #            Example: scripts/check-window.sh --scene components --strings --only-ring "Send reports" --only-ring "Auto update"
 #        scripts/check-window.sh --accent <copper|olive> --only-ring "<part>" [--only-ring ...] [--increase-contrast]
 #            the short run in that accent theme (the gallery's --accent): the components scene's strings in light and the parts'
-#            ring-single in light and dark, each ring window saved whole as components-<accent>-<mode>-full.png. It implies
+#            ring-single in light and dark (against the theme's own ring colour, which the gallery logs), each ring window
+#            saved whole as components-<accent>-<mode>-full.png; for a theme other than copper, a picture fails when any
+#            pixel is within deltaE OK 3 of a copper accent value. It implies
 #            --scene components and --strings. --increase-contrast adds one window: ring-single in dark with the gallery's
 #            Increase contrast colours (its debug flag), pictured too. Three windows, or four; about a minute.
 #            Example: scripts/check-window.sh --accent olive --only-ring "Send reports" --only-ring "Auto update" --increase-contrast
@@ -172,8 +174,10 @@ run() {
     front=$(osascript -e "tell application \"System Events\" to get frontmost of (first process whose unix id is $PID)" 2>/dev/null || echo unknown)
     echo "WINDOW	$scenario	gallery is the front app: $front"
     echo "ENV	$scenario	$(grep '^environment:' "$OUT/gallery-$SCENE-$scenario-$mode.log" | head -1)"
-    local out status
-    out=$("$CHECK" "$mode" "$PID" "$scenario" "$OUT" "$SCENE"); status=$?
+    local out status ink
+    # The ring colour the gallery says it draws in this launch (its theme, its mode); the helper reads G.focus without it.
+    ink=$(sed -n 's/^accent-focus: //p' "$OUT/gallery-$SCENE-$scenario-$mode.log" | head -1)
+    out=$(GLAMOR_FOCUS_INK="$ink" "$CHECK" "$mode" "$PID" "$scenario" "$OUT" "$SCENE"); status=$?
     echo "$out"
     [ $status -eq 1 ] && failed=1
     # A mode that prints no CHECK and no UNPROVEN line proved nothing: that is a failure, not a pass by silence.
@@ -185,9 +189,10 @@ run() {
     echo "$out" | grep -q '^UNPROVEN' && unproven=1
     # The accent short run keeps the whole window of each ring run, for a person to look at.
     if [ -n "$SHOT" ]; then
-        out=$("$CHECK" shot "$PID" "$SHOT" "$OUT" "$SCENE"); status=$?
+        out=$(GLAMOR_ACCENT="$ACCENT" "$CHECK" shot "$PID" "$SHOT" "$OUT" "$SCENE"); status=$?
         echo "$out"
-        [ $status -eq 0 ] || { echo "windowcheck shot stopped with status $status" >&2; stop; exit 2; }
+        [ $status -eq 1 ] && failed=1
+        [ $status -ge 2 ] && { echo "windowcheck shot stopped with status $status" >&2; stop; exit 2; }
     fi
     stop
 }
