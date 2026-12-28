@@ -45,7 +45,7 @@ struct AppKitPictureTests {
 
     @Test func theScriptTakesTheSceneInLightAndDark() throws {
         let script = try read("scripts/check-window.sh")
-        let start = try #require(script.range(of: "scene appkit"))
+        let start = try #require(script.range(of: "\nscene appkit\n"))
         let lines = script[start.upperBound...].split(separator: "\n").prefix { !$0.hasPrefix("scene ") && !$0.hasPrefix("echo") }
         let runs = lines.filter { $0.hasPrefix("run ") }
         #expect(runs.count == 2)

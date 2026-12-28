@@ -67,19 +67,19 @@ struct WindowCheckRingSingleTests {
 
     @Test func theShortRunReadsOnePartInOneScene() throws {
         let one = try parse(["--scene", "components", "--only-ring", "Send reports"])
-        #expect(one.status == 0 && one.out == "strict=0\tscene=components\tonly-ring=Send reports\tstrings=0\taccent=\tincrease-contrast=0\n", "\(one)")
-        #expect(try parse(["--strict"]).out == "strict=1\tscene=\tonly-ring=\tstrings=0\taccent=\tincrease-contrast=0\n")
+        #expect(one.status == 0 && one.out == "strict=0\tscene=components\tonly-ring=Send reports\tstrings=0\taccent=\tincrease-contrast=0\tpictures=0\n", "\(one)")
+        #expect(try parse(["--strict"]).out == "strict=1\tscene=\tonly-ring=\tstrings=0\taccent=\tincrease-contrast=0\tpictures=0\n")
         #expect(try parse(["--only-ring", "Save"]).status == 2, "--only-ring without --scene")
         #expect(try parse(["--scene", "marks", "--only-ring", "Save"]).status == 2, "a scene with no ring mode")
         let two = try parse(["--scene", "components", "--only-ring", "Send reports", "--only-ring", "Auto update"])
-        #expect(two.out == "strict=0\tscene=components\tonly-ring=Send reports | Auto update\tstrings=0\taccent=\tincrease-contrast=0\n", "\(two)")
+        #expect(two.out == "strict=0\tscene=components\tonly-ring=Send reports | Auto update\tstrings=0\taccent=\tincrease-contrast=0\tpictures=0\n", "\(two)")
         let comma = try parse(["--scene", "sidebar-a", "--only-ring", "Alex Morgan, Local · on this Mac"])
-        #expect(comma.out == "strict=0\tscene=sidebar-a\tonly-ring=Alex Morgan, Local · on this Mac\tstrings=0\taccent=\tincrease-contrast=0\n", "a comma is part of a name")
+        #expect(comma.out == "strict=0\tscene=sidebar-a\tonly-ring=Alex Morgan, Local · on this Mac\tstrings=0\taccent=\tincrease-contrast=0\tpictures=0\n", "a comma is part of a name")
         #expect(try parse(["--only-ring"]).status == 2, "--only-ring with no name")
         #expect(try parse(["--scene", "components", "--only-ring", ""]).status == 2, "--only-ring with an empty name")
         #expect(try parse(["--bogus"]).status == 2)
         let strings = try parse(["--scene", "components", "--strings", "--only-ring", "Send reports"])
-        #expect(strings.out == "strict=0\tscene=components\tonly-ring=Send reports\tstrings=1\taccent=\tincrease-contrast=0\n", "\(strings)")
+        #expect(strings.out == "strict=0\tscene=components\tonly-ring=Send reports\tstrings=1\taccent=\tincrease-contrast=0\tpictures=0\n", "\(strings)")
         #expect(try parse(["--scene", "profile", "--strings"]).status == 0, "--strings alone works on any scene")
         #expect(try parse(["--strings"]).status == 2, "--strings without --scene")
         #expect(try parse(["--scene", "components"]).status == 2, "--scene alone runs nothing")
@@ -88,17 +88,38 @@ struct WindowCheckRingSingleTests {
     /// `--accent` runs the components scene's strings and the named rings in the gallery's accent theme; a wrong value exits 2.
     @Test func theAccentShortRunReadsItsTheme() throws {
         let olive = try parse(["--accent", "olive", "--only-ring", "Send reports"])
-        #expect(olive.out == "strict=0\tscene=components\tonly-ring=Send reports\tstrings=1\taccent=olive\tincrease-contrast=0\n", "\(olive)")
+        #expect(olive.out == "strict=0\tscene=components\tonly-ring=Send reports\tstrings=1\taccent=olive\tincrease-contrast=0\tpictures=0\n", "\(olive)")
         let high = try parse(["--accent", "copper", "--only-ring", "Save", "--increase-contrast"])
-        #expect(high.out == "strict=0\tscene=components\tonly-ring=Save\tstrings=1\taccent=copper\tincrease-contrast=1\n", "\(high)")
+        #expect(high.out == "strict=0\tscene=components\tonly-ring=Save\tstrings=1\taccent=copper\tincrease-contrast=1\tpictures=0\n", "\(high)")
         #expect(try parse(["--accent", "teal", "--only-ring", "Save"]).status == 2, "an accent the gallery does not know")
         #expect(try parse(["--accent"]).status == 2, "--accent with no name")
         #expect(try parse(["--accent", "olive"]).status == 2, "--accent with no ring part")
         #expect(try parse(["--accent", "olive", "--scene", "marks", "--only-ring", "Save"]).status == 2, "another scene")
         #expect(try parse(["--increase-contrast"]).status == 2, "--increase-contrast without --accent")
+        let sidebar = try parse(["--accent", "olive", "--scene", "sidebar-a", "--only-ring", "Home"])
+        #expect(sidebar.out == "strict=0\tscene=sidebar-a\tonly-ring=Home\tstrings=1\taccent=olive\tincrease-contrast=0\tpictures=0\n", "a ring scene other than components: \(sidebar)")
         let script = try read("scripts/window/WindowCheck.swift")
         #expect(script.contains("case \"shot\":"))
         #expect(script.contains("case \"ring-single\": ringSingleMode(target)"))
+    }
+
+    /// `--pictures` saves one whole window of any scene in light, dark and dark Increase contrast, in the gallery's theme;
+    /// it needs no ring and no focusable part, and goes with no other short run.
+    @Test func thePicturesShortRunTakesAnyScene() throws {
+        let marks = try parse(["--scene", "marks", "--accent", "olive", "--pictures"])
+        #expect(marks.status == 0 && marks.out == "strict=0\tscene=marks\tonly-ring=\tstrings=0\taccent=olive\tincrease-contrast=0\tpictures=1\n", "\(marks)")
+        let plain = try parse(["--scene", "profile", "--pictures"])
+        #expect(plain.status == 0 && plain.out == "strict=0\tscene=profile\tonly-ring=\tstrings=0\taccent=\tincrease-contrast=0\tpictures=1\n", "\(plain)")
+        #expect(try parse(["--pictures"]).status == 2, "--pictures without --scene")
+        #expect(try parse(["--scene", "nope", "--pictures"]).status == 2, "a scene the helper does not know")
+        #expect(try parse(["--scene", "sidebar-b", "--pictures"]).status == 0, "every known scene, not only the first")
+        #expect(try parse(["--accent", "olive", "--pictures"]).status == 2, "--pictures with --accent but no --scene")
+        #expect(try parse(["--scene", "components", "--pictures", "--only-ring", "Save"]).status == 2, "--pictures with --only-ring")
+        #expect(try parse(["--scene", "components", "--pictures", "--strings"]).status == 2, "--pictures with --strings")
+        #expect(try parse(["--scene", "marks", "--accent", "olive", "--pictures", "--increase-contrast"]).status == 2,
+                "--increase-contrast with --pictures (the pictures already hold dark Increase contrast)")
+        let script = try read("scripts/window/WindowCheck.swift")
+        #expect(script.contains("check(\"picture\""), "a copper picture still prints a CHECK line, so the run is not silent")
     }
 
     /// target-row measures the ToggleCard's row only: run 3 of v0.6.1 read the bare "Auto update" switch as the card row, because
