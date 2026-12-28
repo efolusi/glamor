@@ -228,6 +228,9 @@ struct Shot {
         return (Double(rgba[i]) / 255, Double(rgba[i + 1]) / 255, Double(rgba[i + 2]) / 255)
     }
 
+    /// The capture as `ring-single` reads it (RingSingleReading.swift).
+    var grid: InkGrid { InkGrid(width: width, height: height, px: { px($0, $1) }) }
+
     /// A screen point (as the accessibility tree reports it) to a pixel of the capture.
     func pixel(_ p: CGPoint) -> (x: Int, y: Int) {
         (Int(((p.x - origin.x) * scale).rounded()), Int(((p.y - origin.y) * scale).rounded()))
@@ -527,15 +530,6 @@ struct PictureSpec {
 struct RingSpec {
     let before: String
     let target: String
-}
-
-/// Where a focused part's one ring may draw: the part's accessibility frame grown by `reach` points, with corner radius
-/// `radius` + `reach` (a capsule when `radius` is nil). A button: capsule, reach 4 (focus-offset 2 + line 2). A list row: its
-/// own radius, reach 0 (the ring is inside). A field: the box's radius, reach = the box's padding around the text frame.
-struct RingShape {
-    let name: String
-    var radius: CGFloat? = nil
-    var reach: CGFloat = 4
 }
 
 /// G.focus (tokens.json focus-ring-color) in each theme. The script is compiled by itself, so it keeps its own copy;
@@ -1452,58 +1446,6 @@ func ringMode(_ t: Target) {
 
 // MARK: One ring (glamor#194)
 
-/// What a focus change drew around one part, against the rule "a focused control shows exactly one ring".
-struct SingleRingReading {
-    /// Changed pixels whose colour is not a blend of the old ground and G.focus within 10% in any channel: another ring's ink
-    /// (macOS's blue one), or anything else that is not Glamor's ring.
-    let foreign: Int
-    /// Changed pixels more than 1 px outside the shape the ring may take (`RingShape`).
-    let outside: Int
-    let sample: RGB
-}
-
-/// Distance in pixels from `p` to a rounded rectangle (negative inside).
-func roundedRectDistance(_ p: CGPoint, _ r: CGRect, radius: CGFloat) -> CGFloat {
-    let k = min(radius, r.width / 2, r.height / 2)
-    let qx = abs(p.x - r.midX) - (r.width / 2 - k), qy = abs(p.y - r.midY) - (r.height / 2 - k)
-    let ox = max(qx, 0), oy = max(qy, 0)
-    return (ox * ox + oy * oy).squareRoot() + min(max(qx, qy), 0) - k
-}
-
-/// A changed pixel is Glamor's ring when it lies on the line from its old colour to `focus` (an edge pixel of the ring is a
-/// blend of the two), within `tolerance` in every channel.
-func isRingInk(_ now: RGB, over was: RGB, focus: RGB, tolerance: Double = 0.10) -> Bool {
-    let d = (focus.r - was.r, focus.g - was.g, focus.b - was.b)
-    let len = d.0 * d.0 + d.1 * d.1 + d.2 * d.2
-    let t = len == 0 ? 1 : max(0, min(1, ((now.r - was.r) * d.0 + (now.g - was.g) * d.1 + (now.b - was.b) * d.2) / len))
-    let blend = (was.r + t * d.0, was.g + t * d.1, was.b + t * d.2)
-    return max(abs(now.r - blend.0), abs(now.g - blend.1), abs(now.b - blend.2)) <= tolerance
-}
-
-/// Reads the frame grown by the ring's reach plus 8 pt (where macOS's square ring lands, about 3 pt out).
-func singleRingReading(before: Shot, after: Shot, rect: CGRect, shape: RingShape, focus: RGB) -> SingleRingReading {
-    let s = after.scale
-    let o = after.pixel(rect.origin), e = after.pixel(CGPoint(x: rect.maxX, y: rect.maxY))
-    let frame = CGRect(x: CGFloat(o.x), y: CGFloat(o.y), width: CGFloat(e.x - o.x), height: CGFloat(e.y - o.y))
-    let allowed = frame.insetBy(dx: -shape.reach * s, dy: -shape.reach * s)
-    let radius = shape.radius.map { ($0 + shape.reach) * s } ?? min(allowed.width, allowed.height) / 2
-    let scan = allowed.insetBy(dx: -8 * s, dy: -8 * s)
-    var foreign = 0, outside = 0
-    var sample: RGB = (0, 0, 0)
-    for y in max(Int(scan.minY), 0)..<min(Int(scan.maxY), min(before.height, after.height)) {
-        for x in max(Int(scan.minX), 0)..<min(Int(scan.maxX), min(before.width, after.width)) {
-            let was = before.px(x, y), now = after.px(x, y)
-            guard max(abs(was.r - now.r), abs(was.g - now.g), abs(was.b - now.b)) > 0.08 else { continue }
-            if roundedRectDistance(CGPoint(x: CGFloat(x) + 0.5, y: CGFloat(y) + 0.5), allowed, radius: radius) > 1 { outside += 1 }
-            if !isRingInk(now, over: was, focus: focus) { foreign += 1; sample = now }
-        }
-    }
-    return SingleRingReading(foreign: foreign, outside: outside, sample: sample)
-}
-
-/// Anti-aliasing allowance: a few pixels where the ring's edge meets a neighbour's own edge.
-let foreignAllowance = 4
-
 /// `ring-single`: Tab walks the scene from `ring.before`; every listed part the walk reaches is captured before and after it takes
 /// focus, and must show exactly one ring: nothing but G.focus (and its blend with the ground) changes, and nothing changes more
 /// than 1 px outside the shape its ring may take. macOS's own square blue ring fails both.
@@ -1520,7 +1462,9 @@ func ringSingle(_ t: Target, from start: String) {
         defer { before = after }
         guard let held = t.focused, let shape = left[held.name] else { continue }
         left[held.name] = nil
-        let r = singleRingReading(before: before, after: after, rect: held.frame, shape: shape, focus: focus)
+        let o = after.pixel(held.frame.origin), e = after.pixel(CGPoint(x: held.frame.maxX, y: held.frame.maxY))
+        let frame = CGRect(x: CGFloat(o.x), y: CGFloat(o.y), width: CGFloat(e.x - o.x), height: CGFloat(e.y - o.y))
+        let r = singleRingReading(before: before.grid, after: after.grid, frame: frame, scale: CGFloat(after.scale), shape: shape, focus: focus)
         check("ring-single", theme, "\"\(shape.name)\" shows exactly one ring: only G.focus changes, and only inside its shape (1 px)",
               "\(r.foreign) pixels not G.focus (e.g. \(hex(r.sample))), \(r.outside) pixels outside the shape",
               "<= \(foreignAllowance) and 0", r.foreign <= foreignAllowance && r.outside == 0)

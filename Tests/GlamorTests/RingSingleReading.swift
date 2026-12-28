@@ -1,0 +1,1 @@
+../../scripts/window/RingSingleReading.swift
