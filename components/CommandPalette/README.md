@@ -1,6 +1,6 @@
 # CommandPalette
 
-⌘K over everything. Type to find a target or a place, or `user@address` to connect, then press Return. In Swift: `CommandPalette()`, shown as an overlay on `RootView`.
+⌘K over everything. Type to find a target or a place, or `user@address` to connect, then press Return. Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens.
 
 **Provide:** nothing. It lists targets (recent first), then the actions, then places, at most 12 at a time. The actions are **Add…** (`plus`, "A server, database, cache, storage, cluster, registry, queue or VPN": it opens **PageAdd**, the one chooser for every kind and every importer, and replaces New Host, New Connection and Import from SSH Config), **Run a Command…** (`terminal`, which replaced the Console place), **New Forward…** and **All Findings**. With the field empty it shows up to five targets, the first three actions, then the places. Typing `user@address` offers Connect to it, first; typing anything else also offers "Run komando …" with the words, last.
 

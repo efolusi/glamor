@@ -1,6 +1,6 @@
 # DataTable
 
-Rows and columns for query results, cache keys, files, secrets and the audit log. In Swift, the app's `DataGrid` (an `NSTableView`) styled with these tokens.
+Rows and columns for query results, cache keys, files, secrets and the audit log. In Swift: `DataTable(columns:items:selection:cells:)`.
 
 **Provide:** columns (key, label, alignment, mono, an optional renderer) and rows; optionally the selected row, `dense` for tight lists and `bare` inside panes.
 

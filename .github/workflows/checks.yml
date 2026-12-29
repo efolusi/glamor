@@ -50,6 +50,11 @@ jobs:
           python3 -I -B scripts/public-api-test.py
           scripts/check-api.sh HEAD^1
 
+      - name: Component pages name only Swift types the package has
+        run: |
+          python3 -I -B scripts/component-pages-test.py
+          python3 -I -B scripts/component-pages.py
+
       # A Button takes keyboard focus on macOS only with Keyboard navigation on, and a hosted runner has it off: the focus tests
       # (FocusRingDrawsTests, SidebarRevealBehaviourTests, SidebarFocusReadingTests) then read "no focus, nothing changed" (PR 81, f82c96e).
       # The runner is a throwaway machine, so its setting is turned on for this job only, the way a Mac that runs the window check has it.

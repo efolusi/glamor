@@ -1,6 +1,6 @@
 # RunningCard
 
-Something komando keeps going, such as a VPN, a forward or a job: what it is, where it goes, its state and for how long. In Swift: `RunningCard(symbol:tint:title:line:chip:chipColor:meta:action:)`, built on `HoverCard`.
+Something komando keeps going, such as a VPN, a forward or a job: what it is, where it goes, its state and for how long. Not in the Swift package yet: an app builds it on `HoverCard`.
 
 **Provide:** a symbol and tint (the family's), a title, one line in mono (kind, `→ target` or the command), a chip word with its tone, and relative-time meta.
 

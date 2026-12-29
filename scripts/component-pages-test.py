@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Tests for scripts/component-pages.py: which Swift names on a component page it accepts, on small pages.
+
+Usage: scripts/component-pages-test.py
+"""
+import importlib.util
+import pathlib
+import unittest
+
+HERE = pathlib.Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("component_pages", HERE / "component-pages.py")
+pages = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pages)
+
+API = """# header line: public struct NotAType
+public struct IconTile: View  [os(macOS)]
+public struct Banner<Actions: View>: View  [os(macOS)]
+Banner :: public enum Kind  [os(macOS)]
+IconTile :: public init(symbol: String)  [os(macOS)]
+"""
+KNOWN = pages.public_types(API)
+
+
+class ComponentPagesTests(unittest.TestCase):
+    def test_public_types_are_read_from_the_api_file_with_nested_ones_and_not_from_comments(self):
+        self.assertEqual(KNOWN, {"IconTile", "Banner", "Kind"})
+
+    def test_a_page_that_names_a_public_type_passes(self):
+        self.assertEqual(pages.unknown("A tile. In Swift: `IconTile(symbol: s)`.\n", KNOWN), [])
+
+    def test_a_page_that_claims_swift_for_a_type_the_package_lacks_fails(self):
+        page = "A card. In Swift: `TargetCard(target: t)`, built on `IconTile`.\n"
+        self.assertEqual(pages.unknown(page, KNOWN), ["TargetCard"])
+
+    def test_a_bare_type_name_in_a_code_span_counts_and_a_path_or_token_does_not(self):
+        page = "In Swift it is `RootView`, see `Sources/Glamor/x.swift` and `K.Width`.\n"
+        self.assertEqual(pages.unknown(page, KNOWN), ["RootView"])
+
+    def test_system_types_pass(self):
+        self.assertEqual(pages.unknown("In Swift: `Toggle(\"On\", isOn: $on)` in a `Button(\"Go\") {}`.\n", KNOWN), [])
+
+    def test_the_code_block_after_an_in_swift_colon_is_read(self):
+        page = "A bar. In Swift:\n\n```swift\nCommandBar(text: $t) {\n    IconTile(symbol: s)\n}\n```\n"
+        self.assertEqual(pages.unknown(page, KNOWN), ["CommandBar"])
+
+    def test_a_page_without_an_in_swift_passage_names_nothing(self):
+        page = "A card. Not in the Swift package yet.\n\n**Provide:** `TargetCard(target: t)` on the web card.\n"
+        self.assertEqual(pages.unknown(page, KNOWN), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
