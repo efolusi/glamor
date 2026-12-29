@@ -80,7 +80,7 @@ struct ReviewShotsTestsIOS {
                 FoldChip(count: count, isOpen: open)
                 Spacer(minLength: 0)
             }
-            .padding(.leading, inner ? G.Space.s32 : G.Space.s16).padding(.trailing, G.Space.s16)
+            .padding(.leading, inner ? G.Row.padding + G.Space.s12 : G.Row.padding).padding(.trailing, G.Row.padding)
             .frame(maxWidth: .infinity, minHeight: G.touch, alignment: .leading)
             .background(ground)
         }
