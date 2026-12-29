@@ -27,6 +27,7 @@ enum GlamorText {
         case protectedMark = "protected.mark"
         case verdictAllowed = "verdict.allowed", verdictDenied = "verdict.denied"
         case tableSortedUp = "table.sortedUp", tableSortedDown = "table.sortedDown", tableSortHint = "table.sortHint", tableOpen = "table.open"
+        case tablePosition = "table.position", tablePositionSpoken = "table.positionSpoken"
     }
 
     /// The languages the catalog ships.
@@ -83,6 +84,11 @@ enum GlamorText {
     /// testable). `host` defaults to none, which leaves it to `preferences`.
     static func string(_ key: Key, host: [String] = [], preferences: [String]) -> String {
         resolve(nil, host, preferences).bundle.localizedString(forKey: key.rawValue, value: nil, table: nil)
+    }
+
+    /// The catalog language `language` resolves to (nil: the host app's, then the person's), for numbers written to match the words.
+    static func code(_ language: String?) -> String {
+        resolve(language, hostLanguages, Locale.preferredLanguages).code
     }
 
     /// The text of `key` with its `%` placeholders filled by `arguments`, numbers written for the language.

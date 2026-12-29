@@ -144,5 +144,42 @@ struct DataTableTests {
         await scene.settle()
         #expect(scene.node(named: "selected: 2") != nil, "the tree:\n\(scene.dump())")
     }
+
+    // MARK: Position readout
+
+    /// A table in a 416 viewport (13 rows of 32) under a section head that shows its readout, as Zoyya's connection list does.
+    struct ReadoutTable: View {
+        let count: Int
+        @State var position: TablePosition?
+        var body: some View {
+            let rows = (0..<count).map { Row(id: $0, name: "host-\($0)") }
+            VStack(spacing: 0) {
+                HStack { Text(verbatim: "Connections"); TableReadout(position) }
+                DataTable(columns: [DataTableColumn(title: "Name")], items: rows, selection: .constant(nil), position: $position) { row in
+                    Text(verbatim: row.name ?? "")
+                }
+                .frame(height: DataTableMetric.header + G.Line.hair + 416)
+            }
+        }
+    }
+
+    @MainActor
+    @Test func aThousandRowsReadTheirPositionAndItFollowsTheScroll() async throws {
+        let scene = HostedScene(ReadoutTable(count: 1000), size: CGSize(width: 640, height: 520))
+        await scene.settle()
+        #expect(scene.node(named: TablePosition(first: 0, last: 12, total: 1000).spoken()) != nil, "the readout names the rows in view:\n\(scene.dump())")
+        let scroll = try #require(scene.scrollViews().first)
+        scroll.contentView.scroll(to: CGPoint(x: 0, y: 511 * 32))
+        scroll.reflectScrolledClipView(scroll.contentView)
+        await scene.settle()
+        #expect(scene.node(named: TablePosition(first: 511, last: 523, total: 1000).spoken()) != nil, "after a scroll to row 512:\n\(scene.dump())")
+    }
+
+    @MainActor
+    @Test func fewerThanAThousandRowsShowNoReadout() async throws {
+        let scene = HostedScene(ReadoutTable(count: 999), size: CGSize(width: 640, height: 520))
+        await scene.settle()
+        #expect(!scene.nodes().contains { $0.name.contains("999") }, "the tree:\n\(scene.dump())")
+    }
 }
 #endif

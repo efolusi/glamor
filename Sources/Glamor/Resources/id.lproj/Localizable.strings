@@ -120,6 +120,12 @@
 /* The VoiceOver action that opens a table row. */
 "table.open" = "Buka";
 
+/* A long table's position readout: the first and last row in view and the row count, numbers written for the language. */
+"table.position" = "%1$@–%2$@ dari %3$@";
+
+/* What VoiceOver reads for a long table's position: the first and last row in view and the row count. */
+"table.positionSpoken" = "Baris %1$@ sampai %2$@ dari %3$@";
+
 /* The VoiceOver hint of a table header. %@ is the column's name. */
 "table.sortHint" = "Mengurutkan menurut %@";
 
