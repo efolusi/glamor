@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.8.0 - 2026-12-29
 
 Semver level: MINOR. New public API, nothing removed: `VerdictPill`, `VerdictPill.Verdict`, `G.Space.pillIconSide`, `G.Space.markIcon` (the icon-to-word gap of a mark; `LabelIconGapTests` lets only mark types use it); and `SwitchSize`, `Switch(title:isOn:size:)`, and `G.Height.switchCard` and `switchCardThumb` (size defaults to `.regular`, so every existing call compiles).
 
