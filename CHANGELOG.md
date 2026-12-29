@@ -11,6 +11,8 @@ Semver level: MINOR. New public API, nothing removed: `VerdictPill`, `VerdictPil
 - **New tests:** `VerdictPillTests` measures the word on its ground in light, dark and both Increase contrast modes and pins the spec's numbers (the lowest is Allowed in light with Increase contrast, 4.51:1); the caption at 4.5:1 or more on the card, a hovered row and a selected row, copper and olive; the sizes; the words in English and Indonesian; the spoken label and that the icon and word are not separate elements.
 - **Fix: the `Pill` comments overstated contrast.** They said 4.61:1 or more with Increase contrast (success in light measures 4.51:1) and 4.6:1 at the normal tint (warning in light is 4.54:1); both now say 4.5:1 or more.
 - **Gallery and snapshots:** a scene `verdict` (selected, hovered and resting rows, a cut caption, a pill with no caption) in the gallery, the window check's scene list, and the snapshot baselines (`mac-verdict-*`).
+- **Changed: Glamor vendors design-tokens v0.20.0, after v0.19.0.** Light `success600` goes `#2F7A40` to `#1E6E32` (its Increase contrast value moves too) and light `warning600` goes `#B05109` to `#A84A00`. The copper keeps every value. `GlassTests` pins the new tag and commit.
+- **Changed: a product theme's light selection tint keeps away from success green.** `AccentTheme` turns the light `subtle` hue by `18 - clamp(0, h - 99, 18) + clamp(0, h - 148, 18)` and `subtleBorder` by `17 - clamp(0, h - 100, 17) + clamp(0, h - 148, 17)`, as design-tokens does, so the turn shrinks to 0 near the success hue. The olive sample's tint is now `#E9EDDA` and its border `#D3DAB9`. `AccentThemeTests` pins both, checks a 30 degree gap from `success600` in light and dark, and checks the turn at fixed hues.
 
 ## v0.7.0 - 2026-12-28
 

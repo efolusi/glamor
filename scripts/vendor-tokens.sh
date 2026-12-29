@@ -7,9 +7,9 @@
 # Usage: scripts/vendor-tokens.sh [--check | --latest]
 set -euo pipefail
 cd "$(dirname "$0")/.."
-TOKENS_VERSION="v0.19.0"
+TOKENS_VERSION="v0.20.0"
 # The commit that tag points at. A moved tag fails here instead of changing the tokens.
-TOKENS_COMMIT="ac89cff071ab3cece324d073e67bc4f7542c552e"
+TOKENS_COMMIT="2cb131a8524a4a449ca3a54eed3eea52a8892d4e"
 URL="https://raw.githubusercontent.com/efolusi/design-tokens/$TOKENS_COMMIT/tokens/native/GlamorTokens.swift"
 OUT="Sources/Glamor/Generated/GlamorTokens.swift"
 
