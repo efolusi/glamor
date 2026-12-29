@@ -1,14 +1,6 @@
 # CommandBar
 
-A single rounded input line with a prompt and a run button, as in a terminal, with options underneath. In Swift:
-
-```swift
-CommandBar(placeholder: "Command for \(target.name), for example: df -h", text: $command,
-           running: running, onRun: { run() }, onStop: { task?.cancel() }) {
-    Toggle("Read-only", isOn: $readOnly)
-    Toggle("Dry run", isOn: $dryRun)
-}
-```
+A single rounded input line with a prompt and a run button, as in a terminal, with options underneath. Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens.
 
 **Provide:** a placeholder with an example, a binding, the running state, a run action, an optional stop action, and options as checkboxes.
 

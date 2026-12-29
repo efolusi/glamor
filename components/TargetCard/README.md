@@ -1,6 +1,6 @@
 # TargetCard
 
-A target in the inventory: its family tile, its name and where it is, and a lock when it is protected. In Swift: `TargetCard(target: t)`, built on `HoverCard`, with a context menu (Open, Open Terminal, Copy Name, Copy Address).
+A target in the inventory: its family tile, its name and where it is, and a lock when it is protected. Not in the Swift package yet: an app builds it on `HoverCard`, with a context menu (Open, Open Terminal, Copy Name, Copy Address).
 
 **Provide:** the target's family symbol and tint, its name, and a subtitle joined with " · " (kind, address, "via bastion").
 

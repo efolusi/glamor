@@ -1,6 +1,6 @@
 # AppLogo
 
-Komando's mark, K-caret: a K whose stem is the cursor, on a graphite square. In Swift: `AppLogo(size: 28)` (to be redrawn from this spec).
+Komando's mark, K-caret: a K whose stem is the cursor, on a graphite square. Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens.
 
 **Provide:** the size: 28 beside the name in the sidebar, 20 where it is small, 48 on the Upgrade sheet and in alerts.
 

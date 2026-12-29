@@ -1,6 +1,6 @@
 # AppShell
 
-The window every screen sits in: the sidebar on `window` and the floating `panel` with its header. In Swift it is `RootView` with `Sidebar()` and `PanelHeader()`.
+The window every screen sits in: the sidebar on `window` and the floating `panel` with its header. Not in the Swift package yet as one view: an app builds it from `Sidebar` and its own panel header.
 
 **Provide:** `place` (the selected place, or none when a tab is in front), `tabs` and `activeTab` for open things, `action` for the page's one create button (drawn at the right of the panel header), `flush` for full-bleed content (toolbars, panes, terminals), and the content.
 
