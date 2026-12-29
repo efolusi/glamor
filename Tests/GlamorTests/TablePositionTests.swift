@@ -12,33 +12,33 @@ struct TablePositionTests {
         #expect(p == TablePosition(first: 0, last: 12, total: 1000))
     }
 
-    @Test func scrolledToRow512TheReadoutNames512To524() {
-        let p = TablePosition(offset: 511 * 32, viewport: 416, rowHeight: 32, total: 1000)
+    @Test func scrolledToRow512TheReadoutNames512To524() throws {
+        let p = try #require(TablePosition(offset: 511 * 32, viewport: 416, rowHeight: 32, total: 1000))
         #expect(p.first == 511 && p.last == 523)
         #expect(p.text(language: "en") == "512–524 of 1,000")
     }
 
-    @Test func aRowHalfInViewCounts() {
-        let p = TablePosition(offset: 16, viewport: 416, rowHeight: 32, total: 1000)
+    @Test func aRowHalfInViewCounts() throws {
+        let p = try #require(TablePosition(offset: 16, viewport: 416, rowHeight: 32, total: 1000))
         #expect(p.first == 0 && p.last == 13)
     }
 
-    @Test func theEndNeverPassesTheLastRow() {
-        let p = TablePosition(offset: 1000 * 32 - 416, viewport: 416, rowHeight: 32, total: 1000)
+    @Test func theEndNeverPassesTheLastRow() throws {
+        let p = try #require(TablePosition(offset: 1000 * 32 - 416, viewport: 416, rowHeight: 32, total: 1000))
         #expect(p.last == 999)
         #expect(p.text(language: "en") == "988–1,000 of 1,000")
-        let over = TablePosition(offset: 40_000, viewport: 416, rowHeight: 32, total: 1000)
+        let over = try #require(TablePosition(offset: 40_000, viewport: 416, rowHeight: 32, total: 1000))
         #expect(over.first <= over.last && over.last == 999, "an overscroll past the end stays on the last row")
     }
 
-    @Test func anOverscrollAboveTheTopStaysOnTheFirstRow() {
-        let p = TablePosition(offset: -60, viewport: 416, rowHeight: 32, total: 1000)
+    @Test func anOverscrollAboveTheTopStaysOnTheFirstRow() throws {
+        let p = try #require(TablePosition(offset: -60, viewport: 416, rowHeight: 32, total: 1000))
         #expect(p.first == 0)
     }
 
-    @Test func everyOffsetOfAThousandRowsGivesAValidRange() {
+    @Test func everyOffsetOfAThousandRowsGivesAValidRange() throws {
         for row in 0..<1000 {
-            let p = TablePosition(offset: CGFloat(row) * 28, viewport: 300, rowHeight: 28, total: 1000)
+            let p = try #require(TablePosition(offset: CGFloat(row) * 28, viewport: 300, rowHeight: 28, total: 1000))
             #expect(p.first == min(row, 1000 - 1) && p.first <= p.last && p.last <= 999)
         }
     }
