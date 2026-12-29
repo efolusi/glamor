@@ -25,7 +25,7 @@ DetailPanel(title: "Connection 10", subtitle: "Today, 11:07") {
 | Line under the title | `caption`, `text3`, 2 below the title | same |
 | Field | label column 84 (`text3`), 12, the value | label (`caption`, `text3`) above the value, 2 between |
 | Between fields | 10 (`space-2.5`) | 10 |
-| Copy field | value in mono on one line, cut in the middle, whole in its tooltip; `CopyButton` 24 | value in mono, wrapping; a Copy button of 44 |
+| Copy field | value in mono on one line, cut in the middle, whole in its tooltip; `CopyButton` 24 | value in mono, wrapping at any character without hyphens; a Copy button of 44 |
 
 - Values wrap; they never truncate (the copy field on the Mac is the one exception, and its value is whole in the tooltip and on the pasteboard). Values can be selected.
 - VoiceOver: the panel is one container named by its title. Each field is one element, "Account, 1001": a text field says its text; a field with any other value view takes `spoken:`, the value in words. The copy field reads "SHA-256, <value>", then its button "Copy SHA-256" ("Salin SHA-256"), which says "Copied" when pressed.

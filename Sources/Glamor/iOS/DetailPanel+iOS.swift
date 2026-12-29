@@ -122,6 +122,9 @@ public struct DetailCopyField: View {
         self.value = value
     }
 
+    /// The value with a zero-width space between characters, so it wraps at any character and never hyphenates.
+    static func breakable(_ value: String) -> String { value.map(String.init).joined(separator: "\u{200B}") }
+
     static func copyName(_ label: String, language: String? = nil) -> String {
         GlamorText.string(.copy, language: language) + " " + label
     }
@@ -130,9 +133,10 @@ public struct DetailCopyField: View {
         HStack(alignment: .center, spacing: G.Space.labelIcon) {
             VStack(alignment: .leading, spacing: DetailField<Text>.stackGap) {
                 Text(label).font(G.caption).foregroundStyle(G.text3)
-                Text(value).font(G.mono)
+                // A zero-width space after each character lets the code break anywhere without the hyphens Text
+                // would add, which would read as part of the code. The Copy button copies `value` as it is.
+                Text(Self.breakable(value)).font(G.mono)
                     .fixedSize(horizontal: false, vertical: true)
-                    .textSelection(.enabled)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .ignore)
