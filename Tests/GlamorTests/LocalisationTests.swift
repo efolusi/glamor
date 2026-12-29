@@ -48,7 +48,9 @@ struct LocalisationTests {
             for lang in ["en", "id"] {
                 let value = entry.values[lang]
                 #expect(value?.isEmpty == false, "\(name): \(entry.key) has no \(lang) text")
-                #expect(value?.contains("\u{2014}") == false && value?.contains("\u{2013}") == false, "\(name): \(entry.key) \(lang) has a dash")
+                // An en dash between two number placeholders is a range ("512–524"), not a dash in prose.
+                let prose = value?.replacingOccurrences(of: "@\u{2013}%", with: "")
+                #expect(prose?.contains("\u{2014}") == false && prose?.contains("\u{2013}") == false, "\(name): \(entry.key) \(lang) has a dash")
             }
             if let en = entry.values["en"], let id = entry.values["id"] {
                 #expect(placeholders(en) == placeholders(id), "\(name): \(entry.key) en and id have different placeholders")
