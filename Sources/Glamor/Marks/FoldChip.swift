@@ -76,7 +76,7 @@ public struct FoldChip: View {
 
     #if os(macOS)
     private var chip: some View {
-        HStack(spacing: Self.iconGap) {
+        HStack(spacing: G.Space.markIcon) {
             Image(systemName: Self.symbol(isOpen: isOpen)).icon(Self.iconSide, weight: .semibold)
             Text(Self.shown(count)).font(G.Font.small.weight(.semibold)).monospacedDigit().lineLimit(1)
         }
@@ -88,7 +88,7 @@ public struct FoldChip: View {
     }
     #else
     private var chip: some View {
-        HStack(spacing: Self.iconGap * markScale) {
+        HStack(spacing: G.Space.markIcon * markScale) {
             Image(systemName: Self.symbol(isOpen: isOpen)).font(G.tiny.weight(.semibold))
                 .frame(width: scaledIconSide, height: scaledIconSide)
                 .accessibilityHidden(true)
