@@ -77,12 +77,14 @@ DashedDivider :: public var body: some View  [os(macOS)]
 DashedDivider.Line :: public func path(in r: CGRect) -> Path  [os(macOS)]
 DataTable :: @Binding public var selection: Item.ID?  [os(macOS)]
 DataTable :: @ViewBuilder public var cells: (Item) -> Cells  [os(macOS)]
-DataTable :: public init(columns: [DataTableColumn], items: [Item], selection: Binding<Item.ID?>, sort: Binding<DataTableSort?>? = nil, dense: Bool = false, onOpen: @escaping (Item) -> Void = { _ in }, @ViewBuilder cells: @escaping (Item) -> Cells)  [os(macOS)]
+DataTable :: public init(columns: [DataTableColumn], items: [Item], selection: Binding<Item.ID?>, sort: Binding<DataTableSort?>? = nil, dense: Bool = false, position: Binding<TablePosition?>? = nil, readoutFrom: Int = TablePosition.threshold, onOpen: @escaping (Item) -> Void = { _ in }, @ViewBuilder cells: @escaping (Item) -> Cells)  [os(macOS)]
 DataTable :: public let columns: [DataTableColumn]  [os(macOS)]
 DataTable :: public let items: [Item]  [os(macOS)]
 DataTable :: public var body: some View  [os(macOS)]
 DataTable :: public var dense: Bool  [os(macOS)]
 DataTable :: public var onOpen: (Item) -> Void  [os(macOS)]
+DataTable :: public var position: Binding<TablePosition?>?  [os(macOS)]
+DataTable :: public var readoutFrom: Int  [os(macOS)]
 DataTable :: public var sort: Binding<DataTableSort?>?  [os(macOS)]
 DataTableColumn :: public init(title: String, width: CGFloat? = nil, alignment: Alignment = .leading, sortable: Bool = true)  [os(macOS)]
 DataTableColumn :: public let title: String  [os(macOS)]
@@ -1296,6 +1298,18 @@ Switch :: public let title: String  [os(macOS)]
 Switch :: public var body: some View  [os(iOS)]
 Switch :: public var body: some View  [os(macOS)]
 SwitchSize :: case regular, card  [os(macOS)]
+TablePosition :: public func spoken(language: String? = nil) -> String
+TablePosition :: public func text(language: String? = nil) -> String
+TablePosition :: public init(first: Int, last: Int, total: Int)
+TablePosition :: public init?(offset: CGFloat, viewport: CGFloat, rowHeight: CGFloat, total: Int)
+TablePosition :: public let first: Int
+TablePosition :: public let last: Int
+TablePosition :: public let total: Int
+TablePosition :: public static func shows(total: Int, from threshold: Int = threshold) -> Bool
+TablePosition :: public static let threshold
+TableReadout :: public init(_ position: TablePosition?)
+TableReadout :: public let position: TablePosition?
+TableReadout :: public var body: some View
 TextFieldBox :: @Binding public var text: String  [os(macOS)]
 TextFieldBox :: public init(placeholder: String, text: Binding<String>, mono: Bool = false, secure: Bool = false, compact: Bool = false, label: String)  [os(macOS)]
 TextFieldBox :: public let label: String  [os(macOS)]
@@ -1401,6 +1415,7 @@ View :: func shadow(_ style: G.ShadowStyle) -> some View  [os(macOS)]
 View :: func spinnerGate(_ gate: Binding<SpinnerGate>, busy: Bool) -> some View  [os(macOS)]
 View :: func surface(padding: CGFloat = 0) -> some View  [os(macOS)]
 View :: func waitHold(_ isBusy: Bool, shown: Binding<Bool>) -> some View  [os(macOS)]
+View :: public func tablePosition(rowHeight: CGFloat, total: Int, threshold: Int = TablePosition.threshold, position: Binding<TablePosition?>? = nil) -> some View
 WaitHold :: public enum Step: Equatable  [os(macOS)]
 WaitHold :: public static func step(isBusy: Bool, shown: Bool, shownFor: Duration) -> Step?  [os(macOS)]
 WaitHold.Step :: case hide(after: Duration)  [os(macOS)]
@@ -1528,6 +1543,8 @@ public struct StatusDot: View  [os(iOS)]
 public struct StatusDot: View  [os(macOS)]
 public struct Switch: View  [os(iOS)]
 public struct Switch: View  [os(macOS)]
+public struct TablePosition: Equatable, Sendable
+public struct TableReadout: View
 public struct TextFieldBox: View  [os(macOS)]
 public struct TextStyle  [os(macOS)]
 public struct ThemeSwitch: View  [os(macOS)]

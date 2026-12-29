@@ -721,6 +721,42 @@
         }
       }
     },
+    "table.position": {
+      "comment": "A long table's position readout: the first and last row in view and the row count, numbers written for the language.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@–%2$@ of %3$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@–%2$@ dari %3$@"
+          }
+        }
+      }
+    },
+    "table.positionSpoken": {
+      "comment": "What VoiceOver reads for a long table's position: the first and last row in view and the row count.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rows %1$@ to %2$@ of %3$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baris %1$@ sampai %2$@ dari %3$@"
+          }
+        }
+      }
+    },
     "table.sortHint": {
       "comment": "The VoiceOver hint of a table header. %@ is the column's name.",
       "extractionState": "manual",
