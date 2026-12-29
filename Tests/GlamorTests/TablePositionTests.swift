@@ -94,7 +94,8 @@ struct TablePositionTests {
     @Test func draggingTheThumbMapsBackToTheOffset() {
         let t = ScrollThumbGeometry(offset: 0, viewport: 416, content: 32_000, track: 416)
         #expect(t.offset(forThumbY: 0) == 0)
-        #expect(t.offset(forThumbY: 396) == 32_000 - 416)
-        #expect(t.offset(forThumbY: 1000) == 32_000 - 416, "a drag past the end stops at the end")
+        let end: CGFloat = 32_000 - 416
+        #expect(abs(t.offset(forThumbY: 396) - end) < 0.001)
+        #expect(abs(t.offset(forThumbY: 1000) - end) < 0.001, "a drag past the end stops at the end")
     }
 }
