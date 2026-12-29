@@ -59,5 +59,25 @@ struct ReviewShotsTestsIOS {
         traits.performAsCurrent { png = renderer.uiImage?.pngData() }
         try #require(png).write(to: folder.appendingPathComponent("ios-parts-\(mode.name).png"))
     }
+
+    /// The detail panel as the pushed page on an iPhone (390 by 844, read only): `ios-detail-panel-<mode>.png`.
+    @Test(.enabled(if: ReviewShotsTestsIOS.folder != nil), arguments: ReviewShotsTestsIOS.modes)
+    func detailPanel(mode: Mode) throws {
+        let folder = try #require(Self.folder)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let content = DetailPanelTestsIOS.Sample(still: true)
+            .frame(width: 390, height: 844)
+            .environment(\.colorScheme, mode.dark ? .dark : .light)
+            .environment(\.dynamicTypeSize, mode.largest ? .accessibility5 : .large)
+        let renderer = ImageRenderer(content: content)
+        renderer.scale = 2
+        let traits = UITraitCollection {
+            $0.userInterfaceStyle = mode.dark ? .dark : .light
+            $0.accessibilityContrast = mode.high ? .high : .normal
+        }
+        var png: Data?
+        traits.performAsCurrent { png = renderer.uiImage?.pngData() }
+        try #require(png).write(to: folder.appendingPathComponent("ios-detail-panel-\(mode.name).png"))
+    }
 }
 #endif

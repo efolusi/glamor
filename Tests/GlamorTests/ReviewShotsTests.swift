@@ -76,5 +76,22 @@ struct ReviewShotsTests {
         }
         try #require(data).write(to: folder.appendingPathComponent("mac-parts-\(mode.name).png"))
     }
+
+    /// The detail panel as Zoyya fills it, beside a strip of window ground so the hairline shows: `mac-detail-panel-<mode>.png`.
+    @Test(.enabled(if: ReviewShotsTests.folder != nil), arguments: ReviewShotsTests.modes)
+    func detailPanel(mode: Mode) throws {
+        let folder = try #require(Self.folder)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let content = HStack(spacing: 0) { G.panel.frame(width: 40); DetailPanelTests.Sample(still: true) }.background(G.window)
+        var data: Data?
+        NSAppearance(named: mode.appearance)!.performAsCurrentDrawingAppearance {
+            let renderer = ImageRenderer(content: content.environment(\.colorScheme, mode.dark ? .dark : .light))
+            renderer.scale = 2
+            if let tiff = renderer.nsImage?.tiffRepresentation {
+                data = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:])
+            }
+        }
+        try #require(data).write(to: folder.appendingPathComponent("mac-detail-panel-\(mode.name).png"))
+    }
 }
 #endif
