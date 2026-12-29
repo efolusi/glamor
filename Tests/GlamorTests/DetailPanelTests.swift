@@ -13,8 +13,10 @@ struct DetailPanelTests {
 
     /// The panel as Zoyya fills it. Also the picture in ReviewShotsTests.
     struct Sample: View {
+        /// True for a still picture (no scroll view).
+        var still = false
         var body: some View {
-            DetailPanel(title: "Connection 10", subtitle: "Today, 11:07") {
+            let panel = DetailPanel(title: "Connection 10", subtitle: "Today, 11:07") {
                 DetailFields {
                     DetailField("Program", text: "/usr/bin/curl")
                     DetailField("Account", text: "1001")
@@ -37,7 +39,7 @@ struct DetailPanelTests {
                         .secondaryButton().frame(maxWidth: .infinity)
                 }
             }
-            .frame(height: 620)
+            (still ? panel.still() : panel).frame(height: 620)
         }
     }
 

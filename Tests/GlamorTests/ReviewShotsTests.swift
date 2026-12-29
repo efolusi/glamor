@@ -82,7 +82,7 @@ struct ReviewShotsTests {
     func detailPanel(mode: Mode) throws {
         let folder = try #require(Self.folder)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let content = HStack(spacing: 0) { G.panel.frame(width: 40); DetailPanelTests.Sample() }.background(G.window)
+        let content = HStack(spacing: 0) { G.panel.frame(width: 40); DetailPanelTests.Sample(still: true) }.background(G.window)
         var data: Data?
         NSAppearance(named: mode.appearance)!.performAsCurrentDrawingAppearance {
             let renderer = ImageRenderer(content: content.environment(\.colorScheme, mode.dark ? .dark : .light))

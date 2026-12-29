@@ -14,6 +14,8 @@ public struct DetailPanel<Content: View>: View {
     public let title: String
     public let subtitle: String?
     private let content: Content
+    /// False only for still pictures: ImageRenderer draws nothing inside a ScrollView.
+    var scrolls = true
 
     public static var width: CGFloat { G.Width.inspector }
     /// Around the content, and between the head and each part of the content.
@@ -29,7 +31,7 @@ public struct DetailPanel<Content: View>: View {
     }
 
     public var body: some View {
-        ScrollView {
+        scroller {
             VStack(alignment: .leading, spacing: Self.gap) {
                 VStack(alignment: .leading, spacing: Self.subtitleGap) {
                     Text(title).textStyle(.titleS).foregroundStyle(G.text)
@@ -53,6 +55,13 @@ public struct DetailPanel<Content: View>: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel(title)
     }
+
+    @ViewBuilder private func scroller<V: View>(@ViewBuilder _ v: () -> V) -> some View {
+        if scrolls { ScrollView { v() } } else { v().frame(maxHeight: .infinity, alignment: .top) }
+    }
+
+    /// The same panel without its scroll view, for still pictures.
+    func still() -> Self { var copy = self; copy.scrolls = false; return copy }
 }
 
 /// The key-value list of a DetailPanel: one `DetailField` under the other.

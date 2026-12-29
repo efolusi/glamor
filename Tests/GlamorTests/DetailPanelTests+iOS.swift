@@ -12,8 +12,10 @@ struct DetailPanelTestsIOS {
 
     /// The page as Zoyya fills it (read only on the phone: no Deny or Allow). Also the picture in ReviewShotsTestsIOS.
     struct Sample: View {
+        /// True for a still picture (no scroll view).
+        var still = false
         var body: some View {
-            DetailPanel(title: "Connection 10", subtitle: "Today, 11:07") {
+            let panel = DetailPanel(title: "Connection 10", subtitle: "Today, 11:07") {
                 DetailFields {
                     DetailField("Program", text: "/usr/bin/curl")
                     DetailField("Account", text: "1001")
@@ -30,6 +32,7 @@ struct DetailPanelTestsIOS {
                     DetailField("Connections", text: "14, 11:02 to 11:07")
                 }
             }
+            still ? panel.still() : panel
         }
     }
 

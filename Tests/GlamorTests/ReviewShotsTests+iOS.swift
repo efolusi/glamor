@@ -65,7 +65,7 @@ struct ReviewShotsTestsIOS {
     func detailPanel(mode: Mode) throws {
         let folder = try #require(Self.folder)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let content = DetailPanelTestsIOS.Sample()
+        let content = DetailPanelTestsIOS.Sample(still: true)
             .frame(width: 390, height: 844)
             .environment(\.colorScheme, mode.dark ? .dark : .light)
             .environment(\.dynamicTypeSize, mode.largest ? .accessibility5 : .large)
