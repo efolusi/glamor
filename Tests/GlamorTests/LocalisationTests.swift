@@ -94,9 +94,10 @@ struct LocalisationTests {
                 let want = try #require(entry.values[lang])
                 let locale = Locale(identifier: lang)
                 let shown: String, expected: String
-                if want.contains("%@") {
-                    shown = GlamorText.string(key, language: lang, "web-1")
-                    expected = String(format: want, locale: locale, "web-1")
+                // Positional string placeholders ("%1$@") take strings too.
+                if want.range(of: "%([0-9]+\\$)?@", options: .regularExpression) != nil {
+                    shown = GlamorText.string(key, language: lang, "web-1", "web-2", "web-3")
+                    expected = String(format: want, locale: locale, "web-1", "web-2", "web-3")
                 } else {
                     shown = GlamorText.string(key, language: lang, 1, 2, 3)
                     expected = String(format: want, locale: locale, 1, 2, 3)
