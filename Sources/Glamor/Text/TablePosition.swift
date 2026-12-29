@@ -34,18 +34,18 @@ public struct TablePosition: Equatable, Sendable {
 
     /// "512–524 of 1,000" in `language` (nil: the host app's language, then the person's).
     public func text(language: String? = nil) -> String {
-        words(.tablePosition, language)
+        let code = GlamorText.code(language)
+        return GlamorText.string(.tablePosition, language: code, number(first + 1, code), number(last + 1, code), number(total, code))
     }
 
     /// "Rows 512 to 524 of 1,000": what VoiceOver reads.
     public func spoken(language: String? = nil) -> String {
-        words(.tablePositionSpoken, language)
+        let code = GlamorText.code(language)
+        return GlamorText.string(.tablePositionSpoken, language: code, number(first + 1, code), number(last + 1, code), number(total, code))
     }
 
-    private func words(_ key: GlamorText.Key, _ language: String?) -> String {
-        let code = GlamorText.code(language)
-        let number = { (n: Int) in n.formatted(.number.locale(Locale(identifier: code))) }
-        return GlamorText.string(key, language: code, number(first + 1), number(last + 1), number(total))
+    private func number(_ n: Int, _ code: String) -> String {
+        n.formatted(.number.locale(Locale(identifier: code)))
     }
 }
 
