@@ -1,6 +1,6 @@
 # TerminalPane
 
-komando's text output on a quiet, terminal-like surface. A bar above the output shows whether it is still running or how it ended. In Swift: `TerminalPane(run: textRun)`, and `OutputText(text:)` for a short block of output inside a page.
+komando's text output on a quiet, terminal-like surface. A bar above the output shows whether it is still running or how it ended. Not in the Swift package yet. For a short block of output inside a page, the package has `OutputText(text:)`.
 
 **Provide:** the run (its label, running state, result or failure) and a placeholder ("Output appears here.").
 

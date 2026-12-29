@@ -1,6 +1,6 @@
 # TabButton
 
-An open tab in the panel header: a symbol, the title, and a close button that shows when the tab is active, under the pointer, or has keyboard focus (an invisible button must never take focus). In Swift: `TabButton(tab: tab)`. ⌘W closes the active tab.
+An open tab in the panel header: a symbol, the title, and a close button that shows when the tab is active, under the pointer, or has keyboard focus (an invisible button must never take focus). Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens. ⌘W closes the active tab.
 
 **Provide:** the tab's symbol and title. The first tab is the place itself and cannot be closed.
 

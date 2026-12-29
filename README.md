@@ -54,7 +54,55 @@ Add Glamor to `Package.swift`, pinned to a tag:
 .package(url: "https://github.com/efolusi/glamor", exact: "0.8.0"),
 ```
 
-Then add `"Glamor"` to your target's dependencies and `import Glamor`. A Mac window with a sidebar and a primary button, from the consumer app the release gate builds (`Tests/Consumer`):
+Then add `"Glamor"` to your target's dependencies and `import Glamor`. The smallest Mac app that draws one Glamor part, a primary button on the window ground:
+
+```swift
+import Glamor
+import SwiftUI
+
+@main
+struct HelloApp: App {
+    var body: some Scene {
+        WindowGroup {
+            Button("Send") {}
+                .primaryButton()
+                .padding(G.Space.s24)
+                .background(G.window)
+        }
+    }
+}
+```
+
+Most parts, `primaryButton` among them, are Mac only today; the iOS list is in [guidelines/consuming.md](guidelines/consuming.md).
+
+### Fonts
+
+Glamor's parts need no font setup: their text styles (`G.Font`, `textStyle`) draw in the system font. The brand type is for your app's own text (Figtree for text, JetBrains Mono for code, Bricolage Grotesque on page titles only; [guidelines/overview.md](guidelines/overview.md)). Glamor ships no font files, so the app does three things:
+
+1. Download the three families (all under the SIL Open Font License) and put the font files in a `Fonts` folder of the app target, with their licence texts.
+2. Copy that folder into the app bundle as a resource (in `Package.swift`: `resources: [.copy("Fonts")]`; in Xcode: add it as a folder reference).
+3. Register the files once, when the app starts:
+
+```swift
+import CoreText
+import Foundation
+
+enum BrandFonts {
+    /// Registers every font file in the bundle's Fonts folder for this process.
+    static func register(from bundle: Bundle = .main) {
+        let urls = ["ttf", "otf"].flatMap { bundle.urls(forResourcesWithExtension: $0, subdirectory: "Fonts") ?? [] }
+        CTFontManagerRegisterFontsForURLs(urls as CFArray, .process, nil)
+    }
+}
+
+// In your App: init() { BrandFonts.register() }
+```
+
+In a Swift package target, pass `Bundle.module` instead of `.main`. The full setup (fonts, theme, language, accent) is in [guidelines/consuming.md](guidelines/consuming.md), section "Setup".
+
+### A bigger sample
+
+A Mac window with a sidebar and a primary button, from the consumer app the release gate builds (`Tests/Consumer`):
 
 ```swift
 import Glamor
