@@ -18,8 +18,8 @@ struct FoldChipTests {
     }
 
     @Test func theViewDrawsTheTokensTheTestsRead() {
-        #expect(G.text2 == Color(GlamorTokens.Color.textSecondary))
-        #expect(G.subtle == Color(GlamorTokens.Color.surfaceSunken))
+        #expect(FoldChip.ink == G.text2)
+        #expect(FoldChip.ground == G.subtle)
     }
 
     /// The count on its own opaque ground, light, dark and both with Increase contrast.

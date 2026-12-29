@@ -43,7 +43,16 @@ public struct FoldChip: View {
     static func shows(_ count: Int) -> Bool { count >= 2 }
 
     /// SF Symbol; the line set's `chevronDown` and `chevronUp` on other platforms.
-    static func symbol(isOpen: Bool) -> String { isOpen ? "chevron.up" : "chevron.down" }
+    static func symbol(isOpen: Bool) -> String {
+        switch isOpen {
+        case true: "chevron.up"
+        case false: "chevron.down"
+        }
+    }
+
+    /// The count's colour and the capsule's ground (`textSecondary` on `surfaceSunken`, the pairs the tests measure).
+    static let ink = G.text2
+    static let ground = G.subtle
 
     /// The count as drawn: "×8", grouped for the language.
     static func shown(_ count: Int, language: String? = nil) -> String {
@@ -54,7 +63,7 @@ public struct FoldChip: View {
     /// What VoiceOver says, for the chip and for the row that holds it: "8 like this, open to see each", and when open
     /// "8 like this, shown below".
     public static func spoken(_ count: Int, isOpen: Bool = false, language: String? = nil) -> String {
-        GlamorText.string(isOpen ? .foldOpen : .foldClosed, language: language, count)
+        isOpen ? GlamorText.string(.foldOpen, language: language, count) : GlamorText.string(.foldClosed, language: language, count)
     }
 
     public var body: some View {
@@ -71,10 +80,10 @@ public struct FoldChip: View {
             Image(systemName: Self.symbol(isOpen: isOpen)).icon(Self.iconSide, weight: .semibold)
             Text(Self.shown(count)).font(G.Font.small.weight(.semibold)).monospacedDigit().lineLimit(1)
         }
-        .foregroundStyle(G.text2)
+        .foregroundStyle(Self.ink)
         .padding(.leading, Self.leadingPadding).padding(.trailing, Self.trailingPadding)
         .frame(minHeight: Self.minHeight)
-        .background(G.subtle, in: Capsule())
+        .background(Self.ground, in: Capsule())
         .fixedSize()
     }
     #else
@@ -85,10 +94,10 @@ public struct FoldChip: View {
                 .accessibilityHidden(true)
             Text(Self.shown(count)).font(G.tiny.weight(.semibold)).monospacedDigit().lineLimit(1)
         }
-        .foregroundStyle(G.text2)
+        .foregroundStyle(Self.ink)
         .padding(.leading, Self.leadingPadding).padding(.trailing, Self.trailingPadding)
         .padding(.vertical, Self.verticalPadding)
-        .background(G.subtle, in: Capsule())
+        .background(Self.ground, in: Capsule())
         .fixedSize()
     }
     #endif
