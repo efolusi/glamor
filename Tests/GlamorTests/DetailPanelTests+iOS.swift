@@ -51,7 +51,7 @@ struct DetailPanelTestsIOS {
         func height(_ size: DynamicTypeSize) -> CGFloat {
             let host = UIHostingController(rootView: DetailField("Started by", text: "bash < Runner.Worker < (earlier not recorded)")
                 .environment(\.dynamicTypeSize, size))
-            return host.sizeThatFits(in: CGSize(width: 358, height: .infinity)).height
+            return host.sizeThatFits(in: CGSize(width: 358, height: CGFloat.infinity)).height
         }
         #expect(height(.accessibility5) > height(.large) * 1.5)
     }
