@@ -207,6 +207,17 @@ FocusRing :: public let radius: CGFloat  [os(macOS)]
 FocusRing :: public var capsule: Bool  [os(macOS)]
 FocusRing :: public var inside: Bool  [os(macOS)]
 FocusRing :: public var isFocused: Bool?  [os(macOS)]
+FoldChip :: public init(count: Int, isOpen: Bool = false)
+FoldChip :: public let count: Int
+FoldChip :: public let isOpen: Bool
+FoldChip :: public static func spoken(_ count: Int, isOpen: Bool = false, language: String? = nil) -> String
+FoldChip :: public static let iconGap
+FoldChip :: public static let iconSide
+FoldChip :: public static let leadingPadding
+FoldChip :: public static let minHeight  [os(macOS)]
+FoldChip :: public static let trailingPadding
+FoldChip :: public static let verticalPadding  [!(os(macOS))]
+FoldChip :: public var body: some View
 FormField :: @ViewBuilder public var content: () -> Content  [os(macOS)]
 FormField :: public init(label: String, help: String = "", @ViewBuilder content: @escaping () -> Content)  [os(macOS)]
 FormField :: public let label: String  [os(macOS)]
@@ -1481,6 +1492,7 @@ public struct FailureLine: View  [os(iOS)]
 public struct FieldBox<Content: View>: View  [os(macOS)]
 public struct FilterField: View  [os(macOS)]
 public struct FocusRing: ViewModifier  [os(macOS)]
+public struct FoldChip: View
 public struct FormField<Content: View>: View  [os(macOS)]
 public struct FormHeader: View  [os(iOS)]
 public struct FormHeader: View  [os(macOS)]

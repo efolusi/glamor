@@ -91,6 +91,42 @@
         }
       }
     },
+    "fold.closed": {
+      "comment": "A fold chip for VoiceOver: a row that stands for identical rows, folded. %lld is the number of rows, 2 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld like this, open to see each"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld serupa, buka untuk melihat masing-masing"
+          }
+        }
+      }
+    },
+    "fold.open": {
+      "comment": "A fold chip for VoiceOver: the identical rows are shown below it. %lld is the number of rows, 2 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld like this, shown below"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld serupa, ditampilkan di bawah"
+          }
+        }
+      }
+    },
     "mark.pro": {
       "comment": "The word on the Pro mark: a feature that is paid. The same word in both languages (the plan's name).",
       "extractionState": "manual",

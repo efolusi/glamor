@@ -107,6 +107,7 @@ Everything sits on a 4-point grid. Every height, padding, gap, margin and radius
 | Pill | 20 | 8 | full | `small` |
 | VerdictPill | 20 | 6 icon side, 8 word side | full | `small`; caption `caption` |
 | DetailPanel (Mac; a pushed page on iOS) | 340 wide | 20; fields: label column 84, 12, row gap 10 | – | `titleS` title; `body` fields |
+| FoldChip | 20 | 6 chevron side, 8 count side | full | `small` semibold |
 | Shortcut badge | 16 | 4 | 4 | `small` |
 | Sidebar place, list row, table row, menu item | 32 | 8 (table cells 12) | 8 | `body` |
 | Table header | 28 | 12 | – | `small` |
