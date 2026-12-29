@@ -54,10 +54,10 @@ public struct FoldChip: View {
     static let ink = G.text2
     static let ground = G.subtle
 
-    /// The count as drawn: "×8", grouped for the language.
+    /// The count as drawn: "×8", grouped for the text's language (nil: the host app's, then the person's), not the
+    /// region, so English text shows "×1,000" in any region, as the table position does.
     static func shown(_ count: Int, language: String? = nil) -> String {
-        let locale = language.map { Locale(identifier: $0) } ?? .current
-        return "×" + count.formatted(.number.locale(locale))
+        "×" + count.formatted(.number.locale(Locale(identifier: GlamorText.code(language))))
     }
 
     /// What VoiceOver says, for the chip and for the row that holds it: "8 like this, open to see each", and when open
@@ -76,7 +76,7 @@ public struct FoldChip: View {
 
     #if os(macOS)
     private var chip: some View {
-        HStack(spacing: G.Space.markIcon) {
+        HStack(spacing: Self.iconGap) {
             Image(systemName: Self.symbol(isOpen: isOpen)).icon(Self.iconSide, weight: .semibold)
             Text(Self.shown(count)).font(G.Font.small.weight(.semibold)).monospacedDigit().lineLimit(1)
         }
@@ -88,7 +88,7 @@ public struct FoldChip: View {
     }
     #else
     private var chip: some View {
-        HStack(spacing: G.Space.markIcon * markScale) {
+        HStack(spacing: Self.iconGap * markScale) {
             Image(systemName: Self.symbol(isOpen: isOpen)).font(G.tiny.weight(.semibold))
                 .frame(width: scaledIconSide, height: scaledIconSide)
                 .accessibilityHidden(true)

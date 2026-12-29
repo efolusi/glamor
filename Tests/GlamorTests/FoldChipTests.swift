@@ -49,6 +49,9 @@ struct FoldChipTests {
         #expect(FoldChip.shown(8, language: "en") == "×8")
         #expect(FoldChip.shown(1000, language: "en") == "×1,000")
         #expect(FoldChip.shown(1000, language: "id") == "×1.000")
+        // Grouped by the text's language, not the region: English text in Indonesia still reads "×1,000".
+        #expect(FoldChip.shown(1000, language: "en-ID") == "×1,000")
+        #expect(FoldChip.shown(1000, language: "id-ID") == "×1.000")
     }
 
     @Test func voiceOverSaysTheCountAndWhatOpeningDoes() {
