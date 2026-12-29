@@ -9,7 +9,7 @@ A row that stands for itself and identical neighbours shows **×N** with a chevr
 | Height | 20 min (`G.Height.pill`), grows with text | padding 2 top and bottom, no fixed height |
 | Padding | 6 chevron side (`G.Space.pillIconSide`), 8 count side | same |
 | Chevron | 12, `chevron.down` folded / `chevron.up` open, semibold, gap 4 (`G.Space.markIcon`) | follows `caption2`, gap 4 scaled |
-| Count | `small` size (11/16) semibold, tabular digits, `text2`, grouped for the language ("×1,000", "×1.000") | `caption2` semibold |
+| Count | `small` size (11/16) semibold, tabular digits, `text2`, grouped for the text's language, not the region ("×1,000", "×1.000") | `caption2` semibold |
 | Ground | `subtle` (surface-sunken), opaque capsule | same |
 
 - One VoiceOver element: "8 like this, open to see each" ("8 serupa, buka untuk melihat masing-masing"); open: "8 like this, shown below" ("8 serupa, ditampilkan di bawah"). The chevron and the count are not read on their own.
