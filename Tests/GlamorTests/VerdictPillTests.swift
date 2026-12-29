@@ -40,7 +40,10 @@ struct VerdictPillTests {
     }
 
     /// Spec table, modes light, dark, light + IC, dark + IC.
-    static let specWord: [VerdictPill.Verdict: [Double]] = [.allowed: [4.63, 5.57, 4.51, 4.99], .denied: [4.88, 4.59, 4.54, 4.52]]
+    /// Allowed light and light + IC follow design-tokens v0.20.0, whose light success600 is darker (#1E6E32, IC #1A6B2F):
+    /// measured by hand with the WCAG formula on those hex values at 10% and 16% over white (the old #2F7A40 and #2D753D
+    /// give the spec's 4.62 and 4.51 back the same way). Denied and both dark values are the spec's.
+    static let specWord: [VerdictPill.Verdict: [Double]] = [.allowed: [5.45, 5.57, 5.18, 4.99], .denied: [4.88, 4.59, 4.54, 4.52]]
 
     @Test(arguments: VerdictPill.Verdict.allCases) func theWordReadsOnItsGroundInEveryMode(verdict: VerdictPill.Verdict) {
         for (i, (dark, high)) in ColorMeasure.allModes.enumerated() {
