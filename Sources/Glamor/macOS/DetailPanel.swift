@@ -73,6 +73,8 @@ public struct DetailFields<Content: View>: View {
 /// truncates) and can be selected. Label and value are one VoiceOver element, "Account, 1001".
 public struct DetailField<Value: View>: View {
     public let label: String
+    /// What VoiceOver says for the value: the value view can be any view, so the caller says it in words.
+    public let spoken: String
     private let value: Value
 
     /// The label column.
@@ -80,8 +82,9 @@ public struct DetailField<Value: View>: View {
     /// Label column to value.
     public static var columnGap: CGFloat { G.Space.s12 }
 
-    public init(_ label: String, @ViewBuilder value: () -> Value) {
+    public init(_ label: String, spoken: String, @ViewBuilder value: () -> Value) {
         self.label = label
+        self.spoken = spoken
         self.value = value()
     }
 
@@ -95,14 +98,15 @@ public struct DetailField<Value: View>: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .textSelection(.enabled)
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label + ", " + spoken)
     }
 }
 
 public extension DetailField where Value == Text {
     /// A field whose value is plain text.
     init(_ label: String, text: String) {
-        self.init(label) { Text(text) }
+        self.init(label, spoken: text) { Text(text) }
     }
 }
 
@@ -124,7 +128,7 @@ public struct DetailCopyField: View {
     }
 
     public var body: some View {
-        HStack(alignment: .center, spacing: G.Space.s8) {
+        HStack(alignment: .center, spacing: G.Space.labelIcon) {
             HStack(alignment: .firstTextBaseline, spacing: DetailField<Text>.columnGap) {
                 Text(label).foregroundStyle(G.text3)
                     .fixedSize(horizontal: false, vertical: true)

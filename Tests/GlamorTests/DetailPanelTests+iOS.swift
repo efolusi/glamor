@@ -19,10 +19,10 @@ struct DetailPanelTestsIOS {
                     DetailField("Account", text: "1001")
                     DetailField("Started by", text: "bash < Runner.Worker < (earlier not recorded)")
                     DetailField("Address", text: "151.101.21.55 port 443, TCP")
-                    DetailField("Host") {
+                    DetailField("Host", spoken: "www.kernel.org (name from a DNS answer; Zoyya did not look it up again)") {
                         Text(verbatim: "www.kernel.org ") + Text(verbatim: "(name from a DNS answer; Zoyya did not look it up again)").foregroundStyle(G.text3)
                     }
-                    DetailField("Verdict") { VerdictPill(.allowed, caption: "no rule") }
+                    DetailField("Verdict", spoken: VerdictPill.spoken(.allowed, caption: "no rule")) { VerdictPill(.allowed, caption: "no rule") }
                 }
                 DetailDivider()
                 DetailFields {
