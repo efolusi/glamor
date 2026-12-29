@@ -138,7 +138,7 @@ struct WindowCheckReadingTests {
         #expect(strings.contains(#""TREE\t"#))
         let start = try #require(check.range(of: "let scenes: [String: SceneSpec]"))
         let list = String(check[start.lowerBound...].prefix(1800))
-        #expect(list.components(separatedBy: "dumpsTree: true").count == 4, "components, marks and verdict, no other scene")
+        #expect(list.components(separatedBy: "dumpsTree: true").count == 5, "components, marks, verdict and fold, no other scene")
     }
 
     // MARK: The buttons (GL41)

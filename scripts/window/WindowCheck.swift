@@ -730,6 +730,9 @@ let scenes: [String: SceneSpec] = [
     // The verdict pills have no control either: the window's tree and spoken names only.
     "verdict": SceneSpec(name: "verdict", readyButtons: 0, readyTexts: 0, expected: [],
                          pixels: nil, afterActions: nil, sheet: nil, dumpsTree: true),
+    // The fold chips have no control either: the window's tree and spoken names only.
+    "fold": SceneSpec(name: "fold", readyButtons: 0, readyTexts: 0, expected: [],
+                      pixels: nil, afterActions: nil, sheet: nil, dumpsTree: true),
     // The four AppKit-drawn controls, held still for a picture (GL100). Only the picture mode runs on it.
     "appkit": SceneSpec(name: "appkit", readyButtons: 1, readyTexts: 0, expected: [],
                         pixels: nil, afterActions: nil, sheet: nil, picture: appKitPicture),
