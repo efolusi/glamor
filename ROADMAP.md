@@ -4,7 +4,7 @@ The one list of planned work for Glamor. Mark an item `done` or `deferred` (with
 
 ## Where things stand
 
-Released (tags `v0.0.1` on 2026-11-18, `v0.1.0` on 2026-11-23, `v0.2.0` on 2026-11-27, `v0.3.0` on 2026-11-27, `v0.3.1` on 2026-11-28, `v0.4.0` on 2026-11-28, `v0.4.1` on 2026-11-29, `v0.5.0` on 2026-12-25, `v0.6.0` on 2026-12-28, `v0.6.1` on 2026-12-28, `v0.7.0` on 2026-12-28, `v0.8.0` on 2026-12-29, `v0.9.0` on 2026-12-30, `v0.10.0` on 2026-12-30):
+Released (tags `v0.0.1` on 2026-11-18, `v0.1.0` on 2026-11-23, `v0.2.0` on 2026-11-27, `v0.3.0` on 2026-11-27, `v0.3.1` on 2026-11-28, `v0.4.0` on 2026-11-28, `v0.4.1` on 2026-11-29, `v0.5.0` on 2026-12-25, `v0.6.0` on 2026-12-28, `v0.6.1` on 2026-12-28, `v0.7.0` on 2026-12-28, `v0.8.0` on 2026-12-29, `v0.9.0` on 2026-12-30, `v0.10.0` on 2026-12-30, `v0.11.0` on 2026-12-30):
 
 - One Swift package, one library `Glamor` (macOS 15, iOS 18). Tokens live in `enum G`; Mac files in `Sources/Glamor/macOS/`, iPhone and iPad files in `Sources/Glamor/iOS/` (named `<Name>+iOS.swift`), shared text cleaning in `Sources/Glamor/Text/`.
 - No Komando imports. The Komando logo, terminal palette and ANSI colors stay in komando-apps.

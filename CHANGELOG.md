@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v0.11.0 - 2026-12-30
+
+Semver level: MINOR. No Swift API change. The HTML preview bundle's global is renamed from `window.Komando` to `window.Glamor`; a page that reads the old name must change with it. Everything else is docs, previews and checks.
 
 - **Docs: one token namespace.** Every guide and component card names the Swift tokens `G` (the old `K.` and `MK.` are gone), and the HTML preview bundle's global is `window.Glamor`.
 - **Docs: every card says its scope.** A `**Scope:**` line under each card's title says whether the part is general or draws one app's screen; general cards describe the part in general words.
@@ -11,6 +13,8 @@
 - **Docs: preview cards for `Sidebar`, `SidebarSearch`, `SidebarSection`, `VerdictPill`, `FoldChip`, `DetailPanel`, `BackLink`, `DecisionChain`, `ExplainBox` and `ParentChain`.**
 - **Changelog:** v0.5.0 to v0.8.0 end with the rollback line of their release page; v0.7.0 and v0.8.0 list what an app sees apart from tests, CI and tools; v0.2.0 carries its release date, 2026-11-27.
 - **Inside Glamor: `scripts/check-docs.py`** (in CI, with its tests) fails on an internal tracking number in any text file, on the old token namespaces, on a card without a preview or a scope line, and on a folder `ARCHITECTURE.md` does not list. Internal reference numbers and notes are gone from source comments, tests, scripts and docs.
+
+Rollback: pin `exact: "0.10.0"` again; for the HTML preview bundle, read `window.Komando` from the 0.10.0 bundle.
 
 ## v0.10.0 - 2026-12-30
 
