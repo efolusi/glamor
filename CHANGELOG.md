@@ -1,9 +1,10 @@
 # Changelog
 
-## v0.11.0 - 2026-12-30
+## v0.11.0 - 2026-12-31
 
-Semver level: MINOR. No Swift API change. The HTML preview bundle's global is renamed from `window.Komando` to `window.Glamor`; a page that reads the old name must change with it. Everything else is docs, previews and checks.
+Semver level: MINOR. New public values, nothing removed: the 18 severity colours in `GlamorTokens.Color`. The HTML preview bundle's global is renamed from `window.Komando` to `window.Glamor`; a page that reads the old name must change with it. Everything else is docs, previews and checks.
 
+- **Changed: Glamor vendors design-tokens v0.22.0, after v0.20.0.** v0.21.0 adds the severity palette: `severityCritical`, `severityHigh`, `severityMedium`, `severityLow`, `severityInfo` and `severityUnrated`, each with `Solid`, `Bg` and `Text`, light and dark; v0.22.0 changes docs only. Every older value stays. No Glamor part draws the palette yet. `GlassTests` pins the new tag and commit.
 - **Docs: one token namespace.** Every guide and component card names the Swift tokens `G` (the old `K.` and `MK.` are gone), and the HTML preview bundle's global is `window.Glamor`.
 - **Docs: every card says its scope.** A `**Scope:**` line under each card's title says whether the part is general or draws one app's screen; general cards describe the part in general words.
 - **Docs: guides match the code.** The Mac type scale is 11, 12, 13, 16, 18 and 21 in every guide; paths and commands name files that exist (`Sources/Glamor/macOS/Motion.swift`, no Makefile); a kind's tint is passed to the part (`IconTile(symbol:tint:)`), not to a `Family.tint` that does not exist; the iconography audit points to the symbol list in `guidelines/overview.md`; a missing iOS part is asked for with an issue.
