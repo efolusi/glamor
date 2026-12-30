@@ -173,23 +173,27 @@ public struct OutputText: View {
 /// progress, `ok` when complete or healthy, `warn` when nearly full). The number always sits beside it. Every tone
 /// holds 3:1 on the track in light, dark and both Increase contrast modes. The track is not `border`: that turns
 /// mid-tone with Increase contrast, and `ok`, `warn` and `danger` were 1.65 to 1.94:1 on it.
+/// VoiceOver reads it as the system's progress indicator, with its value as "60 percent".
 public struct ProgressBar: View {
     /// 0…1.
     public let value: Double
     /// Nil: the product's accent edge.
     public var tone: Color?
     @Environment(\.accentTheme) private var accent
+    /// The value kept inside 0…1: what is drawn and what is read.
+    private var share: Double { min(max(value, 0), 1) }
     public var body: some View {
         GeometryReader { g in
             ZStack(alignment: .leading) {
                 Capsule().fill(Color(GlamorTokens.Color.surfaceTrack))
-                Capsule().fill(tone ?? accent.edge).frame(width: g.size.width * min(max(value, 0), 1))
+                Capsule().fill(tone ?? accent.edge).frame(width: g.size.width * share)
                     .gAnimation(.progress, value: value)   // motion-progress: never jumps (it does with Reduce Motion)
             }
         }
         .frame(height: G.Line.bar)
-        .accessibilityElement()
-        .accessibilityValue(GlamorText.string(.percent, Int((min(max(value, 0), 1) * 100).rounded())))
+        .accessibilityRepresentation {
+            ProgressView(value: share).accessibilityValue(GlamorText.string(.percent, Int((share * 100).rounded())))
+        }
     }
 
     public init(value: Double, tone: Color? = nil) {

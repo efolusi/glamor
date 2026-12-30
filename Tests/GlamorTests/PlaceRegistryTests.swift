@@ -173,6 +173,29 @@ struct PlaceRegistryTests {
         #expect(Self.good.results(for: "zebra").isEmpty)
     }
 
+    /// The data is the app's, in the person's language: Indonesian titles and keywords are found the same way.
+    @Test func aSearchFindsIndonesianWords() {
+        let catatan = Place(id: "notes", title: "Catatan", symbol: "note.text", features: [
+            PlaceFeature(id: "notes.pin", title: "Sematkan catatan", keywords: ["favorit", "bintang"]),
+            PlaceFeature(id: "notes.export", title: "Ekspor sebagai teks"),
+        ])
+        let registry = PlaceRegistry(home: Place(id: "home", title: "Beranda", symbol: "house"),
+                                     sections: [PlaceSection(id: "work", title: "Pekerjaan Anda", shortTitle: "Kerja", symbol: "folder", places: [catatan])],
+                                     settings: Place(id: "settings", title: "Pengaturan", symbol: "gearshape"))
+        #expect(registry.results(for: "beranda").map(\.id) == ["home"])
+        #expect(registry.results(for: "CATATAN").map(\.id) == ["notes", "notes/notes.pin"], "the place, then the feature that names it")
+        #expect(registry.results(for: "catatan sematkan").map(\.id) == ["notes/notes.pin"], "the words in any order")
+        #expect(registry.results(for: "bintang").map(\.id) == ["notes/notes.pin"], "by a keyword")
+        #expect(registry.results(for: "notes").isEmpty, "an id is the app's key, not a word a person types")
+    }
+
+    /// ⌘K lists places and features together, so a hit's id must tell a place from a feature inside it.
+    @Test func aHitIsIdentifiedByItsPlaceAndItsFeature() {
+        let found = Self.good.results(for: "t")
+        #expect(found.map(\.id) == ["notes", "tags", "settings", "notes/notes.pin", "notes/notes.export", "tags/tags.merge"])
+        #expect(Set(found.map(\.id)).count == found.count, "no two hits share an id")
+    }
+
     // MARK: A feature with no entry
 
     /// The "15 with no way in" fault: the app lists the feature ids it promises and the registry must hold each one.

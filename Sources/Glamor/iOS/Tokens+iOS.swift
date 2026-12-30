@@ -27,6 +27,8 @@ public enum G {
     public static let subtle = Color(T.surfaceSunken)
     public static let field = Color(T.surfaceSubtle)               // a search field's fill, as on the Mac
     public static let border = Color(T.borderDefault)              // decorative; the control edge with Increase Contrast
+    /// border's colour used as a fill (the skeleton's band): it does not darken with Increase Contrast, as on the Mac.
+    static let borderFill = Color(GlamorTokens.ColorPair(light: T.borderDefault.light, dark: T.borderDefault.dark))
     public static let controlEdge = Color(T.borderControl)         // a control's outline, 3:1 or more
     public static let text = Color(T.textPrimary)
     public static let text2 = Color(T.textSecondary)

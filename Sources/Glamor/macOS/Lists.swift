@@ -164,19 +164,19 @@ public struct ListSectionLabel: View {
     public let title: String
     public init(_ title: String) { self.title = title }
     public var body: some View {
-        Text(title.uppercased()).textStyle(.sectionLabel).tracking(G.Font.sectionTracking).foregroundStyle(G.text3)
+        Text(title).textStyle(.sectionLabel).textCase(.uppercase).tracking(G.Font.sectionTracking).foregroundStyle(G.text3)
             .frame(height: G.Height.line16)
             .padding(.horizontal, G.Row.padding).padding(.top, G.Space.s12).padding(.bottom, G.Space.s4)
             .accessibilityAddTraits(.isHeader)
     }
 }
 
-/// "PRODUCTION": a group's name above a card of rows, inset 16 so it lines up with the names in the card.
+/// "PRODUCTION": a group's name, cased by the system for the person's language, above a card of rows, inset 16 so it lines up with the names in the card.
 public struct CardSectionLabel: View {
     public let title: String
     public init(_ title: String) { self.title = title }
     public var body: some View {
-        Text(title.uppercased()).textStyle(.sectionLabel).tracking(G.Font.sectionTracking).foregroundStyle(G.text3)
+        Text(title).textStyle(.sectionLabel).textCase(.uppercase).tracking(G.Font.sectionTracking).foregroundStyle(G.text3)
             .padding(.horizontal, G.Space.s16)
             .accessibilityAddTraits(.isHeader)
     }
@@ -283,10 +283,7 @@ public struct FilterField: View {
                     .textStyle(.body).accessibilityLabel(placeholder).focused($focused)
                     .focusEffectDisabled()   // the box's own `focus` border is the one ring (glamor#194)
                 if !text.isEmpty {
-                    Button { text = "" } label: { Image(systemName: "xmark.circle.fill").icon(G.Icon.sm) }
-                        .plainFocusButton(G.Radius.r4).foregroundStyle(G.text3)
-                        .help(GlamorText.string(.clearFilter))
-                        .accessibilityLabel(GlamorText.string(.clearFilter))
+                    ClearTextButton(text: $text, glyph: G.Icon.sm, name: GlamorText.string(.clearFilter))
                 }
             }
         }

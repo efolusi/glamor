@@ -76,24 +76,22 @@ public struct DelayedSpinner: View {
     }
 }
 
-/// The skeleton of a list that has not answered yet: placeholder rows in the shape of the real ones,
-/// static and shown after 300 ms. VoiceOver hears the words instead.
+/// The skeleton of a list that has not answered yet: placeholder rows in the shape of the real ones, shown after 300 ms.
+/// They move as the Mac's `Skeleton` does: a band sweeps over each shape in the reading direction, and with Reduce Motion the
+/// shapes pulse in place instead, so the list never reads as hung. VoiceOver hears the words instead.
 public struct ListSkeleton: View {
     public let text: String
     public var rows: Int = 4
     @State private var shown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     public var body: some View {
+        let motion = SkeletonMotion.resolved(reduceMotion: reduceMotion)
         List {
             if shown {
                 Section {
                     ForEach(0..<rows, id: \.self) { _ in
-                        HStack(spacing: G.Space.s12) {
-                            RoundedRectangle(cornerRadius: G.Radius.r8).fill(G.subtle).frame(width: G.Tile.t32, height: G.Tile.t32)
-                            VStack(alignment: .leading, spacing: G.Space.s4) {
-                                Text(GlamorText.string(.skeletonItemName)).font(G.bodyStrong)
-                                Text(GlamorText.string(.skeletonDetailLine)).font(G.monoSmall)
-                            }
-                            .redacted(reason: .placeholder)
+                        TimelineView(G.Motion.loopClock(paused: motion == .still)) { context in
+                            ListSkeletonRow(motion: motion, phase: motion.phase(at: context.date))
                         }
                     }
                 } header: { Text(text).textCase(nil) }
@@ -110,6 +108,32 @@ public struct ListSkeleton: View {
     public init(text: String, rows: Int = 4) {
         self.text = text
         self.rows = rows
+    }
+}
+
+/// One frame of a `ListSkeleton` row: a tile and two lines. Each line is as wide as the hidden words under it, so it grows with
+/// Dynamic Type as the real row does.
+struct ListSkeletonRow: View {
+    let motion: SkeletonMotion
+    let phase: Double
+
+    var body: some View {
+        HStack(spacing: G.Space.s12) {
+            SkeletonFace(motion: motion, phase: phase, width: G.Tile.t32, height: G.Tile.t32, radius: G.Radius.r8)
+            VStack(alignment: .leading, spacing: G.Space.s4) {
+                line(Text(GlamorText.string(.skeletonItemName)).font(G.bodyStrong))
+                line(Text(GlamorText.string(.skeletonDetailLine)).font(G.monoSmall))
+            }
+        }
+    }
+
+    private func line(_ words: Text) -> some View {
+        words.lineLimit(1).hidden().overlay {
+            GeometryReader { room in
+                SkeletonFace(motion: motion, phase: phase, width: room.size.width, height: room.size.height)
+            }
+            .padding(.vertical, G.Space.s2)
+        }
     }
 }
 

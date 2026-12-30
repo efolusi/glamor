@@ -248,6 +248,30 @@ public struct LinkButton: View {
     }
 }
 
+/// The button that empties a search or filter field. Its glyph keeps the size and the place it has in the field; the button
+/// around it reaches 6 further on every side, so the target is 24 pt or more (WCAG 2.5.8): 24 round a 12 glyph, 28 round a 16.
+/// The reach is taken back from the layout, so nothing in the field moves, and the focus ring sits inside the larger target,
+/// 4 out from the glyph.
+struct ClearTextButton: View {
+    static let reach = G.Space.s4 + G.Space.s2
+    @Binding var text: String
+    let glyph: CGFloat
+    /// The tooltip and what VoiceOver reads.
+    let name: String
+
+    var body: some View {
+        Button { text = "" } label: {
+            Image(systemName: "xmark.circle.fill").icon(glyph)
+                .frame(width: glyph + 2 * Self.reach, height: glyph + 2 * Self.reach)
+                .contentShape(Rectangle())
+        }
+        .plainFocusInsideButton(G.Radius.r8).foregroundStyle(G.text3)
+        .help(name)
+        .accessibilityLabel(name)
+        .padding(-Self.reach)
+    }
+}
+
 /// The search line on top of a page, 40 high, with an optional compact action on the right (Connect)
 /// or other compact (28) controls in `accessory`.
 /// On glass its edge is promised 3:1 against the surface tokens only; over photos, video or pure black or white
@@ -283,10 +307,7 @@ public struct SearchBar<Accessory: View>: View {
                 .focusEffectDisabled()   // the field's own `focus` border is the one ring (glamor#194)
                 .onSubmit { action?() }
             if !text.isEmpty {
-                Button { text = "" } label: { Image(systemName: "xmark.circle.fill").icon(G.Icon.md) }
-                    .plainFocusButton(G.Radius.r4).foregroundStyle(G.text3)
-                    .help(GlamorText.string(.clearSearch))
-                    .accessibilityLabel(GlamorText.string(.clearSearch))
+                ClearTextButton(text: $text, glyph: G.Icon.md, name: GlamorText.string(.clearSearch))
             }
             if let actionTitle, let action {
                 Button(actionTitle, action: action).secondaryButton(compact: true).disabled(text.isEmpty)
