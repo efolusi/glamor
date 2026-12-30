@@ -226,5 +226,43 @@ struct ConnectionPartsTests {
         #expect(scene.press(node), "the tree:\n\(scene.dump())")
         #expect(pressed)
     }
+
+    // MARK: Text grows, never cut
+
+    private static let root = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+
+    private func source(_ path: String) throws -> String {
+        try String(contentsOf: Self.root.appendingPathComponent(path), encoding: .utf8)
+    }
+
+    /// At the largest text sizes every line wraps: no part cuts a heading, a link or a label with an ellipsis.
+    @Test func noPartCutsItsText() throws {
+        for file in ["BackLink", "DecisionChain", "ParentChain", "ExplainBox"] {
+            let text = try source("Sources/Glamor/Text/\(file).swift")
+            #expect(!text.contains("lineLimit("), "\(file) limits its lines")
+            #expect(!text.contains("truncationMode("), "\(file) truncates")
+        }
+        let link = try source("Sources/Glamor/Text/ExplainBox.swift")
+        #expect(link.components(separatedBy: "Text(link)").dropFirst().allSatisfy { $0.prefix(120).contains("fixedSize(horizontal: false, vertical: true)") },
+                "the explain box link must wrap")
+    }
+
+    /// A path breaks after "/" and "." (a zero-width space there), so Text never has to hyphenate inside a name.
+    @Test func aPathBreaksAtSlashesAndDotsOnly() {
+        let zw = "\u{200B}"
+        #expect(ParentChain.breakable("/usr/bin/bash") == "/\(zw)usr/\(zw)bin/\(zw)bash")
+        #expect(ParentChain.breakable("bin/Runner.Worker") == "bin/\(zw)Runner.\(zw)Worker")
+        #expect(ParentChain.breakable("bin/Runner.Worker").replacingOccurrences(of: zw, with: "") == "bin/Runner.Worker")
+        let text = (try? source("Sources/Glamor/Text/ParentChain.swift")) ?? ""
+        #expect(text.contains("Text(Self.breakable(path))"), "the drawn path uses the break points")
+    }
+
+    /// On iOS at the accessibility sizes the word Soon moves under the name, so the name keeps its whole width.
+    @Test func soonMovesUnderTheNameAtAccessibilitySizes() throws {
+        let ios = try source("Sources/Glamor/iOS/SidebarItem+iOS.swift")
+        #expect(ios.contains("typeSize.isAccessibilitySize"))
+        #expect(ios.contains("VStack(alignment: .leading"))
+    }
 }
 #endif
