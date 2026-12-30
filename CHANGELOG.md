@@ -4,7 +4,8 @@
 
 Semver level: MINOR. New public values, nothing removed: the 18 severity colours in `GlamorTokens.Color`. The HTML preview bundle's global is renamed from `window.Komando` to `window.Glamor`; a page that reads the old name must change with it. Everything else is docs, previews and checks.
 
-- **Changed: Glamor vendors design-tokens v0.22.0, after v0.20.0.** v0.21.0 adds the severity palette: `severityCritical`, `severityHigh`, `severityMedium`, `severityLow`, `severityInfo` and `severityUnrated`, each with `Solid`, `Bg` and `Text`, light and dark; v0.22.0 changes docs only. Every older value stays. No Glamor part draws the palette yet. `GlassTests` pins the new tag and commit.
+- **Changed: Glamor vendors design-tokens v0.22.0, after v0.20.0.** v0.21.0 adds the severity palette: `severityCritical`, `severityHigh`, `severityMedium`, `severityLow`, `severityInfo` and `severityUnrated`, each with `Solid`, `Bg` and `Text`, light and dark; v0.22.0 changes no token. Every older value stays. No Glamor part draws the palette yet. `GlassTests` pins the new tag and commit.
+- **Docs: one version to pin.** `guidelines/consuming.md` still pinned 0.9.0; it now names this version, and `scripts/check-docs.py` fails when the README or a guide pins another version than the newest one here.
 - **Docs: one token namespace.** Every guide and component card names the Swift tokens `G` (the old `K.` and `MK.` are gone), and the HTML preview bundle's global is `window.Glamor`.
 - **Docs: every card says its scope.** A `**Scope:**` line under each card's title says whether the part is general or draws one app's screen; general cards describe the part in general words.
 - **Docs: guides match the code.** The Mac type scale is 11, 12, 13, 16, 18 and 21 in every guide; paths and commands name files that exist (`Sources/Glamor/macOS/Motion.swift`, no Makefile); a kind's tint is passed to the part (`IconTile(symbol:tint:)`), not to a `Family.tint` that does not exist; the iconography audit points to the symbol list in `guidelines/overview.md`; a missing iOS part is asked for with an issue.
@@ -15,7 +16,7 @@ Semver level: MINOR. New public values, nothing removed: the 18 severity colours
 - **Changelog:** v0.5.0 to v0.8.0 end with the rollback line of their release page; v0.7.0 and v0.8.0 list what an app sees apart from tests, CI and tools; v0.2.0 carries its release date, 2026-11-27.
 - **Inside Glamor: `scripts/check-docs.py`** (in CI, with its tests) fails on an internal tracking number in any text file, on the old token namespaces, on a card without a preview or a scope line, and on a folder `ARCHITECTURE.md` does not list. Internal reference numbers and notes are gone from source comments, tests, scripts and docs.
 
-Rollback: pin `exact: "0.10.0"` again; for the HTML preview bundle, read `window.Komando` from the 0.10.0 bundle.
+Rollback: pin `exact: "0.10.0"` again. The 18 `severity*` colours are gone there, so an app that reads one stops compiling: take those reads out first. For the HTML preview bundle, read `window.Komando` from the 0.10.0 bundle.
 
 ## v0.10.0 - 2026-12-30
 
