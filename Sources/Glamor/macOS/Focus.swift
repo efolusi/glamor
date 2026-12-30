@@ -19,6 +19,9 @@ public struct FocusRing: ViewModifier {
     /// A list row draws its ring inside, on the ListRow highlight's own shape (G.Row.radius): outside, a
     /// CardList's clip and the next row would cut it.
     public var inside: Bool = false
+    /// How far an inside ring sits in from the shape's edges. A ring at a table's edge with `inset` G.Line.focusOffset and radius
+    /// G.Radius.r8 stays clear of a card's 12-pt corner clip (RingInsideClipTests).
+    var inset: CGFloat = 0
 
     public func body(content: Content) -> some View {
         content
@@ -34,7 +37,7 @@ public struct FocusRing: ViewModifier {
                                 .strokeBorder(accent.focus, lineWidth: G.Line.strong)
                         }
                     }
-                    .padding(inside ? 0 : -(G.Line.focusOffset + G.Line.strong))
+                    .padding(inside ? inset : -(G.Line.focusOffset + G.Line.strong))
                     .allowsHitTesting(false)
                 }
             }
@@ -99,15 +102,19 @@ public extension View {
 struct PlainFocusStyle: ButtonStyle {
     var radius: CGFloat = G.Radius.r8
     var inside: Bool = false
+    var inset: CGFloat = 0
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
+        var ring = FocusRing(radius: radius, inside: inside)
+        ring.inset = inset
+        return configuration.label
             .environment(\.buttonPressed, configuration.isPressed)
-            .modifier(FocusRing(radius: radius, inside: inside))
+            .modifier(ring)
     }
 
-    init(radius: CGFloat = G.Radius.r8, inside: Bool = false) {
+    init(radius: CGFloat = G.Radius.r8, inside: Bool = false, inset: CGFloat = 0) {
         self.radius = radius
         self.inside = inside
+        self.inset = inset
     }
 }
 
@@ -120,6 +127,14 @@ public extension View {
     /// `.plain` for a row's button in a card (Hosts, Connections, Jobs): the ring on the row highlight's shape.
     func plainFocusRowButton() -> some View {
         buttonStyle(PlainFocusStyle(inside: true)).focusFed()
+    }
+}
+
+extension View {
+    /// `.plain` with the ring inside the button, `G.Line.focusOffset` in from its edges: for a button at the edge of a clipped
+    /// container (a DataTable header in a card), where a ring outside would be cut.
+    func plainFocusInsideButton(_ radius: CGFloat = G.Radius.r8) -> some View {
+        buttonStyle(PlainFocusStyle(radius: radius, inside: true, inset: G.Line.focusOffset)).focusFed()
     }
 }
 

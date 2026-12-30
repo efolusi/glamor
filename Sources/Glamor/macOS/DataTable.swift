@@ -199,7 +199,8 @@ public struct DataTable<Item: Identifiable, Cells: View>: View {
                 .frame(maxHeight: .infinity)
                 .contentShape(Rectangle())
             }
-            .plainFocusButton(G.Radius.r4)
+            // Inside the header cell: the first and last cells meet the table's edge, where a card's clip cuts a ring outside.
+            .plainFocusInsideButton()
             .accessibilityLabel(column.title)
             .accessibilityValue(on ? (up ? GlamorText.string(.tableSortedUp) : GlamorText.string(.tableSortedDown)) : "")
             .accessibilityHint(GlamorText.string(.tableSortHint, column.title))
