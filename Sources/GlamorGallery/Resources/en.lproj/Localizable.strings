@@ -15,6 +15,57 @@
 /* Demo button. */
 "action.save" = "Save";
 
+/* Place name in the connection scene: the list the back link returns to. */
+"conn.connections" = "Connections";
+
+/* Card title in the connection scene: a decision chain that ended in a denial. */
+"conn.denied" = "Why it was denied";
+
+/* The deciding step of the decision chain in the connection scene. */
+"conn.modeHit" = "Mode: Allow and log";
+
+/* A skipped step of the denied decision chain in the connection scene. */
+"conn.modeSkipped" = "The mode was not needed: a rule decided first.";
+
+/* The line under the deciding step in the connection scene. */
+"conn.modeWhat" = "Everything without a rule is allowed and logged";
+
+/* A step of the decision chain in the connection scene. */
+"conn.noRule" = "No rule for curl";
+
+/* The line under a decision chain step in the connection scene. */
+"conn.noRuleWhat" = "Your rules do not name this program";
+
+/* A place that is not built yet, in the connection scene's sidebar. */
+"conn.reports" = "Reports";
+
+/* The deciding step of the denied decision chain in the connection scene. */
+"conn.ruleHit" = "Rule 1 matched";
+
+/* The line under the matched rule; the rule id follows it. */
+"conn.ruleWhat" = "Deny wget to every website and address";
+
+/* Place name in the connection scene's sidebar. */
+"conn.rules" = "Rules";
+
+/* Card title in the connection scene: the parent chain. */
+"conn.started" = "Started by";
+
+/* The page name in the connection scene's crumb. */
+"conn.title" = "Connection 12";
+
+/* Explain box link in the connection scene. */
+"conn.udpSee" = "See the real connection";
+
+/* Explain box title in the connection scene. */
+"conn.udpTitle" = "Address check, nothing sent";
+
+/* Explain box answer in the connection scene. */
+"conn.udpWhat" = "Before connecting, your system tests each address of the server with a UDP socket to pick the best one. No data goes out.";
+
+/* Card title in the connection scene: the decision chain. */
+"conn.why" = "Why";
+
 /* What VoiceOver reads for the count on the Doctor row of the sidebar demo. %@ is the number. */
 "count.findings" = "%@ findings to review";
 

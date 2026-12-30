@@ -308,6 +308,10 @@ run light strings --appearance light
 scene readout
 run light strings --appearance light
 
+# The connection page's parts: the places, the back link and the explain box's link, and the parts' spoken lines.
+scene connection
+run light strings --appearance light
+
 # The four AppKit-drawn controls as a picture (GL100): ImageRenderer cannot draw them, a real window can.
 scene appkit
 run light picture --appearance light

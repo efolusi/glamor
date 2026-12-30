@@ -24,6 +24,15 @@ Appearance :: case light = "", dark = ""  [os(macOS)]
 Appearance :: public static func start(stored: String?, deviceIsDark: Bool) -> Appearance  [os(macOS)]
 Appearance :: public var id: String  [os(macOS)]
 Appearance :: public var scheme: ColorScheme  [os(macOS)]
+BackLink :: public init(_ parent: String, current: String? = nil, action: @escaping () -> Void)
+BackLink :: public let current: String?
+BackLink :: public let parent: String
+BackLink :: public static let crumbGap  [os(macOS)]
+BackLink :: public static let iconGap
+BackLink :: public static let minHeight  [!(os(macOS))]
+BackLink :: public static let minHeight  [os(macOS)]
+BackLink :: public var body: some View  [!(os(macOS))]
+BackLink :: public var body: some View  [os(macOS)]
 Banner :: @ViewBuilder public var actions: () -> Actions  [os(macOS)]
 Banner :: public enum Kind  [os(macOS)]
 Banner :: public init(kind: Kind, title: String, detail: String?, @ViewBuilder actions: @escaping () -> Actions)  [os(macOS)]
@@ -101,6 +110,23 @@ DataTableSort :: public init(column: String, ascending: Bool = true)  [os(macOS)
 DataTableSort :: public static func order(_ keys: [String?], ascending: Bool) -> [Int]  [os(macOS)]
 DataTableSort :: public var ascending: Bool  [os(macOS)]
 DataTableSort :: public var column: String  [os(macOS)]
+DecisionChain :: public init(verdict: VerdictPill.Verdict, steps: [DecisionStep])
+DecisionChain :: public let steps: [DecisionStep]
+DecisionChain :: public let verdict: VerdictPill.Verdict
+DecisionChain :: public static let iconGap
+DecisionChain :: public static let iconSide
+DecisionChain :: public static let rowGap
+DecisionChain :: public var body: some View
+DecisionStep :: public enum Role: Sendable, CaseIterable
+DecisionStep :: public init(symbol: String, title: String, detail: String? = nil, key: String? = nil, role: Role)
+DecisionStep :: public let detail: String?
+DecisionStep :: public let key: String?
+DecisionStep :: public let role: Role
+DecisionStep :: public let symbol: String
+DecisionStep :: public let title: String
+DecisionStep.Role :: case checked
+DecisionStep.Role :: case decided
+DecisionStep.Role :: case skipped
 Decor :: public init(_ pattern: DecorPattern = .mesh, fade: Bool = false)
 Decor :: public var body: some View
 DecorPattern :: case dots
@@ -188,6 +214,20 @@ ErrorBanner :: public init(title: String, hint: String?)  [os(macOS)]
 ErrorBanner :: public let hint: String?  [os(macOS)]
 ErrorBanner :: public let title: String  [os(macOS)]
 ErrorBanner :: public var body: some View  [os(macOS)]
+ExplainBox :: public init(symbol: String, title: String, text: String)
+ExplainBox :: public init(symbol: String, title: String, text: String, link: String, action: @escaping () -> Void)
+ExplainBox :: public let link: String?
+ExplainBox :: public let symbol: String
+ExplainBox :: public let text: String
+ExplainBox :: public let title: String
+ExplainBox :: public static let horizontalPadding
+ExplainBox :: public static let iconGap
+ExplainBox :: public static let iconSide
+ExplainBox :: public static let linkMinHeight  [!(os(macOS))]
+ExplainBox :: public static let linkMinHeight  [os(macOS)]
+ExplainBox :: public static let radius
+ExplainBox :: public static let verticalPadding
+ExplainBox :: public var body: some View
 FailureLine :: public init(text: String)  [os(iOS)]
 FailureLine :: public let text: String  [os(iOS)]
 FailureLine :: public var body: some View  [os(iOS)]
@@ -299,6 +339,7 @@ G :: public static let field  [os(macOS)]
 G :: public static let focus  [os(macOS)]
 G :: public static let headline  [os(iOS)]
 G :: public static let icon  [os(iOS)]
+G :: public static let link  [os(iOS)]
 G :: public static let link  [os(macOS)]
 G :: public static let listColumn: CGFloat  [os(iOS)]
 G :: public static let listColumnNarrow: CGFloat  [os(iOS)]
@@ -418,6 +459,7 @@ G.Line :: public static let bar: CGFloat  [os(macOS)]
 G.Line :: public static let focusOffset: CGFloat  [os(macOS)]
 G.Line :: public static let hair: CGFloat  [os(iOS)]
 G.Line :: public static let hair: CGFloat  [os(macOS)]
+G.Line :: public static let strong: CGFloat  [os(iOS)]
 G.Line :: public static let strong: CGFloat  [os(macOS)]
 G.Motion :: @MainActor public static var systemReducesMotion: Bool  [os(macOS)]
 G.Motion :: public static func animation(_ token: PhoneMotion.Token, reduceMotion: Bool) -> Animation  [os(iOS)]
@@ -1080,6 +1122,15 @@ PageSection :: public let title: String  [os(macOS)]
 PageSection :: public var body: some View  [os(macOS)]
 PageSection :: public var subtitle: String?  [os(macOS)]
 PageSection where Trailing == EmptyView :: init(_ title: String, subtitle: String? = nil, @ViewBuilder content: @escaping () -> Content)  [os(macOS)]
+ParentChain :: public enum Entry: Hashable, Sendable
+ParentChain :: public init(_ entries: [Entry])
+ParentChain :: public let entries: [Entry]
+ParentChain :: public static let inset
+ParentChain :: public static let railWidth
+ParentChain :: public static let rowGap
+ParentChain :: public var body: some View
+ParentChain.Entry :: case notRecorded
+ParentChain.Entry :: case path(String)
 PhoneMotion :: public enum Token: Sendable  [os(iOS)]
 PhoneMotion :: public static func holdLeft(shownFor: Duration) -> Duration  [os(iOS)]
 PhoneMotion :: public static func seconds(_ token: Token, reduceMotion: Bool) -> TimeInterval  [os(iOS)]
@@ -1224,10 +1275,10 @@ SidebarColumn :: public var body: some View  [os(macOS)]
 SidebarCount :: public init(_ value: Int, spoken: String)
 SidebarCount :: public let spoken: String
 SidebarCount :: public let value: Int
-SidebarItem :: public init(_ title: String, symbol: String, isSelected: Bool, count: SidebarCount? = nil, help: String? = nil, action: @escaping () -> Void)  [os(iOS)]
-SidebarItem :: public init(_ title: String, symbol: String, isSelected: Bool, count: SidebarCount? = nil, help: String? = nil, action: @escaping () -> Void)  [os(macOS)]
-SidebarItem :: public init(place: Place, selection: Binding<Place.ID>, count: SidebarCount? = nil)  [os(iOS)]
-SidebarItem :: public init(place: Place, selection: Binding<Place.ID>, count: SidebarCount? = nil)  [os(macOS)]
+SidebarItem :: public init(_ title: String, symbol: String, isSelected: Bool, count: SidebarCount? = nil, isSoon: Bool = false, help: String? = nil, action: @escaping () -> Void)  [os(iOS)]
+SidebarItem :: public init(_ title: String, symbol: String, isSelected: Bool, count: SidebarCount? = nil, isSoon: Bool = false, help: String? = nil, action: @escaping () -> Void)  [os(macOS)]
+SidebarItem :: public init(place: Place, selection: Binding<Place.ID>, count: SidebarCount? = nil, isSoon: Bool = false)  [os(iOS)]
+SidebarItem :: public init(place: Place, selection: Binding<Place.ID>, count: SidebarCount? = nil, isSoon: Bool = false)  [os(macOS)]
 SidebarItem :: public var body: some View  [os(iOS)]
 SidebarItem :: public var body: some View  [os(macOS)]
 SidebarRail :: public init(registry: PlaceRegistry, area: Binding<String>, @ViewBuilder footer: () -> Footer)  [os(macOS)]
@@ -1458,6 +1509,7 @@ public enum SplitSize  [os(macOS)]
 public enum SwitchSize: Sendable  [os(macOS)]
 public enum WaitHold  [os(macOS)]
 public struct AccentTheme: Equatable, Sendable
+public struct BackLink: View
 public struct Banner<Actions: View>: View  [os(macOS)]
 public struct BusyLine<Done: View>: View  [os(macOS)]
 public struct ButtonLabelStyle: LabelStyle  [os(macOS)]
@@ -1471,6 +1523,8 @@ public struct DashedDivider: View  [os(macOS)]
 public struct DataTable<Item: Identifiable, Cells: View>: View  [os(macOS)]
 public struct DataTableColumn  [os(macOS)]
 public struct DataTableSort: Equatable, Sendable  [os(macOS)]
+public struct DecisionChain: View
+public struct DecisionStep: Sendable
 public struct Decor: View
 public struct DelayedLoading<Content: View>: View  [os(macOS)]
 public struct DelayedProgress: View  [os(iOS)]
@@ -1488,6 +1542,7 @@ public struct DetailPanel<Content: View>: View  [os(iOS)]
 public struct DetailPanel<Content: View>: View  [os(macOS)]
 public struct EmptyState<Actions: View>: View  [os(macOS)]
 public struct ErrorBanner: View  [os(macOS)]
+public struct ExplainBox: View
 public struct FailureLine: View  [os(iOS)]
 public struct FieldBox<Content: View>: View  [os(macOS)]
 public struct FilterField: View  [os(macOS)]
@@ -1512,6 +1567,7 @@ public struct MoreMenu<Items: View>: View  [os(macOS)]
 public struct OutputText: View  [os(macOS)]
 public struct Page<Content: View>: View  [os(macOS)]
 public struct PageSection<Content: View, Trailing: View>: View  [os(macOS)]
+public struct ParentChain: View
 public struct Pill: View  [os(iOS)]
 public struct Pill: View  [os(macOS)]
 public struct Place: Identifiable, Hashable, Sendable

@@ -44,6 +44,8 @@ public enum G {
     public static let accentText = Color(T.accentText)
     /// The one mark of a chosen item, so selection never rests on a fill alone; as on the Mac.
     public static let selectedMarker = Color(T.accentSubtleFg)
+    /// A link's words (a back link, a link in an explain box): 4.5:1 or more on the panel and the sunken ground, as on the Mac.
+    public static let link = Color(T.textLink)
     public static let ok = Color(T.success600)
     public static let warn = Color(T.warning600)
     public static let danger = Color(T.danger600)
@@ -147,6 +149,8 @@ public enum G {
     /// Hairlines and borders, as the Mac's G.Line.hair: the main action's 1px accent rim.
     public enum Line {
         public static let hair: CGFloat = 1
+        /// A strong line, as the Mac's G.Line.strong: the parent chain's rail.
+        public static let strong: CGFloat = 2
     }
 
     /// A status dot, as the Mac's G.Dot.d8.

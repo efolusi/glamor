@@ -739,6 +739,9 @@ let scenes: [String: SceneSpec] = [
     // The table readout: the head's words and the scroll area's value say the same rows.
     "readout": SceneSpec(name: "readout", readyButtons: 3, readyTexts: 0, expected: [],
                          pixels: nil, afterActions: readoutStrings, sheet: nil, dumpsTree: true),
+    // The connection page's parts: three places (one not built yet), the back link and the explain box's link.
+    "connection": SceneSpec(name: "connection", readyButtons: 5, readyTexts: 0, expected: [],
+                            pixels: nil, afterActions: connectionStrings, sheet: nil),
     // The four AppKit-drawn controls, held still for a picture (GL100). Only the picture mode runs on it.
     "appkit": SceneSpec(name: "appkit", readyButtons: 1, readyTexts: 0, expected: [],
                         pixels: nil, afterActions: nil, sheet: nil, picture: appKitPicture),
@@ -1003,6 +1006,35 @@ func detailStrings(_ t: Target) {
     let copy = descendants(t.window).first { spokenName($0) == detailCopy }.map { Control(element: $0) }
     check("voiceover", theme, "the Copy button is a button named \"\(detailCopy)\"", copy.map(holder) ?? "not found; the window holds \(roleCensus(t))",
           "AXButton \"\(detailCopy)\"", copy?.role == "AXButton")
+}
+
+// MARK: Scene connection
+
+/// The connection scene's buttons and the lines its parts read, in English (the strings run is light, en).
+let connectionButtons = ["Connections", "Rules", "Reports", "Back to Connections", "See the real connection"]
+let connectionLines = ["Address check, nothing sent. Before connecting, your system tests each address of the server with a UDP socket to pick the best one. No data goes out.",
+                       "No rule for curl, Your rules do not name this program", "Mode: Allow and log, Everything without a rule is allowed and logged",
+                       "Rule 1 matched, Deny wget to every website and address r-1", "The mode was not needed: a rule decided first.",
+                       "Runner.Worker, /home/runner/actions-runner/cached/2.338.2/bin/Runner.Worker", "bash, /usr/bin/bash", "(earlier not recorded)"]
+
+/// Each place, the back link and the link are buttons by their names; the place not built yet reads "Soon, not available
+/// yet" as its value; each step, parent and the explain box's words are one element; the page's name is a heading.
+func connectionStrings(_ t: Target) {
+    let theme = t.theme
+    for name in connectionButtons {
+        let found = waitUntil(3) { descendants(t.window).contains { spokenName($0) == name && text($0, "AXRole") == "AXButton" } }
+        check("voiceover", theme, "a button named \"\(name)\"", found ? "found" : "not found; the window holds \(roleCensus(t))", "found", found)
+    }
+    let soon = descendants(t.window).first { spokenName($0) == "Reports" }.map { text($0, "AXValue") } ?? ""
+    check("voiceover", theme, "the place not built yet says so", "value \"\(soon)\"", "value \"Soon, not available yet\"", soon == "Soon, not available yet")
+    for line in connectionLines {
+        let n = markElements(t, line).count
+        check("voiceover", theme, "\"\(line.prefix(40))\" is one element", "\(n) found", "1 found", n == 1)
+    }
+    let heading = descendants(t.window).contains { spokenName($0) == "Connection 12" && (text($0, "AXRole") == "AXHeading" || text($0, "AXRoleDescription") == "heading") }
+    check("voiceover", theme, "the page's name \"Connection 12\" is a heading", heading ? "heading" : "the window holds \(roleCensus(t))", "heading", heading)
+    let bare = t.spoken.filter { ["/", "Soon"].contains($0.name) }.map { "\($0.role) \"\($0.name)\"" }
+    check("voiceover", theme, "the crumb's \"/\" and the word \"Soon\" are not read apart", bare.isEmpty ? "none" : bare.joined(separator: ", "), "none", bare.isEmpty)
 }
 
 // MARK: Scene readout

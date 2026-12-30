@@ -91,6 +91,312 @@
         }
       }
     },
+    "conn.connections": {
+      "comment": "Place name in the connection scene: the list the back link returns to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connections"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sambungan"
+          }
+        }
+      }
+    },
+    "conn.denied": {
+      "comment": "Card title in the connection scene: a decision chain that ended in a denial.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why it was denied"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengapa ditolak"
+          }
+        }
+      }
+    },
+    "conn.modeHit": {
+      "comment": "The deciding step of the decision chain in the connection scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode: Allow and log"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode: Izinkan dan catat"
+          }
+        }
+      }
+    },
+    "conn.modeSkipped": {
+      "comment": "A skipped step of the denied decision chain in the connection scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The mode was not needed: a rule decided first."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode tidak dipakai: aturan memutuskan lebih dulu."
+          }
+        }
+      }
+    },
+    "conn.modeWhat": {
+      "comment": "The line under the deciding step in the connection scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything without a rule is allowed and logged"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semua yang tanpa aturan diizinkan dan dicatat"
+          }
+        }
+      }
+    },
+    "conn.noRule": {
+      "comment": "A step of the decision chain in the connection scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No rule for curl"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada aturan untuk curl"
+          }
+        }
+      }
+    },
+    "conn.noRuleWhat": {
+      "comment": "The line under a decision chain step in the connection scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your rules do not name this program"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aturan Anda tidak menyebut program ini"
+          }
+        }
+      }
+    },
+    "conn.reports": {
+      "comment": "A place that is not built yet, in the connection scene's sidebar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laporan"
+          }
+        }
+      }
+    },
+    "conn.ruleHit": {
+      "comment": "The deciding step of the denied decision chain in the connection scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rule 1 matched"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aturan 1 cocok"
+          }
+        }
+      }
+    },
+    "conn.ruleWhat": {
+      "comment": "The line under the matched rule; the rule id follows it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deny wget to every website and address"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tolak wget ke semua situs dan alamat"
+          }
+        }
+      }
+    },
+    "conn.rules": {
+      "comment": "Place name in the connection scene's sidebar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rules"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aturan"
+          }
+        }
+      }
+    },
+    "conn.started": {
+      "comment": "Card title in the connection scene: the parent chain.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Started by"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimulai oleh"
+          }
+        }
+      }
+    },
+    "conn.title": {
+      "comment": "The page name in the connection scene's crumb.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection 12"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sambungan 12"
+          }
+        }
+      }
+    },
+    "conn.udpSee": {
+      "comment": "Explain box link in the connection scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the real connection"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lihat sambungan sebenarnya"
+          }
+        }
+      }
+    },
+    "conn.udpTitle": {
+      "comment": "Explain box title in the connection scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Address check, nothing sent"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cek alamat, tidak ada yang dikirim"
+          }
+        }
+      }
+    },
+    "conn.udpWhat": {
+      "comment": "Explain box answer in the connection scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before connecting, your system tests each address of the server with a UDP socket to pick the best one. No data goes out."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sebelum tersambung, sistem Anda menguji setiap alamat server dengan soket UDP untuk memilih yang terbaik. Tidak ada data yang keluar."
+          }
+        }
+      }
+    },
+    "conn.why": {
+      "comment": "Card title in the connection scene: the decision chain.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengapa"
+          }
+        }
+      }
+    },
     "count.findings": {
       "comment": "What VoiceOver reads for the count on the Doctor row of the sidebar demo. %@ is the number.",
       "extractionState": "manual",

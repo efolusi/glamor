@@ -33,6 +33,12 @@ struct LabelIconGapTests {
 
     // The scanner itself: it must fail on each way of getting the gap wrong.
 
+    @Test func theScannerTakesANamedGapOnlyWhenItIsTheToken() {
+        let body = #"HStack(spacing: Self.iconGap) { Text(title); Image(systemName: "chevron.right") }"#
+        #expect(LabelIconGap.violations(in: "public static let iconGap = G.Space.labelIcon\n" + body).isEmpty)
+        #expect(LabelIconGap.violations(in: "public static let iconGap = G.Space.s4\n" + body).count == 1)
+    }
+
     @Test func theScannerFlagsALiteralSpacing() {
         let code = #"HStack(spacing: 4) { Text(title); Image(systemName: "chevron.right") }"#
         #expect(LabelIconGap.violations(in: code).count == 1)
@@ -128,7 +134,9 @@ enum LabelIconGap {
             }
             guard icon.contains(where: inner.contains), text.contains(where: inner.contains) else { continue }
             let token = mark ? "spacing: G.Space.markIcon" : "spacing: G.Space.labelIcon"
-            if !arguments.contains(token) {
+            // A part may name the gap once (`public static let iconGap = G.Space.labelIcon`) and lay out with it.
+            let named = !mark && arguments.contains("spacing: Self.iconGap") && code.contains("public static let iconGap = G.Space.labelIcon")
+            if !arguments.contains(token) && !named {
                 found.append("HStack(\(arguments.trimmingCharacters(in: .whitespacesAndNewlines))) pairs text and an icon")
             }
         }

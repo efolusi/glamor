@@ -7,9 +7,14 @@ struct SidebarSourceTestsIOS {
     private let files = TokenSource()
 
     @Test func theIOSItemHasTheSameTwoInitsAsTheMac() throws {
-        let ios = try files.code("iOS/SidebarItem+iOS.swift")
-        #expect(ios.contains("public init(_ title: String, symbol: String, isSelected: Bool,"))
-        #expect(ios.contains("public init(place: Place, selection: Binding<Place.ID>, count: SidebarCount? = nil)"))
+        let ios = try files.code("iOS/SidebarItem+iOS.swift"), mac = try files.code("macOS/SidebarItem.swift")
+        let inits = ["public init(_ title: String, symbol: String, isSelected: Bool,",
+                     "count: SidebarCount? = nil, isSoon: Bool = false, help: String? = nil, action: @escaping () -> Void) {",
+                     "public init(place: Place, selection: Binding<Place.ID>, count: SidebarCount? = nil, isSoon: Bool = false)"]
+        for line in inits {
+            #expect(ios.contains(line), "iOS lacks: \(line)")
+            #expect(mac.contains(line), "the Mac lacks: \(line)")
+        }
     }
 
     @Test func theIOSItemIsAtLeastATouchTargetHighAndGrowsWithText() throws {
