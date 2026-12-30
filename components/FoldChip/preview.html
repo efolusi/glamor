@@ -1,0 +1,24 @@
+<!-- @dsCard group="Content" height=120 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>FoldChip preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  function chip(count, open) {
+    return h('span', { 'aria-label': count + (open ? ' like this, shown below' : ' like this, open to see each'), style: { display: 'inline-flex', alignItems: 'center', gap: 'var(--space-4)', height: 'var(--pill-height)', padding: '0 var(--space-8) 0 6px', borderRadius: 'var(--radius-full)', background: 'var(--subtle)', color: 'var(--text2)', fontSize: 11, lineHeight: '16px', fontWeight: 600, fontVariantNumeric: 'tabular-nums' } },
+      h(G.SFSymbol, { name: open ? 'chevron.up' : 'chevron.down', size: 12, weight: 'semibold' }), '\u00d7' + count.toLocaleString('en'));
+  }
+  function row(text, mark) {
+    return h('div', { style: { display: 'flex', alignItems: 'center', gap: 'var(--space-8)', height: 32, padding: '0 var(--space-12)', fontSize: 13, color: 'var(--text)' } }, h('span', { style: { flex: 1 } }, text), mark);
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { style: { width: 360, background: 'var(--card)', borderRadius: 'var(--radius-12)', boxShadow: 'inset 0 0 0 1px var(--border)', padding: 'var(--space-4) 0' } },
+      row('Connection refused', chip(8, false)),
+      row('Timed out', chip(1000, true)),
+      row('Signed in', null))
+  );
+</script>
+</body>
+</html>

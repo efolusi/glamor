@@ -4,7 +4,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL34: `SidebarSearch`, the capsule that opens ⌘K. The look and the placeholder contrast are proven in a real
+/// `SidebarSearch`, the capsule that opens ⌘K. The look and the placeholder contrast are proven in a real
 /// window (scene `sidebar-a`) and in `SidebarContrastTests`; these pin the interface and the words.
 @MainActor
 struct SidebarSearchTests {
@@ -47,7 +47,7 @@ struct SidebarSearchTests {
         #expect(style.contains("G.controlEdge"))
         #expect(style.contains("G.Height.control32"))
         #expect(style.contains("focusRingCapsule()"))
-        #expect(!style.contains("RoundedRectangle"), "GL41: controls of this kind are pills")
+        #expect(!style.contains("RoundedRectangle"), "controls of this kind are pills")
     }
 
     @Test func theLabelIsThePlaceholderColourAndTheGlyphIsTextThree() throws {

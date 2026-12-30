@@ -4,7 +4,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// glamor#194: the two menus are AppKit controls under SwiftUI (`NSPopUpButton`; ToggleCard's switch was `PlatformSwitch` until GL156). They
+/// glamor#194: the two menus are AppKit controls under SwiftUI (`NSPopUpButton`; ToggleCard's switch was `PlatformSwitch` ). They
 /// take first responder and draw macOS's blue ring unless their `focusRingType` is `.none`; `.focusEffectDisabled()` does not
 /// reach them. This hosts each part in a window that is never ordered on screen and reads the AppKit views under it.
 @MainActor

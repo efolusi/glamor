@@ -10,7 +10,7 @@ The findings below are as written on 2026-11-19. What was done about each fix gr
 |---|---|---|
 | 1. Contrast and focus | glamor#12 | Done. Known limit: a `Menu` has no pressed fill, because SwiftUI exposes no pressed state for it and a press opens the menu. `FocusRing` turns the system focus effect off on the menu, so only Glamor's ring draws. |
 | 2. Checks that check | glamor#13 | Done. |
-| 3. One colour source | glamor (this PR) | Done: every colour and text size comes from design-tokens (v0.2.1, which fixed the palette's own contrast). Mac titles moved from 20, 17 and 15 to 21, 18 and 16. |
+| 3. One colour source | glamor (this PR) | Done: every colour and text size comes from design-tokens (v0.2.1, which fixed the palette's own contrast). Mac titles moved from 20, 17 and 15 to 21, 18 and 16, the scale `guidelines/overview.md` › Type gives. |
 | 4. iOS sizes onto tokens | glamor#14, #18 | Done. `.touchTarget()` is deferred until the first iOS control that taps. |
 | 5. One vocabulary | glamor#15 | Done. Fonts across platforms are still open (ROADMAP #18). |
 | 6. Copy and docs | glamor#16, #17 | Done. `guidelines/journeys.md` and `guidelines/ux-review.md` moved to komando-apps in glamor#17. |
@@ -59,7 +59,7 @@ What `scripts/check-sizes.sh` covers: a literal number written straight into `.s
 
 1. **Two sources of truth for colour.** `G` types 32 hex values by hand (Tokens.swift:44-82), while the vendored `GlamorTokens` holds a different, warm palette that nothing reads. A token update from design-tokens changes nothing on screen. Fix: map every `G` colour to a `GlamorTokens` pair (or add the missing semantic tokens upstream first), then delete the hex literals from `Tokens.swift`.
 2. **The colour check guards nothing here.** `check-colors.sh` exempts `^Sources/Glamor/`, the only folder it scans, so it always passes. Fix: exempt only `macOS/Tokens.swift`, `iOS/Tokens+iOS.swift` and `Generated/`, then fix what it finds.
-3. **Brand mismatch.** The README badge is brown `7A4E2B` and the vendored focus ring is brown (GlamorTokens.swift:133); the shipped accent and ring are blue. Fix: the owner picks one brand (decision recorded below the fix PR), then both files follow it.
+3. **Brand mismatch.** The README badge is brown `7A4E2B` and the vendored focus ring is brown (GlamorTokens.swift:133); the shipped accent and ring are blue. Fix: the maintainer picks one brand (decision recorded below the fix PR), then both files follow it.
 4. **Secondary text fails on the pressed fill.** `text3` on `G.Hover.pressed` is 4.24:1 light and 4.15:1 dark; `accent` is 4.48:1 dark. The comment at Tokens.swift:84-86 promises 4.5:1 on every hover fill. Fix: lighten `Hover.pressed` (light) and darken it (dark) until all three pairs reach 4.5:1, or darken `text3`, and check again with the script.
 5. **Menus without the ring.** `MoreMenu` and `MenuPicker` are the only focusable controls that skip `focusRing`, so a keyboard user sees a different (or no) focus style on them. Fix: add `.focusRing(G.Radius.r6)` (MoreMenu) and the matching radius on `MenuPicker`, plus a `G.Hover.pressed` fill while the menu is open.
 6. **Raw sizes in the iOS views.** 12 literals in `Surfaces+iOS.swift` and `Feedback+iOS.swift` (32, 20, 12, 8, 4) skip the tokens; the size check cannot see 4 of them. Fix: move each to `G.Space`, `G.Radius` or a named iOS size, and teach `check-sizes.sh` to flag literal defaults (`CGFloat = n`).
@@ -74,7 +74,7 @@ Each group is one small PR.
 
 1. **Contrast and focus.** `Sources/Glamor/macOS/Tokens.swift` (the `Hover.pressed` pair and its comment), `Sources/Glamor/macOS/Lists.swift` (`MoreMenu`: focus ring, pressed fill, `help` default), `Sources/Glamor/macOS/Controls.swift` (`MenuPicker`: focus ring, pressed fill).
 2. **Checks that check.** `scripts/check-colors.sh` (narrow `ALLOWED` to the token files), `scripts/check-sizes.sh` (flag `CGFloat = n` defaults and `size: x * n`). Fix what they then find in the same PR, or list it for group 4.
-3. **One colour source.** `Sources/Glamor/macOS/Tokens.swift` and `Sources/Glamor/iOS/Tokens+iOS.swift` read colours and font sizes from `Sources/Glamor/Generated/GlamorTokens.swift`; the brand decision fixes the `README.md` badge. Needs the owner's brand choice first.
+3. **One colour source.** `Sources/Glamor/macOS/Tokens.swift` and `Sources/Glamor/iOS/Tokens+iOS.swift` read colours and font sizes from `Sources/Glamor/Generated/GlamorTokens.swift`; the brand decision fixes the `README.md` badge. Needs the maintainer's brand choice first.
 4. **Sizes onto tokens, iOS.** `Sources/Glamor/iOS/Surfaces+iOS.swift` (IconTile 32 and `* 0.5`, StatusDot 8, Pill padding 8 and 4, SeverityMark 20), `Sources/Glamor/iOS/Feedback+iOS.swift` (spacing 8, 12, 4; minHeight 20; tile 32x32), plus the `G.touch` token and `.touchTarget()` in `Tokens+iOS.swift`.
 5. **One vocabulary.** `Sources/Glamor/iOS/Tokens+iOS.swift` (`high:` to `increased:`, `G.pillOpacity` and friends to `G.Opacity.*`, `G.Tint` merged into `G.Opacity`) and every caller in `Sources/Glamor/iOS/`.
 6. **Copy and docs.** `Sources/Glamor/iOS/Feedback+iOS.swift:91-92` (neutral skeleton text), `guidelines/overview.md` (split line 23), `guidelines/journeys.md` (split, or move komando journeys to komando-apps), `components/Cover/README.md` (new, like its neighbours).

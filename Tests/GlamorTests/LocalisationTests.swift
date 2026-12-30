@@ -3,7 +3,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL14: every word the library says itself is in a String Catalog with en and id, and no source file says a
+/// every word the library says itself is in a String Catalog with en and id, and no source file says a
 /// user-facing word any other way. The gallery has its own catalog and the same rules.
 struct LocalisationTests {
     private static let root = URL(fileURLWithPath: #filePath)
@@ -129,7 +129,7 @@ struct LocalisationTests {
     }
 
     #if os(macOS)
-    /// GL22: a spinner built without a label is still named for VoiceOver, in the person's language.
+    /// a spinner built without a label is still named for VoiceOver, in the person's language.
     @Test func aSpinnerWithNoLabelIsNamedWorking() {
         let want = GlamorText.string(.working)
         #expect(!want.isEmpty && want != GlamorText.Key.working.rawValue)
@@ -248,7 +248,7 @@ struct LocalisationTests {
         #"\bString\s*=\s*"[^"]*[A-Za-z]"#,
         #"\b(?:title|label|placeholder|help|hint|prompt)\s*:\s*"[^"]*[A-Za-z]"#,
         #"\?\s*"[^"]*[A-Za-z]{2}[^"]*"\s*:"#,
-        // A label that defaults to an empty string leaves a spinner or a control with no name for VoiceOver (GL22).
+        // A label that defaults to an empty string leaves a spinner or a control with no name for VoiceOver.
         #"\blabel\s*:\s*String\??\s*=\s*"""#,
     ].map { try! NSRegularExpression(pattern: $0) }
 

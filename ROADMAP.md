@@ -17,16 +17,16 @@ Released (tags `v0.0.1` on 2026-11-18, `v0.1.0` on 2026-11-23, `v0.2.0` on 2026-
 
 What is next:
 
-- v0.4.0 (done in the release PR, tag after the owner's window run): GL31 to GL34 (`Sidebar`, `SidebarItem`, `SidebarSection`, `SidebarSearch`), GL36 (Pro and Soon marks), GL37 (`ProfileCard`), GL38 (`SidebarRail`, `SidebarColumn`), GL39 (the iOS `SidebarItem`, compiled only), GL41 (capsule buttons), GL42 (the 16 komando names out of `G`), GL45 (`G.Opacity.banner(_:)`; `Banner` does not read it yet). Still open: GL25, GL44, and a simulator run of the iOS row (GL56, after 1 December).
-- v0.4.1 (PATCH, no public symbol changes): GL103 and GL104 (field placeholders draw in `G.placeholder`), GL100 (picture test of the four AppKit-drawn controls), GL81 (integration tests), GL82 (public API file and check), GL83 (snapshot baselines), GL85 (size budgets), GL86 (release gate with a consumer build).
-- GL25: add a default button to the gallery (the Save button of a sheet) and make the window check fail when Return does not press it. Open; it was planned for v0.3.1 and did not ship in it. GL27 (the switch tint), GL28 (the disabled main action, the ProgressBar track) and GL30 (four more VoiceOver lines in the window check) are done in v0.3.1. A stronger ProgressBar track waits on design-tokens `okEdge`, `warnEdge`, `dangerEdge` (DT19, GL44).
+- v0.4.0 (done in the release PR, tag after a manual window run): (`Sidebar`, `SidebarItem`, `SidebarSection`, `SidebarSearch`), (Pro and Soon marks), (`ProfileCard`), (`SidebarRail`, `SidebarColumn`), (the iOS `SidebarItem`, compiled only), (capsule buttons), (the 16 komando names out of `G`), (`G.Opacity.banner(_:)`; `Banner` does not read it yet). Still open: two earlier items and a simulator run of the iOS row (after 1 December).
+- v0.4.1 (PATCH, no public symbol changes): (field placeholders draw in `G.placeholder`), (picture test of the four AppKit-drawn controls), (integration tests), (public API file and check), (snapshot baselines), (size budgets), (release gate with a consumer build).
+- add a default button to the gallery (the Save button of a sheet) and make the window check fail when Return does not press it. Open; it was planned for v0.3.1 and did not ship in it. (the switch tint), (the disabled main action, the ProgressBar track) and (four more VoiceOver lines in the window check) are done in v0.3.1. A stronger ProgressBar track waits on design-tokens `okEdge`, `warnEdge`, `dangerEdge`.
 - Items 9 and 10: komando-apps adopts Glamor. Items 7, 15, 16, 18, 20 and 23 wait on it.
-- Items 12, 17 and 21: shared preview cards and design moved out of komando-apps, after the plan with the komando coordinator.
+- Items 12, 17 and 21: shared preview cards and design moved out of komando-apps, after the plan agreed with komando-apps.
 
 What waits on what:
 
-- GL02 (glamor.efolusi.com as a Cloudflare Worker) waits on the owner for DNS and the token scope.
-- GL06 (Decor tests and cost) waits on the next design generation, which changes tokens.
+- (glamor.efolusi.com as a Cloudflare Worker) waits for DNS and the token scope.
+- (Decor tests and cost) waits on the next design generation, which changes tokens.
 - Items 13 and 14 (Android through Skip, Windows and Linux) are deferred, see the table.
 
 ## How Glamor consumes design-tokens
@@ -74,12 +74,12 @@ Most parts are Mac parts today ([guidelines/consuming.md](guidelines/consuming.m
 | 13 | Android through Skip | glamor | deferred | after Apple apps adopt Glamor |
 | 14 | Windows and Linux | glamor | deferred | no framework covers SwiftUI there yet |
 | 15 | Move Komando-only tokens back to komando-apps | komando-apps | open | 3 |
-| 16 | Move Komando-only sizes out of `G`. GL42 (v0.4.0) removed 16 page names: eight `G.Width` (`hostName`, `connName`, `secretName`, `jobLog`, `cacheKeys`, `forwardName`, `forwardKind`, `updateKind`) and eight `G.Resize` areas (`recipes`, `jobs`, `audit`, `filesPane`, `filesTransfers`, `querySplit`, `cacheSplit`, `terminalSplit`); komando-apps defines them in an `extension G`. Still open: `G.Width.state`, the `side-panel-width` usage text (GL46) and the window sizes | glamor, komando-apps | open (16 names done) | 9 |
+| 16 | Move Komando-only sizes out of `G`. (v0.4.0) removed 16 page names: eight `G.Width` (`hostName`, `connName`, `secretName`, `jobLog`, `cacheKeys`, `forwardName`, `forwardKind`, `updateKind`) and eight `G.Resize` areas (`recipes`, `jobs`, `audit`, `filesPane`, `filesTransfers`, `querySplit`, `cacheSplit`, `terminalSplit`); komando-apps defines them in an `extension G`. Still open: `G.Width.state`, the `side-panel-width` usage text and the window sizes | glamor, komando-apps | open (16 names done) | 9 |
 | 17 | Rename `K.`/`MK.` to `G.` in `components/` cards | glamor | open | Komando-specific cards decision (12) |
 | 18 | Same token names on Mac and iOS where the meaning is the same (done: `G.Opacity`, `increased:`, `G.Space`, `G.Icon`; open: fonts) | glamor | open | 9, 10 |
 | 19 | Apache-2.0 license | glamor | done | |
-| 20 | Shared missing roles and increased-contrast pairs in design-tokens (branch tokens/native-roles); Komando values as an override file in komando-apps, applied by the Glamor generator (coordinator decision 2026-11-18, no `native` theme) | design-tokens, glamor, komando-apps | open | design-tokens session |
-| 21 | Phase 2: move design (Page cards, components/bundle.js) out of komando-apps into Glamor | glamor, komando-apps | open | plan agreed with the komando coordinator |
+| 20 | Shared missing roles and increased-contrast pairs in design-tokens (branch tokens/native-roles); Komando values as an override file in komando-apps, applied by the Glamor generator (decided 2026-11-18, no `native` theme) | design-tokens, glamor, komando-apps | open | design-tokens session |
+| 21 | Phase 2: move design (Page cards, components/bundle.js) out of komando-apps into Glamor | glamor, komando-apps | open | plan agreed with komando-apps |
 | 22 | Glamor's own logo (the Komando icon and logo guide were removed; the AppLogo card leaves with item 12) | glamor | done (assets/glamor.svg) | a design |
-| 23 | Rename env vars `KOMANDO_APP_SNAPSHOT` / `KOMANDO_APP_SCROLL` to `GLAMOR_SNAPSHOT` / `GLAMOR_SCROLL`, in Glamor and komando-apps' scripts together, no alias (coordinator 2026-11-18) | glamor, komando-apps | open | 9 |
+| 23 | Rename env vars `KOMANDO_APP_SNAPSHOT` / `KOMANDO_APP_SCROLL` to `GLAMOR_SNAPSHOT` / `GLAMOR_SCROLL`, in Glamor and komando-apps' scripts together, no alias (decided 2026-11-18) | glamor, komando-apps | open | 9 |
 | 24 | Remove the obsolete `tokens/` folder and its README and ARCHITECTURE rows (design-tokens owns exports) | glamor | done | |

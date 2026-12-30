@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the iOS-only tests (Tests/GlamorTests/*+iOS.swift) on an iOS simulator (GL81). Until now CI and the gate only compiled them.
+# Runs the iOS-only tests (Tests/GlamorTests/*+iOS.swift) on an iOS simulator. Until now CI and the gate only compiled them.
 #
 # The simulator is the first available iPhone of the newest iOS runtime, or the one named in GLAMOR_IOS_SIMULATOR (a device name or a UDID).
 # When this Mac has no iOS simulator the script REFUSES: it prints the reason on stderr and exits 2, it never skips and never reports PASS.

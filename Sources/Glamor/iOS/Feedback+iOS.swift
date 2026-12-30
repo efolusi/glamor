@@ -21,7 +21,7 @@ public struct FailureLine: View {
     }
 }
 
-/// A loading row that shows only after 300 ms, so a quick answer never flashes one (owner's motion
+/// A loading row that shows only after 300 ms, so a quick answer never flashes one (motion
 /// decision, 2026-11-15). The system spinner and the words: it has no band, a spinner row is not a skeleton.
 public struct DelayedProgress: View {
     public let text: String
@@ -136,7 +136,7 @@ public struct ListSkeleton: View {
 }
 
 public extension View {
-    /// The iPhone's answer to a result the person started (owner's motion decision): the success haptic
+    /// The iPhone's answer to a result the person started (motion decision): the success haptic
     /// each time `done` goes up; the error haptic and VoiceOver hearing `failure` each time `failed`
     /// goes up, also when the same failure happens twice. The system leaves the haptics out when the
     /// person turned System Haptics off.

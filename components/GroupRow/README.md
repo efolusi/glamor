@@ -1,5 +1,7 @@
 # GroupRow
 
+**Scope:** komando only. This card draws one screen or kind of data of komando, the first app built on Glamor. Another app may copy the pattern, not the words.
+
 **Retired.** The beginner review removed GROUPS from the sidebar: groups are a chip row on Hosts (All · production · staging · lab), and the ratio bars were decoration. Kept only until the Mac app drops it.
 
 A group of targets in the sidebar: a dot for how much of it is protected, its name, a ratio and a thin bar. Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens.

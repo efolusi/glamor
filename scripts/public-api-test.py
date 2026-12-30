@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for scripts/public-api.py (GL82): what the scan counts as public API, on small Swift fixtures.
+"""Tests for scripts/public-api.py: what the scan counts as public API, on small Swift fixtures.
 
 Usage: scripts/public-api-test.py
 """

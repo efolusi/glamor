@@ -1,0 +1,21 @@
+<!-- @dsCard group="Content" height=140 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ExplainBox preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { style: { width: 340, padding: 'var(--space-16)', background: 'var(--panel)' } },
+      h('div', { style: { display: 'flex', gap: 'var(--space-8)', padding: '10px var(--space-12)', borderRadius: 'var(--radius-8)', background: 'var(--subtle)' } },
+        h('span', { style: { color: 'var(--accentFg)', flex: 'none' } }, h(G.SFSymbol, { name: 'info.circle', size: 16 })),
+        h('div', null,
+          h('div', { style: { fontSize: 13, lineHeight: '16px', fontWeight: 600, color: 'var(--text)' } }, 'How sure is this name?'),
+          h('div', { style: { marginTop: 2, fontSize: 12, lineHeight: '16px', color: 'var(--text2)' } }, 'The name comes from the address the program asked for, not from the connection itself.'),
+          h('button', { type: 'button', style: { display: 'inline-flex', alignItems: 'center', gap: 'var(--space-4)', minHeight: 24, padding: 0, border: 0, background: 'transparent', font: 'inherit', fontSize: 12, fontWeight: 500, color: 'var(--link)', cursor: 'default' } },
+            'See the real connection', h(G.SFSymbol, { name: 'chevron.right', size: 12 })))))
+  );
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 
-/// GL42: komando's page words (a Hosts name column, the Jobs log, the Files panes, the Port Forwarding columns)
+/// komando's page words (a Hosts name column, the Jobs log, the Files panes, the Port Forwarding columns)
 /// are the app's sizes, not Glamor's. The names below were removed from `G` together; a view or a token file
 /// that brings one back must change this test with the reason.
 struct ProductNameTokenTests {

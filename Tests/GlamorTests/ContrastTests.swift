@@ -33,7 +33,7 @@ struct ContrastTests {
         }
     }
 
-    /// GL18: a search field's placeholder is text, so it holds 4.5:1 on every surface a field sits on (the
+    /// a search field's placeholder is text, so it holds 4.5:1 on every surface a field sits on (the
     /// darkest of them included), light and dark. The system's own placeholder colour measured far below.
     @Test(arguments: [false, true]) func thePlaceholderReadsOnEverySurfaceAFieldSitsOn(dark: Bool) {
         for surface in [G.window, G.panel, G.card, G.subtle, G.cardHover, G.field] {
@@ -41,7 +41,7 @@ struct ContrastTests {
         }
     }
 
-    /// GL18: on glass the field's ground is the material tint at the clear material's opacity over the surface.
+    /// on glass the field's ground is the material tint at the clear material's opacity over the surface.
     @Test(arguments: [false, true]) func thePlaceholderReadsOnGlassOverEverySurface(dark: Bool) {
         typealias C = GlamorTokens.Color
         func pick(_ p: GlamorTokens.ColorPair) -> GlamorTokens.RGBA { dark ? p.dark : p.light }
@@ -56,7 +56,7 @@ struct ContrastTests {
         }
     }
 
-    /// GL19: the label on the main action's fill is whichever of white and the dark ink reads better on it
+    /// the label on the main action's fill is whichever of white and the dark ink reads better on it
     /// (copper, both themes: white 2.72, dark ink 6.37), and that one holds 4.5:1, with Increase contrast too.
     @Test(arguments: ContrastTests.allModes) func theMainActionLabelIsTheBetterOfWhiteAndInkAndHolds4Point5(dark: Bool, high: Bool) {
         let white = Color(.sRGB, red: 1, green: 1, blue: 1)
@@ -66,7 +66,7 @@ struct ContrastTests {
         #expect(abs(ratio(G.onAccent, G.accent, dark: dark, high: high) - best) < 0.01, "dark=\(dark) high=\(high)")
     }
 
-    /// GL26: the label also reads on the main action's hover and pressed fills, in every mode (the vendored tokens
+    /// the label also reads on the main action's hover and pressed fills, in every mode (the vendored tokens
     /// have no Increase contrast value for these, so all four modes resolve alike): ink on `accentHover` 8.01,
     /// on `accentPressed` 5.28.
     @Test(arguments: ContrastTests.allModes) func theMainActionLabelHoldsFourPointFiveOnHoverAndPressed(dark: Bool, high: Bool) {
@@ -75,7 +75,7 @@ struct ContrastTests {
         }
     }
 
-    /// GL26: the accent is not text (copper on a card is 2.72:1 in light). Accent as text is the link colour,
+    /// the accent is not text (copper on a card is 2.72:1 in light). Accent as text is the link colour,
     /// so the status list reads `G.link` where it read `G.accent`; all four hold 4.5:1 on a card in every mode.
     @Test(arguments: ContrastTests.allModes) func statusColorsReadAsTextOnACard(dark: Bool, high: Bool) {
         for status in [G.link, G.ok, G.warn, G.danger] {
@@ -83,7 +83,7 @@ struct ContrastTests {
         }
     }
 
-    /// GL26: the link colour, the accent as text, reads 4.5:1 on every ground a link sits on, and inside the
+    /// the link colour, the accent as text, reads 4.5:1 on every ground a link sits on, and inside the
     /// accent tint, in light, dark and both Increase contrast modes.
     @Test(arguments: ContrastTests.allModes) func theLinkColourReadsOnEveryGroundALinkSitsOn(dark: Bool, high: Bool) {
         for ground in [G.window, G.panel, G.card, G.subtle, G.cardHover, G.field, G.accentSubtle] {
@@ -91,7 +91,7 @@ struct ContrastTests {
         }
     }
 
-    /// GL26: the accent as a shape (the main button's rim, a progress fill, a checked mark) is `accentEdge`, and it
+    /// the accent as a shape (the main button's rim, a progress fill, a checked mark) is `accentEdge`, and it
     /// holds 3:1 (WCAG 1.4.11) against the page, a card, a sunken well, a track and the border colour, in light,
     /// dark, and both Increase contrast modes. Plain `G.accent` does not: 2.12 to 2.72 on those in light.
     @Test(arguments: ContrastTests.allModes) func theAccentAsAShapeHoldsThreeToOneOnEveryGround(dark: Bool, high: Bool) {
@@ -101,7 +101,7 @@ struct ContrastTests {
         }
     }
 
-    /// GL27: the switch's on state is the track of the system `Toggle`, tinted `accentEdge`. It holds 3:1 against the card
+    /// the switch's on state is the track of the system `Toggle`, tinted `accentEdge`. It holds 3:1 against the card
     /// the switch sits on (light, dark, both Increase contrast modes) and against the page and a sunken well.
     @Test(arguments: ContrastTests.allModes) func theSwitchOnStateHoldsThreeToOneOnTheCard(dark: Bool, high: Bool) {
         for ground in [G.card, G.window, G.subtle] {
@@ -109,12 +109,12 @@ struct ContrastTests {
         }
     }
 
-    /// GL26: a progress bar's default fill is `accentEdge` and holds 3:1 on its track (`border`) in every mode.
+    /// a progress bar's default fill is `accentEdge` and holds 3:1 on its track (`border`) in every mode.
     @Test(arguments: ContrastTests.allModes) func theProgressBarDefaultFillHoldsThreeToOneOnItsTrack(dark: Bool, high: Bool) {
         #expect(ratio((ProgressBar(value: 0.5).tone ?? AccentTheme.copper.edge), G.border, dark: dark, high: high) >= 3, "dark=\(dark) high=\(high)")
     }
 
-    /// GL28: every ProgressBar tone (the default `accentEdge` and `ok`, `warn`, `danger`) holds 3:1 on the track the
+    /// every ProgressBar tone (the default `accentEdge` and `ok`, `warn`, `danger`) holds 3:1 on the track the
     /// bar draws (`surfaceTrack`), in light, dark and both Increase contrast modes. On `border`, the old track, the
     /// status tones were 1.65 to 1.94:1 in light and dark Increase contrast, because `border` turns mid-tone there.
     @Test(arguments: ContrastTests.allModes) func everyProgressBarToneHoldsThreeToOneOnItsTrack(dark: Bool, high: Bool) {
@@ -124,7 +124,7 @@ struct ContrastTests {
         }
     }
 
-    /// GL28: a disabled main action has its own label colour. Its fill is the accent at 30% over the ground, and the
+    /// a disabled main action has its own label colour. Its fill is the accent at 30% over the ground, and the
     /// ink (`onAccent`) on that was 1.67 to 1.83:1 in dark. `text3` reads 3.5:1 or more in every mode and beats the
     /// ink wherever the ink falls short (disabled controls are exempt from WCAG 1.4.3; 3:1 is the floor kept here).
     @Test(arguments: ContrastTests.allModes) func theDisabledMainActionLabelReadsOnItsFill(dark: Bool, high: Bool) {
@@ -142,7 +142,7 @@ struct ContrastTests {
         }
     }
 
-    /// GL36: the words of the Pro and Soon marks are text: 4.5:1 on every ground a mark sits on (inside pages: the
+    /// the words of the Pro and Soon marks are text: 4.5:1 on every ground a mark sits on (inside pages: the
     /// page, a panel, a card, a subtle well, a hovered card), in light, dark and both Increase contrast modes.
     @Test(arguments: ContrastTests.allModes) func theProAndSoonLabelsReadOnEveryGroundAMarkSitsOn(dark: Bool, high: Bool) {
         for mark in PlanMark.allCases {
@@ -152,7 +152,7 @@ struct ContrastTests {
         }
     }
 
-    /// GL36: the Pro outline is a shape, so it is `accentEdge`: 3:1 against the page, a panel, a card and a subtle well in every
+    /// the Pro outline is a shape, so it is `accentEdge`: 3:1 against the page, a panel, a card and a subtle well in every
     /// mode. The Soon outline is dashed in the border colour, 1.10 to 1.40:1: nearly invisible, and that is fine,
     /// because the word carries the meaning, not the outline. It has no 3:1 claim; the Soon word has 4.5:1 above.
     @Test(arguments: ContrastTests.allModes) func theProOutlineHoldsThreeToOneOnEveryGroundAMarkSitsOn(dark: Bool, high: Bool) {

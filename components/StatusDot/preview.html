@@ -5,11 +5,11 @@
 <body>
 <div id="root" class="k-stage"></div>
 <script>
-  var K = window.Komando, h = React.createElement;
+  var G = window.Glamor, h = React.createElement;
   ReactDOM.createRoot(document.getElementById('root')).render(
 h(React.Fragment, null,
       [['ok', 'Up'], ['warn', 'Needs attention'], ['danger', 'Not answering'], ['text3', 'Unprotected']].map(function (d) {
-        return h('span', { key: d[0], className: 'k-row', style: { marginRight: 'var(--space-16)' } }, h(K.StatusDot, { tone: d[0], size: 8 }), h('span', { className: 'k-t2' }, d[1]));
+        return h('span', { key: d[0], className: 'k-row', style: { marginRight: 'var(--space-16)' } }, h(G.StatusDot, { tone: d[0], size: 8 }), h('span', { className: 'k-t2' }, d[1]));
       }))
   );
 </script>

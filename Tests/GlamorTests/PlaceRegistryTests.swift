@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import Glamor
 
-/// GL35: the place registry is one list that every caller reads (sidebar, rail, Go menu, ⌘K, iPad, phone). The data is the
+/// the place registry is one list that every caller reads (sidebar, rail, Go menu, ⌘K, iPad, phone). The data is the
 /// app's; these tests use neutral words and prove the type: one order, a validity check that names each fault, search,
 /// and the check that fails when a feature an app promises has no entry.
 struct PlaceRegistryTests {

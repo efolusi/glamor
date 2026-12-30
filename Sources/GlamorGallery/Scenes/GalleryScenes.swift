@@ -37,7 +37,7 @@ enum GalleryScenes {
         NSHostingView(rootView: ConnectionScene().accentTheme(Options.accent))
     }
 
-    /// The four AppKit-drawn controls, held still for a picture (GL100).
+    /// The four AppKit-drawn controls, held still for a picture.
     static let appKit = GalleryScene(name: "appkit", size: CGSize(width: 460, height: 150)) {
         NSHostingView(rootView: AppKitScene().accentTheme(Options.accent))
     }

@@ -32,7 +32,7 @@ Use these; do not draw your own. Most parts are Mac parts today; iPhone and iPad
 | Feel | `FocusRing`, hover grounds, motion that honours Reduce Motion | `GHaptic`, motion that honours Reduce Motion |
 | On both | `DisplayText`, `SidebarCount`, `PlanMark` (Pro and Soon), Glamor's own words in English and Indonesian | |
 
-An iPhone or iPad screen that needs a part only the Mac has today asks for it first (rule 2): add a row to [iOS parts asked for](../ROADMAP.md#ios-parts-asked-for), or ask the design system coordinator to. The iOS part comes into Glamor in the order of demand, then the app uses it.
+An iPhone or iPad screen that needs a part only the Mac has today asks for it first (rule 2): open an issue at [github.com/efolusi/glamor/issues](https://github.com/efolusi/glamor/issues) that names the part and the screen; it is listed under [iOS parts asked for](../ROADMAP.md#ios-parts-asked-for). The iOS part comes into Glamor in the order of demand, then the app uses it.
 
 Not in Glamor, kept by the app: the product's logo and brand art, product-only views (for example a terminal and its colours), and business logic. A part two apps both need goes into Glamor first, then both use it.
 
@@ -47,5 +47,5 @@ Not in Glamor, kept by the app: the product's logo and brand art, product-only v
 ## Rules for an app
 
 - No hand-drawn copy of a Glamor part, and no local token values (colours, sizes, durations): read `G`.
-- A missing part or state: ask the design system for it; the app waits or uses the nearest Glamor part, it does not invent one.
+- A missing part or state: open an issue for it in this repository; the app waits or uses the nearest Glamor part, it does not invent one.
 - A native render or snapshot run can open a window on the screen: run it only where that is allowed.

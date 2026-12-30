@@ -170,7 +170,7 @@ public enum G {
 
     // MARK: Sizes: everything sits on a 4-point grid
 
-    /// Six sizes (11, 12, 13, 15, 17, 20) in three weights. No half sizes and no system text styles.
+    /// Six sizes (11, 12, 13, 16, 18, 21) in three weights. No half sizes and no system text styles.
     /// Text sizes from design-tokens (text-2xs 11 to text-2xl 21): titles 21, 18 and 16, body 13, caption 12, small 11.
     public enum Font {
         private typealias S = GlamorTokens.Length
@@ -364,7 +364,7 @@ public enum G {
         }
     }
 
-    /// The resizable areas and their widths (SplitDivider card, owner decision 2026-11-14). Every number is
+    /// The resizable areas and their widths (SplitDivider card, decided 2026-11-14). Every number is
     /// on the 4-pt scale and every width is saved app-wide under its key.
     public enum Resize {
         public static let step: CGFloat = 4       // a drag snaps to it; ← → move a divider by it

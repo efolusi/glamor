@@ -65,7 +65,7 @@ struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         let m = ButtonMetrics(compact, controlSize)
         // primary at rest, then primaryHover and primaryPressed (opaque, so the ground never shows through);
-        // 30% when disabled, with its own label colour: ink on that fill is 1.7 to 2.0:1 in dark (GL28), `text3` is not.
+        // 30% when disabled, with its own label colour: ink on that fill is 1.7 to 2.0:1 in dark, `text3` is not.
         let fill: Color = !enabled ? accent.fill.opacity(G.Opacity.disabled)
             : (configuration.isPressed ? accent.pressed : (hover ? accent.hover : accent.fill))
         HStack(spacing: G.Space.s8) {

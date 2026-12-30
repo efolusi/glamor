@@ -1,5 +1,7 @@
 # Sidebar
 
+**Scope:** general, for any app.
+
 The Mac sidebar (variant A): the window's ground with a top row for the traffic lights and the Hide button, the caller's header (logo, name, **SidebarSearch**), a scrolling content area of **SidebarItem** rows in folding **SidebarSection** blocks, and a footer pinned under a hairline. In Swift: `Sidebar(width: $width, onHide: { … }) { header } content: { … } footer: { … }`. The four parts are drawn together in the `sidebar-a` scene of the gallery.
 
 **Provide:** the width binding, the Hide action and every word that is the app's own (place titles, counts). The app saves the width (`SizeStore`) and owns the Hide command (⌃⌘S).

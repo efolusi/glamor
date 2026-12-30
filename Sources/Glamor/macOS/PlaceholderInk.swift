@@ -3,7 +3,7 @@ import AppKit
 import SwiftUI
 
 extension View {
-    /// Draws this text field's placeholder in `color` (GL103). SwiftUI's macOS `TextField` takes only the words of its
+    /// Draws this text field's placeholder in `color`. SwiftUI's macOS `TextField` takes only the words of its
     /// `prompt`: a colour set on the prompt `Text` is dropped, and the field's cell draws the system placeholder colour
     /// (1.65:1 in light and 1.18:1 in dark on the glass field, read from the real window). This sets the colour on the
     /// cell itself. Put it on the `TextField`.
@@ -33,7 +33,7 @@ private struct PlaceholderInk: NSViewRepresentable {
         }
 
         /// A field that is laid out late (a lazy row, a sheet that animates in, a heavy first frame) has no frame when the timed
-        /// attempts below run, so it is found as soon as this view is laid out with it (GL104).
+        /// attempts below run, so it is found as soon as this view is laid out with it.
         override func layout() {
             super.layout()
             paint()
@@ -53,7 +53,7 @@ private struct PlaceholderInk: NSViewRepresentable {
             }
         }
 
-        /// The field this view colours, and the two observers that tell it when SwiftUI sets the placeholder again (GL104): SwiftUI
+        /// The field this view colours, and the two observers that tell it when SwiftUI sets the placeholder again: SwiftUI
         /// sets the field's placeholder string whenever its text changes, which gives the cell back its system colour.
         private weak var observed: NSTextField?
         private var observers: [NSKeyValueObservation] = []

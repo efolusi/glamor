@@ -73,7 +73,7 @@ struct VendoredGlassTokensTests {
     }
 }
 
-/// GL19: the system's `.glassProminent` paints its own label colour (light on the dark theme's accent, 2.05:1 on the old
+/// the system's `.glassProminent` paints its own label colour (light on the dark theme's accent, 2.05:1 on the old
 /// one) and ignores a `foregroundStyle` set outside it. The main action draws its own glass and sets `G.onAccent`
 /// inside its style.
 struct GlassMainActionLabelTests {
@@ -89,7 +89,7 @@ struct GlassMainActionLabelTests {
 
     @Test func theMainActionStyleSetsTheLabelColourInsideItself() throws {
         let style = try source("GlassMainActionStyle.swift")
-        // Enabled: the ink on the accent tint. Disabled: its own colour (GL28, AccentEdgeSourceTests holds the pair).
+        // Enabled: the ink on the accent tint. Disabled: its own colour (AccentEdgeSourceTests holds the pair).
         #expect(style.contains(".foregroundStyle(enabled ? accent.onFill : G.text3)"))
         #expect(style.contains("let tint = enabled ? accent.fill : accent.fill.opacity(G.Opacity.disabled)"))
         #expect(try source("GlassSurface.swift").contains("GlassMainActionStyle()"))
@@ -138,7 +138,7 @@ struct ThemeSwitchTests {
         #expect(words.label(current: .dark) == "B")
     }
 
-    /// GL16: no default language, so an Indonesian app cannot fall back to English by leaving the words out.
+    /// no default language, so an Indonesian app cannot fall back to English by leaving the words out.
     @Test func wordsAreARequiredArgument() throws {
         let root = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -194,7 +194,7 @@ struct GlassEdgeTests {
     }
 }
 
-/// GL18: the search fields draw their placeholder in `G.placeholder`, not the system's colour, which is nearly
+/// the search fields draw their placeholder in `G.placeholder`, not the system's colour, which is nearly
 /// invisible on glass. The label stays the placeholder's words, so VoiceOver still names the field.
 struct SearchPlaceholderSourceTests {
     private func source(_ path: String) throws -> String {
@@ -208,7 +208,7 @@ struct SearchPlaceholderSourceTests {
         let start = try #require(text.range(of: "public struct SearchBar"))
         let end = try #require(text.range(of: "public struct MenuPicker"))
         let bar = String(text[start.lowerBound..<end.lowerBound])
-        // GL103: SwiftUI drops a colour on the prompt, so the cell is given the token (FieldPlaceholderTests reads it off the real field).
+        // SwiftUI drops a colour on the prompt, so the cell is given the token (FieldPlaceholderTests reads it off the real field).
         #expect(bar.contains(".placeholderInk(G.placeholder)"))
     }
 
@@ -217,7 +217,7 @@ struct SearchPlaceholderSourceTests {
         let start = try #require(text.range(of: "public struct FilterField"))
         let end = try #require(text.range(of: "public enum MoreMenuWords"))
         let field = String(text[start.lowerBound..<end.lowerBound])
-        // GL104: SwiftUI turns a colour on the prompt into one fixed colour, so the cell is given the token (FieldPlaceholderTests reads it off the real field).
+        // SwiftUI turns a colour on the prompt into one fixed colour, so the cell is given the token (FieldPlaceholderTests reads it off the real field).
         #expect(field.contains(".placeholderInk(G.placeholder)"))
     }
 
@@ -226,7 +226,7 @@ struct SearchPlaceholderSourceTests {
         let start = try #require(text.range(of: "public struct TextFieldBox"))
         let end = try #require(text.range(of: "public struct ToggleCard"))
         let field = String(text[start.lowerBound..<end.lowerBound])
-        // GL104: it set no placeholder colour at all, so the cell drew the system grey.
+        // it set no placeholder colour at all, so the cell drew the system grey.
         #expect(field.contains(".placeholderInk(G.placeholder)"))
     }
 

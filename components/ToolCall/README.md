@@ -1,6 +1,8 @@
 # ToolCall
 
-A komando command the agent ran, shown as a row: the exact command in mono, a status pill (Running, Done, Failed, Denied, Not run), the duration, and a disclosure for the output.
+**Scope:** komando only. This card draws one screen or kind of data of komando, the first app built on Glamor. Another app may copy the pattern, not the words.
+
+A komando command the agent ran, shown as a row: the exact command in mono, a status pill (Running, Done, Failed, Denied, Not run), the duration, and a disclosure for the output. Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens.
 
 **Provide:** the command, its status and duration, the output, and whether it is open.
 

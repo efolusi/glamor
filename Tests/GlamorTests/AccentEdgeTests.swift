@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 
-/// GL26: the accent is copper, 2.1 to 2.7:1 as a shape on a light ground, so a shape drawn with it carries
+/// the accent is copper, 2.1 to 2.7:1 as a shape on a light ground, so a shape drawn with it carries
 /// `G.accentEdge` (ContrastTests measure the pairs). These tests read the sources for where the rim is drawn
 /// and for the two tokens that may never be a control's edge.
 struct AccentEdgeSourceTests {
@@ -24,7 +24,7 @@ struct AccentEdgeSourceTests {
         #expect(style.components(separatedBy: ".strokeBorder(accent.edge").count - 1 == 2)
     }
 
-    /// GL156: the drawn switch uses the colours SwitchTests gates: the on track from SwitchLook.onTrack, the off track a
+    /// the drawn switch uses the colours SwitchTests gates: the on track from SwitchLook.onTrack, the off track a
     /// SwitchLook.offFill field inside a 1 pt SwitchLook.offEdge outline. Breaks if SwitchStyle draws anything else.
     @Test func theSwitchDrawsTheTestedTrackColours() throws {
         let style = try source("Sources/Glamor/macOS/Switch.swift")
@@ -32,14 +32,14 @@ struct AccentEdgeSourceTests {
         #expect(style.contains(".overlay { if !isOn { Capsule().strokeBorder(Color(SwitchLook.offEdge), lineWidth: G.Line.hair) } }"))
     }
 
-    /// GL27, GL156: the ToggleCard draws Glamor's Switch at card size, so its tracks are the Switch's (SwitchTests gate them).
+    /// the ToggleCard draws Glamor's Switch at card size, so its tracks are the Switch's (SwitchTests gate them).
     @Test func theToggleCardDrawsTheGlamorSwitch() throws {
         let controls = try source("Sources/Glamor/macOS/Controls.swift")
         #expect(controls.contains("Switch(title: title, isOn: $isOn, size: .card)"))
         #expect(!controls.contains(".toggleStyle(.switch)"), "no system switch, whose off track Glamor cannot colour")
     }
 
-    /// GL28: a disabled main action reads in `text3`, not in ink at 30%, and the glass one no longer fades as a whole.
+    /// a disabled main action reads in `text3`, not in ink at 30%, and the glass one no longer fades as a whole.
     @Test func theDisabledMainActionHasItsOwnLabelColour() throws {
         let buttons = try source("Sources/Glamor/macOS/Buttons.swift")
         #expect(buttons.contains(".foregroundStyle(enabled ? accent.onFill : G.text3)"))
@@ -49,7 +49,7 @@ struct AccentEdgeSourceTests {
         #expect(style.components(separatedBy: ".tint(tint)").count - 1 == 2)
     }
 
-    /// GL28: the bar's track is `surfaceTrack`; `border` turns mid-tone with Increase contrast and fails the status tones.
+    /// the bar's track is `surfaceTrack`; `border` turns mid-tone with Increase contrast and fails the status tones.
     @Test func theProgressBarDrawsItsTrackInSurfaceTrack() throws {
         let feedback = try source("Sources/Glamor/macOS/Feedback.swift")
         #expect(feedback.contains("Capsule().fill(Color(GlamorTokens.Color.surfaceTrack))"))

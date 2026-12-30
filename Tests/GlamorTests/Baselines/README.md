@@ -1,8 +1,8 @@
 # Snapshot baselines
 
-PNGs of the gallery scenes that `SnapshotTests` (macOS) and `SnapshotTestsIOS` (iOS) render, kept here so a run can compare a new render with them (GL83). The comparison is `SnapshotBaseline` in `Tests/GlamorTests/SnapshotBaseline.swift`; `scripts/release-gate.sh` runs it as its step `snapshots`.
+PNGs of the gallery scenes that `SnapshotTests` (macOS) and `SnapshotTestsIOS` (iOS) render, kept here so a run can compare a new render with them. The comparison is `SnapshotBaseline` in `Tests/GlamorTests/SnapshotBaseline.swift`; `scripts/release-gate.sh` runs it as its step `snapshots`.
 
-Two kinds of picture live here: the scenes drawn by `ImageRenderer` (no window, below), and the pictures of the four AppKit-drawn controls taken from a real window (GL100, section "AppKit-drawn controls").
+Two kinds of picture live here: the scenes drawn by `ImageRenderer` (no window, below), and the pictures of the four AppKit-drawn controls taken from a real window (section "AppKit-drawn controls").
 
 ## Files
 
@@ -32,7 +32,7 @@ The last three came out blank when they were the first thing rendered in the pro
 
 ## AppKit-drawn controls
 
-Four controls are drawn by AppKit, and only a window that is on screen draws them (GL100). The window check takes their picture (`scripts/check-window.sh`, scene `appkit`, mode `picture`) and `scripts/release-gate.sh` runs it as its step `window-check`.
+Four controls are drawn by AppKit, and only a window that is on screen draws them. The window check takes their picture (`scripts/check-window.sh`, scene `appkit`, mode `picture`) and `scripts/release-gate.sh` runs it as its step `window-check`.
 
 | Control | In the picture |
 |---|---|

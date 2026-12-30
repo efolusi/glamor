@@ -9,7 +9,7 @@
 //                                                 typing with key events, the unlabelled spinner's name (AXBusyIndicator)
 //   windowcheck sheet <pid> <theme> <out-dir>     the title of the sheet the gallery opens with --open-sheet, read as a heading
 //   windowcheck keys <pid> <theme> <out-dir>      Tab order, Space and Return
-//   windowcheck picture <pid> <theme> <out-dir>   a picture of the window's content, compared with the stored baseline (GL100);
+//   windowcheck picture <pid> <theme> <out-dir>   a picture of the window's content, compared with the stored baseline;
 //                                                 GLAMOR_WINDOW_RECORD=1 writes the baseline instead of comparing
 //   windowcheck ready <pid> [scene]               exits 0 once the window is on screen with its controls
 //
@@ -314,7 +314,7 @@ func colorGap(_ a: RGB, _ b: RGB) -> Double {
     (pow(a.r - b.r, 2) + pow(a.g - b.g, 2) + pow(a.b - b.b, 2)).squareRoot()
 }
 
-/// A Button is a capsule (GL41): its corner radius is half its height, 16 pt at 32 pt. A point 3.5 pt in from a corner
+/// A Button is a capsule: its corner radius is half its height, 16 pt at 32 pt. A point 3.5 pt in from a corner
 /// of its box lies 1.7 pt outside the curve of a capsule and 1.6 pt inside a rectangle of radius 8, so the pixel there is
 /// the ground around the button for a capsule and the button's fill for the old shape. The ground is read 8 pt outside
 /// the corner, the fill 7 pt in from the left edge at mid height (before the label's 12 pt padding). When the fill and the
@@ -344,7 +344,7 @@ func frameGap(_ a: CGRect, _ b: CGRect) -> Double {
 
 func pixelsMode(_ t: Target) {
     let theme = t.theme
-    // The search field must not be focused: its edge is the unfocused one (GL17). Focus a menu button instead.
+    // The search field must not be focused: its edge is the unfocused one. Focus a menu button instead.
     if let more = t.controls.first(where: { $0.title.hasPrefix("More") || $0.description.hasPrefix("More") }) { _ = t.focus(more) }
     guard let field = t.controls.first(where: { $0.role == "AXTextField" }),
           let deploy = t.control("Deploy"), let daily = t.controls.first(where: { $0.title == "Daily" }),
@@ -361,7 +361,7 @@ func pixelsMode(_ t: Target) {
     // 1a. Search placeholder against the field ground (4.5:1).
     let hostFrame = axFrame(host) ?? .zero
     let bar = CGRect(x: hostFrame.minX + 24, y: field.frame.midY - 20, width: hostFrame.width - 48, height: 40)
-    // The text field's accessibility frame starts at the magnifier (GL103): its box began on the icon, which is dark on the
+    // The text field's accessibility frame starts at the magnifier: its box began on the icon, which is dark on the
     // field, so the line passed on the icon's ink while the placeholder drew in the system grey. The box starts after the
     // 16 pt icon and its 8 pt gap and reads the placeholder's words only.
     let ph = readInk(shot, rect: CGRect(x: field.frame.minX + 24, y: field.frame.minY - 2, width: 90, height: field.frame.height + 4))
@@ -370,14 +370,14 @@ func pixelsMode(_ t: Target) {
 
     // 1b. Deploy label against its glass fill (4.5:1). The accessibility frame is the whole 32 pt button; a frame
     // that is only the label (16 pt high) is widened by the button's 12 pt side padding. The read sits 8 pt in from
-    // the box: the button is a capsule (GL41), and its curve passes 0.44 pt inside a 5 pt inset at the corners, so the
+    // the box: the button is a capsule, and its curve passes 0.44 pt inside a 5 pt inset at the corners, so the
     // ground and the rim were read as part of the fill; at 8 pt the nearest corner is 4.7 pt inside the curve.
     let deployBox = wholeButton(deploy)
     let dp = readInk(shot, rect: deployBox.insetBy(dx: 8, dy: 8))
     check("deploy-label", theme, "Deploy label ink \(hex(dp.ink)) on fill \(hex(dp.ground))", f2(dp.typical) + ":1", ">= 4.5:1", dp.typical >= 4.5)
     if dp.worst < 4.5 { note("deploy-label", theme, "against the weakest fill pixel the ratio is \(f2(dp.worst)):1") }
 
-    // 1b2. A Button is a capsule (GL41): its corner radius is half its height. See `buttonShape`. Save and Deploy are read: their
+    // 1b2. A Button is a capsule: its corner radius is half its height. See `buttonShape`. Save and Deploy are read: their
     // copper fill differs from the ground. Cancel is a secondary button on a card fill that equals the window ground in the
     // capture (run 2: #FDFDFD, #FFFFFF, #FFFFFF in light, the same in dark), so its corner cannot tell a capsule from a
     // rectangle; it draws the same `G.controlShape` as the two that are read (WindowCheckReadingTests pins that).
@@ -387,7 +387,7 @@ func pixelsMode(_ t: Target) {
     }
     note("button-shape", theme, "\"Cancel\" corner not read: its card fill reads like the window ground in this capture, so the corner cannot tell a capsule from a rectangle; Cancel draws the same G.controlShape as \"Save\" and \"Deploy\", whose corners are read above")
 
-    // 1c. Unfocused search field edge against the surface around it (3:1, GL17): top, left and right edges
+    // 1c. Unfocused search field edge against the surface around it (3:1): top, left and right edges
     // (the bottom edge sits in the glass's own shadow, so it is reported but does not decide).
     typealias Edge = (name: String, ratio: Double, edge: RGB, surround: RGB, decides: Bool)
     func edge(_ name: String, decides: Bool, along: (Int) -> (x: Int, y: Int), outward: Int, at: Int) -> Edge {
@@ -446,12 +446,12 @@ func pixelsMode(_ t: Target) {
     switchTint(t, shot)
 }
 
-/// GL43 (GL27): the ToggleCard's switch is on at launch and drawn in `accentEdge`; its track must stand 3:1 off the card
+/// The ToggleCard's switch is on at launch and drawn in `accentEdge`; its track must stand 3:1 off the card
 /// it sits on. The track is the flat colour that fills most of the switch's frame, so it is the most common colour there
 /// that is not the card (the knob and the edge are smaller, a glass sheen is not flat). The card ground is read 6 pt to
 /// the left of the frame, inside the card's padding.
 /// UNPROVEN: that the flat track is the most common non-card colour, and that 6 pt left of the frame is card ground, are
-/// guesses; not yet seen on this macOS, proven by the owner's window run (a reading it cannot make ends UNPROVEN).
+/// guesses; not yet seen on this macOS, proven by a window run on a Mac (a reading it cannot make ends UNPROVEN).
 func switchTint(_ t: Target, _ shot: Shot) {
     let theme = t.theme
     guard let sw = t.control(switchName) else { check("switch-tint", theme, "switch found", "missing", "present", false); return }
@@ -500,7 +500,7 @@ struct SceneSpec {
     let readyTexts: Int
     let expected: [Expected]
     let pixels: ((Target) -> Void)?
-    /// Names that only appear after the presses of `strings` (GL30).
+    /// Names that only appear after the presses of `strings`.
     let afterActions: ((Target) -> Void)?
     let sheet: ((Target) -> Void)?
     /// Checks only this scene needs, run at the end of `keys` (a header folded with Space, a row scrolled into view).
@@ -519,7 +519,7 @@ struct SceneSpec {
     var ring: RingSpec? = nil
     /// Every focusable part of the scene, by its spoken name, with the shape its one ring may take (`ring-single`, glamor#194).
     var rings: [RingShape] = []
-    /// The `picture` mode (GL100): the scene's content size in points (the window is that plus its title bar) and the controls whose
+    /// The `picture` mode: the scene's content size in points (the window is that plus its title bar) and the controls whose
     /// boxes must hold drawing in the picture, each by how it is found in the accessibility tree.
     var picture: PictureSpec? = nil
 }
@@ -599,7 +599,7 @@ func copperPixels(_ shot: Shot) -> (count: Int, sample: String) {
     return (count, sample)
 }
 
-/// The switch of the components scene (GL43). Not translated: the script runs the gallery in English.
+/// The switch of the components scene. Not translated: the script runs the gallery in English.
 let switchName = "Send reports"
 /// The bare Switch of the components scene (Switch.swift), beside the theme toggle.
 let switchBareName = "Auto update"
@@ -626,7 +626,7 @@ let componentsControls: [Expected] = [
     Expected(name: switchName, role: "AXCheckBox", subrole: "AXToggle", selected: false, pressEvent: "switch false", value: "1", cardRow: true),
 ]
 
-/// The sidebar-a scene (GL31 to GL34, GL40): Home, four sections of places, Settings in the footer, in reading order.
+/// The sidebar-a scene: Home, four sections of places, Settings in the footer, in reading order.
 /// Names are the gallery's English words and the CLI words; the script runs the gallery in English. A row's press event is
 /// its place id (the name in lower case); the row that is chosen at launch has none, since pressing it changes nothing.
 let sidebarASections: [(title: String, places: [String])] = [
@@ -655,7 +655,7 @@ let sidebarAControls: [Expected] = [
     [Expected(name: section.title, role: "AXButton", selected: false, pressEvent: nil, value: "expanded")] + section.places.map(sidebarARow)
 } + [sidebarARow("Settings")]
 
-/// The sidebar-b scene (GL38): the rail (Home, four sections, Settings), the avatar in its footer, then the column of the chosen
+/// The sidebar-b scene: the rail (Home, four sections, Settings), the avatar in its footer, then the column of the chosen
 /// section (the search and its places), in reading order. Names are the gallery's English words. The rail's items carry no press
 /// event: pressing one replaces the column's rows, so the area presses run last (`sidebarBAfterActions`), after the rows.
 let sidebarBRailNames = ["Home", "Targets", "Across", "Own", "About", "Settings"]
@@ -671,7 +671,7 @@ let sidebarBControls: [Expected] = sidebarBRailNames.map {
     Expected(name: "Search", role: "AXButton", selected: false, pressEvent: "search"),
 ] + sidebarASections[0].places.map(sidebarARow)
 
-/// The profile scene (GL37): one button, the card. Its menu is a popover that only opens by a press or a key. The card's tooltip is on its
+/// The profile scene: one button, the card. Its menu is a popover that only opens by a press or a key. The card's tooltip is on its
 /// label, hidden from VoiceOver, so the button has no AXHelp (the name is not read a second time).
 let profileControls: [Expected] = [Expected(name: profileSpoken, role: "AXButton", selected: false, pressEvent: nil, hasNoHelp: true)]
 
@@ -742,7 +742,7 @@ let scenes: [String: SceneSpec] = [
     // The connection page's parts: three places (one not built yet), the back link and the explain box's link.
     "connection": SceneSpec(name: "connection", readyButtons: 5, readyTexts: 0, expected: [],
                             pixels: nil, afterActions: connectionStrings, sheet: nil),
-    // The four AppKit-drawn controls, held still for a picture (GL100). Only the picture mode runs on it.
+    // The four AppKit-drawn controls, held still for a picture. Only the picture mode runs on it.
     "appkit": SceneSpec(name: "appkit", readyButtons: 1, readyTexts: 0, expected: [],
                         pixels: nil, afterActions: nil, sheet: nil, picture: appKitPicture),
 ]
@@ -844,7 +844,7 @@ func spokenName(_ e: AXUIElement) -> String {
     [text(e, "AXDescription"), text(e, "AXTitle"), text(e, "AXValue")].first { !$0.isEmpty } ?? ""
 }
 
-/// The names that only appear once something is done (GL30), proven after the presses of stringsMode.
+/// The names that only appear once something is done, proven after the presses of stringsMode.
 func afterActionStrings(_ t: Target) {
     let theme = t.theme
 
@@ -869,7 +869,7 @@ func afterActionStrings(_ t: Target) {
           clear ? "named" : "no such button; field text \"\(read)\", focus \(focusTaken ? "taken" : "not confirmed"), focus now on \(holder); names now: \(names)",
           "\"Clear the search\"", clear)
 
-    // A spinner built without a label reads the library's "Working" (GL22). Read from the live tree: macOS exposes
+    // A spinner built without a label reads the library's "Working". Read from the live tree: macOS exposes
     // the spinning ProgressView as AXBusyIndicator (a bar would be AXProgressIndicator), named by AXDescription.
     // Anything else of that kind in the window is only listed when the line fails.
     func progressLike() -> [AXUIElement] {
@@ -887,7 +887,7 @@ func afterActionStrings(_ t: Target) {
           "\"Working\"", working)
 }
 
-// MARK: Scene marks (GL36)
+// MARK: Scene marks
 
 /// What VoiceOver reads for the two marks, which the marks scene shows twice each: on the window and on a card.
 let proSpoken = "Pro, paid feature", soonSpoken = "Soon, not available yet"
@@ -1243,7 +1243,7 @@ func keysMode(_ t: Target) {
     t.scene.keys?(t)
 }
 
-// MARK: Scene sidebar-a (GL40)
+// MARK: Scene sidebar-a
 
 /// The pixel checks of the Mac sidebar, from a capture of that window only. Ratios are read from the capture, never from
 /// token values. A row's accessibility frame is the whole 32 pt row; the reads sit inside it, clear of its edges.
@@ -1308,7 +1308,7 @@ func sidebarAPixels(_ t: Target) {
           f2(dot.typical) + ":1", ">= 3:1", dot.typical >= 3)
 }
 
-/// Names that depend on an action, and the one name of the container (GL30 rule: proven, not assumed).
+/// Names that depend on an action, and the one name of the container (proven, not assumed).
 func sidebarAAfterActions(_ t: Target) {
     let theme = t.theme
     let named = descendants(t.window).contains { text($0, "AXDescription") == "Sidebar" || text($0, "AXTitle") == "Sidebar" }
@@ -1390,7 +1390,7 @@ func sidebarAKeys(_ t: Target) {
           "row inside the window", inWindow)
 }
 
-// MARK: Scene sidebar-b (GL38)
+// MARK: Scene sidebar-b
 
 /// The pixel checks of the rail, from a capture of that window only. A rail item's accessibility frame is the whole 64 by 52
 /// button; the glyph sits in its top half and the short title in its lower half, clear of the marker at the leading edge.
@@ -1494,7 +1494,7 @@ func sidebarBKeys(_ t: Target) {
     check("keys", theme, "Space on the focused rail item \"\(area)\" shows its column: \"\(row)\" appears", shown ? "column replaced" : "rows now: \(t.controls.map(\.name).joined(separator: ", "))", "\"\(row)\" in the tree", shown)
 }
 
-// MARK: Scene profile (GL37)
+// MARK: Scene profile
 
 /// The pixel checks of the profile card, from a capture of that window only. The row is 52 high with the 32 tile 12 in from its
 /// edge; the name is the upper line and the detail the lower line, to the right of the tile. At rest the row is the bordered account card: `card` fill, a `border` hairline.
@@ -1687,7 +1687,7 @@ func insideVertically(_ frame: CGRect, window: CGRect, tolerance: CGFloat = 0.5)
 
 // MARK: Entry
 
-// MARK: Pictures (GL100)
+// MARK: Pictures
 
 /// The two numbers of Tests/GlamorTests/SnapshotBaseline.swift. This file is compiled by itself, so it keeps its own copy;
 /// AppKitPictureTests pins that the two agree.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compares the gallery scenes with their stored baselines, or regenerates the baselines (GL83).
+# Compares the gallery scenes with their stored baselines, or regenerates the baselines.
 #
 #   scripts/check-snapshots.sh              compare the macOS scenes with Tests/GlamorTests/Baselines (exit 1 on a difference)
 #   scripts/check-snapshots.sh --record     render the macOS scenes again and write them as the baselines

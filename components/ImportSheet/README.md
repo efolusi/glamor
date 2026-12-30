@@ -1,6 +1,8 @@
 # ImportSheet
 
-The Import sheet (`ImportSheet`): what komando would add from a file you already have, shown before anything is added. It opens from Welcome's "Import from ~/.ssh/config" (**PageWelcome**), from Hosts' empty state and File › Import from SSH Config… (**PageAppMenus**), and from each button under "Or import what you already have" on **PageAdd** (SSH Config…, .pgpass…, my.cnf…, .env…, kubeconfig…, Docker…, DBeaver…, AWS…, rclone…, FileZilla…). New Connection's Kind menu lists kinds only. Journey 7.
+**Scope:** komando only. This card draws one screen or kind of data of komando, the first app built on Glamor. Another app may copy the pattern, not the words.
+
+The Import sheet (`ImportSheet`): what komando would add from a file you already have, shown before anything is added. It opens from Welcome's "Import from ~/.ssh/config" (**PageWelcome**), from Hosts' empty state and File › Import from SSH Config… (**PageAppMenus**), and from each button under "Or import what you already have" on **PageAdd** (SSH Config…, .pgpass…, my.cnf…, .env…, kubeconfig…, Docker…, DBeaver…, AWS…, rclone…, FileZilla…). New Connection's Kind menu lists kinds only. Journey 7. Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens.
 
 - **A Sheet with one job.** A **Sheet** with `square.and.arrow.down` in a 48 `accentFg` tile, "Import from .pgpass" in `title-l`, and one line on what it reads, the path in mono.
 - **A dry run first.** On open it runs `komando import SOURCE --dry-run` ("Reading .pgpass…" with a spinner meanwhile) and lists what it would add in a **CardList** of 32 rows, `space-12` inside and between: a 20 **IconTile** and the name in `body`. A server gets `server.rack` in `tint-servers`, a VPN its own symbol and tint, and a connection `link` in `accent`, because the dry run names connections without their kind.

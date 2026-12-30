@@ -45,7 +45,7 @@ struct ComponentsScene: View {
             SearchBar(placeholder: Words.text("search.hosts"), text: $search)
             Text(Words.text("toolbar.title")).textStyle(.caption).foregroundStyle(G.text2)
                 .frame(maxWidth: .infinity, minHeight: G.Height.control32).glassBar()
-                // A spinner with no label of its own: VoiceOver reads the library's "Working" (GL22).
+                // A spinner with no label of its own: VoiceOver reads the library's "Working".
                 .overlay(alignment: .trailing) { SpinnerSlot(shown: true).padding(.trailing, G.Space.s12) }
             ProgressBar(value: 0.6)
             ToggleCard(title: Words.text("toggle.title"), help: Words.text("toggle.help"), isOn: $reports)

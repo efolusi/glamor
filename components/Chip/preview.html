@@ -5,14 +5,14 @@
 <body>
 <div id="root" class="k-stage"></div>
 <script>
-  var K = window.Komando, h = React.createElement;
+  var G = window.Glamor, h = React.createElement;
   ReactDOM.createRoot(document.getElementById('root')).render(
 h(React.Fragment, null,
-      h(K.Chip, null, 'All'),
-      h(K.Chip, { selected: true }, 'Disk'),
-      h(K.Chip, { className: 'is-focus' }, 'Memory'),
-      h(K.Chip, null, 'Services'),
-      h(K.Chip, null, 'Logs'))
+      h(G.Chip, null, 'All'),
+      h(G.Chip, { selected: true }, 'Disk'),
+      h(G.Chip, { className: 'is-focus' }, 'Memory'),
+      h(G.Chip, null, 'Services'),
+      h(G.Chip, null, 'Logs'))
   );
 </script>
 </body>

@@ -1,5 +1,7 @@
 # Banner
 
+**Scope:** general, for any app. Examples in this card come from komando, the first app built on Glamor; the part does not depend on them.
+
 An inline message after an action: **ErrorBanner** (a `danger` icon on a 10% tint with a 25% stroke) or a success **Banner** (an `ok` icon on a 10% tint). In Swift: `ErrorBanner(title: e.message, hint: e.hint)` and `Banner(.success, "Forward started", detail: output)`.
 
 **Provide:** the title, which is what happened in komando's words, and optionally a hint or detail, which is what to do or what komando printed.

@@ -19,6 +19,8 @@ Banner :: public enum Kind  [os(macOS)]
 IconTile :: public init(symbol: String)  [os(macOS)]
 """
 KNOWN = pages.public_types(API)
+API_NAMES = API + "View :: func primaryButton() -> some View  [os(macOS)]\nView :: func gAnimation<V>(_ t: MotionToken, value: V) -> some View  [os(macOS)]\n"
+NAMES = pages.public_names(API_NAMES)
 
 
 class ComponentPagesTests(unittest.TestCase):
@@ -46,6 +48,39 @@ class ComponentPagesTests(unittest.TestCase):
     def test_a_page_without_an_in_swift_passage_names_nothing(self):
         page = "A card. Not in the Swift package yet.\n\n**Provide:** `TargetCard(target: t)` on the web card.\n"
         self.assertEqual(pages.unknown(page, KNOWN), [])
+
+    def test_a_page_named_after_a_public_type_needs_no_availability_line(self):
+        self.assertFalse(pages.says_nothing_about_swift("IconTile", "A tile.\n", KNOWN, NAMES))
+
+    def test_a_page_whose_name_the_package_lacks_and_that_says_nothing_fails(self):
+        self.assertTrue(pages.says_nothing_about_swift("Popover", "The panel of a popover.\n", KNOWN, NAMES))
+
+    def test_not_in_the_swift_package_yet_passes(self):
+        page = "A sheet. Not in the Swift package yet: an app draws it with its own view.\n"
+        self.assertFalse(pages.says_nothing_about_swift("Sheet", page, KNOWN, NAMES))
+
+    def test_an_in_swift_passage_that_names_the_api_under_another_name_passes(self):
+        page = "Three styles.\n\nIn Swift: `.primaryButton()`, `.secondaryButton()` and `.ghostButton()`.\n"
+        self.assertFalse(pages.says_nothing_about_swift("Button", page, KNOWN, NAMES))
+
+    def test_in_swift_without_any_code_does_not_count(self):
+        page = "A chip. In Swift it is drawn by the app.\n"
+        self.assertTrue(pages.says_nothing_about_swift("Chip", page, KNOWN, NAMES))
+
+    def test_public_names_hold_members_and_types(self):
+        self.assertTrue({"primaryButton", "gAnimation", "IconTile", "Kind"} <= NAMES)
+
+    def test_in_swift_with_code_that_names_nothing_public_does_not_count(self):
+        page = "A chip. In Swift: `Button(name) { }.chipStyle()`.\n"
+        self.assertTrue(pages.says_nothing_about_swift("Chip", page, KNOWN, NAMES))
+
+    def test_a_with_function_the_package_does_not_make_public_fails(self):
+        page = "Use `gAnimation(.base, value: v)` and `withGAnimation(.base) { }`.\n"
+        self.assertEqual(pages.private_functions(page, NAMES), ["withGAnimation"])
+
+    def test_a_g_function_the_package_lacks_fails_and_system_with_functions_pass(self):
+        page = "Never `withAnimation(.easeIn) { }`; use `gTransition(.appear)`.\n```swift\nwithGFade { }\n```\n"
+        self.assertEqual(pages.private_functions(page, NAMES), ["gTransition", "withGFade"])
 
 
 if __name__ == "__main__":

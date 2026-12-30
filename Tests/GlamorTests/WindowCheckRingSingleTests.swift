@@ -242,7 +242,7 @@ struct WindowCheckRingSingleTests {
     }
 
     /// The parts the v0.6.1 window check caught with a system ring: AppKit controls under a Menu (NSPopUpButton), which
-    /// `.focusEffectDisabled()` does not reach. ToggleCard's switch is Glamor's Switch since GL156, a Button with one ring.
+    /// `.focusEffectDisabled()` does not reach. ToggleCard's switch is Glamor's Switch, a Button with one ring.
     @Test func theMenusSwitchTheSystemRingOff() throws {
         let probe = try read("Sources/Glamor/macOS/SystemRingOff.swift")
         #expect(probe.contains("control.focusRingType = .none"))

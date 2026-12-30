@@ -5,9 +5,9 @@
 <body>
 <div id="root" class="k-stack"></div>
 <script>
-  var K = window.Komando, h = React.createElement;
+  var G = window.Glamor, h = React.createElement;
   ReactDOM.createRoot(document.getElementById('root')).render(
-    h(K.Card, null, h(K.StatusBar, { items: ['3 rows', '0.21 s'], right: [h(React.Fragment, null, h(K.SFSymbol, { name: 'lock.fill', size: 10, color: 'warn' }), 'Read-only transaction'), 'Postgres 16 \u00b7 db.internal'] }))
+    h(G.Card, null, h(G.StatusBar, { items: ['3 rows', '0.21 s'], right: [h(React.Fragment, null, h(G.SFSymbol, { name: 'lock.fill', size: 10, color: 'warn' }), 'Read-only transaction'), 'Postgres 16 \u00b7 db.internal'] }))
   );
 </script>
 </body>

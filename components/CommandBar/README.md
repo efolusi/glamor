@@ -1,5 +1,7 @@
 # CommandBar
 
+**Scope:** general, for any app.
+
 A single rounded input line with a prompt and a run button, as in a terminal, with options underneath. Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens.
 
 **Provide:** a placeholder with an example, a binding, the running state, a run action, an optional stop action, and options as checkboxes.

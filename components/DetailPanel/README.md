@@ -1,5 +1,7 @@
 # DetailPanel
 
+**Scope:** general, for any app.
+
 The panel that shows one selected item (an inspector). On the Mac it sits on the right of the window, 340 wide; on iOS it is a page the caller pushes in a `NavigationStack`. In Swift:
 
 ```swift

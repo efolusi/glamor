@@ -1,6 +1,8 @@
 # Notifications
 
-The notices Komando posts through macOS (`Notifier`) when something stops while the window is closed or behind other windows: a forward or a VPN. An app-only feature, free like the rest of the app.
+**Scope:** komando only. This card draws one screen or kind of data of komando, the first app built on Glamor. Another app may copy the pattern, not the words.
+
+The notices Komando posts through macOS (`Notifier`) when something stops while the window is closed or behind other windows: a forward or a VPN. An app-only feature, free like the rest of the app. Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens.
 
 - **The system draws them.** A macOS banner with the app icon from Logos (not **AppLogo**), the title in bold and one sentence under it; the preview redraws it with `panel`, a `border` hairline, `shadow-palette`, `radius-16` and `space-12` inside. No status color: the words say what happened.
 - **Title says what stopped, the sentence says which and what next.** "Forward stopped" · "localhost:15432 → prod-db is no longer open." · "VPN disconnected" · "office is down. komando brings it up again when a target needs it." Use the forward's own title (local address → target) and the VPN's name, as on Home and in the menu bar.

@@ -3,7 +3,7 @@ import Foundation
 import ImageIO
 import Testing
 
-/// Stores and compares the snapshot baselines (GL83): PNGs of the gallery scenes in Tests/GlamorTests/Baselines.
+/// Stores and compares the snapshot baselines: PNGs of the gallery scenes in Tests/GlamorTests/Baselines.
 ///
 /// A snapshot test (SnapshotTests, SnapshotTests+iOS) renders a scene, then hands the PNG to `check`:
 ///   GLAMOR_SNAPSHOT_RECORD=1   writes the PNG into Baselines (regenerate: scripts/check-snapshots.sh --record)

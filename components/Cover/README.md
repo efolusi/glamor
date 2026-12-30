@@ -1,6 +1,8 @@
 # Cover
 
-The 960 by 288 cover image: the product name and a one-line tag at the bottom left, and on the right an arrangement of flat blocks in the design system's own colours (`accent`, `warn`, `text3`, `ok` on a `border` track). It has no Swift view; `preview.html` is the source, exported as an image.
+**Scope:** komando only. This card draws one screen or kind of data of komando, the first app built on Glamor. Another app may copy the pattern, not the words.
+
+The 960 by 288 cover image: the product name and a one-line tag at the bottom left, and on the right an arrangement of flat blocks in the design system's own colours (`accent`, `warn`, `text3`, `ok` on a `border` track). It has no Swift view; `preview.html` is the source, exported as an image. Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens.
 
 **Provide:** the name and the tag line.
 

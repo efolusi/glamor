@@ -5,9 +5,9 @@
 <body>
 <div id="root" class=""></div>
 <script>
-  var K = window.Komando, h = React.createElement;
+  var G = window.Glamor, h = React.createElement;
   ReactDOM.createRoot(document.getElementById('root')).render(
-    h(K.AppShell, { place: 'Hosts', counts: false, transfers: 2, action: { title: 'Add' } }, h(K.EmptyState, { symbol: 'server.rack', title: 'No hosts yet', message: 'Add a server you reach over SSH with Add, or import the ones in ~/.ssh/config.' }, h(K.Button, { variant: 'secondary' }, 'Import from ~/.ssh/config')))
+    h(G.AppShell, { place: 'Hosts', counts: false, transfers: 2, action: { title: 'Add' } }, h(G.EmptyState, { symbol: 'server.rack', title: 'No hosts yet', message: 'Add a server you reach over SSH with Add, or import the ones in ~/.ssh/config.' }, h(G.Button, { variant: 'secondary' }, 'Import from ~/.ssh/config')))
   );
 </script>
 </body>

@@ -2,9 +2,9 @@
 import Foundation
 import Testing
 
-/// GL100: the four AppKit-drawn controls (Deploy glass button, segmented control, theme switch, search field) are pictured in a
+/// the four AppKit-drawn controls (Deploy glass button, segmented control, theme switch, search field) are pictured in a
 /// real window by `scripts/check-window.sh` (the `picture` mode of scripts/window/WindowCheck.swift) and compared with the PNGs
-/// in Tests/GlamorTests/Baselines. The window check itself is the owner's sitting and needs a logged-in Mac; these tests keep the
+/// in Tests/GlamorTests/Baselines. The window check itself is a manual sitting and needs a logged-in Mac; these tests keep the
 /// gallery scene, the check, the run lines, the baselines and the README from drifting apart, and run on every `swift test`.
 /// iOS: skipped. The controls are macOS-only (AppKit) and the window check is a Mac tool, so the file is `#if os(macOS)`.
 struct AppKitPictureTests {

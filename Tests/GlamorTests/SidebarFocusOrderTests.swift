@@ -8,7 +8,7 @@ import Testing
 /// are on screen, and the rows below the 680 pt fold sit lower than the pinned footer, so focus jumped to the footer
 /// and back into the list. The order a keyboard user needs is the visual one: Hide, Search, every row top to bottom,
 /// the pinned footer, then the divider (the last stop of the sidebar, before the page it sizes).
-/// The window check is the owner's sitting; these keep the source and the check's expected list from drifting.
+/// The window check is a manual sitting; these keep the source and the check's expected list from drifting.
 @MainActor
 struct SidebarFocusOrderTests {
     private static let root = URL(fileURLWithPath: #filePath)

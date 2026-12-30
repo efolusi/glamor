@@ -1,5 +1,7 @@
 # IconTile
 
+**Scope:** general, for any app.
+
 A rounded square that holds a symbol on its own tint at 12%. It is the face of every target, menu row, activity and form. In Swift: `IconTile(symbol: family.symbol, tint: family.tint, size: 38)`.
 
 **Provide:** an SF Symbol name, a tint (a family tint for targets, `accentFg` for new items, `text2` for places) and a size.

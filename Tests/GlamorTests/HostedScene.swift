@@ -2,7 +2,7 @@
 import AppKit
 import SwiftUI
 
-/// GL81, kind 3 (integration): a view mounted in a real `NSHostingView` inside a real `NSWindow` with the real parts around it,
+/// kind 3 (integration): a view mounted in a real `NSHostingView` inside a real `NSWindow` with the real parts around it,
 /// read the way VoiceOver and the Tab key read it: the accessibility tree (role, name, value, frame, selected) and the sizes it
 /// is laid out at. The window is never ordered on screen, so a run opens nothing on the screen of whoever runs it; a key press
 /// needs a key window (the window check proves that on a built app), so a press here is the accessibility press, the action

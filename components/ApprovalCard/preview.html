@@ -10,14 +10,14 @@
 <body>
 <div id="root" class="k-stack"></div>
 <script>
-  var K = window.Komando, h = React.createElement;
+  var G = window.Glamor, h = React.createElement;
   ReactDOM.createRoot(document.getElementById('root')).render(
     h(React.Fragment, null,
-      h(K.ApprovalCard, { title: 'This command looks destructive', detail: 'It deletes files on web-1. komando will run it with --allow-dangerous once you allow it.', command: 'komando exec web-1 --allow-dangerous -- rm -rf ~/releases/2026-0[1-8]*' }),
+      h(G.ApprovalCard, { title: 'This command looks destructive', detail: 'It deletes files on web-1. komando will run it with --allow-dangerous once you allow it.', command: 'komando exec web-1 --allow-dangerous -- rm -rf ~/releases/2026-0[1-8]*' }),
       h('span', { className: 'ac-waiting', role: 'button' },
-        h(K.SFSymbol, { name: 'exclamationmark.triangle.fill', size: 12, color: 'warn' }),
+        h(G.SFSymbol, { name: 'exclamationmark.triangle.fill', size: 12, color: 'warn' }),
         '1 approval waiting',
-        h(K.SFSymbol, { name: 'arrow.down', size: 12, color: 'text3', weight: 'semibold' })))
+        h(G.SFSymbol, { name: 'arrow.down', size: 12, color: 'text3', weight: 'semibold' })))
   );
 </script>
 </body>

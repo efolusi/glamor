@@ -6,7 +6,7 @@
 #   after typing, the sheet title as a heading, the unlabelled spinner "Working"); Tab order, Space and Return.
 #   The focus ring (ring mode): after a real Tab key a Primary button and a sidebar row draw it, read from the pixels of their frames, light and dark.
 #   The button shape (a Button is a capsule: its corner reads the ground) and the Pro and Soon marks (the marks scene) too.
-#   Pictures (the appkit scene, GL100): the Deploy glass button, the segmented control, the theme switch and the search field
+#   Pictures (the appkit scene): the Deploy glass button, the segmented control, the theme switch and the search field
 #   drawn in the real window, in light and dark, compared with Tests/GlamorTests/Baselines/mac-appkit-<mode>.png (the same
 #   threshold as the snapshot baselines). GLAMOR_WINDOW_RECORD=1 writes those baselines instead of comparing: open them and look.
 # The gallery shows one scene per run (--scene <name>); each scene has its own list of controls in
@@ -290,7 +290,7 @@ run dark-increased pixels --appearance dark --increase-contrast
 run light strings --appearance light
 run light keys --appearance light
 
-# The Pro and Soon marks (GL36): word and outline pixels in four modes, and the spoken words.
+# The Pro and Soon marks: word and outline pixels in four modes, and the spoken words.
 scene marks
 run light pixels --appearance light
 run dark pixels --appearance dark
@@ -312,7 +312,7 @@ run light strings --appearance light
 scene connection
 run light strings --appearance light
 
-# The four AppKit-drawn controls as a picture (GL100): ImageRenderer cannot draw them, a real window can.
+# The four AppKit-drawn controls as a picture: ImageRenderer cannot draw them, a real window can.
 scene appkit
 run light picture --appearance light
 run dark picture --appearance dark

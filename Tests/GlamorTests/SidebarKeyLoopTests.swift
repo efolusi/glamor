@@ -6,7 +6,7 @@ import Testing
 /// listed both in order (`Home > Targets > Host > Database ...`, 28 stops), so no row had left the key loop. What differed was the
 /// reading: a row that had been chosen and then not chosen again (Host after Home was pressed, every row after a fold and an unfold)
 /// took Tab focus, but the tree named the focused element `AXGroup/AXHostingView ""`, and the check waited for the row's name. The
-/// window itself is the owner's sitting; these keep the two halves from drifting: no sidebar row can leave the key loop in code, and
+/// window itself is a manual sitting; these keep the two halves from drifting: no sidebar row can leave the key loop in code, and
 /// the check counts an unnamed stop by position and proves it with a key.
 struct SidebarKeyLoopTests {
     private static let root = URL(fileURLWithPath: #filePath)

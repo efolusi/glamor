@@ -2,7 +2,7 @@
 import Foundation
 import Testing
 
-/// The `ring` mode of the window check compares two captures of a control's frame. The window check is the owner's sitting, so
+/// The `ring` mode of the window check compares two captures of a control's frame. The window check is a manual sitting, so
 /// the comparison itself is compiled here from the script's own source (`Shot`, `lum`, `ratio`, `ringReading`) and run on
 /// drawn captures: a ring of 2 pt in the focus colour, no ring, and a ring too faint to count.
 struct WindowCheckRingReadingTests {

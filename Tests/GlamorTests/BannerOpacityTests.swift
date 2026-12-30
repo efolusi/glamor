@@ -3,7 +3,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL45: a banner's tint for the contrast in force, like a pill's: the same 10% as a pill at normal contrast, and the
+/// a banner's tint for the contrast in force, like a pill's: the same 10% as a pill at normal contrast, and the
 /// pill's and tile's stronger tint with Increase contrast, so the banner's shape stands out from the card.
 struct BannerOpacityTests {
     @Test func aBannerTintIsTheConstantAtNormalContrast() {

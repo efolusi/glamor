@@ -4,7 +4,7 @@ import Testing
 import UIKit
 @testable import Glamor
 
-/// GL81, kind 3, on iOS: the sidebar rows mounted as a phone app mounts them, in a real `UIWindow` with a `UIHostingController`:
+/// kind 3, on iOS: the sidebar rows mounted as a phone app mounts them, in a real `UIWindow` with a `UIHostingController`:
 /// `SidebarItem`s (one with a count) in a stack, as in the list inside an area. Read from the accessibility tree UIKit publishes for
 /// them, as VoiceOver reads it: names, values, the selected trait, the touch target's size, the order, and what an activate does.
 /// iOS has no `Sidebar`, `ProfileCard` or form components (they are Mac files), so the rows are the part of the three areas that ships here.

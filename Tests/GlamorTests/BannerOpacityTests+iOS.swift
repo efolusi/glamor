@@ -3,7 +3,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL45 on iOS: the same two facts as `BannerOpacityTests` on the Mac.
+/// on iOS: the same two facts as `BannerOpacityTests` on the Mac.
 struct BannerOpacityTestsIOS {
     @Test func aBannerTintIsTheConstantAtNormalContrast() {
         #expect(G.Opacity.banner(.standard) == G.Opacity.banner)

@@ -4,18 +4,36 @@ How Glamor's pieces fit. Read this before moving or renaming public paths.
 
 ## Layout
 
-```
-glamor/
-├── tokens.json · design-system.json
-├── assets/ · components/   # brand files; flat HTML preview cards
-├── guidelines/
-├── Package.swift         # one library: Glamor (macOS 15, iOS 18)
-├── Sources/Glamor/        # macOS/, iOS/ (files end in +iOS), Places/ (registry and the sidebar count, no SwiftUI), Marks/, Text/, Localisation/, Generated/
-│   └── Resources/          # Localizable.xcstrings (en, id); en.lproj/, id.lproj/ written from it
-├── scripts/                # design-preview.py, check-*.sh
-├── Tests/ · build/         # build/ is gitignored preview out
-└── README, ARCHITECTURE, CONTRIBUTING, SECURITY, …
-```
+This is the one list of the repository's folders; `scripts/check-docs.py` fails when a folder is missing from it.
+
+| Path | What it is |
+|---|---|
+| `tokens.json` | The tokens the HTML preview cards read (color, type, space, motion); Swift reads the values vendored from Design Tokens in `Sources/Glamor/Generated/` |
+| `design-system.json` | The list of components and scenes the preview and the component pages read |
+| `public-api.txt` | Every public symbol of the library and its platform (`scripts/public-api.py` writes it; CI compares) |
+| `assets/` | Brand files: `glamor.svg`, the logo (one colour, shape only; paint it through a CSS mask). The marks of all Efolusi products come from `efolusi/efolusi` (`public/<product>.svg`) |
+| `components/` | Flat HTML preview cards, one folder per part (`components/<Name>/README.md` and `preview.html`), and the shared `bundle.js`, `bundle.css` and `index.d.ts` |
+| `guidelines/` | The guides: [consuming.md](guidelines/consuming.md) for an app that uses Glamor, overview, iconography, ecosystem, quality review |
+| `Package.swift` | The `Glamor` library for macOS 15 and iOS 18, and the `GlamorGallery` app |
+| `Sources/Glamor/macOS/` | The Mac parts and tokens (`Tokens.swift` holds `G`) |
+| `Sources/Glamor/iOS/` | The iPhone and iPad parts and tokens; every file ends in `+iOS` |
+| `Sources/Glamor/Places/` | The place registry: one list for the sidebar, ⌘K and the phone tabs, and the sidebar count; Foundation only, the app holds the data |
+| `Sources/Glamor/Marks/` | Small marks on both platforms: `PlanMark`, `VerdictPill`, `FoldChip` |
+| `Sources/Glamor/Text/` | Text parts on both platforms: `DisplayText`, the table position readout |
+| `Sources/Glamor/Theme/` | `AccentTheme`, a product's own accent |
+| `Sources/Glamor/Glass/` | Warm glass and its solid path for Reduce Transparency and Increase Contrast |
+| `Sources/Glamor/Shapes/` | The control shape shared by the parts |
+| `Sources/Glamor/Decor/` | Backdrops |
+| `Sources/Glamor/Haptics/` | `GHaptic`, for iPhone |
+| `Sources/Glamor/Localisation/` | How Glamor picks the language of its own words |
+| `Sources/Glamor/Resources/` | `Localizable.xcstrings` (English and Indonesian) and the `en.lproj` and `id.lproj` files written from it |
+| `Sources/Glamor/Generated/` | `GlamorTokens.swift`, vendored from Design Tokens |
+| `Sources/GlamorGallery/` | The gallery app (`swift run GlamorGallery`): `Scenes/` holds one scene per `--scene`, `Resources/` its words |
+| `Tests/GlamorTests/` | The unit, source and snapshot tests (`swift test`); `Baselines/` holds the snapshot baselines |
+| `Tests/Consumer/` | A small Mac app that depends on Glamor by path; the release gate builds it on the candidate |
+| `scripts/` | The preview build, the colour, size, motion, API and docs checks, the window checks (`check-window.sh`, with `window/`), the consumer build and the release gate |
+| `.github/` | The CI workflow (`workflows/checks.yml`) and the issue and pull request forms |
+| `build/` | Preview output; gitignored, never edited by hand |
 
 ## Rules
 

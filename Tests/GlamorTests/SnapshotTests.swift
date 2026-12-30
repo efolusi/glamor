@@ -4,7 +4,7 @@ import Glamor
 import SwiftUI
 import Testing
 
-/// Renders the gallery scenes to PNG, in light and dark, at a phone and a desktop width (GL83), and checks each against its
+/// Renders the gallery scenes to PNG, in light and dark, at a phone and a desktop width, and checks each against its
 /// baseline in Tests/GlamorTests/Baselines (see SnapshotBaseline for the three switches and Baselines/README.md).
 /// Scenes: `kit` is a list with a selected and a focused row, a focused primary button, the Pro, Soon and Up
 /// marks and three ProgressBars; `marks` is the Pro and Soon marks on the window ground and on a card; `verdict` is VerdictPill in its row states. A normal `swift test` skips all of it.
@@ -87,7 +87,7 @@ struct SnapshotTests {
     /// field. ImageRenderer cannot draw them reliably: the search field comes out as its yellow "cannot draw this" bar with a
     /// no-entry sign, and the other three come out as empty boxes or not at all when they are the first thing rendered in the
     /// process. A baseline that holds the renderer's error picture, or that changes with the order of the cases, proves nothing.
-    /// They are pictured in a real window instead (GL100): scripts/check-window.sh, scene `appkit`, mode `picture`, with
+    /// They are pictured in a real window instead: scripts/check-window.sh, scene `appkit`, mode `picture`, with
     /// Baselines/mac-appkit-light.png and mac-appkit-dark.png (see Baselines/README.md).
     private func kit(width: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: G.Space.s16) {

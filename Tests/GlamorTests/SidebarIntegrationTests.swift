@@ -4,7 +4,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL81, kind 3: the sidebar mounted with its real neighbours, as an app mounts it: `Sidebar` holding a `SidebarSearch`, a
+/// kind 3: the sidebar mounted with its real neighbours, as an app mounts it: `Sidebar` holding a `SidebarSearch`, a
 /// `SidebarItem`, two `SidebarSection`s of `SidebarItem`s and, in the footer, a `SidebarItem` and a `ProfileCard`, all in a
 /// hosting view of the window's own height. What is asserted is read from the accessibility tree and the laid-out frames (names,
 /// the selected trait, order, sizes), never from source text; the unit tests keep each part's own words and fills.

@@ -5,7 +5,7 @@ import Testing
 import UIKit
 
 /// The iOS gallery scene: icon tiles, status dots, pills and severity marks, in light and dark, at a phone and a tablet
-/// width (GL83), each checked against its baseline in Tests/GlamorTests/Baselines (see SnapshotBaseline and
+/// width, each checked against its baseline in Tests/GlamorTests/Baselines (see SnapshotBaseline and
 /// Baselines/README.md). It runs only when one of the snapshot switches is set; on a simulator pass them with
 /// SIMCTL_CHILD_ in front, which scripts/check-snapshots.sh --ios does.
 @MainActor

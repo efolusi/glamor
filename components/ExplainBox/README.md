@@ -1,5 +1,7 @@
 # ExplainBox
 
+**Scope:** general, for any app.
+
 A quiet box under a headline that answers one "what does this mean" question, with an optional link. In Swift: `ExplainBox(symbol: "questionmark.circle", title: "How sure is this name?", text: "…")`, or with `link: "See the real connection") { … }`, Mac and iOS.
 
 **Provide:** an icon, the question as a title, a short answer, and a link only when there is a next place to go.

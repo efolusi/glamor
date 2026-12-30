@@ -1,5 +1,7 @@
 # AppLogo
 
+**Scope:** komando only. This card draws one screen or kind of data of komando, the first app built on Glamor. Another app may copy the pattern, not the words.
+
 Komando's mark, K-caret: a K whose stem is the cursor, on a graphite square. Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens.
 
 **Provide:** the size: 28 beside the name in the sidebar, 20 where it is small, 48 on the Upgrade sheet and in alerts.

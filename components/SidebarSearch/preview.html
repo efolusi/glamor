@@ -1,0 +1,21 @@
+<!-- @dsCard group="Navigation" height=120 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SidebarSearch preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  function search(hover) {
+    return h('button', { type: 'button', title: 'Search (⌘K)', style: { display: 'flex', alignItems: 'center', gap: 'var(--space-8)', width: '100%', height: 32, padding: '0 var(--space-12)', border: 0, borderRadius: 'var(--radius-full)', background: 'var(--field)', boxShadow: 'inset 0 0 0 1px var(--controlEdge)', font: 'inherit', fontSize: 13, color: hover ? 'var(--text2)' : 'var(--text3)', cursor: 'default' } },
+      h(G.SFSymbol, { name: 'magnifyingglass', size: 12 }), h('span', { style: { flex: 1, textAlign: 'left' } }, 'Search'),
+      h('span', { 'aria-hidden': 'true', style: { height: 16, padding: '0 var(--space-4)', borderRadius: 'var(--radius-4)', fontSize: 11, lineHeight: '16px', color: 'var(--text3)', boxShadow: 'inset 0 0 0 1px var(--border)' } }, '⌘K'));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-12)', width: 232, padding: 'var(--space-12)', background: 'var(--window)' } },
+      search(false),
+      search(true))
+  );
+</script>
+</body>
+</html>

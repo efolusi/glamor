@@ -344,7 +344,7 @@ button:disabled, [aria-disabled=true] { cursor: not-allowed; }
 .k-listrow { display: flex; align-items: center; gap: var(--space-12); height: var(--row-32); padding: 0 var(--space-12); border-radius: var(--radius-8); font-size: 13px; line-height: 16px; cursor: pointer; flex: none; }
 .k-listrow.r40 { height: var(--row-40); }
 .k-listrow.r52 { height: var(--row-52); }
-/* ListRow spacing (K.Row): rows 2 apart; a side list holds them 8 from its edges, so text sits at 20; inside a
+/* ListRow spacing (G.Row): rows 2 apart; a side list holds them 8 from its edges, so text sits at 20; inside a
    card a row's highlight is 4 in on every side (12 - 4 = the row's 8 radius), so text sits at 16. */
 .k-listrow + .k-listrow { margin-top: var(--space-2); }
 .k-sidelist { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-8); }
@@ -370,7 +370,7 @@ button:disabled, [aria-disabled=true] { cursor: not-allowed; }
 .k-alert-msg { font-size: 12px; line-height: 16px; color: var(--text2); }
 .k-alert-actions { display: flex; flex-direction: column; gap: var(--space-8); width: 100%; margin-top: var(--space-8); }
 .k-btn-destructive { color: var(--danger) !important; }
-/* A still placeholder in subtle (owner decision 2026-11-15: no shimmer). It shows only after delay-spinner, so fast loads never show one. */
+/* A still placeholder in subtle (decided 2026-11-15: no shimmer). It shows only after delay-spinner, so fast loads never show one. */
 .k-skel { display: inline-block; flex: none; border-radius: var(--radius-4); background: var(--subtle); }
 
 /* The sidebar's places and groups scroll inside a ScrollView in the app: they clip, the footer stays. */
@@ -398,7 +398,7 @@ button:disabled, [aria-disabled=true] { cursor: not-allowed; }
 /* A long menu item (a saved query, a long name) ends in an ellipsis inside the menu instead of running out of it. */
 .k-popover .k-btn-wide > span:not(.k-spacer):not(.k-kbd-in) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* iPhone and iPad. iOS text styles at the default size, each class exactly its ios-* token (m-title ios-title, m-headline ios-headline, m-body ios-body, m-small ios-small, m-caption ios-caption, m-tiny ios-tiny, m-mono MK.mono, m-mono-small MK.monoSmall), touch targets of touch-44 or more,
+/* iPhone and iPad. iOS text styles at the default size, each class exactly its ios-* token (m-title ios-title, m-headline ios-headline, m-body ios-body, m-small ios-small, m-caption ios-caption, m-tiny ios-tiny, m-mono G.mono, m-mono-small G.monoSmall), touch targets of touch-44 or more,
    inset grouped lists on window with card cells. The system draws these; the cards redraw them to measure. */
 .m-device { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--window); color: var(--text); border-radius: var(--radius-16); box-shadow: inset 0 0 0 var(--line) var(--border); font-family: var(--font-sans); }
 .m-status { flex: none; height: 24px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-20); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text); }

@@ -1,5 +1,7 @@
 # ToggleCard
 
+**Scope:** general, for any app.
+
 A bordered card with a title, a line of help and a small switch. When the switch is on, the card reveals more fields. In Swift: `ToggleCard(title: "Reach through a server or VPN", help: "Connect through a server (bastion) or a VPN. No local port is opened.", isOn: $useVia) { TextField("Server", text: $via) }`.
 
 **Provide:** the title, one help sentence, a binding, and optional extra content.

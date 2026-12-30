@@ -3,7 +3,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL38: every colour pair the rail and the column draw, in light, dark and both with Increase contrast. Text holds
+/// every colour pair the rail and the column draw, in light, dark and both with Increase contrast. Text holds
 /// 4.5:1, a mark holds 3:1. The window check (scene `sidebar-b`) reads the same pairs from a capture.
 @MainActor
 struct SidebarRailContrastTests {

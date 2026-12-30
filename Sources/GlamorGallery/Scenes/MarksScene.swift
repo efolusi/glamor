@@ -2,7 +2,7 @@
 import Glamor
 import SwiftUI
 
-/// The Pro and Soon marks (GL36), each twice: on the window and on a card, the two grounds a mark sits on inside a page.
+/// The Pro and Soon marks, each twice: on the window and on a card, the two grounds a mark sits on inside a page.
 /// A mark has no control of its own, so this scene's list in scripts/window/WindowCheck.swift has no controls: it reads
 /// the marks' words, outlines and spoken names. The window is the components scene's panel ground.
 struct MarksScene: View {

@@ -137,12 +137,12 @@ export declare function TabButton(props: TabButtonProps): React.ReactElement;
 export interface PanelHeaderProps { title?: string; tabs?: { symbol: string; title: string }[]; activeIndex?: number; action?: { title: string; symbol?: string } }
 export declare function PanelHeader(props: PanelHeaderProps): React.ReactElement;
 
-/** A row in a popover menu, on the ListRow spec (`.rowButton(height: K.Row.twoLine)`) */
+/** A row in a popover menu, on the ListRow spec (`.rowButton(height: G.Row.twoLine)`) */
 export interface MenuRowProps { symbol: string; tint: Tint; title: string; help: string; shortcut?: string; highlighted?: boolean }
 export declare function MenuRow(props: MenuRowProps): React.ReactElement;
 
 /** CommandPalette() on ⌘K */
-export interface CommandPaletteProps { query?: string; index?: number; /** Run a Command… with its Run on field (M-MV5). */ runOn?: TargetsFieldProps; items: { symbol: string; tint: Tint; title: string; detail: string }[] }
+export interface CommandPaletteProps { query?: string; index?: number; /** Run a Command… with its Run on field. */ runOn?: TargetsFieldProps; items: { symbol: string; tint: Tint; title: string; detail: string }[] }
 export declare function CommandPalette(props: CommandPaletteProps): React.ReactElement;
 
 /** The profile button in SidebarFooter */
@@ -227,7 +227,7 @@ export declare function AlertDialog(props: AlertDialogProps): React.ReactElement
 
 declare global {
   interface Window {
-    Komando: {
+    Glamor: {
       AppLogo: typeof AppLogo; SFSymbol: typeof SFSymbol; IconTile: typeof IconTile; StatusDot: typeof StatusDot; Pill: typeof Pill; DashedDivider: typeof DashedDivider;
       Button: typeof Button; LinkButton: typeof LinkButton; Chip: typeof Chip;
       FormField: typeof FormField; TextField: typeof TextField; SearchBar: typeof SearchBar; CommandBar: typeof CommandBar; ToggleCard: typeof ToggleCard; UnderlineTabs: typeof UnderlineTabs;
