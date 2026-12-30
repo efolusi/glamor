@@ -1,0 +1,18 @@
+<!-- @dsCard group="Inputs" height=56 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>FilterField preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'k-row', style: { width: '260px' } },
+      h('label', { className: 'k-field sm', style: { width: '100%' } },
+        h(G.SFSymbol, { name: 'magnifyingglass', size: 12, color: 'text3' }),
+        h('input', { className: 'k-input', 'aria-label': 'Filter services', defaultValue: 'nginx', spellCheck: false }),
+        h(G.SFSymbol, { name: 'xmark.circle.fill', size: 12, color: 'text3' })))
+  );
+</script>
+</body>
+</html>
