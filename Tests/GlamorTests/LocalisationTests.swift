@@ -11,7 +11,8 @@ struct LocalisationTests {
 
     /// Keys whose English and Indonesian text may be the same word (a loan word, a name). An entry here is a
     /// decision, written with its reason, never a way to silence the check.
-    private static let sameInBothLanguages: Set<String> = ["mark.pro"]   // "Pro" is the plan's name, said the same in Indonesian
+    // "Pro" is the plan's name; "Program", "Port" and "Host" are the standard Indonesian computing words as well.
+    private static let sameInBothLanguages: Set<String> = ["mark.pro", "detail.program", "detail.port", "readout.host"]
 
     private struct Entry {
         let key: String

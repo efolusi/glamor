@@ -1013,12 +1013,12 @@ func readoutStrings(_ t: Target) {
     let theme = t.theme
     func isReadout(_ s: String) -> Bool { s.hasPrefix("Rows 1 to ") && s.hasSuffix(" of 1,000") }
     let found = waitUntil(5) { descendants(t.window).contains { isReadout(spokenName($0)) } }
-    // The words: the element that reads them as its name (the scroll area holds them as its value, not its name).
-    let words = descendants(t.window).filter { isReadout(text($0, "AXDescription")) || (isReadout(text($0, "AXTitle"))) }.map { Control(element: $0) }
+    // The words: the static text in the head (the scroll area also reads them, as its value).
+    let words = descendants(t.window).filter { text($0, "AXRole") == "AXStaticText" && isReadout(spokenName($0)) }.map { Control(element: $0) }
     check("voiceover", theme, "the readout reads \"Rows 1 to N of 1,000\"", found ? words.map(holder).joined(separator: "; ") : "not found; the window holds \(roleCensus(t))",
           "one element", found && words.count == 1)
     let said = words.first.map { spokenName($0.element) } ?? ""
-    let holders = descendants(t.window).filter { !said.isEmpty && text($0, "AXValue") == said && text($0, "AXDescription") != said }.map { Control(element: $0) }
+    let holders = descendants(t.window).filter { !said.isEmpty && text($0, "AXRole") == "AXScrollArea" && text($0, "AXValue") == said }.map { Control(element: $0) }
     check("voiceover", theme, "the scroll area's value says the same rows", holders.isEmpty ? "no element holds it as its value" : holders.map(holder).joined(separator: "; "),
           said.isEmpty ? "the readout's words" : "\"\(said)\"", !holders.isEmpty)
 }
