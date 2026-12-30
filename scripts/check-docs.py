@@ -52,6 +52,7 @@ def problems(root):
             if readme.is_file() and not re.search(r"^\*\*Scope:\*\* ", readme.read_text(encoding="utf-8"), re.M):
                 found.append(f"components/{card.name}/README.md: no **Scope:** line")
     found += layout_problems(root)
+    found += pin_problems(root)
     return found
 
 
@@ -70,6 +71,23 @@ def layout_problems(root):
         if not any(n.startswith(rel) for n in named):
             out.append(f"ARCHITECTURE.md: the layout does not name `{rel}` (a folder of the repository)")
     return out
+
+
+def pin_problems(root):
+    """Every `exact: "x.y.z"` in the README and the guides is the newest version CHANGELOG.md names."""
+    changelog = root / "CHANGELOG.md"
+    newest = re.search(r"^## v(\d+\.\d+\.\d+)", changelog.read_text(encoding="utf-8"), re.M) if changelog.is_file() else None
+    if not newest:
+        return []
+    found = []
+    for path in [root / "README.md", *sorted((root / "guidelines").glob("*.md"))]:
+        if not path.is_file():
+            continue
+        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for pin in re.findall(r'exact: "(\d+\.\d+\.\d+)"', line):
+                if pin != newest[1]:
+                    found.append(f"{path.relative_to(root)}:{n}: pins {pin}, the newest version in CHANGELOG.md is {newest[1]}")
+    return found
 
 
 def main():

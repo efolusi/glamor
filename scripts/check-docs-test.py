@@ -73,6 +73,16 @@ class CheckDocsTests(unittest.TestCase):
         self.write(".git/x", GL)
         self.assertEqual(docs.problems(self.root), [])
 
+    def test_a_guide_that_pins_an_older_version_fails(self):
+        self.write("CHANGELOG.md", '# Changelog\n\n## v1.10.0 - 2026-01-02\n\nRollback: pin `exact: "1.9.0"`.\n\n## v1.9.0 - 2026-01-01\n')
+        self.write("README.md", '.package(url: "u", exact: "1.10.0"),\n')
+        self.write("guidelines/consuming.md", 'Pin it.\n.package(url: "u", exact: "1.9.0"),\n')
+        found = docs.problems(self.root)
+        self.assertEqual(len(found), 1, found)
+        self.assertIn("guidelines/consuming.md:2: pins 1.9.0", found[0])
+        self.write("guidelines/consuming.md", 'Pin it.\n.package(url: "u", exact: "1.10.0"),\n')
+        self.assertEqual(docs.problems(self.root), [])
+
     def test_a_folder_missing_from_the_architecture_layout_fails(self):
         self.write("ARCHITECTURE.md", "| `Sources/Glamor/macOS/` | Mac |\n| `scripts/` | checks |\n")
         self.write("Sources/Glamor/macOS/A.swift", "\n")
