@@ -181,7 +181,7 @@ Motion only explains a change (decided 2026-11-15). It answers one of three ques
 
 **In each card's README**, a line in one shape: `Motion: <moment> → <token> (<what moves>). Reduce Motion: <fallback>. iPhone: <haptic or none>.`
 
-**In Swift**, use only `G.Motion` (`gAnimation(.base, value:)`, `gTransition(.appear)`, `withGAnimation(.base) { }`). On the phone the same tokens are `G.Motion` (`gAnimation(.fast, value:)`, `withGAnimation(.base, reduceMotion:) { }`). `scripts/check-motion.sh` (both platforms) fails on a literal curve, `withAnimation` or `.repeatForever` outside `Motion.swift` and `Motion+iOS.swift`. Debug snapshots turn every G.Motion animation off, so renders are the same every time.
+**In Swift**, use only `G.Motion`: `.gAnimation(.base, value:)` on the view whose value changes, and `.gTransition(.appear(from: .top))` for a view that comes or goes (Mac). On the phone the same tokens are `G.Motion`: `.gAnimation(.fast, value:)`, and `G.Motion.animation(.base, reduceMotion:)` gives the `Animation` for code that needs one. Glamor has no public `withAnimation` of its own yet. `scripts/check-motion.sh` (both platforms) fails on a literal curve, `withAnimation` or `.repeatForever` outside `Motion.swift` and `Motion+iOS.swift`. Debug snapshots turn every G.Motion animation off, so renders are the same every time.
 
 ## Iconography
 

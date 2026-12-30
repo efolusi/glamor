@@ -7,7 +7,11 @@ public-api.txt or a system type, so a page never promises a part the package doe
 not in the package says "Not in the Swift package yet" and has no "In Swift" passage.
 
 A page whose folder name is not a public type says which: "Not in the Swift package yet", or an "In Swift" passage
-that names the API it ships under (`.primaryButton()`, `SegmentedControl`). A page that says neither fails.
+that names the API it ships under (`.primaryButton()`, `SegmentedControl`): a code span or block in it must name a
+symbol of public-api.txt. A page that says neither fails.
+
+Every guide and page also fails when its code names a Glamor function that public-api.txt does not have: a `with...`
+or `g...` function (`withGAnimation(.base) { }`), other than SwiftUI's own (`withAnimation`, `withTransaction`).
 
 What it reads: the paragraph that holds "In Swift" (up to the next blank line), plus the fenced code block right after
 it when that paragraph ends with a colon. In it, a name is a code span that is one capitalised word (`RootView`), or a
@@ -34,6 +38,33 @@ WHOLE = re.compile(r"^([A-Z][a-z][A-Za-z0-9_]*)$")
 def public_types(api_text):
     """The names of every public type in public-api.txt, nested ones included."""
     return {m.group(1) for line in api_text.splitlines() if not line.startswith("#") for m in [TYPE.search(line)] if m}
+
+
+MEMBER = re.compile(r"\b(?:func|let|var|case|struct|enum|class|protocol|actor|typealias)\s+([A-Za-z_][A-Za-z0-9_]*)")
+GLAMOR_FUNC = re.compile(r"(?<![\w.])(with[A-Z][A-Za-z0-9_]*|g[A-Z][A-Za-z0-9_]*)\s*[({]")
+SYSTEM_FUNCS = {"withAnimation", "withTransaction"}
+IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+
+
+def public_names(api_text):
+    """Every public type and member name in public-api.txt."""
+    names = set()
+    for line in api_text.splitlines():
+        if line.startswith("#"):
+            continue
+        names.update(MEMBER.findall(line))
+        names.update(n.strip() for m in re.finditer(r"\bcase\s+([^\[(=]+)", line) for n in m.group(1).split(","))
+    return names
+
+
+def code_of(text):
+    return SPAN.findall(text) + re.findall(r"```[a-z]*\n(.*?)```", text, re.S)
+
+
+def private_functions(page, names):
+    """The Glamor-style functions a page's code names that public-api.txt does not have."""
+    found = {m.group(1) for c in code_of(page) for m in GLAMOR_FUNC.finditer(c)}
+    return sorted(n for n in found if n not in names and n not in SYSTEM_FUNCS)
 
 
 def swift_passages(page):
@@ -67,22 +98,28 @@ def unknown(page, known):
     return sorted(n for p in swift_passages(page) for n in named_types(p) if n not in known and n not in SYSTEM)
 
 
-def says_nothing_about_swift(name, page, known):
+def says_nothing_about_swift(name, page, known, names):
     """True when a page whose name is not a public type neither says it is not in the package nor names its API."""
     if name in known or "Not in the Swift package yet" in page:
         return False
-    return not any(SPAN.search(p) or "```" in p for p in swift_passages(page))
+    return not any(set(IDENT.findall(c)) & names for p in swift_passages(page) for c in code_of(p))
 
 
 def main():
-    known = public_types((ROOT / "public-api.txt").read_text())
+    api = (ROOT / "public-api.txt").read_text()
+    known, names = public_types(api), public_names(api)
     bad = 0
+    docs = sorted(ROOT.glob("components/*/README.md")) + sorted(ROOT.glob("guidelines/*.md")) + [ROOT / "README.md"]
+    for doc in docs:
+        for n in private_functions(doc.read_text(), names):
+            print(f"{doc.relative_to(ROOT)}: names `{n}` in code, which is not public in public-api.txt")
+            bad += 1
     for readme in sorted(ROOT.glob("components/*/README.md")):
         page = readme.read_text()
         for n in unknown(page, known):
             print(f"{readme.relative_to(ROOT)}: names `{n}` in Swift, which is not a public type in public-api.txt")
             bad += 1
-        if says_nothing_about_swift(readme.parent.name, page, known):
+        if says_nothing_about_swift(readme.parent.name, page, known, names):
             print(f"{readme.relative_to(ROOT)}: `{readme.parent.name}` is not a public type, and the page says neither "
                   '"Not in the Swift package yet" nor "In Swift" with the API it ships under')
             bad += 1
