@@ -43,3 +43,4 @@ if [ "${1:-}" = "--check" ]; then
 fi
 cp "$tmp" "$OUT"
 echo "Tokens: copied design-tokens $TOKENS_VERSION into $OUT."
+python3 -I -B scripts/tokens-json.py
