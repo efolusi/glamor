@@ -55,7 +55,7 @@ public struct BackLink: View {
 
     private var link: some View {
         Button(action: action) {
-            HStack(spacing: G.Space.labelIcon) {
+            HStack(spacing: Self.iconGap) {
                 Image(systemName: "chevron.left").icon(G.Icon.md, weight: .medium)
                 Text(parent).textStyle(.bodyMedium).lineLimit(1)
             }
@@ -71,7 +71,7 @@ public struct BackLink: View {
 
     public var body: some View {
         Button(action: action) {
-            HStack(spacing: G.Space.labelIcon) {
+            HStack(spacing: Self.iconGap) {
                 Image(systemName: "chevron.left").font(G.headline).frame(width: chevronSide).accessibilityHidden(true)
                 Text(parent).font(G.headline.weight(.regular)).lineLimit(1)
             }

@@ -58,7 +58,7 @@ public struct ExplainBox: View {
     }
 
     public var body: some View {
-        HStack(alignment: .top, spacing: G.Space.labelIcon) {
+        HStack(alignment: .top, spacing: Self.iconGap) {
             icon
             VStack(alignment: .leading, spacing: G.Space.s2) {
                 words
@@ -90,7 +90,7 @@ public struct ExplainBox: View {
 
     private func linkButton(_ link: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            HStack(spacing: G.Space.labelIcon) {
+            HStack(spacing: Self.iconGap) {
                 Text(link).textStyle(.caption.weight(.medium))
                 Image(systemName: "chevron.right").icon(G.Icon.sm, weight: .semibold)
             }
@@ -119,7 +119,7 @@ public struct ExplainBox: View {
 
     private func linkButton(_ link: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            HStack(spacing: G.Space.labelIcon) {
+            HStack(spacing: Self.iconGap) {
                 Text(link).font(G.caption.weight(.medium))
                 Image(systemName: "chevron.right").font(G.caption.weight(.semibold)).accessibilityHidden(true)
             }

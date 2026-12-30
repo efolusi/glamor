@@ -89,7 +89,7 @@ public struct DecisionChain: View {
     }
 
     private func row(_ step: DecisionStep) -> some View {
-        HStack(alignment: .top, spacing: G.Space.labelIcon) {
+        HStack(alignment: .top, spacing: Self.iconGap) {
             icon(step)
             VStack(alignment: .leading, spacing: Self.lineGap) {
                 title(step)

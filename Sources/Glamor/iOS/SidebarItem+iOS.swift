@@ -16,6 +16,8 @@ public struct SidebarItem: View {
     /// 20 at the default text size, growing with Dynamic Type.
     @ScaledMetric(relativeTo: .title3) private var symbolWidth: CGFloat = G.Icon.lg
 
+    /// `isSoon`: the place is not built yet; the word "Soon" takes the place of the count, so a `count` given with it is
+    /// not drawn and not read.
     public init(_ title: String, symbol: String, isSelected: Bool,
                 count: SidebarCount? = nil, isSoon: Bool = false, help: String? = nil, action: @escaping () -> Void) {
         self.title = title

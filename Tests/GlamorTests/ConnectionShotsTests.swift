@@ -15,7 +15,7 @@ struct ConnectionShotsTests {
         var body: some View {
             HStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: G.Space.s2) {
-                    SidebarItem("Connections", symbol: "arrow.left.arrow.right", isSelected: true) {}
+                    SidebarItem("Connections", symbol: "arrow.left.arrow.right", isSelected: false) {}
                     SidebarItem("Rules", symbol: "list.bullet", isSelected: false) {}
                     SidebarItem("Reports", symbol: "doc.text", isSelected: false, isSoon: true) {}
                     SidebarItem("Country", symbol: "globe", isSelected: true, isSoon: true) {}

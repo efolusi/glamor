@@ -6,10 +6,17 @@ import UIKit
 
 /// Pictures of the connection page's parts at phone width (no baseline): the back link as the navigation bar's back, an
 /// explain box with a link, the decision chain allowed and denied, the parent chain, and a place marked Soon, in light,
-/// dark, both with Increase Contrast, and at the largest accessibility text size. Runs only with GLAMOR_REVIEW_SHOTS set.
+/// dark, and at the largest accessibility text size in both. Runs only with GLAMOR_REVIEW_SHOTS set.
 @MainActor
 struct ConnectionShotsTestsIOS {
     static let folder = ProcessInfo.processInfo.environment["GLAMOR_REVIEW_SHOTS"].map { URL(fileURLWithPath: $0) }
+    /// Default and the largest accessibility text, light and dark.
+    static let modes = [
+        ReviewShotsTestsIOS.Mode(name: "light", dark: false, high: false, largest: false),
+        ReviewShotsTestsIOS.Mode(name: "dark", dark: true, high: false, largest: false),
+        ReviewShotsTestsIOS.Mode(name: "light-largest-text", dark: false, high: false, largest: true),
+        ReviewShotsTestsIOS.Mode(name: "dark-largest-text", dark: true, high: false, largest: true),
+    ]
 
     struct Page: View {
         var body: some View {
@@ -60,7 +67,7 @@ struct ConnectionShotsTestsIOS {
         }
     }
 
-    @Test(.enabled(if: ConnectionShotsTestsIOS.folder != nil), arguments: ReviewShotsTestsIOS.modes)
+    @Test(.enabled(if: ConnectionShotsTestsIOS.folder != nil), arguments: ConnectionShotsTestsIOS.modes)
     func page(mode: ReviewShotsTestsIOS.Mode) throws {
         let folder = try #require(Self.folder)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
