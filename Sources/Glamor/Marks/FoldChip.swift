@@ -71,6 +71,9 @@ public struct FoldChip: View {
             chip
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Self.spoken(count, isOpen: isOpen))
+                // Read-only words: without this trait macOS gives the element no role (AXUnknown) and VoiceOver
+                // speaks its name but not its kind. A row that combines its children still takes the phrase.
+                .accessibilityAddTraits(.isStaticText)
         }
     }
 

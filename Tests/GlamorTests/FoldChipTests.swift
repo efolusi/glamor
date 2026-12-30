@@ -74,6 +74,8 @@ struct FoldChipTests {
         let scene = HostedScene(FoldChip(count: 8), size: CGSize(width: 120, height: 40))
         await scene.settle()
         let node = try #require(scene.node(named: name), "the tree:\n\(scene.dump())")
+        // Static text, not AXUnknown: VoiceOver says what kind of thing it is (release window check of v0.9.0).
+        #expect(node.role == NSAccessibility.Role.staticText.rawValue, "the tree:\n\(scene.dump())")
         #expect(scene.node(named: FoldChip.shown(8)) == nil, "the count must not be a second element:\n\(scene.dump())")
         #expect(abs(node.frame.height - FoldChip.minHeight) <= 1, "\(node.frame)")
     }
