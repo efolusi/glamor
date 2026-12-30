@@ -127,6 +127,132 @@
         }
       }
     },
+    "detail.allowed": {
+      "comment": "Field value in the detail scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diizinkan"
+          }
+        }
+      }
+    },
+    "detail.port": {
+      "comment": "Field label in the detail scene; also a column title in the readout scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Port"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Port"
+          }
+        }
+      }
+    },
+    "detail.program": {
+      "comment": "Field label in the detail scene; also a column title in the readout scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Program"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Program"
+          }
+        }
+      }
+    },
+    "detail.seen": {
+      "comment": "Field label in the detail scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seen"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terlihat"
+          }
+        }
+      }
+    },
+    "detail.subtitle": {
+      "comment": "Quiet line under the title of the detail scene's panel.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today, 10:42"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hari ini, 10.42"
+          }
+        }
+      }
+    },
+    "detail.times": {
+      "comment": "Field value in the detail scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 times"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 kali"
+          }
+        }
+      }
+    },
+    "detail.verdict": {
+      "comment": "Field label in the detail scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verdict"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Putusan"
+          }
+        }
+      }
+    },
     "marks.approvals": {
       "comment": "Demo row of the marks scene, next to the Soon mark.",
       "extractionState": "manual",
@@ -325,6 +451,42 @@
         }
       }
     },
+    "readout.connections": {
+      "comment": "Section head over the table of the readout scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connections"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koneksi"
+          }
+        }
+      }
+    },
+    "readout.host": {
+      "comment": "Column title in the readout scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Host"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Host"
+          }
+        }
+      }
+    },
     "row.selected": {
       "comment": "A selected demo row. %@ is the row's name.",
       "extractionState": "manual",
@@ -505,24 +667,6 @@
         }
       }
     },
-    "toggle.help": {
-      "comment": "The help line under the ToggleCard's title in the demo.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reports arrive each morning."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Laporan dikirim setiap pagi."
-          }
-        }
-      }
-    },
     "switch.title": {
       "comment": "The bare Switch in the demo. The window check reads it by this English name.",
       "extractionState": "manual",
@@ -537,6 +681,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Perbarui otomatis"
+          }
+        }
+      }
+    },
+    "toggle.help": {
+      "comment": "The help line under the ToggleCard's title in the demo.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports arrive each morning."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laporan dikirim setiap pagi."
           }
         }
       }
@@ -577,38 +739,20 @@
         }
       }
     },
-    "window.title": {
-      "comment": "The gallery window's title.",
+    "verdict.builtIn": {
+      "comment": "A verdict's caption: the built-in list decided.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Glamor gallery"
+            "value": "built-in: DNS"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Galeri Glamor"
-          }
-        }
-      }
-    },
-    "verdict.rule": {
-      "comment": "A verdict's caption: the rule that decided it.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "rule 1"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "aturan 1"
+            "value": "bawaan: DNS"
           }
         }
       }
@@ -631,20 +775,20 @@
         }
       }
     },
-    "verdict.builtIn": {
-      "comment": "A verdict's caption: the built-in list decided.",
+    "verdict.rule": {
+      "comment": "A verdict's caption: the rule that decided it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "built-in: DNS"
+            "value": "rule 1"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "bawaan: DNS"
+            "value": "aturan 1"
           }
         }
       }
@@ -663,6 +807,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "layanan mati"
+          }
+        }
+      }
+    },
+    "window.title": {
+      "comment": "The gallery window's title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glamor gallery"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Galeri Glamor"
           }
         }
       }

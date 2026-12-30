@@ -737,7 +737,7 @@ let scenes: [String: SceneSpec] = [
     "detail": SceneSpec(name: "detail", readyButtons: 1, readyTexts: 0, expected: [],
                         pixels: nil, afterActions: detailStrings, sheet: nil, dumpsTree: true),
     // The table readout: the head's words and the scroll area's value say the same rows.
-    "readout": SceneSpec(name: "readout", readyButtons: 0, readyTexts: 4, expected: [],
+    "readout": SceneSpec(name: "readout", readyButtons: 3, readyTexts: 0, expected: [],
                          pixels: nil, afterActions: readoutStrings, sheet: nil, dumpsTree: true),
     // The four AppKit-drawn controls, held still for a picture (GL100). Only the picture mode runs on it.
     "appkit": SceneSpec(name: "appkit", readyButtons: 1, readyTexts: 0, expected: [],

@@ -6,19 +6,24 @@ import SwiftUI
 /// one more field. Its one control is the Copy button, so this scene's list in scripts/window/WindowCheck.swift reads
 /// the heading, the fields' spoken names and that button.
 struct DetailScene: View {
+    /// Data, not words: a server, the name of a hash and its value read the same in every language.
+    static let server = "api.github.com"
+    static let hashName = "SHA-256"
+    static let hash = "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+
     var body: some View {
         HStack(spacing: 0) {
             Color.clear.frame(maxWidth: .infinity)
-            DetailPanel(title: "api.github.com", subtitle: "Today, 10:42") {
+            DetailPanel(title: Self.server, subtitle: Words.text("detail.subtitle")) {
                 DetailFields {
-                    DetailField("Program", text: "git")
-                    DetailField("Port", text: "443")
-                    DetailField("Verdict", text: "Allowed")
+                    DetailField(Words.text("detail.program"), text: "git")
+                    DetailField(Words.text("detail.port"), text: "443")
+                    DetailField(Words.text("detail.verdict"), text: Words.text("detail.allowed"))
                 }
-                DetailCopyField("SHA-256", value: "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08")
+                DetailCopyField(Self.hashName, value: Self.hash)
                 DetailDivider()
                 DetailFields {
-                    DetailField("Seen", text: "8 times")
+                    DetailField(Words.text("detail.seen"), text: Words.text("detail.times"))
                 }
             }
         }

@@ -21,6 +21,27 @@
 /* What VoiceOver reads for the count on the Copy row of the sidebar demo. %@ is the number. */
 "count.transfers" = "%@ transfers running";
 
+/* Field value in the detail scene. */
+"detail.allowed" = "Allowed";
+
+/* Field label in the detail scene; also a column title in the readout scene. */
+"detail.port" = "Port";
+
+/* Field label in the detail scene; also a column title in the readout scene. */
+"detail.program" = "Program";
+
+/* Field label in the detail scene. */
+"detail.seen" = "Seen";
+
+/* Quiet line under the title of the detail scene's panel. */
+"detail.subtitle" = "Today, 10:42";
+
+/* Field value in the detail scene. */
+"detail.times" = "8 times";
+
+/* Field label in the detail scene. */
+"detail.verdict" = "Verdict";
+
 /* Demo row of the marks scene, next to the Soon mark. */
 "marks.approvals" = "Approvals";
 
@@ -53,6 +74,12 @@
 
 /* A row of the profile menu in the profile scene. */
 "profile.upgrade" = "Upgrade…";
+
+/* Section head over the table of the readout scene. */
+"readout.connections" = "Connections";
+
+/* Column title in the readout scene. */
+"readout.host" = "Host";
 
 /* A selected demo row. %@ is the row's name. */
 "row.selected" = "%@ (selected)";

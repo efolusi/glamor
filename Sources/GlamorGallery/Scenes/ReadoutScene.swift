@@ -14,7 +14,7 @@ struct ReadoutScene: View {
     }
 
     static let programs = ["curl", "git", "node", "ssh", "brew"]
-    static let hosts = ["api.github.com", "registry.npmjs.org", "ghcr.io", "1.1.1.1", "formulae.brew.sh"]
+    static let hosts = ["api.github.com", "registry.npmjs.org", "objects.githubusercontent.com", "1.1.1.1", "formulae.brew.sh"]
     static let rows = (0..<1000).map {
         Row(id: $0, program: programs[$0 % programs.count], host: hosts[($0 / 2) % hosts.count], port: $0 % 5 == 0 ? "22" : "443")
     }
@@ -26,14 +26,15 @@ struct ReadoutScene: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline, spacing: G.Space.s8) {
-                Text(verbatim: "Connections").textStyle(.body).foregroundStyle(G.text)
+                Text(Words.text("readout.connections")).textStyle(.body).foregroundStyle(G.text)
                 Spacer()
                 TableReadout(position)
             }
             .padding(.horizontal, G.Space.s12)
             .padding(.vertical, G.Space.s8)
-            DataTable(columns: [DataTableColumn(title: "Program", width: 100), DataTableColumn(title: "Host"),
-                                DataTableColumn(title: "Port", width: 64, alignment: .trailing)],
+            DataTable(columns: [DataTableColumn(title: Words.text("detail.program"), width: 100),
+                                DataTableColumn(title: Words.text("readout.host")),
+                                DataTableColumn(title: Words.text("detail.port"), width: 64, alignment: .trailing)],
                       items: Self.rows, selection: $selection, sort: $sort, position: $position) { r in
                 Text(verbatim: r.program)
                 Text(verbatim: r.host)
