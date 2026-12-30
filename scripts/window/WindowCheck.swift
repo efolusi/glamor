@@ -731,8 +731,14 @@ let scenes: [String: SceneSpec] = [
     "verdict": SceneSpec(name: "verdict", readyButtons: 0, readyTexts: 0, expected: [],
                          pixels: nil, afterActions: nil, sheet: nil, dumpsTree: true),
     // The fold chips have no control either: the window's tree and spoken names only.
-    "fold": SceneSpec(name: "fold", readyButtons: 0, readyTexts: 0, expected: [],
-                      pixels: nil, afterActions: nil, sheet: nil, dumpsTree: true),
+    "fold": SceneSpec(name: "fold", readyButtons: 0, readyTexts: 4, expected: [],
+                      pixels: nil, afterActions: foldStrings, sheet: nil, dumpsTree: true),
+    // The detail panel: a heading, fields read as "label, value", and the Copy button, its one control.
+    "detail": SceneSpec(name: "detail", readyButtons: 1, readyTexts: 0, expected: [],
+                        pixels: nil, afterActions: detailStrings, sheet: nil, dumpsTree: true),
+    // The table readout: the head's words and the scroll area's value say the same rows.
+    "readout": SceneSpec(name: "readout", readyButtons: 0, readyTexts: 4, expected: [],
+                         pixels: nil, afterActions: readoutStrings, sheet: nil, dumpsTree: true),
     // The four AppKit-drawn controls, held still for a picture (GL100). Only the picture mode runs on it.
     "appkit": SceneSpec(name: "appkit", readyButtons: 1, readyTexts: 0, expected: [],
                         pixels: nil, afterActions: nil, sheet: nil, picture: appKitPicture),
@@ -948,6 +954,73 @@ func marksPixels(_ t: Target) {
             }
         }
     }
+}
+
+// MARK: Scene fold
+
+/// What VoiceOver reads for the fold chips of the fold scene, top to bottom. Rows of one draw no chip, so they read nothing.
+let foldSpoken = ["8 like this, open to see each", "3 like this, open to see each", "2 like this, shown below",
+                  "1,000 like this, open to see each"]
+
+/// Each chip is one static text read as its phrase (not AXUnknown: VoiceOver says its kind), and the drawn count ("×8") is
+/// not read apart from it.
+func foldStrings(_ t: Target) {
+    let theme = t.theme
+    for spoken in foldSpoken {
+        let one = waitUntil(3) { markElements(t, spoken).count == 1 }
+        let found = markElements(t, spoken).map { Control(element: $0) }
+        note("fold-ax", theme, "\"\(spoken)\" read as: " + (found.isEmpty ? "no element" : found.map { holder($0) + " \($0.roleDescription)" }.joined(separator: "; ")))
+        let role = found.first?.role ?? "none"
+        check("voiceover", theme, "the chip \"\(spoken)\" is one static text", one ? "1 found, \(role)" : "\(found.count) found; the window holds \(roleCensus(t))",
+              "1 found, AXStaticText", one && role == "AXStaticText")
+    }
+    let bare = t.spoken.filter { $0.name.hasPrefix("×") }.map { "\($0.role) \"\($0.name)\"" }
+    check("voiceover", theme, "no drawn count (\"×N\") is read apart from its chip", bare.isEmpty ? "none" : bare.joined(separator: ", "), "none", bare.isEmpty)
+}
+
+// MARK: Scene detail
+
+/// The detail scene's title, its fields as VoiceOver reads them, and its Copy button.
+let detailTitle = "api.github.com"
+let detailFields = ["Program, git", "Port, 443", "Verdict, Allowed", "Seen, 8 times",
+                    "SHA-256, 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"]
+let detailCopy = "Copy SHA-256"
+
+/// The title is a heading, each field is one element read "label, value" (the label is not read apart), and the Copy button
+/// is a button named for its field.
+func detailStrings(_ t: Target) {
+    let theme = t.theme
+    let heading = waitUntil(3) {
+        descendants(t.window).contains { spokenName($0) == detailTitle && (text($0, "AXRole") == "AXHeading" || text($0, "AXRoleDescription") == "heading") }
+    }
+    check("voiceover", theme, "the title \"\(detailTitle)\" is a heading", heading ? "heading" : "the window holds \(roleCensus(t))", "heading", heading)
+    for field in detailFields {
+        let n = markElements(t, field).count
+        check("voiceover", theme, "the field \"\(field.prefix(40))\" is one element", "\(n) found", "1 found", n == 1)
+    }
+    let bareLabels = t.spoken.filter { ["Program", "Port", "Verdict", "Seen", "SHA-256"].contains($0.name) }.map { "\($0.role) \"\($0.name)\"" }
+    check("voiceover", theme, "no field label is read apart from its value", bareLabels.isEmpty ? "none" : bareLabels.joined(separator: ", "), "none", bareLabels.isEmpty)
+    let copy = descendants(t.window).first { spokenName($0) == detailCopy }.map { Control(element: $0) }
+    check("voiceover", theme, "the Copy button is a button named \"\(detailCopy)\"", copy.map(holder) ?? "not found; the window holds \(roleCensus(t))",
+          "AXButton \"\(detailCopy)\"", copy?.role == "AXButton")
+}
+
+// MARK: Scene readout
+
+/// The head's readout reads "Rows 1 to N of 1,000" and the scroll area's value says the same, so VoiceOver gives the rows in
+/// view from either.
+func readoutStrings(_ t: Target) {
+    let theme = t.theme
+    func isReadout(_ s: String) -> Bool { s.hasPrefix("Rows 1 to ") && s.hasSuffix(" of 1,000") }
+    let found = waitUntil(5) { descendants(t.window).contains { isReadout(spokenName($0)) } }
+    // The words: the element that reads them as its name (the scroll area holds them as its value, not its name).
+    let words = descendants(t.window).filter { isReadout(text($0, "AXDescription")) || (isReadout(text($0, "AXTitle"))) }.map { Control(element: $0) }
+    check("voiceover", theme, "the readout reads \"Rows 1 to N of 1,000\"", found ? words.map(holder).joined(separator: "; ") : "not found; the window holds \(roleCensus(t))",
+          "one element", found && words.count == 1)
+    let said = words.first.map { spokenName($0.element) } ?? ""
+    let holders = descendants(t.window).filter { !said.isEmpty && text($0, "AXValue") == said && text($0, "AXDescription") != said }.map { Control(element: $0) }
+    check("voiceover", theme, "the scroll area's value says the same rows", holders.isEmpty ? "no element holds it as its value" : holders.map(holder).joined(separator: "; "),
+          said.isEmpty ? "the readout's words" : "\"\(said)\"", !holders.isEmpty)
 }
 
 /// The gallery's sheet (opened by --open-sheet) must say its title as a heading.
