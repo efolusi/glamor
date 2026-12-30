@@ -108,6 +108,10 @@ Everything sits on a 4-point grid. Every height, padding, gap, margin and radius
 | VerdictPill | 20 | 6 icon side, 8 word side | full | `small`; caption `caption` |
 | DetailPanel (Mac; a pushed page on iOS) | 340 wide | 20; fields: label column 84, 12, row gap 10 | – | `titleS` title; `body` fields |
 | FoldChip | 20 | 6 chevron side, 8 count side | full | `small` semibold |
+| BackLink (Mac; 44 on iOS) | 32 min | – | – | `bodyMedium` link, `titleM` page name |
+| DecisionChain | – | rows 12 apart, icon 16, gap 8 | 4 (key chip) | `bodyStrong` title, `caption` line |
+| ParentChain | – | rail 2, 12 in, rows 6 apart | – | `bodyStrong` name, `mono` path |
+| ExplainBox | – | 10 by 12; link 24 min (44 iOS) | 8 | `bodyStrong` title, `caption` answer |
 | Shortcut badge | 16 | 4 | 4 | `small` |
 | Sidebar place, list row, table row, menu item | 32 | 8 (table cells 12) | 8 | `body` |
 | Table header | 28 | 12 | – | `small` |

@@ -15,6 +15,57 @@
 /* Demo button. */
 "action.save" = "Simpan";
 
+/* Place name in the connection scene: the list the back link returns to. */
+"conn.connections" = "Sambungan";
+
+/* Card title in the connection scene: a decision chain that ended in a denial. */
+"conn.denied" = "Mengapa ditolak";
+
+/* The deciding step of the decision chain in the connection scene. */
+"conn.modeHit" = "Mode: Izinkan dan catat";
+
+/* A skipped step of the denied decision chain in the connection scene. */
+"conn.modeSkipped" = "Mode tidak dipakai: aturan memutuskan lebih dulu.";
+
+/* The line under the deciding step in the connection scene. */
+"conn.modeWhat" = "Semua yang tanpa aturan diizinkan dan dicatat";
+
+/* A step of the decision chain in the connection scene. */
+"conn.noRule" = "Tidak ada aturan untuk curl";
+
+/* The line under a decision chain step in the connection scene. */
+"conn.noRuleWhat" = "Aturan Anda tidak menyebut program ini";
+
+/* A place that is not built yet, in the connection scene's sidebar. */
+"conn.reports" = "Laporan";
+
+/* The deciding step of the denied decision chain in the connection scene. */
+"conn.ruleHit" = "Aturan 1 cocok";
+
+/* The line under the matched rule; the rule id follows it. */
+"conn.ruleWhat" = "Tolak wget ke semua situs dan alamat";
+
+/* Place name in the connection scene's sidebar. */
+"conn.rules" = "Aturan";
+
+/* Card title in the connection scene: the parent chain. */
+"conn.started" = "Dimulai oleh";
+
+/* The page name in the connection scene's crumb. */
+"conn.title" = "Sambungan 12";
+
+/* Explain box link in the connection scene. */
+"conn.udpSee" = "Lihat sambungan sebenarnya";
+
+/* Explain box title in the connection scene. */
+"conn.udpTitle" = "Cek alamat, tidak ada yang dikirim";
+
+/* Explain box answer in the connection scene. */
+"conn.udpWhat" = "Sebelum tersambung, sistem Anda menguji setiap alamat server dengan soket UDP untuk memilih yang terbaik. Tidak ada data yang keluar.";
+
+/* Card title in the connection scene: the decision chain. */
+"conn.why" = "Mengapa";
+
 /* What VoiceOver reads for the count on the Doctor row of the sidebar demo. %@ is the number. */
 "count.findings" = "%@ temuan untuk ditinjau";
 

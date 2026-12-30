@@ -32,12 +32,17 @@ enum GalleryScenes {
         NSHostingView(rootView: ReadoutScene().accentTheme(Options.accent))
     }
 
+    /// The parts of a connection page: back link, explain box, decision and parent chains, a place not built yet.
+    static let connection = GalleryScene(name: "connection", size: CGSize(width: 760, height: 560)) {
+        NSHostingView(rootView: ConnectionScene().accentTheme(Options.accent))
+    }
+
     /// The four AppKit-drawn controls, held still for a picture (GL100).
     static let appKit = GalleryScene(name: "appkit", size: CGSize(width: 460, height: 150)) {
         NSHostingView(rootView: AppKitScene().accentTheme(Options.accent))
     }
 
-    static let all = [components, sidebarA, sidebarB, profile, marks, verdict, fold, detail, readout, appKit]
+    static let all = [components, sidebarA, sidebarB, profile, marks, verdict, fold, detail, readout, connection, appKit]
 
     /// The scene a launch with no `--scene` shows.
     static let fallback = components

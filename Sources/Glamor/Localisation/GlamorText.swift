@@ -27,6 +27,7 @@ enum GlamorText {
         case protectedMark = "protected.mark"
         case verdictAllowed = "verdict.allowed", verdictDenied = "verdict.denied"
         case foldClosed = "fold.closed", foldOpen = "fold.open"
+        case backTo = "back.to", chainDecided = "chain.decided", parentNotRecorded = "parent.notRecorded"
         case tableSortedUp = "table.sortedUp", tableSortedDown = "table.sortedDown", tableSortHint = "table.sortHint", tableOpen = "table.open"
         case tablePosition = "table.position", tablePositionSpoken = "table.positionSpoken"
     }

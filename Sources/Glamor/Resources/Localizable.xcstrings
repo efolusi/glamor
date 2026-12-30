@@ -1,6 +1,42 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "back.to": {
+      "comment": "What VoiceOver calls the back link in a panel header. %@ is the name of the place it goes back to, as the app shows it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kembali ke %@"
+          }
+        }
+      }
+    },
+    "chain.decided": {
+      "comment": "What VoiceOver says after the step of a decision chain that decided the verdict.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "decided here"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "diputuskan di sini"
+          }
+        }
+      }
+    },
     "chip.all": {
       "comment": "The chip that clears a chip row's filter.",
       "extractionState": "manual",
@@ -231,6 +267,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lainnya untuk %@"
+          }
+        }
+      }
+    },
+    "parent.notRecorded": {
+      "comment": "A parent chain: the processes before this one were not recorded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(earlier not recorded)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(sebelumnya tidak tercatat)"
           }
         }
       }
