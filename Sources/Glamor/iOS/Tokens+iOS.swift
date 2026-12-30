@@ -149,6 +149,8 @@ public enum G {
     /// Hairlines and borders, as the Mac's G.Line.hair: the main action's 1px accent rim.
     public enum Line {
         public static let hair: CGFloat = 1
+        /// A strong line, as the Mac's G.Line.strong: the parent chain's rail.
+        public static let strong: CGFloat = 2
     }
 
     /// A status dot, as the Mac's G.Dot.d8.
