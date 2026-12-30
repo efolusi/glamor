@@ -264,5 +264,25 @@ struct ConnectionPartsTests {
         #expect(ios.contains("typeSize.isAccessibilitySize"))
         #expect(ios.contains("VStack(alignment: .leading"))
     }
+
+    /// The explain box's words and link stack, each at its full height: the column and the link button keep their
+    /// ideal height, and nothing moves the link over the words.
+    @Test func theExplainBoxLinkStacksUnderTheWords() throws {
+        let text = try source("Sources/Glamor/Text/ExplainBox.swift")
+        let start = try #require(text.range(of: "public var body: some View"))
+        let body = String(text[start.lowerBound...].prefix(900))
+        #expect(body.contains("if let link, let action { linkButton(link, action: action).fixedSize(horizontal: false, vertical: true) }"))
+        #expect(body.contains(".fixedSize(horizontal: false, vertical: true)\n            .frame(maxWidth: .infinity, alignment: .leading)"),
+                "the column keeps its full height")
+        #expect(!text.contains(".overlay(") && !text.contains(".offset("), "nothing is laid over the words")
+        #expect(text.components(separatedBy: "Text(text)").dropFirst().allSatisfy { $0.prefix(120).contains("fixedSize(horizontal: false, vertical: true)") })
+    }
+
+    /// The process name breaks at "." like the path, so "Runner.Worker" never hyphenates.
+    @Test func theNameUsesTheBreakPointsToo() throws {
+        let text = try source("Sources/Glamor/Text/ParentChain.swift")
+        #expect(text.contains("Text(Self.breakable(Self.name(of: path)))"))
+        #expect(!text.contains("Text(Self.name(of: path))"))
+    }
 }
 #endif
