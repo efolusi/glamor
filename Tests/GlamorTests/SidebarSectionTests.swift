@@ -4,7 +4,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL33: `SidebarSection`. The look and the key walk are proven in a real window (scene `sidebar-a`); these pin the
+/// `SidebarSection`. The look and the key walk are proven in a real window (scene `sidebar-a`); these pin the
 /// interface, the words VoiceOver gets, and the source shape the window check relies on.
 @MainActor
 struct SidebarSectionTests {

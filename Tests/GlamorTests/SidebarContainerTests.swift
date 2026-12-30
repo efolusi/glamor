@@ -4,7 +4,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL31: the `Sidebar` container. What it draws is proven in a real window (scripts/check-window.sh, scene
+/// the `Sidebar` container. What it draws is proven in a real window (scripts/check-window.sh, scene
 /// `sidebar-a`); these pin the source shape that the window check relies on, and the words it speaks.
 @MainActor
 struct SidebarContainerTests {

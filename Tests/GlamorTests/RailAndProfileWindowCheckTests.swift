@@ -2,8 +2,8 @@
 import Foundation
 import Testing
 
-/// GL38 and GL37: the `sidebar-b` and `profile` scenes are gallery files, control lists in scripts/window/WindowCheck.swift
-/// and run lines in scripts/check-window.sh. The window check itself is the owner's sitting; these keep the three from
+/// the `sidebar-b` and `profile` scenes are gallery files, control lists in scripts/window/WindowCheck.swift
+/// and run lines in scripts/check-window.sh. The window check itself is a manual sitting; these keep the three from
 /// drifting apart.
 struct RailAndProfileWindowCheckTests {
     private static let root = URL(fileURLWithPath: #filePath)

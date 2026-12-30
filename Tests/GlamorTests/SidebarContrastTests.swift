@@ -3,7 +3,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL32 to GL34: every colour pair the sidebar draws, in light, dark and both with Increase contrast. Text holds
+/// to every colour pair the sidebar draws, in light, dark and both with Increase contrast. Text holds
 /// 4.5:1, a mark or an edge holds 3:1. The window check (scene `sidebar-a`) reads the same pairs from a capture.
 @MainActor
 struct SidebarContrastTests {

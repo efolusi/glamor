@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The mark of a paid feature (`pro`) or of one that is not built yet (`soon`), drawn by `Pill(mark:)` (GL36).
+/// The mark of a paid feature (`pro`) or of one that is not built yet (`soon`), drawn by `Pill(mark:)`.
 /// A mark sits inside a page next to the thing it names (Settings Sync, Team, AI, Approvals), never on a row of a
 /// list of places. The WORD carries the meaning (Pro, Soon), never the colour and never the outline: the Soon
 /// outline is the border colour at 1.10 to 1.40:1 on its grounds, so the dashed edge is close to invisible and is

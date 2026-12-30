@@ -5,12 +5,12 @@
 <body>
 <div id="root" class="k-stage"></div>
 <script>
-  var K = window.Komando, h = React.createElement;
+  var G = window.Glamor, h = React.createElement;
   ReactDOM.createRoot(document.getElementById('root')).render(
 h('div', { className: 'k-grid2', style: { width: '100%', alignItems: 'start' } },
-      h(K.ToggleCard, { title: 'Protected', help: 'For production: every change needs your confirmation.' }),
-      h(K.ToggleCard, { title: 'Reach through a server or VPN', help: 'komando goes through it first. No local port is opened.', on: true },
-        h(K.TextField, { value: 'bastion', mono: true, ariaLabel: 'Through' })))
+      h(G.ToggleCard, { title: 'Protected', help: 'For production: every change needs your confirmation.' }),
+      h(G.ToggleCard, { title: 'Reach through a server or VPN', help: 'komando goes through it first. No local port is opened.', on: true },
+        h(G.TextField, { value: 'bastion', mono: true, ariaLabel: 'Through' })))
   );
 </script>
 </body>

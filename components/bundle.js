@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Komando","components":[{"name":"AppLogo"},{"name":"SFSymbol"},{"name":"IconTile"},{"name":"StatusDot"},{"name":"Pill"},{"name":"DashedDivider"},{"name":"Button"},{"name":"LinkButton"},{"name":"Chip"},{"name":"TextField"},{"name":"SearchBar"},{"name":"CommandBar"},{"name":"ToggleCard"},{"name":"UnderlineTabs"},{"name":"SectionTitle"},{"name":"Card"},{"name":"CardList"},{"name":"AttentionCard"},{"name":"RunningCard"},{"name":"TargetCard"},{"name":"ActivityRow"},{"name":"TerminalPane"},{"name":"FormHeader"},{"name":"Banner"},{"name":"EmptyState"},{"name":"SidebarItem"},{"name":"GroupRow"},{"name":"TabButton"},{"name":"PanelHeader"},{"name":"MenuRow"},{"name":"CommandPalette"},{"name":"ProfileCard"},{"name":"AppShell"},{"name":"Terminal"},{"name":"StatusBar"},{"name":"Segmented"},{"name":"DataTable"},{"name":"AgentMessage"},{"name":"ToolCall"},{"name":"ApprovalCard"},{"name":"AgentComposer"},{"name":"Checkbox"},{"name":"Switch"},{"name":"PopupButton"},{"name":"ProgressBar"},{"name":"Skeleton"},{"name":"Popover"},{"name":"Sheet"},{"name":"AlertDialog"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Glamor","components":[{"name":"AppLogo"},{"name":"SFSymbol"},{"name":"IconTile"},{"name":"StatusDot"},{"name":"Pill"},{"name":"DashedDivider"},{"name":"Button"},{"name":"LinkButton"},{"name":"Chip"},{"name":"TextField"},{"name":"SearchBar"},{"name":"CommandBar"},{"name":"ToggleCard"},{"name":"UnderlineTabs"},{"name":"SectionTitle"},{"name":"Card"},{"name":"CardList"},{"name":"AttentionCard"},{"name":"RunningCard"},{"name":"TargetCard"},{"name":"ActivityRow"},{"name":"TerminalPane"},{"name":"FormHeader"},{"name":"Banner"},{"name":"EmptyState"},{"name":"SidebarItem"},{"name":"GroupRow"},{"name":"TabButton"},{"name":"PanelHeader"},{"name":"MenuRow"},{"name":"CommandPalette"},{"name":"ProfileCard"},{"name":"AppShell"},{"name":"Terminal"},{"name":"StatusBar"},{"name":"Segmented"},{"name":"DataTable"},{"name":"AgentMessage"},{"name":"ToolCall"},{"name":"ApprovalCard"},{"name":"AgentComposer"},{"name":"Checkbox"},{"name":"Switch"},{"name":"PopupButton"},{"name":"ProgressBar"},{"name":"Skeleton"},{"name":"Popover"},{"name":"Sheet"},{"name":"AlertDialog"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -440,7 +440,7 @@
         h('input', { className: 'k-input', role: 'combobox', 'aria-label': 'Search, go anywhere, or connect', 'aria-expanded': items.length > 0, 'aria-controls': lid, 'aria-activedescendant': items.length ? lid + '-' + cur : undefined,
           placeholder: p.runOn ? 'Type the command, for example uptime' : 'Find a target or place, connect to user@address, or type a komando command', defaultValue: p.query, spellCheck: false }),
         h('span', { className: 'k-kbd-out', 'aria-hidden': 'true' }, 'esc')),
-      // Run a Command… with a Run on field (M-MV5): where it runs, as komando's target words, above the command.
+      // Run a Command… with a Run on field: where it runs, as komando's target words, above the command.
       p.runOn ? h('div', { className: 'k-palette-runon' },
         h('span', { className: 'k-formfield-label' }, 'Run on'),
         h(TargetsField, p.runOn)) : null,
@@ -467,7 +467,7 @@
   }
 
   // ---- The window, the terminal, data and the agent ----
-  // The sidebar: six places (owner decision 2026-11-14: Files is the sixth, never a seventh), the rest under More,
+  // The sidebar: six places (decided 2026-11-14: Files is the sixth, never a seventh), the rest under More,
   // Search only, a light footer. Files counts running transfers, not things: its count is accent and says so.
   var PLACES = [['house', 'Home'], ['server.rack', 'Hosts', 12], ['cylinder.split.1x2', 'Connections', 12],
     ['folder', 'Files'], ['arrow.left.arrow.right', 'Port Forwarding', 3], ['curlybraces', 'Recipes', 14]];
@@ -654,7 +654,7 @@
         ? 'komando goes through ' + (steps.length > 1 ? 'these in order' : 'it') + ', then reaches ' + p.target + '. A VPN can only be the first step.'
         : 'A VPN can only be the first step.') : null);
   }
-  // One "Run on" field for every screen that runs on many (M-MV5): komando's own target words as chips
+  // One "Run on" field for every screen that runs on many: komando's own target words as chips
   // (a name, web-*, @group, tag:, label:, kind:, os:, all; ! leaves one out), Add… for more, and under it komando's
   // own answer of what they pick (`komando list WORDS`), never worked out by the app.
   function TargetsField(p) {
@@ -719,6 +719,6 @@
     AgentMessage: AgentMessage, ToolCall: ToolCall, ApprovalCard: ApprovalCard, AgentComposer: AgentComposer,
     Checkbox: Checkbox, Switch: Switch, PopupButton: PopupButton, HopList: HopList, TargetsField: TargetsField, ProgressBar: ProgressBar, Skeleton: Skeleton, Popover: Popover, Sheet: Sheet, AlertDialog: AlertDialog
   };
-  window.Komando = window.Komando || {};
-  for (var k in api) window.Komando[k] = api[k];
+  window.Glamor = window.Glamor || {};
+  for (var k in api) window.Glamor[k] = api[k];
 })();

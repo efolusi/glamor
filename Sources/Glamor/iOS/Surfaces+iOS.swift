@@ -72,7 +72,7 @@ public struct Pill: View {
         self.mark = nil
     }
 
-    /// The Pro or Soon mark (GL36): the word and its outline from `PlanMark`, in the person's language.
+    /// The Pro or Soon mark: the word and its outline from `PlanMark`, in the person's language.
     public init(mark: PlanMark) {
         self.text = mark.word()
         self.color = mark.label()

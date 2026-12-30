@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks the size budgets (GL85): the built library and the web bundle stay under a written limit.
+# Checks the size budgets: the built library and the web bundle stay under a written limit.
 #
 #   library      the sum of the sizes of every *.o file in .build/release/Glamor.build, after
 #                `swift build -c release` (macOS arm64, SwiftPM's native build system). That directory holds the

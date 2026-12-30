@@ -4,7 +4,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL32: `SidebarItem`. The look is proven in a real window (scene `sidebar-a`); these pin the interface a caller
+/// `SidebarItem`. The look is proven in a real window (scene `sidebar-a`); these pin the interface a caller
 /// sees, the words VoiceOver gets, and the source shape the window check depends on.
 @MainActor
 struct SidebarItemTests {
@@ -81,7 +81,7 @@ struct SidebarItemTests {
 
     // MARK: Source shape
 
-    /// The IA look, not `RowHighlight`'s: a `panel` fill, a hairline and the marker (the owner saw it in the mocks).
+    /// The IA look, not `RowHighlight`'s: a `panel` fill, a hairline and the marker (as in the chosen mocks).
     @Test func theSelectedRowIsAPanelFillWithAHairlineAndTheMarker() throws {
         let text = try source("macOS/SidebarItemStyle.swift")
         #expect(text.contains("G.panel"))

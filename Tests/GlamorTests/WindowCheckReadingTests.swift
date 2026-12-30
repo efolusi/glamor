@@ -4,7 +4,7 @@ import Testing
 
 /// What the window check reads from the accessibility tree, after run 2 of v0.4.0 (14 FAIL, 7 UNPROVEN): the switch, the
 /// marks and the sidebar's folded value were looked up by a role or a state the tree did not have. The window check itself
-/// is the owner's sitting; these keep its lookups from going back to a guessed role.
+/// is a manual sitting; these keep its lookups from going back to a guessed role.
 struct WindowCheckReadingTests {
     private static let root = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -21,7 +21,7 @@ struct WindowCheckReadingTests {
         return String(rest[..<(end?.upperBound ?? rest.endIndex)])
     }
 
-    // MARK: The switch (GL43)
+    // MARK: The switch
 
     /// Run 2: `controls` kept only the roles it guessed, so a switch with any other role was "missing", was "not in the
     /// accessibility tree", and was the Tab stop after "Search hosts" that the walk could not name and stopped at.
@@ -99,7 +99,7 @@ struct WindowCheckReadingTests {
         #expect(check.contains("Tab visited:"))
     }
 
-    // MARK: The marks (GL36)
+    // MARK: The marks
 
     @Test func theMarksAreFoundByWhatTheyReadInAnyRole() throws {
         let check = try read("scripts/window/WindowCheck.swift")
@@ -141,7 +141,7 @@ struct WindowCheckReadingTests {
         #expect(list.components(separatedBy: "dumpsTree: true").count == 5, "components, marks, verdict and fold, no other scene")
     }
 
-    // MARK: The buttons (GL41)
+    // MARK: The buttons
 
     /// The Cancel corner reads the same colour as the ground, so it cannot tell a capsule from a rectangle. Save and Deploy
     /// prove the shape; Cancel is the same `G.controlShape`.

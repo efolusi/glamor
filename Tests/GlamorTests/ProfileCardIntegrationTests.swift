@@ -4,7 +4,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL81, kind 3: the profile card mounted where an app puts it. The row style stands in the footer of `Sidebar` (see
+/// kind 3: the profile card mounted where an app puts it. The row style stands in the footer of `Sidebar` (see
 /// `SidebarIntegrationTests`); this is the avatar style in the footer of `SidebarRail`, beside a `SidebarColumn` with its own
 /// rows, the narrow window's two halves in one hosting view. Asserted from the accessibility tree and the laid-out frames.
 @MainActor

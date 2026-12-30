@@ -8,7 +8,7 @@ Keep the shallow root. `tokens.json`, `components/`, `assets/`, and `Sources/` a
 
 Token values come from Design Tokens: `scripts/vendor-tokens.sh` writes `Sources/Glamor/Generated/GlamorTokens.swift` from a pinned tag, and `Sources/Glamor/macOS/Tokens.swift` and `Sources/Glamor/iOS/Tokens+iOS.swift` turn them into `G`. A shared token is changed in [Design Tokens](https://github.com/efolusi/design-tokens), never here. The root `tokens.json` feeds the HTML preview.
 
-Preview cards stay flat: `components/<Name>/preview.html`.
+Preview cards stay flat: `components/<Name>/preview.html`. Every card has a `README.md` and a `preview.html`, and its README has a `**Scope:**` line under the title: general, for any app, or the one app whose screen it draws. A new folder gets its row in the layout list of [ARCHITECTURE.md](ARCHITECTURE.md#layout).
 
 ## Local checks
 
@@ -18,6 +18,7 @@ scripts/check-colors.sh
 scripts/check-sizes.sh
 scripts/check-motion.sh
 scripts/vendor-tokens.sh --check
+python3 scripts/check-docs.py   # no internal numbers, one token namespace, cards and layout list complete
 swift test
 scripts/test-ios.sh   # the iOS-only tests on a simulator; it refuses (exit 2) when this Mac has none
 ```
@@ -46,7 +47,7 @@ The same scenes are stored as baselines (`Tests/GlamorTests/Baselines`) and comp
 ## Before a PR
 
 - [ ] `python3 scripts/design-preview.py --no-open` succeeds
-- [ ] Color / size / motion checks, `scripts/vendor-tokens.sh --check` and `swift test` pass
+- [ ] Color / size / motion checks, `scripts/check-docs.py`, `scripts/vendor-tokens.sh --check` and `swift test` pass
 - [ ] Light and dark still work when the change is theme-sensitive
 - [ ] No secrets or `.env` files
 - [ ] `ARCHITECTURE.md` / `README.md` updated if you moved a public path

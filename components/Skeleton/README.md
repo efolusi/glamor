@@ -1,5 +1,7 @@
 # Skeleton
 
+**Scope:** general, for any app.
+
 A placeholder bar while a list loads: a `subtle` shape, `radius-4`, with a shimmer band sweeping across it. Heights follow the text it stands for: 12 for a line of `caption`, 16 for `body`, and the tile size for a tile.
 
 **Provide:** a width and a height.

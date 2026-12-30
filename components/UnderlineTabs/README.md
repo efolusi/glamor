@@ -1,5 +1,7 @@
 # UnderlineTabs
 
+**Scope:** general, for any app. Examples in this card come from komando, the first app built on Glamor; the part does not depend on them.
+
 Tabs drawn as words, with a 2pt `text` rule under the chosen one. In Swift: `UnderlineTabs(items: [(.agent, "SSH Agent"), (.key, "Saved Key"), (.password, "Password")], selection: $auth)`.
 
 **Provide:** two to five short labels and a selection binding. Labels are Title Case like buttons (SSH Agent, Saved Key, SOCKS Proxy) and never start with the lower-case komando: "komando key" became **Saved Key**.

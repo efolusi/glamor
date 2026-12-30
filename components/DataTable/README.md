@@ -1,5 +1,7 @@
 # DataTable
 
+**Scope:** general, for any app. Examples in this card come from komando, the first app built on Glamor; the part does not depend on them.
+
 Rows and columns for query results, cache keys, files, secrets and the audit log. In Swift: `DataTable(columns:items:selection:cells:)`.
 
 **Provide:** columns (key, label, alignment, mono, an optional renderer) and rows; optionally the selected row, `dense` for tight lists and `bare` inside panes.

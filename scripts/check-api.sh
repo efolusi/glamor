@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks the public API of Glamor against public-api.txt (GL82).
+# Checks the public API of Glamor against public-api.txt.
 #
 # Two checks:
 #   1. public-api.txt matches Sources/Glamor (scripts/public-api.py --check). A renamed, removed or changed public

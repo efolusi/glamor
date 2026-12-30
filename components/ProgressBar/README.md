@@ -1,5 +1,7 @@
 # ProgressBar
 
+**Scope:** general, for any app.
+
 A 4-high capsule on `border`, filled with its tone. Use it for how full something is (a group's protected share, disk use) or how far a transfer has got.
 
 **Provide:** the value in percent and the tone: `ok` when complete or healthy, `warn` when nearly full, `accentEdge` while in progress (copper with 3:1 on the track: plain `accent` is 2.2:1 on `border` in light).

@@ -2,7 +2,7 @@ import Foundation
 import Testing
 import Glamor
 
-/// GL21: every control that pairs text with an icon takes the gap between them from one token,
+/// every control that pairs text with an icon takes the gap between them from one token,
 /// `G.Space.labelIcon` (design-tokens space-2, 8). Not a literal, and not SwiftUI's default spacing.
 struct LabelIconGapTests {
     @Test func theGapIsTheSpaceTwoToken() {

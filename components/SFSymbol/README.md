@@ -1,6 +1,8 @@
 # SFSymbol
 
-Stand-in glyphs for the SF Symbols the app uses, keyed by the same names. In Swift, write `Image(systemName: "server.rack")` and let the surrounding font set its size and weight. Never ship these SVGs in the app; they exist only so the previews can be drawn outside Apple platforms.
+**Scope:** general, for any app.
+
+Stand-in glyphs for the SF Symbols the app uses, keyed by the same names. In Swift, write `Image(systemName: "server.rack")` and let the surrounding font set its size and weight. Never ship these SVGs in the app; they exist only so the previews can be drawn outside Apple platforms. Not in the Swift package yet: the glyphs here are stand-ins for the HTML cards, and Swift uses the system symbols.
 
 **Provide:** `name` (the SF Symbol name), `size` in points, `weight` (`light`, `regular`, `medium`, `semibold`, `bold`) and `color` (a token name). A name without a stand-in draws `circle.dashed`.
 

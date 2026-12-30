@@ -1,0 +1,23 @@
+<!-- @dsCard group="Content" height=200 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ParentChain preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  function proc(path) {
+    var name = path ? path.split('/').pop() : null;
+    return h('li', { 'aria-label': path ? name + ', ' + path : '(earlier not recorded)' },
+      path ? h('div', { style: { fontSize: 13, lineHeight: '16px', fontWeight: 600, color: 'var(--text)' } }, name) : null,
+      h('div', { style: { fontFamily: path ? 'var(--font-mono)' : 'inherit', fontSize: 12, lineHeight: '16px', color: 'var(--text3)', overflowWrap: 'anywhere' } }, path || '(earlier not recorded)'));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('ol', { style: { listStyle: 'none', margin: 0, display: 'flex', flexDirection: 'column', gap: 6, width: 300, padding: '0 0 0 var(--space-12)', borderLeft: '2px solid var(--border)' } },
+      proc('/usr/bin/bash'),
+      proc('/home/runner/actions-runner/cached/2.338.2/bin/Runner.Worker'),
+      proc(null))
+  );
+</script>
+</body>
+</html>

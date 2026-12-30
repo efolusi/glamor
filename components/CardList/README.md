@@ -1,5 +1,7 @@
 # CardList
 
+**Scope:** general, for any app. Examples in this card come from komando, the first app built on Glamor; the part does not depend on them.
+
 A card holding rows separated by hairlines inset 16 from the left. Rows are 40 high. With `InfoRow`, it shows the facts about a target. In Swift:
 
 ```swift

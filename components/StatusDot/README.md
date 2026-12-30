@@ -1,6 +1,8 @@
 # StatusDot
 
-A small filled circle that states health at a glance, always next to a word or a name. In Swift: `StatusDot(color: K.warn, size: 8)`.
+**Scope:** general, for any app.
+
+A small filled circle that states health at a glance, always next to a word or a name. In Swift: `StatusDot(color: G.warn, size: 8)`.
 
 **Provide:** a tone and, if needed, a size. Two sizes: 8 everywhere, 6 inside small text (the sidebar status line, pane heads).
 

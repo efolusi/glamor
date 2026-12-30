@@ -5,9 +5,9 @@
 <body>
 <div id="root" class="k-stage"></div>
 <script>
-  var K = window.Komando, h = React.createElement;
+  var G = window.Glamor, h = React.createElement;
   ReactDOM.createRoot(document.getElementById('root')).render(
-    h(React.Fragment, null, h(K.Switch, { on: true, label: 'Protected' }), h(K.Switch, { label: 'Reach through a server or VPN' }))
+    h(React.Fragment, null, h(G.Switch, { on: true, label: 'Protected' }), h(G.Switch, { label: 'Reach through a server or VPN' }))
   );
 </script>
 </body>

@@ -1,5 +1,7 @@
 # SidebarSection
 
+**Scope:** general, for any app.
+
 A titled block of places that folds, inside the **Sidebar**: a 32 high header in section-label type (upper case by `textCase`, so it follows the language) with a chevron that turns 90° in `motion-fast` (it jumps under Reduce Motion), over its **SidebarItem** rows. In Swift: `SidebarSection("Targets", isExpanded: $open) { … }`, or `SidebarSection("Targets", id: "targets") { … }` to keep the state per window.
 
 **Provide:** the title and one of two ways to hold the state: the caller's binding, or an `id` (unique in its scene; an optional `scope:` names the sidebar when one scene holds two). The `id` form keeps the state in `SceneStorage`, which needs a running scene: a view in a bare `NSHostingView` (the gallery) uses the binding.

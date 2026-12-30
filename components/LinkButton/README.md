@@ -1,5 +1,7 @@
 # LinkButton
 
+**Scope:** general, for any app.
+
 A quiet text link with a chevron that sits at the right end of a section title, as in "View all 4 ›". In Swift: `LinkButton(title: "View all \(n)") { model.go(.doctor) }`.
 
 **Provide:** a short label that names where it goes.

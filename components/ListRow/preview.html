@@ -16,11 +16,11 @@
   .lr-spec { font-family: var(--font-mono); font-size: 12px; line-height: 20px; color: var(--text2); white-space: pre; }
 </style>
 <script>
-  var K = window.Komando, h = React.createElement;
+  var G = window.Glamor, h = React.createElement;
 
   function one(name, count, state) {
     return h('div', { key: name, className: 'k-listrow' + (state ? ' ' + state : ''), tabIndex: 0, role: 'button', 'aria-selected': state === 'on' || undefined },
-      h(K.SFSymbol, { name: 'tablecells', size: 16, color: 'text3' }), h('span', null, name), h('span', { className: 'lr-count' }, count));
+      h(G.SFSymbol, { name: 'tablecells', size: 16, color: 'text3' }), h('span', null, name), h('span', { className: 'lr-count' }, count));
   }
   function two(name, help, state) {
     return h('div', { key: name, className: 'k-listrow r52' + (state ? ' ' + state : ''), tabIndex: 0, role: 'button' },
@@ -58,7 +58,7 @@
           cardRow('bastion', '203.0.113.5', 'is-focus'), sep('c'), cardRow('db-1', '10.0.0.9')),
         h('div', { className: 'lr-note' }, 'Each row is 40: a 32 highlight 4 in from the card on every side, so its 8 corners follow the card’s 12. The text starts 16 in, where the hairline starts.')),
       h('div', { className: 'lr-col' },
-        h('div', { className: 'lr-title' }, 'The numbers (K.Row)'),
+        h('div', { className: 'lr-title' }, 'The numbers (G.Row)'),
         h('div', { className: 'k-card', style: { padding: 'var(--space-12) var(--space-16)' } },
           h('div', { className: 'lr-spec' },
             'listInset   8   list edge → row', h('br'),

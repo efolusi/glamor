@@ -1,6 +1,8 @@
 # AgentComposer
 
-Where the person writes to the agent. It shows the targets in scope as removable chips, a field, @ and attach, the one safety control every page uses, **☐ Allow changes** (off by default; ticked it adds "Each change asks first" in `warn`), and the send button.
+**Scope:** general, for any app.
+
+Where the person writes to the agent. It shows the targets in scope as removable chips, a field, @ and attach, the one safety control every page uses, **☐ Allow changes** (off by default; ticked it adds "Each change asks first" in `warn`), and the send button. Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens.
 
 **Provide:** the text, the targets in scope and whether Allow changes is ticked (`allowChanges`).
 

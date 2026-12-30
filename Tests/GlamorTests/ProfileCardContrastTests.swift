@@ -3,7 +3,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL37: every colour pair the profile card draws, in light, dark and both with Increase contrast. Text holds 4.5:1.
+/// every colour pair the profile card draws, in light, dark and both with Increase contrast. Text holds 4.5:1.
 /// The avatar circle is a soft tile by the token design (`avatarBg` is 1.06:1 off the window in light): the initial is
 /// what says who it is, so the initial's pair is the one that is gated, not the circle's edge.
 @MainActor

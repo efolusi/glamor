@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 
-/// GL39: the iOS `G` carries the Mac's names, with the Mac's values, for everything the sidebar row reads. An iOS test
+/// the iOS `G` carries the Mac's names, with the Mac's values, for everything the sidebar row reads. An iOS test
 /// target cannot run in `swift test`, so these read the token files, which runs on the Mac.
 struct SidebarTokensTestsIOS {
     private let files = TokenSource()

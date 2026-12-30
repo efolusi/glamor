@@ -1,5 +1,7 @@
 # DecisionChain
 
+**Scope:** general, for any app.
+
 An ordered list of how a verdict was reached: the rules, a rule that matched with its id, a built-in switch, the mode. In Swift: `DecisionChain(verdict: .denied, steps: [DecisionStep(symbol: "nosign", title: "Rule 1 matched", detail: "Deny wget", key: "r-1", role: .decided), …])`, Mac and iOS.
 
 **Provide:** the verdict, and the steps in the order they ran, each with its icon, words and role: `checked` (looked at, did not decide), `decided`, or `skipped` (not needed).

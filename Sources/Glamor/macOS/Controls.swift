@@ -63,7 +63,7 @@ public struct TextFieldBox: View {
             Group {
                 if secure { SecureField(placeholder, text: $text) } else { TextField(placeholder, text: $text) }
             }
-            // The placeholder is drawn in G.placeholder, not the system grey (GL104, as GL103).
+            // The placeholder is drawn in G.placeholder, not the system grey.
             .placeholderInk(G.placeholder)
             .textStyle(mono ? .monoL : .body)
             .focused($focused)
@@ -200,7 +200,7 @@ public struct Pill: View {
         self.mark = nil
     }
 
-    /// The Pro or Soon mark (GL36): the word and its outline from `PlanMark`, in the person's language.
+    /// The Pro or Soon mark: the word and its outline from `PlanMark`, in the person's language.
     public init(mark: PlanMark) {
         self.text = mark.word()
         self.color = mark.label()
@@ -271,8 +271,8 @@ public struct SearchBar<Accessory: View>: View {
         HStack(spacing: G.Space.labelIcon) {
             Image(systemName: "magnifyingglass").icon(G.Icon.md).foregroundStyle(G.text3)
                 .accessibilityHidden(true)
-            // The placeholder is drawn in G.placeholder: the system's colour is nearly invisible on glass (GL18).
-            // SwiftUI ignores a colour on the prompt, so the field's cell is given it (GL103).
+            // The placeholder is drawn in G.placeholder: the system's colour is nearly invisible on glass.
+            // SwiftUI ignores a colour on the prompt, so the field's cell is given it.
             // The label keeps the same words for VoiceOver.
             TextField(text: $text, prompt: Text(placeholder)) { Text(placeholder) }
                 .placeholderInk(G.placeholder)
@@ -328,7 +328,7 @@ public struct MenuPicker<Value: Hashable, Options: View>: View {
         let shape = G.controlShape
         // The face is drawn here, outside the Menu: the system re-lays out a Menu's label (it put the chevron
         // first, 7 pt from the word), so the label is an empty rectangle of the face's size and the Menu covers
-        // the whole face: that is its hit and accessibility area (GL21).
+        // the whole face: that is its hit and accessibility area.
         HStack(spacing: G.Space.labelIcon) {
             Text(title).textStyle(.bodyMedium).lineLimit(1).foregroundStyle(G.text)
             Image(systemName: "chevron.down").icon(G.Icon.xs, weight: .bold).foregroundStyle(G.text2)

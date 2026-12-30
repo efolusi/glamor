@@ -1,5 +1,7 @@
 # TextField
 
+**Scope:** general, for any app. Examples in this card come from komando, the first app built on Glamor; the part does not depend on them.
+
 A text input with a `field` fill, a 1pt `border`, `radius-8`, 32 high with 12 at the sides (28 high with 8 when compact). While it has focus, the border turns `focus` at 70% and 2. In Swift, put a `TextFieldBox` (the `FieldBox` holding a `TextField` or `SecureField`) inside a `FormField`:
 
 ```swift

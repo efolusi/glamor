@@ -1,6 +1,8 @@
 # HopList
 
-The steps komando goes through to reach a target, in order: `--via office,jump1,jump2`. It sits inside the "Reach through a server or VPN" **ToggleCard** on New Host, Edit Host, New Connection and Edit Connection.
+**Scope:** komando only. This card draws one screen or kind of data of komando, the first app built on Glamor. Another app may copy the pattern, not the words.
+
+The steps komando goes through to reach a target, in order: `--via office,jump1,jump2`. It sits inside the "Reach through a server or VPN" **ToggleCard** on New Host, Edit Host, New Connection and Edit Connection. Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens.
 
 **Provide:** the steps (each a name and whether it is a VPN or a host) and the target's name.
 

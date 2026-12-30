@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The local release gate: the checks CI runs (.github/workflows/checks.yml), a build of a consumer of the candidate
-# (scripts/check-consumer.sh, GL86), then the window check.
+# (scripts/check-consumer.sh), then the window check.
 # The window check needs a logged-in macOS 26 session with Accessibility and Screen Recording permission,
 # so CI does not run it; this script is the one place that does, before a tag.
 # Every step runs even when an earlier one fails. Exit 0: every step passed. Exit 1: a step failed.
@@ -41,9 +41,9 @@ step check-motion scripts/check-motion.sh
 step swift-test swift test
 step ios-build xcodebuild build -scheme Glamor -destination 'generic/platform=iOS' -quiet
 step snapshots scripts/check-snapshots.sh
-# The iOS-only tests on a simulator (GL81). With no simulator on this Mac the step FAILS with the reason: it never skips.
+# The iOS-only tests on a simulator. With no simulator on this Mac the step FAILS with the reason: it never skips.
 step ios-test scripts/test-ios.sh
-# A consumer of the candidate (GL86): builds Tests/Consumer against this checkout and runs its self-check. macOS only.
+# A consumer of the candidate: builds Tests/Consumer against this checkout and runs its self-check. macOS only.
 step consumer-build scripts/check-consumer.sh
 
 if [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ]; then
@@ -70,7 +70,7 @@ REPORT="$OUT/release-report.md"
     echo "|---|---|"
     for r in ${RESULTS[@]+"${RESULTS[@]}"}; do echo "| ${r#*|} | ${r%%|*} |"; done
     echo
-    echo "## Consumer build (GL86)"
+    echo "## Consumer build"
     echo
     echo "A small Mac app (Tests/Consumer, Swift 6 language mode) that depends on Glamor by path and uses its public API only."
     echo

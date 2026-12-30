@@ -1,5 +1,7 @@
 # VerdictPill
 
+**Scope:** general, for any app.
+
 A connection's verdict: an icon and a word, **Allowed** or **Denied**, in its status colour on an opaque capsule, and an optional quiet caption beside it that says why. In Swift: `VerdictPill(.denied, caption: "rule 1")`, Mac and iOS.
 
 **Provide:** the verdict and, when there is one, the caption in your own words ("rule 1", "no rule", "built-in: DNS", "service was down"). Glamor says the word itself, in English or Indonesian (Diizinkan, Ditolak).

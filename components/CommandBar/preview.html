@@ -5,10 +5,10 @@
 <body>
 <div id="root" class=""></div>
 <script>
-  var K = window.Komando, h = React.createElement;
+  var G = window.Glamor, h = React.createElement;
   ReactDOM.createRoot(document.getElementById('root')).render(
 h('div', { style: { width: '100%' } },
-      h(K.CommandBar, { placeholder: 'Command for web-1, for example: df -h', value: 'df -h', focused: true, options: [{ label: 'Read-only', on: true }, { label: 'Dry run' }] }))
+      h(G.CommandBar, { placeholder: 'Command for web-1, for example: df -h', value: 'df -h', focused: true, options: [{ label: 'Read-only', on: true }, { label: 'Dry run' }] }))
   );
 </script>
 </body>

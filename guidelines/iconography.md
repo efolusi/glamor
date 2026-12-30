@@ -1,6 +1,8 @@
 # Iconography audit
 
-Proposed, not adopted. The README's Iconography section still lists the symbols in use, and the Swift views still draw them. This audit lists the places where one meaning has several symbols, or one symbol several meanings, and the set and rules that would fix them. The **IconAudit** card draws each finding, today next to proposed.
+**Scope:** this audit was made on one app, komando, the first app built on Glamor, so its findings name that app's screens. The rules it proposes are general.
+
+Proposed, not adopted. The symbols in use are listed in [overview.md](overview.md#iconography), section Iconography, and the Swift views still draw them. This audit lists the places where one meaning has several symbols, or one symbol several meanings, and the set and rules that would fix them. The **IconAudit** card draws each finding, today next to proposed.
 
 Symbols are named, not cited by line, because the Swift views are being moved to the 4-point scale and their line numbers will change.
 

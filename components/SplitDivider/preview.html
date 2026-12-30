@@ -26,7 +26,7 @@
   .sd-table .k-table td { max-width: none; }
 </style>
 <script>
-  var K = window.Komando, h = React.createElement;
+  var G = window.Glamor, h = React.createElement;
 
   function Lines(n) { var out = []; for (var i = 0; i < n; i++) out.push(h('div', { key: i, className: 'sd-line', style: { width: (88 - i * 14) + '%' } })); return out; }
   function Split(p) {
@@ -51,13 +51,13 @@
         h('div', { className: 'sd-side-panel' + (p.hidden ? ' alone' : '') },
           p.hidden ? h('div', { className: 'sd-side-head' },
             h('div', { className: 'k-traffic' }, h('i', { className: 'r' }), h('i', { className: 'y' }), h('i', { className: 'g' })),
-            h(K.Button, { variant: 'ghost', size: 'xs', symbol: 'sidebar.left', help: 'Show the sidebar (⌃⌘S)' }),
+            h(G.Button, { variant: 'ghost', size: 'xs', symbol: 'sidebar.left', help: 'Show the sidebar (⌃⌘S)' }),
             h('span', { className: 'k-panel-title' }, 'Files')) : null,
           h('div', { className: 'sd-area' }, Lines(3)))),
       h('span', { className: 'k-meta' }, p.note));
   }
 
-  // Every number is a multiple of 4 and is saved app-wide (owner decision 2026-11-14: the same in every window).
+  // Every number is a multiple of 4 and is saved app-wide (decided 2026-11-14: the same in every window).
   var areas = [
     { area: 'Sidebar', def: '256', min: '200', max: '320', note: 'Under 200 it hides (⌃⌘S shows it again)' },
     { area: 'Agent drawer', def: '400', min: '320', max: '560', note: 'Whether it is open is remembered too' },
@@ -88,7 +88,7 @@
         h(Side, { label: 'Sidebar hidden', hidden: true, note: 'The window buttons and Show Sidebar move into the panel.' }),
         h(State, { label: 'At its smallest', state: 'on', tip: '224 · smallest', note: 'It stops; double-click puts it back.' }),
         h(State, { label: 'Keyboard', state: 'focus', tip: '276', note: 'Focused: ← → move it 4, ⇧ moves it 32.' })),
-      h('div', { className: 'k-card sd-table' }, h(K.DataTable, { columns: cols, rows: areas, bare: true, dense: true })))
+      h('div', { className: 'k-card sd-table' }, h(G.DataTable, { columns: cols, rows: areas, bare: true, dense: true })))
   );
 </script>
 </body>

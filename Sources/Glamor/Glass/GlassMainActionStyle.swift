@@ -9,7 +9,7 @@ import SwiftUI
 /// `G.onAccent` is the dark ink on copper in both themes (6.37:1); ContrastTests measure both.
 /// The shape and size are the solid primary button's (a capsule, 32 high), 44 high on iOS.
 /// Disabled: the tint and the rim fade to 30% and the label is `G.text3`. The whole view does not fade, because
-/// ink at 30% on that fill was 1.7 to 2.0:1 in dark (GL28).
+/// ink at 30% on that fill was 1.7 to 2.0:1 in dark.
 @available(iOS 26, macOS 26, *)
 struct GlassMainActionStyle: ButtonStyle {
     @Environment(\.accentTheme) private var accent

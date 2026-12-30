@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 import Testing
 
-/// The comparison itself (GL83), on drawn images, so it runs on every system with a plain `swift test`: it needs no scene
+/// The comparison itself, on drawn images, so it runs on every system with a plain `swift test`: it needs no scene
 /// and no baseline.
 struct SnapshotBaselineTests {
     /// A white image with a black block of `block` by `block` pixels, and every pixel of the rest moved by `noise` steps.

@@ -44,7 +44,7 @@ struct ContrastTestsIOS {
         #expect(ratio(G.onAvatar, G.avatar, dark: dark, high: high) >= 4.5)
     }
 
-    /// GL36: the Pro and Soon words are text: 4.5:1 on every ground a mark sits on, in every mode; the Pro outline is a
+    /// the Pro and Soon words are text: 4.5:1 on every ground a mark sits on, in every mode; the Pro outline is a
     /// shape, `accentEdge`, 3:1 on the page, a card and a subtle well. The Soon outline is a dashed hairline in the
     /// border colour, 1.10 to 1.40:1: nearly invisible, and that is fine, because the word carries the meaning, not
     /// the outline. It has no 3:1 claim; the Soon word has 4.5:1 above.
@@ -60,7 +60,7 @@ struct ContrastTestsIOS {
         }
     }
 
-    /// GL26: the accent as a shape is `accentEdge`: 3:1 against the page, a card, a sunken well, a track and the
+    /// the accent as a shape is `accentEdge`: 3:1 against the page, a card, a sunken well, a track and the
     /// border colour in light, dark and both Increase Contrast modes (plain `G.accent` is 2.12 to 2.72 in light).
     @Test(arguments: [(false, false), (true, false), (false, true), (true, true)])
     func theAccentAsAShapeHoldsThreeToOneOnEveryGround(dark: Bool, high: Bool) {
@@ -75,7 +75,7 @@ struct ContrastTestsIOS {
         #expect(r >= need, "ratio \(r) is under \(need) (dark \(dark), increased \(high))")
     }
 
-    /// GL39: every pair the iOS sidebar row draws, as `SidebarContrastTests` holds them on the Mac. The row sits on the
+    /// every pair the iOS sidebar row draws, as `SidebarContrastTests` holds them on the Mac. The row sits on the
     /// window ground; the chosen row on the panel fill; a press takes `G.Hover.pressed`.
     @Test(arguments: [(false, false), (true, false), (false, true), (true, true)])
     func theSidebarRowReadsOnEveryFillItSitsOn(dark: Bool, high: Bool) {

@@ -1,8 +1,14 @@
 # Glamor
 
-Glamor is the SwiftUI design system for Mac, iPhone and iPad apps, by [Efolusi](https://efolusi.com): one Swift package with the tokens, components and words an Apple app draws with.
+Glamor is the SwiftUI design system by [Efolusi](https://efolusi.com): the full set of tokens, components and words for Mac apps, and the tokens with a smaller set of parts for iPhone and iPad apps, in one Swift package.
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-7A4E2B.svg)](LICENSE)
+
+| Mac, light | Mac, dark | iPhone |
+|---|---|---|
+| ![A list card with a selected and a focused row, the Save and Cancel buttons, three marks and three progress bars, in the light theme](Tests/GlamorTests/Baselines/mac-kit-light-desktop.png) | ![The same parts in the dark theme](Tests/GlamorTests/Baselines/mac-kit-dark-desktop.png) | ![Icon tiles, status dots with Running, Degraded and Stopped pills, the Pro and Soon marks, and a problem and a warning line, on iPhone](Tests/GlamorTests/Baselines/ios-gallery-light-phone.png) |
+
+The pictures are the snapshot baselines the tests compare against (`Tests/GlamorTests/Baselines`), so they show what the code draws today.
 
 ## What works today
 
@@ -11,20 +17,11 @@ Glamor is the SwiftUI design system for Mac, iPhone and iPad apps, by [Efolusi](
 | macOS 15 or later | The full set: tokens (`G`), the sidebar shell, controls, lists, states, focus and hover, warm glass with a solid path for Reduce Transparency and Increase Contrast |
 | iOS 18 or later (iPhone and iPad) | The tokens (`G`, sized for touch), `SidebarItem`, `IconTile`, `StatusDot`, the failure, skeleton, spinner and progress states, and haptics, among others |
 
-Most parts are Mac only. The platform of every public symbol is in [public-api.txt](public-api.txt), and the part-by-part table is in [guidelines/consuming.md](guidelines/consuming.md#what-glamor-owns). Glamor's own words (VoiceOver names, tooltips, defaults) ship in English and Indonesian.
+The platform of every public symbol is in [public-api.txt](public-api.txt), and the part-by-part table is in [guidelines/consuming.md](guidelines/consuming.md#what-glamor-owns). Glamor's own words (VoiceOver names, tooltips, defaults) ship in English and Indonesian.
 
 ## What's here
 
-| Path | What it is |
-|---|---|
-| `tokens.json` | The tokens the HTML preview cards read (color, type, space, motion); Swift reads the values vendored from Design Tokens in `Sources/Glamor/Generated/` |
-| `assets/` | Brand files: `glamor.svg`, the logo (one colour, shape only; paint it through a CSS mask). The same file is `public/glamor.svg` on efolusi.com. The marks of all Efolusi products come from `efolusi/efolusi` (`public/<product>.svg`) |
-| `components/` | Flat HTML preview cards (`components/<Name>/`) |
-| `guidelines/` | Overview, iconography, ecosystem, quality review, and [consuming.md](guidelines/consuming.md) for an app that uses Glamor |
-| `Package.swift` | The `Glamor` library for macOS 15 and iOS 18 |
-| `Sources/Glamor/` | SwiftUI tokens (`G`) and components: `macOS/`, `iOS/`, `Places/` (the place registry: one list for the sidebar, ⌘K and the phone tabs; Foundation only, the app holds the data), `Text/`, `Decor/` (backdrops), `Haptics/`; `Resources/Localizable.xcstrings` holds the words the library says itself, in English and Indonesian (`scripts/generate-strings.py` writes the `.lproj` files the target ships) |
-| `Tests/` | `GlamorTests` (`swift test`) and `Consumer/`, a small Mac app that depends on Glamor by path; the release gate builds it on the candidate |
-| `scripts/` | Preview build, color / size / motion checks, the window checks (`check-window.sh`), the consumer build (`check-consumer.sh`) and the release gate (`release-gate.sh`) |
+The folders and what each holds: [ARCHITECTURE.md](ARCHITECTURE.md#layout).
 
 ## Principles
 
@@ -102,7 +99,7 @@ In a Swift package target, pass `Bundle.module` instead of `.main`. The full set
 
 ### A bigger sample
 
-A Mac window with a sidebar and a primary button, from the consumer app the release gate builds (`Tests/Consumer`):
+A Mac window with a sidebar and a primary button, from the consumer app the release gate builds (`Tests/Consumer`). It is Mac only, like `Sidebar`. To see it, put `MailView()` in place of the button inside the `WindowGroup` of the app above:
 
 ```swift
 import Glamor

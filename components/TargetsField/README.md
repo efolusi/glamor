@@ -1,6 +1,8 @@
 # TargetsField
 
-One "Run on" field for every screen that runs on many servers (M-MV5, owner decision 2026-11-17): Recipes, Start a Job and Put a Key. It holds komando's own target words, so what a person picks here is exactly what komando gets.
+**Scope:** komando only. This card draws one screen or kind of data of komando, the first app built on Glamor. Another app may copy the pattern, not the words.
+
+One "Run on" field for every screen that runs on many servers (decided 2026-11-17): Recipes, Start a Job and Put a Key. It holds komando's own target words, so what a person picks here is exactly what komando gets. Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens.
 
 **Provide:** the target words, and komando's answer of what they pick.
 

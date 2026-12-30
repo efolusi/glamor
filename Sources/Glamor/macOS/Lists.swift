@@ -277,7 +277,7 @@ public struct FilterField: View {
                 Image(systemName: Self.symbol).icon(G.Icon.sm).foregroundStyle(G.text3)
                     .accessibilityHidden(true)
                 // The placeholder is drawn in G.placeholder. SwiftUI turns a colour on the prompt into one fixed colour, the
-                // theme at the moment the prompt was built, so the cell is given the token itself (GL104, as GL103).
+                // theme at the moment the prompt was built, so the cell is given the token itself.
                 TextField(text: $text, prompt: Text(placeholder)) { Text(placeholder) }
                     .placeholderInk(G.placeholder)
                     .textStyle(.body).accessibilityLabel(placeholder).focused($focused)

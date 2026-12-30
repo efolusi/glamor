@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a consumer of the release candidate (GL86): Tests/Consumer is a small Mac app that depends on Glamor by path
+# Builds a consumer of the release candidate: Tests/Consumer is a small Mac app that depends on Glamor by path
 # and uses only its public API (a window, a Sidebar with a section and rows, the primary and secondary button modifiers).
 # It is built in Swift 6 language mode, as a real consumer is; the gallery is not a consumer, it is part of the package.
 # Then it runs the app's `--self-check`, which mounts the view in a bare host (no window opens) and checks its size.

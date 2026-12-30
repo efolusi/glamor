@@ -1,5 +1,7 @@
 # SidebarItem
 
+**Scope:** general, for any app.
+
 A place in the Mac sidebar (variant A): a 16 symbol, its name and, only where a person acts on it, a count; 32 high. In Swift: `SidebarItem(place: place, selection: $selection, count: count)` for a place of the registry (`Place`, `Sources/Glamor/Places`), or `SidebarItem("Copy", symbol: "doc.on.doc", isSelected: …, count: …) { … }`. It sits in **Sidebar**, inside a folding **SidebarSection**, under a **SidebarSearch**; the four parts are drawn together in the `sidebar-a` scene of the gallery.
 
 **Provide:** the place (title, symbol), whether it is chosen, and for a count the number and the words VoiceOver reads for it (`SidebarCount(2, spoken: "2 transfers running")`: Glamor does not know what is being counted). No shortcut badges: shortcuts live in the Go menu and tooltips.

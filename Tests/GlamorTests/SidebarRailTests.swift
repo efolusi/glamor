@@ -6,7 +6,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL38: `SidebarRail` and `SidebarColumn` (variant B, the narrow window). What they draw is proven in a real window
+/// `SidebarRail` and `SidebarColumn` (variant B, the narrow window). What they draw is proven in a real window
 /// (scene `sidebar-b`); these pin the areas the rail builds from the registry, the sizes, and the source shape the
 /// window check depends on.
 @MainActor

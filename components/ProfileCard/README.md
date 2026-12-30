@@ -1,5 +1,7 @@
 # ProfileCard
 
+**Scope:** komando only. This card draws one screen or kind of data of komando, the first app built on Glamor. Another app may copy the pattern, not the words.
+
 The person at the very bottom of the sidebar: an initial in a circle, their name and where the data lives, with a `chevron.up.chevron.down` (12, `text3`) at the right. Pressing the row opens the profile menu in a popover. In Swift: `ProfileCard(name:detail:style:menu:)` (`Sources/Glamor/macOS`), drawn in the `profile` scene of the gallery, and as the rail's footer in the `sidebar-b` scene. `style: .row` is the two-line row of the full sidebar; `style: .avatar` is the circle alone, a 44 point button, for the rail (**SidebarRail**).
 
 **Provide:** the name, the detail line and the menu's content: Glamor knows no person. The web kit's card reads the macOS user's name.

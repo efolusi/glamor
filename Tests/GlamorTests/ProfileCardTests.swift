@@ -4,7 +4,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL37: `ProfileCard`. The look, the names, the target sizes and the popover are proven in a real window (scene `profile`);
+/// `ProfileCard`. The look, the names, the target sizes and the popover are proven in a real window (scene `profile`);
 /// these pin the words VoiceOver gets, the initial, the fills, and the few source shapes the window check cannot see.
 @MainActor
 struct ProfileCardTests {

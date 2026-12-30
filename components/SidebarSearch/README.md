@@ -1,5 +1,7 @@
 # SidebarSearch
 
+**Scope:** general, for any app.
+
 The capsule at the top of the **Sidebar**: a 32 high pill on `field` with the control edge, a magnifier, the `placeholder` word and the shortcut badge. In Swift: `SidebarSearch(action: { … })`.
 
 **Provide:** the action that opens the app's own command palette (⌘K). The title is the app's word when it has one; the default is "Search" ("Cari"). The shortcut defaults to ⌘K.

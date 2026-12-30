@@ -1,21 +1,23 @@
 # MotionSpec
 
-How Komando moves, and when it doesn't. Motion only explains a change: *what changed*, *where it went*, or *that it is still working* (owner decision 2026-11-15; design/README.md › Motion has the ten rules). The cards are still pictures, so this card shows each token live, with **Replay**, and draws the start and end frames the app's gallery draws.
+**Scope:** general, for any app. Examples in this card come from komando, the first app built on Glamor; the part does not depend on them.
 
-**Tokens** (tokens.json › motion, `K.Motion` in `DesignSystem/Motion.swift`):
+How an app built on Glamor moves, and when it doesn't. In Swift: the `G.Motion` tokens, applied with `.gAnimation(_:value:)` (Mac and iOS) and `.gTransition(_:)` (Mac). Motion only explains a change: *what changed*, *where it went*, or *that it is still working* (decided 2026-11-15; design/README.md › Motion has the ten rules). The cards are still pictures, so this card shows each token live, with **Replay**, and draws the start and end frames the app's gallery draws.
+
+**Tokens** (tokens.json › motion, `G.Motion` in `Sources/Glamor/macOS/Motion.swift`):
 
 | Token | Value | Swift | Use |
 |---|---|---|---|
-| `motion-fast` | 120 ms, ease-out | `K.Motion.fast` | Symbol replace, the copied check, the drop ring, the lock cover; also the Reduce Motion fade |
-| `motion-base` | 200 ms, spring, bounce 0 | `K.Motion.base` | A notice, banner or approval card arriving or leaving |
-| `motion-slow` | 250 ms, spring, bounce 0 | `K.Motion.slow` | A panel: the agent drawer, the transfer queue folding. Nothing is longer |
-| `motion-progress` | 250 ms, linear | `K.Motion.progress` | A progress bar moving to its value |
-| `motion-shift` | 8 | `K.Motion.shift` | How far an arriving thing travels |
-| `delay-spinner` | 300 ms | `K.Motion.spinnerDelay` | A spinner or skeleton waits this long |
-| `hold-spinner` | 500 ms | `K.Motion.spinnerHold` | Once shown, the shortest time it stays |
-| `hold-confirm` | 1.5 s | `K.Motion.confirmHold` | The copied check |
-| `hold-notice` | 8 s | `K.Motion.noticeHold` | A success notice |
-| `guard-click` | 300 ms | `K.Motion.clickGuard` | A card that arrives on its own ignores clicks this long |
+| `motion-fast` | 120 ms, ease-out | `G.Motion.fast` | Symbol replace, the copied check, the drop ring, the lock cover; also the Reduce Motion fade |
+| `motion-base` | 200 ms, spring, bounce 0 | `G.Motion.base` | A notice, banner or approval card arriving or leaving |
+| `motion-slow` | 250 ms, spring, bounce 0 | `G.Motion.slow` | A panel: the agent drawer, the transfer queue folding. Nothing is longer |
+| `motion-progress` | 250 ms, linear | `G.Motion.progress` | A progress bar moving to its value |
+| `motion-shift` | 8 | `G.Motion.shift` | How far an arriving thing travels |
+| `delay-spinner` | 300 ms | `G.Motion.spinnerDelay` | A spinner or skeleton waits this long |
+| `hold-spinner` | 500 ms | `G.Motion.spinnerHold` | Once shown, the shortest time it stays |
+| `hold-confirm` | 1.5 s | `G.Motion.confirmHold` | The copied check |
+| `hold-notice` | 8 s | `G.Motion.noticeHold` | A success notice |
+| `guard-click` | 300 ms | `G.Motion.clickGuard` | A card that arrives on its own ignores clicks this long |
 
 `ease-out` and `ease-spring` are the CSS curves the cards use for the Swift ones.
 
@@ -31,11 +33,11 @@ How Komando moves, and when it doesn't. Motion only explains a change: *what cha
 - `Skeleton`: a shimmer band, one turn per `dur-loop-slow` (1.6 s); with Reduce Motion an opacity pulse in place over the same time.
 - `.clickGuard()`: for a card that arrives on its own.
 
-`scripts/check-motion.sh` (part of `make lint`) fails on a literal curve, `withAnimation` or `.repeatForever` outside `Motion.swift`.
+`scripts/check-motion.sh` (in CI) fails on a literal curve, `withAnimation` or `.repeatForever` outside `Motion.swift`.
 
 **Still on purpose:** the ⌘K palette, switching places and tabs, keyboard moves in lists, terminal and log text, command output, selection, status dots and pills, rows in long lists, hover coming in, and the system's sheets, alerts and menus.
 
-**iPhone and iPad:** the same tokens, as `MK.Motion` (`gAnimation`, `withGAnimation`; the times are `PhoneMotion`), checked by the same lint. A spinner in a button's row (Refresh, Verify the Record) and the agent's "Working…" wait delay-spinner; "Copied" stays hold-confirm (1.5 s). The cover the app switcher shows is there at once and fades away over motion-fast when the app comes back. Haptics are for outcomes only:
+**iPhone and iPad:** the same tokens, as `G.Motion` (`gAnimation`, `withGAnimation`; the times are `PhoneMotion`), checked by the same lint. A spinner in a button's row (Refresh, Verify the Record) and the agent's "Working…" wait delay-spinner; "Copied" stays hold-confirm (1.5 s). The cover the app switcher shows is there at once and fades away over motion-fast when the app comes back. Haptics are for outcomes only:
 - success or error when a run, copy or transfer the person started ends while its screen is open;
 - warning when a safety question or an approval card appears.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes public-api.txt: one line for every public symbol of Sources/Glamor (GL82).
+"""Writes public-api.txt: one line for every public symbol of Sources/Glamor.
 
 A textual scan, not the compiler: it needs no build, reads the same on every toolchain and runs in under a second.
 A line is the enclosing path, then the declaration up to its body or value ("G.Width :: public static let rail: CGFloat").

@@ -1,6 +1,8 @@
 # Sheet
 
-A sheet over the window for a short task: New Forward, New Secret, Upgrade. `sheet-width` (520), `radius-16`, 24 inside, 20 between the head, the body and the actions; the window behind is covered by `scrim`.
+**Scope:** general, for any app. Examples in this card come from komando, the first app built on Glamor; the part does not depend on them.
+
+A sheet over the window for a short task: New Forward, New Secret, Upgrade. `sheet-width` (520), `radius-16`, 24 inside, 20 between the head, the body and the actions; the window behind is covered by `scrim`. Not in the Swift package yet as one view: an app uses the system `.sheet` around `SheetLayout`.
 
 **Provide:** an optional symbol and tint (a 48 tile), the title in `title-l`, a one-line subtitle, the fields, and the actions: Cancel (secondary) and the action (primary), both 32, on the right.
 

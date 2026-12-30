@@ -5,9 +5,9 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL103 and GL104 (kind 3, integration): each text field of the kit that has a placeholder, mounted in a real `NSHostingView` inside a
+/// (kind 3, integration): each text field of the kit that has a placeholder, mounted in a real `NSHostingView` inside a
 /// real `NSWindow`, and the colour its placeholder is given read off the real `NSTextField`, in the four modes. A source-text test could
-/// not catch this defect: GL18's text test passed while the real window drew the system grey (1.65:1 light, 1.18:1 dark), because SwiftUI
+/// not catch this defect: an earlier text test passed while the real window drew the system grey (1.65:1 light, 1.18:1 dark), because SwiftUI
 /// drops a colour set on the prompt, and `TextFieldBox` never set one at all. The picture of the real window is the window check
 /// (`scripts/check-window.sh`, line "placeholder").
 /// macOS only: the system placeholder colour is drawn by AppKit's text field cell; the iOS fields have no such cell.
@@ -115,7 +115,7 @@ struct FieldPlaceholderTests {
         }
     }
 
-    /// GL104 review, medium 2: the typing test above goes through SwiftUI, whose update repaints anyway, so it cannot tell whether the
+    /// medium 2: the typing test above goes through SwiftUI, whose update repaints anyway, so it cannot tell whether the
     /// watcher works. This one sets the placeholder on the real `NSTextField` itself, the way SwiftUI's own update does, with nothing
     /// else touched: only the watcher can give the cell the colour back.
     @Test(arguments: FieldPlaceholderTests.kinds) func theColourComesBackWhenTheFieldIsGivenItsPlaceholderAgain(kind: Kind) async throws {
@@ -130,7 +130,7 @@ struct FieldPlaceholderTests {
         }
     }
 
-    /// GL104 review, medium 1: a field that is laid out late (a lazy sidebar or list row, a sheet that animates in, a heavy first
+    /// medium 1: a field that is laid out late (a lazy sidebar or list row, a sheet that animates in, a heavy first
     /// frame) must still end in the token. The window starts at zero size, so the field has no frame; a second later it is laid out.
     @Test(arguments: FieldPlaceholderTests.kinds) func aFieldLaidOutAfterASecondEndsInThePlaceholderToken(kind: Kind) async throws {
         let scene = await mount(kind, Model(), size: .zero)
@@ -145,7 +145,7 @@ struct FieldPlaceholderTests {
         }
     }
 
-    /// GL104 review, medium 1: the window changes appearance while the field is mounted (the theme switch, Increase contrast). The
+    /// medium 1: the window changes appearance while the field is mounted (the theme switch, Increase contrast). The
     /// colour the cell resolves in the window's own effective appearance must be the token's value in that appearance each time.
     @Test(arguments: FieldPlaceholderTests.kinds) func aLiveAppearanceFlipRepaintsThePlaceholder(kind: Kind) async throws {
         let scene = await mount(kind, Model())

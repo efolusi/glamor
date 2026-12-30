@@ -2,8 +2,8 @@
 import Foundation
 import Testing
 
-/// GL40: the `sidebar-a` scene is a gallery file, a control list in scripts/window/WindowCheck.swift and run lines in
-/// scripts/check-window.sh. The window check itself is the owner's sitting; these keep the three from drifting apart.
+/// the `sidebar-a` scene is a gallery file, a control list in scripts/window/WindowCheck.swift and run lines in
+/// scripts/check-window.sh. The window check itself is a manual sitting; these keep the three from drifting apart.
 struct SidebarWindowCheckTests {
     private static let root = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()

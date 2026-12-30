@@ -1,6 +1,8 @@
 # ApprovalCard
 
-The agent asks before anything komando would stop for safety, in the same words as the app's safety prompts. The card is `warn` at 5% with a 25% border (`opacity-attention-stroke`, as an AttentionCard).
+**Scope:** komando only. This card draws one screen or kind of data of komando, the first app built on Glamor. Another app may copy the pattern, not the words.
+
+The agent asks before anything komando would stop for safety, in the same words as the app's safety prompts. The card is `warn` at 5% with a 25% border (`opacity-attention-stroke`, as an AttentionCard). Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens.
 
 **Provide:** a title that names the risk ("prod-db is protected", "This command looks destructive", "This changes data"), one line of detail, the exact command with the flag that would be added, and buttons that say what happens.
 

@@ -3,7 +3,7 @@ import AppKit
 import Glamor
 import SwiftUI
 
-/// The four controls that are drawn by AppKit and that `ImageRenderer` cannot draw (GL100): the Deploy glass button, the
+/// The four controls that are drawn by AppKit and that `ImageRenderer` cannot draw: the Deploy glass button, the
 /// segmented control, the theme switch and the search field. The scene holds them still, so a picture of the window can be
 /// stored as a baseline: nothing is focused (no ring, no caret), the segment and the theme are fixed, the field is empty.
 /// scripts/window/WindowCheck.swift takes that picture in the `picture` mode and compares it with

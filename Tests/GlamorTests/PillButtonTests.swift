@@ -4,7 +4,7 @@ import AppKit
 import SwiftUI
 import Testing
 
-/// GL41: the Button family is drawn as capsules (the one shape of buttons and tags), at the same heights as before.
+/// the Button family is drawn as capsules (the one shape of buttons and tags), at the same heights as before.
 /// The radius is read from a rendered button: 3 pt in from the corner of its bounding box a rounded rectangle of
 /// radius 8 or 6 is filled, a capsule (radius 16 or 14) is not. The heights are the rendered size.
 @MainActor

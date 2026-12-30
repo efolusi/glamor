@@ -1,5 +1,7 @@
 # PanelHeader
 
+**Scope:** general, for any app.
+
 The 52 bar at the top of the content panel, with 24 at the sides. It shows the page title in `title-m`, or the open tabs when there is more than one; on the right, the agent (`text.bubble`, ⌘J), refresh, and the page's one create button. Not in the Swift package yet: an app draws it with its own view, from Glamor's parts and `G` tokens.
 
 **Provide:** the page's create action, if it has one: **Add** on Hosts and Connections (one name, ⌘N; on Hosts it opens the Server form, **PageNewHost**, and on Connections the chooser, **PageAdd**), New Forward on Port Forwarding, New Recipe on Recipes, New Secret on Keychain. Home has none, the empty Home (**PageWelcome**) and the install page (**PageInstall**) included.

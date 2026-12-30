@@ -37,7 +37,7 @@ struct SwitchTests {
         #expect(SwitchMetric.hoverMix(on: true) == 0.12)
     }
 
-    /// GL156: in copper and the olive sample, in all four modes, each track stands 3:1 or more off the card (the off track by
+    /// in copper and the olive sample, in all four modes, each track stands 3:1 or more off the card (the off track by
     /// its outline, WCAG 1.4.11), and in dark and dark Increase contrast on stands 2:1 or more off the inside of the off track.
     @Test(arguments: AccentThemeTests.allModes) func theTracksStandOffTheCardAndApartInDark(dark: Bool, high: Bool) {
         for (name, theme) in AccentThemeTests.themes {

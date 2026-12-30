@@ -6,6 +6,9 @@ A page under components/<Name>/README.md tells an app how to draw the part in Sw
 public-api.txt or a system type, so a page never promises a part the package does not ship. A page whose part is
 not in the package says "Not in the Swift package yet" and has no "In Swift" passage.
 
+A page whose folder name is not a public type says which: "Not in the Swift package yet", or an "In Swift" passage
+that names the API it ships under (`.primaryButton()`, `SegmentedControl`). A page that says neither fails.
+
 What it reads: the paragraph that holds "In Swift" (up to the next blank line), plus the fenced code block right after
 it when that paragraph ends with a colon. In it, a name is a code span that is one capitalised word (`RootView`), or a
 capitalised word right before "(" inside a code span or the block.
@@ -64,17 +67,29 @@ def unknown(page, known):
     return sorted(n for p in swift_passages(page) for n in named_types(p) if n not in known and n not in SYSTEM)
 
 
+def says_nothing_about_swift(name, page, known):
+    """True when a page whose name is not a public type neither says it is not in the package nor names its API."""
+    if name in known or "Not in the Swift package yet" in page:
+        return False
+    return not any(SPAN.search(p) or "```" in p for p in swift_passages(page))
+
+
 def main():
     known = public_types((ROOT / "public-api.txt").read_text())
     bad = 0
     for readme in sorted(ROOT.glob("components/*/README.md")):
-        for n in unknown(readme.read_text(), known):
+        page = readme.read_text()
+        for n in unknown(page, known):
             print(f"{readme.relative_to(ROOT)}: names `{n}` in Swift, which is not a public type in public-api.txt")
+            bad += 1
+        if says_nothing_about_swift(readme.parent.name, page, known):
+            print(f"{readme.relative_to(ROOT)}: `{readme.parent.name}` is not a public type, and the page says neither "
+                  '"Not in the Swift package yet" nor "In Swift" with the API it ships under')
             bad += 1
     if bad:
         print('A part the package does not ship says "Not in the Swift package yet" instead.', file=sys.stderr)
         return 1
-    print("Component pages: every Swift type they name is in public-api.txt or the system.")
+    print("Component pages: every Swift type they name is in public-api.txt or the system, and every page says how Swift draws its part.")
     return 0
 
 

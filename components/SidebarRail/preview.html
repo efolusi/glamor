@@ -5,7 +5,7 @@
 <body>
 <div id="root" class="k-stage"></div>
 <script>
-  var K = window.Komando, h = React.createElement;
+  var G = window.Glamor, h = React.createElement;
   // The rail is 72 wide (rail-width) and its column 184 (sidebar-width less rail-width); together the sidebar's 256.
   var AREAS = [['house', 'Home'], ['scope', 'Targets'], ['square.on.square', 'Across'], ['person.2', 'Own'], ['info.circle', 'About'], ['gearshape', 'Settings']];
   var PLACES = ['Host', 'Database', 'Cache', 'Queue', 'Storage'];
@@ -20,7 +20,7 @@ h('div', { style: { display: 'flex', height: 320, width: 256, background: 'var(-
           var on = a[1] === 'Targets';
           return h('button', { key: a[1], type: 'button', 'aria-current': on ? 'true' : undefined, title: a[1], style: Object.assign({}, item, on ? chosen : {}) },
             on ? h('span', { style: marker, 'aria-hidden': 'true' }) : null,
-            h(K.SFSymbol, { name: a[0], size: 24 }), h('span', null, a[1]));
+            h(G.SFSymbol, { name: a[0], size: 24 }), h('span', null, a[1]));
         }),
         h('div', { style: { flex: 1 } }),
         h('div', { style: { alignSelf: 'center', width: 32, height: 32, borderRadius: '50%', background: 'var(--avatar)', color: 'var(--onAvatar)', display: 'grid', placeItems: 'center', fontSize: 13, fontWeight: 500 }, 'aria-label': 'Alex Morgan, Local · on this Mac' }, 'A')),

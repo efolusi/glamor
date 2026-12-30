@@ -1,5 +1,7 @@
 # FoldChip
 
+**Scope:** general, for any app.
+
 A row that stands for itself and identical neighbours shows **×N** with a chevron, and opens in place to show each. In Swift: `FoldChip(count: 8, isOpen: false)`, Mac and iOS.
 
 **Provide:** the number of rows the fold stands for (itself included) and whether it is open. Your row is the control: it is the Tab stop and the button that opens the fold, and it puts `FoldChip.spoken(count, isOpen:)` in its own label. Glamor says the phrase itself, in English or Indonesian.

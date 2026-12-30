@@ -1,5 +1,7 @@
 # ParentChain
 
+**Scope:** general, for any app.
+
 The processes that started a program, nearest first, on a rail. In Swift: `ParentChain([.path("/usr/bin/bash"), .notRecorded])`, Mac and iOS.
 
 **Provide:** the full paths in order, and `.notRecorded` where the source has no more (a CLI's `unknown`). Glamor says "(earlier not recorded)" itself, in English or Indonesian.

@@ -1,5 +1,7 @@
 # SidebarRail
 
+**Scope:** general, for any app.
+
 The narrow-window sidebar (variant B): a rail 72 wide with one button per area, and a column of 184 beside it for the chosen area's places. Together they are the 256 of the Mac sidebar (variant A), so a window too narrow for the full sidebar keeps the same five areas in less room. In Swift: `SidebarRail(registry: registry, area: $area) { footer }` and `SidebarColumn(title) { rows }`, both in `Sources/Glamor/macOS`; the pair is drawn together in the `sidebar-b` scene of the gallery. iPhone does not use them: it takes the system tab bar, fed by the same registry.
 
 **Provide:** the registry (`PlaceRegistry`: Home, the sections, Settings), the `area` binding (the id of Home, a section or Settings), the rail's footer (the `ProfileCard` in its `avatar` style), and for the column its title and rows (`SidebarItem`s under a `SidebarSearch`). The app draws the column only for a section: Home and Settings are the rail alone.

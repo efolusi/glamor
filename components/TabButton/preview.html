@@ -5,12 +5,12 @@
 <body>
 <div id="root" class="k-stage"></div>
 <script>
-  var K = window.Komando, h = React.createElement;
+  var G = window.Glamor, h = React.createElement;
   ReactDOM.createRoot(document.getElementById('root')).render(
 h('div', { className: 'k-row', style: { gap: 'var(--space-4)' } },
-      h(K.TabButton, { symbol: 'server.rack', title: 'Hosts', home: true }),
-      h(K.TabButton, { symbol: 'cylinder.split.1x2', title: 'prod-db', active: true }),
-      h(K.TabButton, { symbol: 'server.rack', title: 'web-1' }))
+      h(G.TabButton, { symbol: 'server.rack', title: 'Hosts', home: true }),
+      h(G.TabButton, { symbol: 'cylinder.split.1x2', title: 'prod-db', active: true }),
+      h(G.TabButton, { symbol: 'server.rack', title: 'web-1' }))
   );
 </script>
 </body>

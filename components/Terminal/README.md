@@ -1,5 +1,7 @@
 # Terminal
 
+**Scope:** general, for any app.
+
 A terminal session's surface, drawn on `term-bg` in `term-fg` with the six `ansi-*` colors, `mono-large` at 13/18. Not in the Swift package yet: an app themes its own terminal view with these tokens.
 
 **Provide:** the lines, each a string or a list of `[text, style]` runs (red, green, yellow, blue, magenta, cyan, dim, bold, sel), and whether the session has focus.

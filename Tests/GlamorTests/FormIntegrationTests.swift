@@ -4,7 +4,7 @@ import SwiftUI
 import Testing
 @testable import Glamor
 
-/// GL81, kind 3: a form mounted as an app builds one: `FormPage` holding a `FormHeader`, two `FormField`s round `TextFieldBox`es
+/// kind 3: a form mounted as an app builds one: `FormPage` holding a `FormHeader`, two `FormField`s round `TextFieldBox`es
 /// (one secure) and a `ToggleCard` whose extra field appears when it is on, in a window wider than the form. Asserted from the
 /// accessibility tree and the laid-out frames: names, roles, order, sizes, and what a press and a typed value do to the parts around them.
 @MainActor

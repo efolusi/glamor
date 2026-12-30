@@ -1,5 +1,7 @@
 # BackLink
 
+**Scope:** general, for any app.
+
 The back link of a panel header, with its crumb: **‹ Connections / Connection 12**. In Swift: `BackLink("Connections", current: "Connection 12") { … }`, Mac and iOS.
 
 **Provide:** the name of the place it goes back to and this page's name, as the app shows them, and the action. Glamor says "Back to …" itself, in English or Indonesian.

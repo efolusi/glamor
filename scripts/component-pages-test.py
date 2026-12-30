@@ -47,6 +47,24 @@ class ComponentPagesTests(unittest.TestCase):
         page = "A card. Not in the Swift package yet.\n\n**Provide:** `TargetCard(target: t)` on the web card.\n"
         self.assertEqual(pages.unknown(page, KNOWN), [])
 
+    def test_a_page_named_after_a_public_type_needs_no_availability_line(self):
+        self.assertFalse(pages.says_nothing_about_swift("IconTile", "A tile.\n", KNOWN))
+
+    def test_a_page_whose_name_the_package_lacks_and_that_says_nothing_fails(self):
+        self.assertTrue(pages.says_nothing_about_swift("Popover", "The panel of a popover.\n", KNOWN))
+
+    def test_not_in_the_swift_package_yet_passes(self):
+        page = "A sheet. Not in the Swift package yet: an app draws it with its own view.\n"
+        self.assertFalse(pages.says_nothing_about_swift("Sheet", page, KNOWN))
+
+    def test_an_in_swift_passage_that_names_the_api_under_another_name_passes(self):
+        page = "Three styles.\n\nIn Swift: `.primaryButton()`, `.secondaryButton()` and `.ghostButton()`.\n"
+        self.assertFalse(pages.says_nothing_about_swift("Button", page, KNOWN))
+
+    def test_in_swift_without_any_code_does_not_count(self):
+        page = "A chip. In Swift it is drawn by the app.\n"
+        self.assertTrue(pages.says_nothing_about_swift("Chip", page, KNOWN))
+
 
 if __name__ == "__main__":
     unittest.main()
