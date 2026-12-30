@@ -284,5 +284,20 @@ struct ConnectionPartsTests {
         #expect(text.contains("Text(Self.breakable(Self.name(of: path)))"))
         #expect(!text.contains("Text(Self.name(of: path))"))
     }
+
+    /// The drawn path holds zero-width spaces, so it is not selectable; "Copy" in its context menu (and as a VoiceOver
+    /// action) copies the raw path.
+    @Test func copyingAPathGivesTheRawPath() throws {
+        let text = try source("Sources/Glamor/Text/ParentChain.swift")
+        for line in text.components(separatedBy: "\n") where line.contains("Text(Self.breakable(") {
+            #expect(!line.contains("textSelection"), "a broken-up text is selectable: \(line)")
+        }
+        #expect(!text.contains("textSelection(.enabled)"))
+        #expect(text.contains("Self.copy(path)"), "the copy action copies the raw path")
+        #expect(!text.contains("copy(Self.breakable") && !text.contains("copy(breakable"))
+        #expect(text.contains(".contextMenu"))
+        #expect(ParentChain.copyText(.path("/usr/bin/bash")) == "/usr/bin/bash")
+        #expect(ParentChain.copyText(.notRecorded) == nil)
+    }
 }
 #endif
