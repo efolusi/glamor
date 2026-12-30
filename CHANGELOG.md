@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.10.0 - 2026-12-30
 
 Semver level: MINOR. New public API, nothing removed: `BackLink`, `DecisionChain`, `DecisionStep` and `DecisionStep.Role`, `ParentChain` and `ParentChain.Entry`, `ExplainBox` (Mac and iOS); `G.link` and `G.Line.strong` (iOS, the Mac has them); `SidebarItem` takes `isSoon: Bool = false` in both inits (Mac and iOS), so every existing call compiles.
 
