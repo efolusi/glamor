@@ -47,7 +47,7 @@ public struct BackLink: View {
             link
             if let current {
                 Text(verbatim: "/").textStyle(.body).foregroundStyle(G.text3).accessibilityHidden(true)
-                Text(current).textStyle(.titleM).foregroundStyle(G.text).lineLimit(1)
+                Text(current).textStyle(.titleM).foregroundStyle(G.text).fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
             }
         }
@@ -57,7 +57,7 @@ public struct BackLink: View {
         Button(action: action) {
             HStack(spacing: Self.iconGap) {
                 Image(systemName: "chevron.left").icon(G.Icon.md, weight: .medium)
-                Text(parent).textStyle(.bodyMedium).lineLimit(1)
+                Text(parent).textStyle(.bodyMedium).fixedSize(horizontal: false, vertical: true)
             }
             .foregroundStyle(Self.ink)
             .frame(minHeight: Self.minHeight)
@@ -73,7 +73,7 @@ public struct BackLink: View {
         Button(action: action) {
             HStack(spacing: Self.iconGap) {
                 Image(systemName: "chevron.left").font(G.headline).frame(width: chevronSide).accessibilityHidden(true)
-                Text(parent).font(G.headline.weight(.regular)).lineLimit(1)
+                Text(parent).font(G.headline.weight(.regular)).fixedSize(horizontal: false, vertical: true)
             }
             .foregroundStyle(Self.ink)
             .frame(minHeight: Self.minHeight)

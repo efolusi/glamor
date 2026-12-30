@@ -14,6 +14,7 @@ public struct SidebarItem: View {
     let help: String?
     let action: () -> Void
     /// 20 at the default text size, growing with Dynamic Type.
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .title3) private var symbolWidth: CGFloat = G.Icon.lg
 
     /// `isSoon`: the place is not built yet; the word "Soon" takes the place of the count, so a `count` given with it is
@@ -55,9 +56,15 @@ public struct SidebarItem: View {
         Button(action: action) {
             HStack(spacing: G.Space.labelIcon) {
                 Image(systemName: symbol).font(G.icon).frame(width: symbolWidth).accessibilityHidden(true)
-                nameText
-                Spacer(minLength: G.Space.s8)
-                if isSoon { soonWord } else if let count { countPill(count) }
+                if isSoon && typeSize.isAccessibilitySize {
+                    // At the accessibility sizes the word moves under the name, so the name keeps the row's width.
+                    VStack(alignment: .leading, spacing: G.Space.s2) { nameText; soonWord }
+                    Spacer(minLength: 0)
+                } else {
+                    nameText
+                    Spacer(minLength: G.Space.s8)
+                    if isSoon { soonWord } else if let count { countPill(count) }
+                }
             }
             .foregroundStyle(titleInk)
         }
@@ -69,7 +76,7 @@ public struct SidebarItem: View {
     }
 
     private var nameText: some View {
-        Text(title).font(G.body)
+        Text(title).font(G.body).fixedSize(horizontal: false, vertical: true)
             .help(ifPresent: nameTooltip)
             .accessibilityHidden(true)
     }

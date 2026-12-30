@@ -72,7 +72,7 @@ struct ConnectionScene: View {
 
     private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: G.Space.s12) {
-            Text(title).textStyle(.titleS).foregroundStyle(G.text).accessibilityAddTraits(.isHeader)
+            Text(title).textStyle(.titleS).foregroundStyle(G.text).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
             content()
         }
         .padding(G.Space.s16)

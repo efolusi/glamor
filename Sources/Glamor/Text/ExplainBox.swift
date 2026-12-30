@@ -90,8 +90,8 @@ public struct ExplainBox: View {
 
     private func linkButton(_ link: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            HStack(spacing: Self.iconGap) {
-                Text(link).textStyle(.caption.weight(.medium))
+            HStack(alignment: .firstTextBaseline, spacing: Self.iconGap) {
+                Text(link).textStyle(.caption.weight(.medium)).fixedSize(horizontal: false, vertical: true)
                 Image(systemName: "chevron.right").icon(G.Icon.sm, weight: .semibold)
             }
             .foregroundStyle(G.link)
@@ -119,8 +119,8 @@ public struct ExplainBox: View {
 
     private func linkButton(_ link: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            HStack(spacing: Self.iconGap) {
-                Text(link).font(G.caption.weight(.medium))
+            HStack(alignment: .firstTextBaseline, spacing: Self.iconGap) {
+                Text(link).font(G.caption.weight(.medium)).fixedSize(horizontal: false, vertical: true)
                 Image(systemName: "chevron.right").font(G.caption.weight(.semibold)).accessibilityHidden(true)
             }
             .foregroundStyle(G.link)

@@ -36,6 +36,15 @@ public struct ParentChain: View {
         path.split(separator: "/").last.map(String.init) ?? path
     }
 
+    /// The path as drawn: a zero-width space after each "/" and ".", so it wraps there and Text never hyphenates inside
+    /// a name. VoiceOver reads the path as given (`spoken`).
+    static func breakable(_ path: String) -> String {
+        path.reduce(into: "") { out, c in
+            out.append(c)
+            if c == "/" || c == "." { out.append("\u{200B}") }
+        }
+    }
+
     /// What VoiceOver reads for a process.
     static func spoken(_ entry: Entry, language: String? = nil) -> String {
         switch entry {
@@ -70,10 +79,10 @@ public struct ParentChain: View {
             VStack(alignment: .leading, spacing: G.Space.s2) {
                 #if os(macOS)
                 Text(Self.name(of: path)).textStyle(.bodyStrong).foregroundStyle(G.text)
-                Text(path).textStyle(.mono).foregroundStyle(Self.pathInk).textSelection(.enabled)
+                Text(Self.breakable(path)).textStyle(.mono).foregroundStyle(Self.pathInk).textSelection(.enabled)
                 #else
                 Text(Self.name(of: path)).font(G.bodyStrong).foregroundStyle(G.text)
-                Text(path).font(G.monoSmall).foregroundStyle(Self.pathInk).textSelection(.enabled)
+                Text(Self.breakable(path)).font(G.monoSmall).foregroundStyle(Self.pathInk).textSelection(.enabled)
                 #endif
             }
         case .notRecorded:

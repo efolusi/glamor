@@ -58,7 +58,7 @@ struct ConnectionShotsTestsIOS {
 
         func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
             VStack(alignment: .leading, spacing: G.Space.s12) {
-                Text(verbatim: title).font(G.headline).foregroundStyle(G.text)
+                Text(verbatim: title).font(G.headline).foregroundStyle(G.text).fixedSize(horizontal: false, vertical: true)
                 content()
             }
             .padding(G.Space.s16)
