@@ -1,4 +1,9 @@
 import SwiftUI
+#if os(macOS)
+import AppKit
+#else
+import UIKit
+#endif
 
 /// The parent chain: the processes that started a program, nearest first, in a vertical list on a 2 point rail.
 ///
@@ -45,6 +50,22 @@ public struct ParentChain: View {
         }
     }
 
+    /// What "Copy" puts on the pasteboard: the raw path, never the drawn one with its break points; nil for an
+    /// unrecorded parent.
+    static func copyText(_ entry: Entry) -> String? {
+        if case .path(let path) = entry { path } else { nil }
+    }
+
+    /// Puts the raw path on the pasteboard.
+    static func copy(_ path: String) {
+        #if os(macOS)
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(path, forType: .string)
+        #else
+        UIPasteboard.general.string = path
+        #endif
+    }
+
     /// What VoiceOver reads for a process.
     static func spoken(_ entry: Entry, language: String? = nil) -> String {
         switch entry {
@@ -71,6 +92,22 @@ public struct ParentChain: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Self.spoken(entry))
             .accessibilityAddTraits(.isStaticText)
+            .modifier(CopyPath(path: Self.copyText(entry)))
+    }
+
+    /// "Copy" in the context menu and as a VoiceOver action, for a recorded path only. The drawn path is not
+    /// selectable: its zero-width spaces would come along.
+    private struct CopyPath: ViewModifier {
+        let path: String?
+        func body(content: Content) -> some View {
+            if let path {
+                content
+                    .contextMenu { Button(GlamorText.string(.copy)) { ParentChain.copy(path) } }
+                    .accessibilityAction(named: GlamorText.string(.copy)) { ParentChain.copy(path) }
+            } else {
+                content
+            }
+        }
     }
 
     @ViewBuilder private func content(_ entry: Entry) -> some View {
@@ -79,10 +116,10 @@ public struct ParentChain: View {
             VStack(alignment: .leading, spacing: G.Space.s2) {
                 #if os(macOS)
                 Text(Self.breakable(Self.name(of: path))).textStyle(.bodyStrong).foregroundStyle(G.text)
-                Text(Self.breakable(path)).textStyle(.mono).foregroundStyle(Self.pathInk).textSelection(.enabled)
+                Text(Self.breakable(path)).textStyle(.mono).foregroundStyle(Self.pathInk)
                 #else
                 Text(Self.breakable(Self.name(of: path))).font(G.bodyStrong).foregroundStyle(G.text)
-                Text(Self.breakable(path)).font(G.monoSmall).foregroundStyle(Self.pathInk).textSelection(.enabled)
+                Text(Self.breakable(path)).font(G.monoSmall).foregroundStyle(Self.pathInk)
                 #endif
             }
         case .notRecorded:

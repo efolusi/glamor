@@ -293,7 +293,7 @@ struct ConnectionPartsTests {
             #expect(!line.contains("textSelection"), "a broken-up text is selectable: \(line)")
         }
         #expect(!text.contains("textSelection(.enabled)"))
-        #expect(text.contains("Self.copy(path)"), "the copy action copies the raw path")
+        #expect(text.contains("ParentChain.copy(path)"), "the copy action copies the raw path")
         #expect(!text.contains("copy(Self.breakable") && !text.contains("copy(breakable"))
         #expect(text.contains(".contextMenu"))
         #expect(ParentChain.copyText(.path("/usr/bin/bash")) == "/usr/bin/bash")
