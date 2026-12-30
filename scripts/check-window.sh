@@ -298,6 +298,16 @@ run light-increased pixels --appearance light --increase-contrast
 run dark-increased pixels --appearance dark --increase-contrast
 run light strings --appearance light
 
+# The fold chips, the detail panel and the table readout: the spoken names.
+scene fold
+run light strings --appearance light
+
+scene detail
+run light strings --appearance light
+
+scene readout
+run light strings --appearance light
+
 # The four AppKit-drawn controls as a picture (GL100): ImageRenderer cannot draw them, a real window can.
 scene appkit
 run light picture --appearance light

@@ -15,6 +15,12 @@
 /* What VoiceOver hears and the tooltip says after a copy. */
 "copy.done" = "Copied";
 
+/* A fold chip for VoiceOver: a row that stands for identical rows, folded. %lld is the number of rows, 2 or more. */
+"fold.closed" = "%lld like this, open to see each";
+
+/* A fold chip for VoiceOver: the identical rows are shown below it. %lld is the number of rows, 2 or more. */
+"fold.open" = "%lld like this, shown below";
+
 /* The word on the Pro mark: a feature that is paid. The same word in both languages (the plan's name). */
 "mark.pro" = "Pro";
 
@@ -119,6 +125,12 @@
 
 /* The VoiceOver action that opens a table row. */
 "table.open" = "Open";
+
+/* A long table's position readout: the first and last row in view and the row count, numbers written for the language. */
+"table.position" = "%1$@–%2$@ of %3$@";
+
+/* What VoiceOver reads for a long table's position: the first and last row in view and the row count. */
+"table.positionSpoken" = "Rows %1$@ to %2$@ of %3$@";
 
 /* The VoiceOver hint of a table header. %@ is the column's name. */
 "table.sortHint" = "Sorts by %@";

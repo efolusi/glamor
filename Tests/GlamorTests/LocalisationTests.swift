@@ -11,7 +11,8 @@ struct LocalisationTests {
 
     /// Keys whose English and Indonesian text may be the same word (a loan word, a name). An entry here is a
     /// decision, written with its reason, never a way to silence the check.
-    private static let sameInBothLanguages: Set<String> = ["mark.pro"]   // "Pro" is the plan's name, said the same in Indonesian
+    // "Pro" is the plan's name; "Program", "Port" and "Host" are the standard Indonesian computing words as well.
+    private static let sameInBothLanguages: Set<String> = ["mark.pro", "detail.program", "detail.port", "readout.host"]
 
     private struct Entry {
         let key: String
@@ -48,7 +49,9 @@ struct LocalisationTests {
             for lang in ["en", "id"] {
                 let value = entry.values[lang]
                 #expect(value?.isEmpty == false, "\(name): \(entry.key) has no \(lang) text")
-                #expect(value?.contains("\u{2014}") == false && value?.contains("\u{2013}") == false, "\(name): \(entry.key) \(lang) has a dash")
+                // An en dash between two number placeholders is a range ("512–524"), not a dash in prose.
+                let prose = value?.replacingOccurrences(of: "@\u{2013}%", with: "")
+                #expect(prose?.contains("\u{2014}") == false && prose?.contains("\u{2013}") == false, "\(name): \(entry.key) \(lang) has a dash")
             }
             if let en = entry.values["en"], let id = entry.values["id"] {
                 #expect(placeholders(en) == placeholders(id), "\(name): \(entry.key) en and id have different placeholders")
@@ -92,9 +95,10 @@ struct LocalisationTests {
                 let want = try #require(entry.values[lang])
                 let locale = Locale(identifier: lang)
                 let shown: String, expected: String
-                if want.contains("%@") {
-                    shown = GlamorText.string(key, language: lang, "web-1")
-                    expected = String(format: want, locale: locale, "web-1")
+                // Positional string placeholders ("%1$@") take strings too.
+                if want.range(of: "%([0-9]+\\$)?@", options: .regularExpression) != nil {
+                    shown = GlamorText.string(key, language: lang, "web-1", "web-2", "web-3")
+                    expected = String(format: want, locale: locale, "web-1", "web-2", "web-3")
                 } else {
                     shown = GlamorText.string(key, language: lang, 1, 2, 3)
                     expected = String(format: want, locale: locale, 1, 2, 3)

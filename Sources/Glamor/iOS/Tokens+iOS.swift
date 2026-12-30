@@ -92,6 +92,7 @@ public enum G {
         public static let s4 = CGFloat(GlamorTokens.Length.space1)
         public static let s8 = CGFloat(GlamorTokens.Length.space2)
         public static let s12 = CGFloat(GlamorTokens.Length.space3)
+        public static let s16 = CGFloat(GlamorTokens.Length.space4)
         /// The gap between a label and its icon, as on the Mac: design-tokens space-2.
         public static let labelIcon = CGFloat(GlamorTokens.Length.space2)
         /// Icon to word inside a mark (VerdictPill): 4. A mark is not a control, so the controls' `labelIcon` (8) does not

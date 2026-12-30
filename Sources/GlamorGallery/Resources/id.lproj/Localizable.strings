@@ -21,6 +21,27 @@
 /* What VoiceOver reads for the count on the Copy row of the sidebar demo. %@ is the number. */
 "count.transfers" = "%@ transfer berjalan";
 
+/* Field value in the detail scene. */
+"detail.allowed" = "Diizinkan";
+
+/* Field label in the detail scene; also a column title in the readout scene. */
+"detail.port" = "Port";
+
+/* Field label in the detail scene; also a column title in the readout scene. */
+"detail.program" = "Program";
+
+/* Field label in the detail scene. */
+"detail.seen" = "Terlihat";
+
+/* Quiet line under the title of the detail scene's panel. */
+"detail.subtitle" = "Hari ini, 10.42";
+
+/* Field value in the detail scene. */
+"detail.times" = "8 kali";
+
+/* Field label in the detail scene. */
+"detail.verdict" = "Putusan";
+
 /* Demo row of the marks scene, next to the Soon mark. */
 "marks.approvals" = "Persetujuan";
 
@@ -53,6 +74,12 @@
 
 /* A row of the profile menu in the profile scene. */
 "profile.upgrade" = "Tingkatkan…";
+
+/* Section head over the table of the readout scene. */
+"readout.connections" = "Koneksi";
+
+/* Column title in the readout scene. */
+"readout.host" = "Host";
 
 /* A selected demo row. %@ is the row's name. */
 "row.selected" = "%@ (dipilih)";

@@ -17,7 +17,7 @@ struct AppKitPictureTests {
 
     @Test func theGalleryHasASceneWithTheFourControlsHeldStill() throws {
         let all = try read("Sources/GlamorGallery/Scenes/GalleryScenes.swift")
-        #expect(all.contains("static let all = [components, sidebarA, sidebarB, profile, marks, verdict, appKit]"))
+        #expect(all.contains("static let all = [components, sidebarA, sidebarB, profile, marks, verdict, fold, detail, readout, appKit]"))
         #expect(all.contains(#"GalleryScene(name: "appkit", size: CGSize(width: 460, height: 150)"#))
         let scene = try read("Sources/GlamorGallery/Scenes/AppKitScene.swift")
         for control in [".glassMainAction()", "SegmentedControl(", "ThemeSwitch(", "SearchBar("] {

@@ -45,7 +45,7 @@ struct LabelIconGapTests {
 
     @Test func theMarkGapIsFourAndOnlyMarksMayUseIt() {
         #expect(G.Space.markIcon == 4)
-        #expect(LabelIconGap.markFiles == ["VerdictPill.swift"])
+        #expect(LabelIconGap.markFiles == ["FoldChip.swift", "VerdictPill.swift"])
         let code = #"HStack(spacing: G.Space.markIcon) { Image(systemName: "nosign"); Text(word) }"#
         #expect(LabelIconGap.violations(in: code, mark: true).isEmpty)
         #expect(LabelIconGap.violations(in: code).count == 1, "a control may not take the mark gap")
@@ -104,7 +104,7 @@ enum LabelIconGap {
     private static let icon = ["Image(systemName", "configuration.icon"]
     private static let text = ["Text(", "TextField(", "configuration.title"]
     /// The mark types (not controls) that pair an icon and a word at `G.Space.markIcon` instead of `labelIcon`.
-    static let markFiles: Set<String> = ["VerdictPill.swift"]
+    static let markFiles: Set<String> = ["FoldChip.swift", "VerdictPill.swift"]
 
     /// `mark`: the file is one of `markFiles`, so `G.Space.markIcon` (alone, or scaled by a Dynamic Type factor) is the gap.
     static func violations(in raw: String, mark: Bool = false) -> [String] {

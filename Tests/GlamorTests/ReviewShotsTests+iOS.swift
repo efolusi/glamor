@@ -59,5 +59,69 @@ struct ReviewShotsTestsIOS {
         traits.performAsCurrent { png = renderer.uiImage?.pngData() }
         try #require(png).write(to: folder.appendingPathComponent("ios-parts-\(mode.name).png"))
     }
+
+    /// The detail panel as the pushed page on an iPhone (390 by 844, read only): `ios-detail-panel-<mode>.png`.
+    @Test(.enabled(if: ReviewShotsTestsIOS.folder != nil), arguments: ReviewShotsTestsIOS.modes)
+    func detailPanel(mode: Mode) throws {
+        let folder = try #require(Self.folder)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let content = DetailPanelTestsIOS.Sample(still: true)
+            .frame(width: 390, height: 844)
+            .environment(\.colorScheme, mode.dark ? .dark : .light)
+            .environment(\.dynamicTypeSize, mode.largest ? .accessibility5 : .large)
+        let renderer = ImageRenderer(content: content)
+        renderer.scale = 2
+        let traits = UITraitCollection {
+            $0.userInterfaceStyle = mode.dark ? .dark : .light
+            $0.accessibilityContrast = mode.high ? .high : .normal
+        }
+        var png: Data?
+        traits.performAsCurrent { png = renderer.uiImage?.pngData() }
+        try #require(png).write(to: folder.appendingPathComponent("ios-detail-panel-\(mode.name).png"))
+    }
+
+    /// The fold chip on connection rows, at phone width: folded, open with its rows below, and a large count.
+    struct Folds: View {
+        var body: some View {
+            VStack(alignment: .leading, spacing: 0) {
+                row("api.github.com:443", 8, ground: G.accentSubtle)
+                row("updates.example.net:443", 2, open: true)
+                row("updates.example.net:443", 1, inner: true)
+                row("updates.example.net:443", 1, inner: true)
+                row("telemetry.example.org:443", 1000)
+            }
+            .background(G.card)
+            .frame(width: 390, alignment: .topLeading)
+        }
+
+        func row(_ server: String, _ count: Int, open: Bool = false, inner: Bool = false, ground: Color = G.card) -> some View {
+            HStack(spacing: G.Space.s8) {
+                Text(verbatim: server).font(G.body).foregroundStyle(inner ? G.text2 : G.text)
+                FoldChip(count: count, isOpen: open)
+                Spacer(minLength: 0)
+            }
+            .padding(.leading, inner ? G.Row.padding + G.Space.s12 : G.Row.padding).padding(.trailing, G.Row.padding)
+            .frame(maxWidth: .infinity, minHeight: G.touch, alignment: .leading)
+            .background(ground)
+        }
+    }
+
+    @Test(.enabled(if: ReviewShotsTestsIOS.folder != nil), arguments: ReviewShotsTestsIOS.modes)
+    func folds(mode: Mode) throws {
+        let folder = try #require(Self.folder)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let content = Folds()
+            .environment(\.colorScheme, mode.dark ? .dark : .light)
+            .environment(\.dynamicTypeSize, mode.largest ? .accessibility5 : .large)
+        let renderer = ImageRenderer(content: content)
+        renderer.scale = 2
+        let traits = UITraitCollection {
+            $0.userInterfaceStyle = mode.dark ? .dark : .light
+            $0.accessibilityContrast = mode.high ? .high : .normal
+        }
+        var png: Data?
+        traits.performAsCurrent { png = renderer.uiImage?.pngData() }
+        try #require(png).write(to: folder.appendingPathComponent("ios-fold-\(mode.name).png"))
+    }
 }
 #endif

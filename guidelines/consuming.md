@@ -4,13 +4,13 @@ For an Apple app (macOS, iPhone, iPad) that takes its native UI from Glamor. One
 
 **Two rules first:**
 
-1. **Pin an exact tag, never a commit.** `.package(url: "https://github.com/efolusi/glamor", exact: "0.8.0")`. Code on `main` after the newest tag is not released.
+1. **Pin an exact tag, never a commit.** `.package(url: "https://github.com/efolusi/glamor", exact: "0.9.0")`. Code on `main` after the newest tag is not released.
 2. **A part two apps need goes into Glamor first.** An app never hand-draws a Glamor part or keeps its own token values; a missing part is asked for, then used.
 
 ## Pin it
 
 ```swift
-.package(url: "https://github.com/efolusi/glamor", exact: "0.8.0"),
+.package(url: "https://github.com/efolusi/glamor", exact: "0.9.0"),
 ```
 
 - Pin an exact tag, never a branch or a range. The newest tag and what changed are in [CHANGELOG.md](../CHANGELOG.md).
@@ -27,7 +27,7 @@ Use these; do not draw your own. Most parts are Mac parts today; iPhone and iPad
 | Tokens | `G` (colours, spacing, radius, type, motion, shadows, opacity); light, dark and Increase Contrast | `G`, the same names, sized for touch |
 | Shell | `Sidebar`, `SidebarColumn`, `SidebarRail`, `SidebarSection`, `SidebarItem`, `SidebarSearch`, `SplitDivider`, `WindowDragArea`, `SheetLayout`, `Page`, `PageSection` | `SidebarItem` |
 | Controls | `SegmentedControl`, `ThemeSwitch`, `SearchBar`, `FilterField`, `TextFieldBox`, `FieldBox`, `MenuPicker`, `MoreMenu`, `ToggleCard`, `Switch`, `Checkbox`, `CopyButton`, `LinkButton`, `UnderlineTabs`, the button styles and the glass main action | `Switch`, `Checkbox` |
-| Lists and content | `ListRow`, `CardList`, `DataTable`, `InfoRow`, `ChipRow`, `IconTile`, `ProtectedMark`, `VerdictPill`, `FormHeader`, `ProfileCard`, `HoverCard`, `SectionTitle`, `OutputText`, `ShortcutBadge` | `IconTile`, `ProtectedMark`, `VerdictPill`, `FormHeader` |
+| Lists and content | `ListRow`, `CardList`, `DataTable`, `InfoRow`, `ChipRow`, `IconTile`, `ProtectedMark`, `VerdictPill`, `FoldChip`, `DetailPanel`, `FormHeader`, `ProfileCard`, `HoverCard`, `SectionTitle`, `OutputText`, `ShortcutBadge` | `IconTile`, `ProtectedMark`, `VerdictPill`, `FoldChip`, `DetailPanel`, `FormHeader` |
 | States | `EmptyState`, `Banner`, `ErrorBanner`, `ProgressBar`, `BusyLine`, `Skeleton`, the delayed spinner and loading timing, `StatusDot` | `FailureLine`, `ListSkeleton`, `StatusDot`, `SeverityMark`, `DelayedSpinner`, `DelayedProgress` |
 | Feel | `FocusRing`, hover grounds, motion that honours Reduce Motion | `GHaptic`, motion that honours Reduce Motion |
 | On both | `DisplayText`, `SidebarCount`, `PlanMark` (Pro and Soon), Glamor's own words in English and Indonesian | |

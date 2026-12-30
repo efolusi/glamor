@@ -17,12 +17,27 @@ enum GalleryScenes {
         NSHostingView(rootView: VerdictScene().accentTheme(Options.accent))
     }
 
+    /// The fold chip on folded, open and plain rows.
+    static let fold = GalleryScene(name: "fold", size: CGSize(width: 460, height: 340)) {
+        NSHostingView(rootView: FoldScene().accentTheme(Options.accent))
+    }
+
+    /// The detail panel with fields, a code to copy and a divider.
+    static let detail = GalleryScene(name: "detail", size: CGSize(width: 560, height: 420)) {
+        NSHostingView(rootView: DetailScene().accentTheme(Options.accent))
+    }
+
+    /// The position readout over a table of 1,000 rows.
+    static let readout = GalleryScene(name: "readout", size: CGSize(width: 460, height: 400)) {
+        NSHostingView(rootView: ReadoutScene().accentTheme(Options.accent))
+    }
+
     /// The four AppKit-drawn controls, held still for a picture (GL100).
     static let appKit = GalleryScene(name: "appkit", size: CGSize(width: 460, height: 150)) {
         NSHostingView(rootView: AppKitScene().accentTheme(Options.accent))
     }
 
-    static let all = [components, sidebarA, sidebarB, profile, marks, verdict, appKit]
+    static let all = [components, sidebarA, sidebarB, profile, marks, verdict, fold, detail, readout, appKit]
 
     /// The scene a launch with no `--scene` shows.
     static let fallback = components

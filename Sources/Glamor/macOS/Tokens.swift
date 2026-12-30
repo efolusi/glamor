@@ -320,6 +320,7 @@ public enum G {
         public static let addPage: CGFloat = 896   // the Add page: four kind cards and the importers (PageAdd)
         public static let stats: CGFloat = 300
         public static let inspector: CGFloat = 340
+        public static let detailLabel: CGFloat = 84 // the label column of a DetailPanel's fields
         public static let sidePanel: CGFloat = 272
         public static let chat: CGFloat = 760
         public static let palette: CGFloat = 620

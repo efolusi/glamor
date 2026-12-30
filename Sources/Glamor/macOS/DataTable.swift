@@ -89,7 +89,9 @@ enum DataTableMetric {
 /// The desktop table (komando's DataTable card): a 28 header on the panel, rows of 32 (28 `dense`) with a soft hairline between them,
 /// built lazily so a table of thousands scrolls. A click selects, a double click or Return opens, ↑ ↓ Home End Page Up Page Down move
 /// the selection and scroll to it. With `sort`, a click on a header sorts by it. The table takes keyboard focus as one stop and draws
-/// a 2 pt copper line inside its edge while it has it. VoiceOver reads each header as a heading (with its sort state when it sorts)
+/// a 2 pt copper line inside its edge while it has it. From `readoutFrom` rows (1,000) the system scroller gives way to a thumb
+/// never shorter than 20 that drags, and `position` follows the rows in view for a `TableReadout` in the section head ("512–524 of
+/// 1,000"); VoiceOver reads the same position as the scroll area's value. VoiceOver reads each header as a heading (with its sort state when it sorts)
 /// and each row as one button with an Open action. It draws no card: the caller puts it in one (radius 12, a border), as komando does.
 public struct DataTable<Item: Identifiable, Cells: View>: View {
     @Environment(\.accentTheme) private var accent
@@ -98,18 +100,24 @@ public struct DataTable<Item: Identifiable, Cells: View>: View {
     @Binding public var selection: Item.ID?
     public var sort: Binding<DataTableSort?>?
     public var dense: Bool
+    /// The rows in view, for a `TableReadout`; nil below `readoutFrom` rows.
+    public var position: Binding<TablePosition?>?
+    public var readoutFrom: Int
     public var onOpen: (Item) -> Void
     /// One view per column, in order.
     @ViewBuilder public var cells: (Item) -> Cells
     @FocusState private var focused: Bool
 
     public init(columns: [DataTableColumn], items: [Item], selection: Binding<Item.ID?>, sort: Binding<DataTableSort?>? = nil,
-                dense: Bool = false, onOpen: @escaping (Item) -> Void = { _ in }, @ViewBuilder cells: @escaping (Item) -> Cells) {
+                dense: Bool = false, position: Binding<TablePosition?>? = nil, readoutFrom: Int = TablePosition.threshold,
+                onOpen: @escaping (Item) -> Void = { _ in }, @ViewBuilder cells: @escaping (Item) -> Cells) {
         self.columns = columns
         self.items = items
         self._selection = selection
         self.sort = sort
         self.dense = dense
+        self.position = position
+        self.readoutFrom = readoutFrom
         self.onOpen = onOpen
         self.cells = cells
     }
@@ -129,6 +137,7 @@ public struct DataTable<Item: Identifiable, Cells: View>: View {
                         ForEach(items) { item in row(item) }
                     }
                 }
+                .tablePosition(rowHeight: DataTableMetric.row(dense: dense), total: items.count, threshold: readoutFrom, position: position)
                 .focusable()
                 .focusEffectDisabled()
                 .focused($focused)
@@ -190,7 +199,8 @@ public struct DataTable<Item: Identifiable, Cells: View>: View {
                 .frame(maxHeight: .infinity)
                 .contentShape(Rectangle())
             }
-            .plainFocusButton(G.Radius.r4)
+            // Inside the header cell: the first and last cells meet the table's edge, where a card's clip cuts a ring outside.
+            .plainFocusInsideButton()
             .accessibilityLabel(column.title)
             .accessibilityValue(on ? (up ? GlamorText.string(.tableSortedUp) : GlamorText.string(.tableSortedDown)) : "")
             .accessibilityHint(GlamorText.string(.tableSortHint, column.title))
