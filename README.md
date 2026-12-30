@@ -25,7 +25,7 @@ The folders and what each holds: [ARCHITECTURE.md](ARCHITECTURE.md#layout).
 
 ## Principles
 
-- Neutrals carry the interface; color is for status only.
+- Neutrals carry the interface; color marks the accent (the main action, links, focus, selection, progress), a status, or a kind of item on its icon tile.
 - One primary action per screen.
 - Tokens only: no literal colors or sizes in product views.
 - SF Symbols by name; no custom icon set.
