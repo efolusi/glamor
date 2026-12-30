@@ -65,8 +65,9 @@ public struct ExplainBox: View {
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(Self.spoken(title: title, text: text))
                     .accessibilityAddTraits(.isStaticText)
-                if let link, let action { linkButton(link, action: action) }
+                if let link, let action { linkButton(link, action: action).fixedSize(horizontal: false, vertical: true) }
             }
+            .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.vertical, Self.verticalPadding)

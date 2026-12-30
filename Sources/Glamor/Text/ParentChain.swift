@@ -78,10 +78,10 @@ public struct ParentChain: View {
         case .path(let path):
             VStack(alignment: .leading, spacing: G.Space.s2) {
                 #if os(macOS)
-                Text(Self.name(of: path)).textStyle(.bodyStrong).foregroundStyle(G.text)
+                Text(Self.breakable(Self.name(of: path))).textStyle(.bodyStrong).foregroundStyle(G.text)
                 Text(Self.breakable(path)).textStyle(.mono).foregroundStyle(Self.pathInk).textSelection(.enabled)
                 #else
-                Text(Self.name(of: path)).font(G.bodyStrong).foregroundStyle(G.text)
+                Text(Self.breakable(Self.name(of: path))).font(G.bodyStrong).foregroundStyle(G.text)
                 Text(Self.breakable(path)).font(G.monoSmall).foregroundStyle(Self.pathInk).textSelection(.enabled)
                 #endif
             }
