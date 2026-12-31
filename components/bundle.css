@@ -370,8 +370,20 @@ button:disabled, [aria-disabled=true] { cursor: not-allowed; }
 .k-alert-msg { font-size: 12px; line-height: 16px; color: var(--text2); }
 .k-alert-actions { display: flex; flex-direction: column; gap: var(--space-8); width: 100%; margin-top: var(--space-8); }
 .k-btn-destructive { color: var(--danger) !important; }
-/* A still placeholder in subtle (decided 2026-11-15: no shimmer). It shows only after delay-spinner, so fast loads never show one. */
-.k-skel { display: inline-block; flex: none; border-radius: var(--radius-4); background: var(--subtle); }
+/* A placeholder in subtle with the Swift Skeleton's motion: a band of the border colour as wide as the bar, from outside one edge
+   to outside the other, linearly, one turn per dur-loop-slow, in the reading direction. Reduced motion: nothing travels, the bar
+   pulses to half its opacity and back in the same time. The app shows one only after delay-spinner. */
+.k-skel { position: relative; overflow: hidden; display: inline-block; flex: none; border-radius: var(--radius-4); background: var(--subtle); }
+.k-skel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--border), transparent); animation: k-skel-sweep var(--dur-loop-slow) linear infinite; }
+.k-skel:dir(rtl)::after { animation-direction: reverse; }
+@keyframes k-skel-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes k-skel-pulse { 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) {
+  .k-skel { animation: k-skel-pulse var(--dur-loop-slow) cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+  .k-skel::after { content: none; }
+}
+.k-reduce-motion .k-skel { animation: k-skel-pulse var(--dur-loop-slow) cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+.k-reduce-motion .k-skel::after { content: none; }
 
 /* The sidebar's places and groups scroll inside a ScrollView in the app: they clip, the footer stays. */
 .k-window-side > .k-sidebar { min-height: 0; overflow: hidden; }
