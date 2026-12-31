@@ -128,12 +128,12 @@ struct ContentPartsTests {
 
     // MARK: ProgressBar
 
-    /// A screen reader hears what the bar is and how far it is; a value outside 0…1 is read as it is drawn.
-    @Test(arguments: [(0.6, 60), (0, 0), (1, 100), (-1, 0), (2, 100)] as [(Double, Int)])
-    func aProgressBarIsAProgressIndicatorWithItsPercent(value: Double, percent: Int) async throws {
+    /// A screen reader gets the system's progress indicator and its value from 0 to 1; a value outside is given as it is drawn.
+    @Test(arguments: [(0.6, "0.6"), (0, "0"), (1, "1"), (-1, "0"), (2, "1")] as [(Double, String)])
+    func aProgressBarIsAProgressIndicatorWithItsValue(value: Double, read: String) async throws {
         let scene = await mount(ProgressBar(value: value))
         let bar = try #require(scene.nodes().first { $0.role == NSAccessibility.Role.progressIndicator.rawValue }, "the tree:\n\(scene.dump())")
-        #expect(bar.value == GlamorText.string(.percent, percent), "the tree:\n\(scene.dump())")
+        #expect(bar.value == read, "the tree:\n\(scene.dump())")
     }
 
     // MARK: Sheet

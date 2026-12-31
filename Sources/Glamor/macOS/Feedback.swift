@@ -173,7 +173,7 @@ public struct OutputText: View {
 /// progress, `ok` when complete or healthy, `warn` when nearly full). The number always sits beside it. Every tone
 /// holds 3:1 on the track in light, dark and both Increase contrast modes. The track is not `border`: that turns
 /// mid-tone with Increase contrast, and `ok`, `warn` and `danger` were 1.65 to 1.94:1 on it.
-/// VoiceOver reads it as the system's progress indicator, with its value as "60 percent".
+/// For VoiceOver it is the system's progress indicator with its value from 0 to 1, which VoiceOver says as a percentage in its own language.
 public struct ProgressBar: View {
     /// 0…1.
     public let value: Double
@@ -191,9 +191,7 @@ public struct ProgressBar: View {
             }
         }
         .frame(height: G.Line.bar)
-        .accessibilityRepresentation {
-            ProgressView(value: share).accessibilityValue(GlamorText.string(.percent, Int((share * 100).rounded())))
-        }
+        .accessibilityRepresentation { ProgressView(value: share) }
     }
 
     public init(value: Double, tone: Color? = nil) {

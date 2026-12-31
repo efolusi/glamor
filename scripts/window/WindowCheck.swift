@@ -904,9 +904,9 @@ func afterActionStrings(_ t: Target) {
     }
 
     // The scene's bar is at 0.6: a role and a value, so a screen reader hears what it is and how far.
-    let bars = descendants(t.window).filter { text($0, "AXRole") == "AXProgressIndicator" }.map { text($0, "AXValue") }
-    check("voiceover", theme, "the progress bar is an AXProgressIndicator that reads \"60 percent\"",
-          bars.isEmpty ? "no AXProgressIndicator" : "values: \(bars.map { "\"\($0)\"" }.joined(separator: ", "))", "\"60 percent\"", bars.contains("60 percent"))
+    let bars = descendants(t.window).filter { text($0, "AXRole") == "AXProgressIndicator" }.map { (attr($0, "AXValue") as? NSNumber)?.doubleValue ?? -1 }
+    check("voiceover", theme, "the progress bar is an AXProgressIndicator with its value",
+          bars.isEmpty ? "no AXProgressIndicator" : "values: \(bars.map { "\($0)" }.joined(separator: ", "))", "0.6", bars.contains { abs($0 - 0.6) < 0.001 })
 
     // A spinner built without a label reads the library's "Working". Read from the live tree: macOS exposes
     // the spinning ProgressView as AXBusyIndicator (a bar would be AXProgressIndicator), named by AXDescription.

@@ -48,8 +48,6 @@
 /* A parent chain: the processes before this one were not recorded. */
 "parent.notRecorded" = "(earlier not recorded)";
 
-/* A progress bar's value for VoiceOver. %lld is 0 to 100. */
-"progress.percent" = "%lld percent";
 
 /* The VoiceOver name and tooltip of the lock that marks a protected item. */
 "protected.mark" = "Protected";
