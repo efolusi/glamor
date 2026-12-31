@@ -13,7 +13,6 @@ enum GlamorText {
         case chipAll = "chip.all", sheetClose = "sheet.close"
         case working = "status.working", running = "status.running", failed = "status.failed", done = "status.done"
         case warning = "status.warning", error = "status.error", note = "status.note", problem = "status.problem"
-        case percent = "progress.percent"
         case splitHelp = "split.help", splitAction = "split.action", splitHint = "split.hint"
         case splitTipSmallest = "split.tipSmallest", splitTipLargest = "split.tipLargest"
         case splitValueAtLeast = "split.valueAtLeast", splitValueRange = "split.valueRange"

@@ -1,0 +1,19 @@
+<!-- @dsCard group="Actions" height=56 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>CopyButton preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'k-row' },
+      h('span', { className: 'k-mono' }, 'deploy@10.0.0.4'),
+      h(G.Button, { variant: 'ghost', size: 'xs', symbol: 'square.on.square', help: 'Copy the address' }),
+      h('span', { style: { width: '24px' } }),
+      h('span', { className: 'k-mono' }, 'Copied:'),
+      h(G.SFSymbol, { name: 'checkmark', size: 12, weight: 'semibold', color: 'ok' }))
+  );
+</script>
+</body>
+</html>

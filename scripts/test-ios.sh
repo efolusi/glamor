@@ -75,7 +75,10 @@ grep -iE "Clone [0-9]+ of|Testing started|Test Suite .* started on" "$OUT/xcodeb
 
 if [ "$STATUS" -ne 0 ]; then
     echo "test-ios: FAIL, xcodebuild test exited $STATUS (see $OUT/xcodebuild.log)" >&2
-    grep -E "✘|error:|failed|Failing" "$OUT/xcodebuild.log" | head -20 >&2
+    # The system's own noise also says "failed", and a crash or a timeout says none of the usual words: name both, then show the end.
+    grep -E "✘|error:|recorded an issue|failed after|Failing tests|TEST FAILED|[Cc]rash|Fatal error|Restarting after|timed out|exceeded" "$OUT/xcodebuild.log" | head -40 >&2
+    echo "test-ios: the last lines of the log:" >&2
+    tail -60 "$OUT/xcodebuild.log" >&2
     exit 1
 fi
 # A run that built but executed nothing must not pass: the iOS suites have to appear in the log.

@@ -1,0 +1,18 @@
+<!-- @dsCard group="Content" height=160 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>InfoRow preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { style: { width: '100%' } },
+      h(G.CardList, null,
+      h(G.InfoRow, { label: 'Address', value: '10.0.0.4', mono: true }),
+      h(G.InfoRow, { label: 'Port', value: '5432', mono: true }),
+      h(G.InfoRow, { label: 'State', value: h(G.Pill, { tone: 'ok' }, 'Up') })))
+  );
+</script>
+</body>
+</html>

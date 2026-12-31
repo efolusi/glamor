@@ -12,6 +12,13 @@ public extension G {
         /// motion-base (200 ms, no bounce): something arriving in place, the conversation moving to its newest item.
         public static let base: Animation = .spring(duration: PhoneMotion.base, bounce: 0)
 
+        /// dur-loop-slow: one turn of the skeleton's band, and the whole of its Reduce Motion pulse, as on the Mac (1.6 s).
+        static let skeletonPeriod: Duration = .seconds(GlamorTokens.Duration.durLoopSlow)
+        /// The clock of a loop that says "still working" (the skeleton), as on the Mac. It stops when its view leaves.
+        static func loopClock(paused: Bool) -> AnimationTimelineSchedule { .animation(minimumInterval: nil, paused: paused) }
+        /// Debug snapshots draw the skeleton still, as on the Mac.
+        static let isOff = ProcessInfo.processInfo.environment["KOMANDO_APP_SNAPSHOT"] != nil
+
         /// The animation for a token: with Reduce Motion, base becomes the motion-fast fade.
         public static func animation(_ token: PhoneMotion.Token, reduceMotion: Bool) -> Animation {
             PhoneMotion.seconds(token, reduceMotion: reduceMotion) == PhoneMotion.base ? base : fast

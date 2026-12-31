@@ -80,6 +80,34 @@ struct ReviewShotsTestsIOS {
         try #require(png).write(to: folder.appendingPathComponent("ios-detail-panel-\(mode.name).png"))
     }
 
+    /// Four frames of a loading list's row, still: the band a third and two thirds of the way over, then the Reduce Motion pulse
+    /// at its highest and its lowest: `ios-list-skeleton-<mode>.png`.
+    @Test(.enabled(if: ReviewShotsTestsIOS.folder != nil), arguments: ReviewShotsTestsIOS.modes)
+    func listSkeleton(mode: Mode) throws {
+        let folder = try #require(Self.folder)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let content = VStack(alignment: .leading, spacing: G.Space.s16) {
+            ListSkeletonRow(motion: .sweep, phase: 0.35)
+            ListSkeletonRow(motion: .sweep, phase: 0.65)
+            ListSkeletonRow(motion: .pulse, phase: 0)
+            ListSkeletonRow(motion: .pulse, phase: 0.5)
+        }
+        .padding(G.Space.s16)
+        .frame(width: 390, alignment: .topLeading)
+        .background(G.card)
+        .environment(\.colorScheme, mode.dark ? .dark : .light)
+        .environment(\.dynamicTypeSize, mode.largest ? .accessibility5 : .large)
+        let renderer = ImageRenderer(content: content)
+        renderer.scale = 2
+        let traits = UITraitCollection {
+            $0.userInterfaceStyle = mode.dark ? .dark : .light
+            $0.accessibilityContrast = mode.high ? .high : .normal
+        }
+        var png: Data?
+        traits.performAsCurrent { png = renderer.uiImage?.pngData() }
+        try #require(png).write(to: folder.appendingPathComponent("ios-list-skeleton-\(mode.name).png"))
+    }
+
     /// The fold chip on connection rows, at phone width: folded, open with its rows below, and a large count.
     struct Folds: View {
         var body: some View {
