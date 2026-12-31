@@ -1,23 +1,40 @@
-<!-- @dsCard group="Navigation" height=384 -->
+<!-- @dsCard group="Navigation" height=720 -->
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>SidebarItem preview</title></head>
+<head><meta charset="utf-8"><title>SidebarItem preview</title>
+<style>
+.k-navitem.section { width: 100%; font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text3); }
+.k-navitem-count { height: 20px; padding: 0 var(--space-8); border-radius: var(--radius-full); font-size: 11px; line-height: 20px; color: var(--accentFg); background: var(--accentSubtle); }
+</style></head>
 <body>
 <div id="root" class="k-on-window"></div>
 <script>
   var G = window.Glamor, h = React.createElement;
+  function item(symbol, title, props) { return h(G.SidebarItem, Object.assign({ key: title, symbol: symbol, title: title }, props)); }
+  function section(title, open) {
+    return h('button', { key: title, type: 'button', className: 'k-navitem section', 'aria-expanded': open },
+      h('span', null, title), h('span', { className: 'k-spacer' }), h(G.SFSymbol, { name: open ? 'chevron.down' : 'chevron.right', size: 8, weight: 'semibold', color: 'text3' }));
+  }
   ReactDOM.createRoot(document.getElementById('root')).render(
-h('nav', { className: 'k-sidebar', 'aria-label': 'Places' },
-      h(G.SidebarItem, { symbol: 'house', title: 'Home', selected: true }),
-      h(G.SidebarItem, { symbol: 'server.rack', title: 'Hosts', count: 12 }),
-      h(G.SidebarItem, { symbol: 'cylinder.split.1x2', title: 'Connections', count: 11 }),
-      h(G.SidebarItem, { symbol: 'folder', title: 'Files', count: 2, countTone: 'accent', countHelp: '2 transfers running' }),
-      h(G.SidebarItem, { symbol: 'arrow.left.arrow.right', title: 'Port Forwarding', count: 3 }),
-      h(G.SidebarItem, { symbol: 'curlybraces', title: 'Recipes', count: 14 }),
-      h('button', { type: 'button', className: 'k-navitem k-navmore open', 'aria-expanded': true }, h(G.SFSymbol, { name: 'chevron.down', size: 12, weight: 'semibold', color: 'text3', style: { margin: '0 var(--space-2)' } }), h('span', null, 'More')),
-      h(G.SidebarItem, { symbol: 'gearshape.2', title: 'Jobs', count: 3 }),
-      h(G.SidebarItem, { symbol: 'key', title: 'Keychain', count: 9 }),
-      h(G.SidebarItem, { symbol: 'clock.arrow.circlepath', title: 'Audit Log' }))
+    h('nav', { className: 'k-sidebar', 'aria-label': 'Places' },
+      item('house', 'Home'),
+      section('Targets', true),
+      item('server.rack', 'Host', { selected: true }),
+      item('cylinder.split.1x2', 'Database'),
+      item('bolt.horizontal', 'Cache'),
+      item('tray.full', 'Queue'),
+      item('externaldrive', 'Storage'),
+      item('square.stack.3d.up', 'Cluster'),
+      item('shippingbox', 'Registry'),
+      item('network.badge.shield.half.filled', 'VPN'),
+      item('globe', 'Cloud'),
+      section('Across types', true),
+      item('square.on.square', 'Copy', { count: 2, countHelp: '2 transfers running' }),
+      item('arrow.left.arrow.right', 'Tunnel'),
+      item('terminal', 'Sessions'),
+      section('Library', false),
+      section('About', false),
+      item('gearshape', 'Settings'))
   );
 </script>
 </body>

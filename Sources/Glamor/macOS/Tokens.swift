@@ -97,14 +97,14 @@ public enum G {
         public static let onPanel = Color(T.stateHoverOnPanel)
         /// A panel-header tab under the pointer, on the panel.
         public static let onTab = Color(T.stateHoverOnTab)
-        /// A sidebar place or the More row, on the window.
+        /// A sidebar place, on the window.
         public static let onWindow = Color(T.stateHoverOnWindow)
         /// Any item or raised control while the mouse is down. Nothing fades on press.
         public static let pressed = Color(T.statePressed)
     }
 
     /// How strongly a tint shows behind its glyph or word. Pills sit lower than tiles so every
-    /// status color keeps 4.5:1 or more on its pill in light and dark (warning, 4.54:1 in light, is the lowest).
+    /// status color keeps 4.5:1 or more on its pill in light and dark (danger, 4.61:1 in dark, is the lowest).
     public enum Opacity {
         public static let tint: Double = 0.12  // icon tiles
         public static let pill: Double = 0.10  // status pills and the Protected capsule, over an opaque card

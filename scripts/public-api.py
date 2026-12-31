@@ -4,6 +4,9 @@
 A textual scan, not the compiler: it needs no build, reads the same on every toolchain and runs in under a second.
 A line is the enclosing path, then the declaration up to its body or value ("G.Width :: public static let rail: CGFloat").
 Bodies and default values of properties are not written; default arguments are, so a changed default shows up too.
+A property without a written type gets the type its value gives it ("static let gap: CGFloat" for `= CGFloat(8)`); where the
+text does not say the type (`= Radius.r12`), the value itself is written, since the type can only change with that value or
+with the line of what it names. The raw value of an enum case is written, a string one included.
 What counts as public:
   - a declaration marked `public` or `open`, in a type that is itself public (or in any extension);
   - every member of a `public extension`, of a public protocol, and every case of a public enum, unless marked
@@ -46,9 +49,15 @@ ACCESSOR_ONLY = re.compile(r"^\s*(?:(?:nonmutating|mutating)\s+)?(?:get|set)(?:\
 ATTRIBUTES_ONLY = re.compile(r"^\s*(?:@[A-Za-z_][A-Za-z0-9_.]*(?:\((?:[^()]|\([^()]*\))*\))?\s*)+$")
 
 
-def clean(text):
+# A blanked string holds the number of its text between two of these, so a raw value can be written back.
+MARK = "\0"
+MARKED = re.compile("%s(\\d+)%s" % (MARK, MARK))
+
+
+def clean(text, literals=None):
     """The source with comments removed and string contents blanked, line breaks kept, so braces and keywords inside
-    comments and strings cannot confuse the scan."""
+    comments and strings cannot confuse the scan. With a list as `literals`, the text of each one-line string goes there and
+    its number stays between the quotes."""
     out = []
     i, n = 0, len(text)
     while i < n:
@@ -83,6 +92,7 @@ def clean(text):
             i += 3
         elif text[i] == '"':
             i += 1
+            start, at = i, len(out)
             out.append('""')
             while i < n and text[i] != '"':
                 if text[i] == "\\":
@@ -95,6 +105,9 @@ def clean(text):
                             i += 1
                         continue
                 i += 1
+            if literals is not None:
+                out[at] = '"%s%d%s"' % (MARK, len(literals), MARK)
+                literals.append(text[start:i])
             i += 1
         else:
             out.append(text[i])
@@ -106,6 +119,35 @@ def squash(text):
     text = re.sub(r"\s+", " ", text).strip()
     text = re.sub(r"\s*,", ",", text)
     return re.sub(r"\( ", "(", re.sub(r" \)", ")", text))
+
+
+# Functions whose result is not the type they are called on by name.
+RESULTS = {"SwiftUI.Font.system": "SwiftUI.Font"}
+CALL = re.compile(r"((?:[A-Za-z_]\w*\.)*[A-Za-z_]\w*)\(")
+
+
+def inferred(value):
+    """What follows the name of a property that has no written type: ": Type" when its value says the type, else " = value"."""
+    value = squash(value)
+    if re.fullmatch(r"-?\d[\d_]*", value):
+        return ": Int"
+    if re.fullmatch(r"-?\d[\d_]*\.\d+", value):
+        return ": Double"
+    if re.fullmatch(r'"[^"]*"', value):
+        return ": String"
+    if value in ("true", "false"):
+        return ": Bool"
+    m = CALL.match(value)
+    if m:
+        depth, end = 1, m.end()
+        while end < len(value) and depth:
+            depth += {"(": 1, ")": -1}.get(value[end], 0)
+            end += 1
+        name = RESULTS.get(m.group(1), m.group(1))
+        # One call and nothing after it. `Type(...)` makes a Type; `Type.make(...)` may return anything.
+        if end == len(value) and name.rpartition(".")[2][0].isupper():
+            return ": " + name
+    return " = " + value
 
 
 def split_head(head):
@@ -162,7 +204,8 @@ class Scanner:
         self.public_types = set()
 
     def scan(self, text):
-        self.s = clean(text)
+        self.literals = []
+        self.s = clean(text, self.literals)
         self.n = len(self.s)
         self.i = 0
         self.frames = []
@@ -278,8 +321,8 @@ class Scanner:
         return s[start:], ""
 
     def skip_value(self):
-        """After `=`: moves past the value expression, up to the end of the statement."""
-        s = self.s
+        """After `=`: moves past the value expression, up to the end of the statement, and returns it."""
+        s, start = self.s, self.i + 1
         depth = 0
         while self.i < self.n:
             c = s[self.i]
@@ -287,15 +330,16 @@ class Scanner:
                 depth += 1
             elif c in ")]}":
                 if depth == 0:
-                    return
+                    return s[start:self.i]
                 depth -= 1
             elif c == "\n" and depth == 0 and not self.next_line_starts_with(r"(?:\.|\?|:|&&|\|\||\+|-|\*|/|\)|\])"):
                 self.i += 1
-                return
+                return s[start:self.i]
             elif c == ";" and depth == 0:
                 self.i += 1
-                return
+                return s[start:self.i - 1]
             self.i += 1
+        return s[start:]
 
     def handle(self, head, terminator):
         parts = split_head(head)
@@ -309,7 +353,7 @@ class Scanner:
         frame = self.frames[-1] if self.frames else None
         if keyword == "case" and frame is not None and frame.keyword == "enum":
             # The cases of a public enum are public without a modifier.
-            self.add(squash(head))
+            self.add(MARKED.sub(lambda m: self.literals[int(m.group(1))], squash(head)))
             if terminator == "{":
                 self.skip_balanced()
             return
@@ -336,7 +380,9 @@ class Scanner:
             elif terminator == "{":
                 self.skip_balanced()
             elif terminator == "=":
-                self.skip_value()
+                value = self.skip_value()
+                if keyword in ("var", "let") and ":" not in rest:
+                    text += inferred(value)
             self.add(text)
         else:
             if terminator == "{":
@@ -351,7 +397,7 @@ class Scanner:
             visible = not access_other
             implicit = access_public and not access_other
             if not access_public and not access_other and terminator == "{" and ":" in rest.partition(" where ")[0]:
-                self.conformance_candidates.add((extension_base(rest), self.path(), squash(head), self.condition()))
+                self.conformance_candidates.add((extension_base(rest), self.path(), MARKED.sub("", squash(head)), self.condition()))
             if terminator != "{":
                 return
             self.i += 1
@@ -369,6 +415,7 @@ class Scanner:
         self.frames.append(Frame(keyword, name, True, keyword == "protocol"))
 
     def add(self, text):
+        text = MARKED.sub("", text)
         cond = self.condition()
         prefix = self.path()
         line = "%s :: %s" % (prefix, text) if prefix else text
