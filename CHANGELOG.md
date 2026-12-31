@@ -42,6 +42,8 @@ Semver level: MINOR. New public API, nothing removed: `BackLink`, `DecisionChain
 - **New tests:** `ConnectionPartsTests` pins the sizes, measures the link on the panel, the chain's icons on a card (3:1) and its muted and skipped text (4.5:1), and the explain box's words, link and icon on the sunken ground, in light, dark and both Increase contrast modes; checks the spoken words in English and Indonesian, one element per step and per parent, a long path that wraps, and that a place marked Soon is a button that selects and reads its value. `ConnectionPartsTestsIOS` checks the iOS sizes.
 - **Gallery and pictures:** a scene `connection` (a sidebar column with a place marked Soon, the back link, an explain box, the chain allowed and denied, the parent chain) in the gallery and the window check (its buttons by name, the spoken lines, the heading). Review pictures `mac-connection-*` come from `ConnectionShotsTests`.
 
+Rollback: pin `exact: "0.9.0"` again; nothing in the 0.9.0 API was changed or removed.
+
 ## v0.9.0 - 2026-12-30
 
 Semver level: MINOR. New public API, nothing removed: `DetailPanel`, `DetailFields`, `DetailField`, `DetailCopyField` and `DetailDivider` (Mac and iOS), `G.Width.detailLabel` (Mac) and `G.Space.s16` (iOS); `TablePosition`, `TableReadout` and `View.tablePosition(rowHeight:total:threshold:position:)` (Mac and iOS); `FoldChip` (Mac and iOS). `DataTable.init` takes two new parameters with defaults, `position: Binding<TablePosition?>? = nil` and `readoutFrom: Int = TablePosition.threshold`, so every existing call compiles.
@@ -127,7 +129,7 @@ Rollback: pin v0.5.0 again. It carries design-tokens v0.17.0, so the three coppe
 
 ## v0.5.0 - 2026-12-25
 
-Semver level: MINOR (v0.5.0). The vendored file adds public constants and removes two, `GlamorTokens.Number.motionLift` and `GlamorTokens.Number.motionPress`; the Skeleton's look changes for every app that uses it and adds one public symbol, `G.Motion.skeletonPeriod` (`public-api.txt` gains 100 lines and loses 2 against v0.4.1). The removal breaks the API at MINOR level, as in v0.4.0: nothing in Glamor reads them and Glamor is used only inside Efolusi for now.
+Semver level: MINOR (v0.5.0). The vendored file adds public constants and removes two, `GlamorTokens.Number.motionLift` and `GlamorTokens.Number.motionPress`; the Skeleton's look changes for every app that uses it and adds one public symbol, `G.Motion.skeletonPeriod` (`public-api.txt` gains 100 lines and loses 2 against v0.4.1). The removal breaks the API at MINOR level, as in v0.4.0: nothing in Glamor read them, and no app outside Efolusi used it at that time.
 
 - **Changed: Glamor vendors design-tokens v0.17.0, after v0.15.0.** Additions only: 15 colours in `GlamorTokens.Color` (`cocoa925`, `surfaceStage`, six `toneBandDark*`, seven `illustration*`) and 4 lengths in `GlamorTokens.Length` (`space15` 6, `space25` 10, `radiusDisc` 14, `iconDisc` 22). No value of an existing constant changes and nothing in Glamor reads the new ones yet, so no component, picture or size changes. `public-api.txt` gains 19 lines; `GlassTests` pins the new tag and commit.
 - **New: a page for apps that consume Glamor.** `guidelines/consuming.md`: pin an exact tag, a part two apps need goes into Glamor first, the parts with a Mac and an iPhone/iPad column read from `public-api.txt`, and the setup an app does (fonts, theme, tokens, language). `ROADMAP.md` has a table of the iOS parts apps ask for, linked from that page.
