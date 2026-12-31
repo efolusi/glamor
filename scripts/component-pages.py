@@ -13,6 +13,9 @@ symbol of public-api.txt. A page that says neither fails.
 Every guide and page also fails when its code names a Glamor function that public-api.txt does not have: a `with...`
 or `g...` function (`withGAnimation(.base) { }`), other than SwiftUI's own (`withAnimation`, `withTransaction`).
 
+Every part named in the table of guidelines/consuming.md, section "What Glamor owns", has a page under its own name, or a row
+in the table "Parts without a page of their own" there. A row for a part that has a page fails too.
+
 What it reads: the paragraph that holds "In Swift" (up to the next blank line), plus the fenced code block right after
 it when that paragraph ends with a colon. In it, a name is a code span that is one capitalised word (`RootView`), or a
 capitalised word right before "(" inside a code span or the block.
@@ -105,6 +108,22 @@ def says_nothing_about_swift(name, page, known, names):
     return not any(set(IDENT.findall(c)) & names for p in swift_passages(page) for c in code_of(p))
 
 
+OWNED = re.compile(r"^## What Glamor owns\n(.*?)(?=^#|\Z)", re.S | re.M)
+
+
+def pageless(guide, pages):
+    """One line per part of the guide's table that has neither a page in `pages` nor a row that says where it is described,
+    and per row of a part that has a page."""
+    owned = OWNED.search(guide)
+    parts = {n for line in owned.group(1).splitlines() if line.startswith("|") for n in re.findall(r"`([A-Z]\w*)`", line)} if owned else set()
+    if not parts:
+        return ["no part is named in the table of `What Glamor owns`"]
+    section = guide.partition("### Parts without a page of their own\n")[2].split("\n#", 1)[0]
+    rows = set(re.findall(r"^\| `(\w+)` \|", section, re.M))
+    return ([f"`{n}` has no components/{n}/README.md and no row in `Parts without a page of their own`" for n in sorted(parts - pages - rows)]
+            + [f"`{n}` has a page, so its row in `Parts without a page of their own` goes" for n in sorted(rows & pages)])
+
+
 def main():
     api = (ROOT / "public-api.txt").read_text()
     known, names = public_types(api), public_names(api)
@@ -123,6 +142,9 @@ def main():
             print(f"{readme.relative_to(ROOT)}: `{readme.parent.name}` is not a public type, and the page says neither "
                   '"Not in the Swift package yet" nor "In Swift" with the API it ships under')
             bad += 1
+    for line in pageless((ROOT / "guidelines/consuming.md").read_text(), {p.parent.name for p in ROOT.glob("components/*/README.md")}):
+        print(f"guidelines/consuming.md: {line}")
+        bad += 1
     if bad:
         print('A part the package does not ship says "Not in the Swift package yet" instead.', file=sys.stderr)
         return 1

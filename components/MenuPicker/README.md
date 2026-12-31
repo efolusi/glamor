@@ -13,5 +13,5 @@ MenuPicker(title: period.name, selection: $period) {
 
 **Provide:** the title the button shows (the chosen value's name), a binding, and the options with their tags.
 
-- For two to four choices that fit side by side, use a **Segmented** control.
+- For two to four choices that fit side by side, use a **SegmentedControl**.
 - **VoiceOver** reads the title as the button's name.

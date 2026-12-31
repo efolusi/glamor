@@ -83,5 +83,23 @@ class ComponentPagesTests(unittest.TestCase):
         self.assertEqual(pages.private_functions(page, NAMES), ["gTransition", "withGFade"])
 
 
+    GUIDE = ("# Guide\n\n## What Glamor owns\n\n| Area | Mac |\n|---|---|\n| Controls | `IconTile`, `Page` and `G` |\n\n"
+             "### Parts without a page of their own\n\n| Part | Where |\n|---|---|\n| `G` | The tokens |\n\n## Setup\n\n| `Other` | x |\n")
+
+    def test_a_part_of_the_guide_without_a_page_or_a_row_fails(self):
+        self.assertEqual(pages.pageless(self.GUIDE, {"IconTile"}),
+                         ["`Page` has no components/Page/README.md and no row in `Parts without a page of their own`"])
+
+    def test_a_part_with_a_page_or_a_row_passes(self):
+        self.assertEqual(pages.pageless(self.GUIDE, {"IconTile", "Page"}), [])
+
+    def test_a_row_for_a_part_that_has_a_page_fails(self):
+        self.assertEqual(pages.pageless(self.GUIDE, {"IconTile", "Page", "G"}),
+                         ["`G` has a page, so its row in `Parts without a page of their own` goes"])
+
+    def test_a_guide_without_the_table_fails(self):
+        self.assertEqual(pages.pageless("# Guide\n", {"IconTile"}), ["no part is named in the table of `What Glamor owns`"])
+
+
 if __name__ == "__main__":
     unittest.main()
