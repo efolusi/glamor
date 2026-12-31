@@ -2,8 +2,15 @@
 
 ## Unreleased
 
-No public API change.
+Semver level: MINOR. New public values and names. A `switch` over `MotionToken` with no `default` needs the new case `modal`; on iOS so does one over `PhoneMotion.Token`, which is now `MotionToken` and also has `slow` and `progress`.
 
+- **New: the rest of the shared motion scale in `G.Motion`.** `modal` (400 ms, a spring with bounce 0), `shiftXl` (32), `enterScaleSm` (0.97) and `enterScaleLg` (0.98), and `MotionToken.exit(reduceMotion:)`: design-tokens' exit curve, one step shorter than the enter. All read the vendored tokens. No Glamor part uses them yet, so nothing moves differently.
+- **New on iPhone and iPad: `G.Motion` has the Mac's shape.** `slow`, `progress`, `shift`, the waits, `isOff`, `systemReducesMotion`, `MotionToken`, `MotionTransition`, `.gTransition(_:)` and `.clickGuard()` are there too, from one file (`Sources/Glamor/Motion/Motion.swift`). `PhoneMotion` reads the vendored values instead of typed ones; every value stays. `.gAnimation(_:value:)` on iOS takes a `MotionToken`, and draws nothing moving in a debug snapshot, as on the Mac.
+- **New on the Mac: `G.Motion.animation(_:reduceMotion:)`,** as iOS has it.
+- **Previews: the skeleton moves.** The HTML cards' skeleton has the Swift one's band, 1.6 s a turn, and pulses in place with reduced motion.
+- **Previews: one list of web components.** `api` in `components/bundle.js` is the list; `scripts/check-web.py` writes and checks its two copies. The bundle's first line lacked 7 of the 56 components.
+- **Gallery:** the scene `marks` also shows `ProtectedMark`, `Checkbox` off and on, and a destructive button.
+- **Inside Glamor: CI runs more of the release gate:** the consumer build, the Mac scenes against the target branch's, and on a release pull request the newest design-tokens release. CONTRIBUTING lists every step and where it runs.
 - **Inside Glamor: `public-api.txt` has a new format; the API is the same.** A property without a written type now shows its type, or its value where the source does not say the type, and an enum case shows its string raw value (`case light = "Light"`). A change in either now fails the API check.
 - **Previews: `tokens.json` follows the Swift tokens.** `scripts/tokens-json.py` writes its values from `G`; 29 had drifted, most in the dark theme. `transfers-height` and `opacity-selected` are gone, because Swift has neither, and `dur-loop-slow` is new.
 

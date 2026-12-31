@@ -1,4 +1,4 @@
-<!-- @dsCard group="Foundations" height=2320 width=1280 subtitle="Motion only explains a change: the tokens, each one live with Replay, the start and end frames the app draws, a Reduce Motion switch, and what stays still on purpose" -->
+<!-- @dsCard group="Foundations" height=2432 width=1280 subtitle="Motion only explains a change: the tokens, each one live with Replay, the start and end frames the app draws, a Reduce Motion switch, and what stays still on purpose" -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>MotionSpec preview</title>
@@ -7,7 +7,7 @@
   .mv-head { display: flex; align-items: flex-start; gap: var(--space-16); }
   .mv-head > :first-child { flex: 1; }
   .mv-switch { display: inline-flex; align-items: center; gap: var(--space-8); }
-  .mv-tokens { display: grid; grid-template-columns: 136px 112px 1fr; border-radius: var(--radius-12); background: var(--card); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+  .mv-tokens { display: grid; grid-template-columns: 184px 112px 1fr; border-radius: var(--radius-12); background: var(--card); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
   .mv-tokens > span { display: flex; align-items: center; min-height: 28px; padding: 0 var(--space-12); border-top: 1px solid var(--border); font-size: 12px; line-height: 16px; color: var(--text2); }
   .mv-tokens > span.th { border-top: 0; font-weight: 600; color: var(--text); background: var(--subtle); }
   .mv-tokens > span.k { font-family: var(--font-mono); color: var(--text); }
@@ -144,7 +144,7 @@
         h('div', { className: 'k-row', style: { gap: 'var(--space-8)' } },
           h('span', { style: { width: '16px', height: '16px', display: 'inline-flex' } }, spin ? h('span', { className: 'k-spinner' }) : null),
           h('span', null, state === 'running' ? 'Running…' : state === 'done' ? 'Done' : 'Press Fast or Slow'))),
-      h('span', { className: 'mv-note' }, 'The spinner waits 300 ms, so fast work never flashes one, and once shown it stays at least 500 ms. Its place is kept, so nothing shifts. A skeleton follows the same rule and is still.'));
+      h('span', { className: 'mv-note' }, 'The spinner waits 300 ms, so fast work never flashes one, and once shown it stays at least 500 ms. Its place is kept, so nothing shifts. A skeleton follows the same rule; its band takes 1.6 s a turn, and with Reduce Motion it pulses in place.'));
   }
 
   function SymbolDemo() {
@@ -183,9 +183,13 @@
   var TOKENS = [
     ['motion-fast', '120 ms', 'ease-out. Symbol replace, copied check, drop ring, and the Reduce Motion fade.'],
     ['motion-base', '200 ms', 'Spring, bounce 0. A notice, a banner, an approval card appearing or leaving.'],
-    ['motion-slow', '250 ms', 'Spring, bounce 0. A panel: the agent drawer, the transfer queue folding. The longest there is.'],
+    ['motion-slow', '250 ms', 'Spring, bounce 0. A panel: the agent drawer, the transfer queue folding.'],
+    ['motion-modal', '400 ms', 'Spring, bounce 0. A modal or a full-size panel arriving. The one long move.'],
     ['motion-progress', '250 ms', 'Linear. A progress bar moving to its new value.'],
     ['motion-shift', '8', 'How far something travels as it appears (G.Space.s8). Zero with Reduce Motion.'],
+    ['motion-shift-xl', '32', 'A long travel: a page or a side panel arriving. Zero with Reduce Motion.'],
+    ['motion-enter-scale-sm', '0.97', 'The scale a tooltip or a dropdown arrives from. No scale with Reduce Motion.'],
+    ['motion-enter-scale-lg', '0.98', 'The scale a modal or a panel arrives from. No scale with Reduce Motion.'],
     ['delay-spinner', '300 ms', 'A spinner or skeleton waits this long before it shows.'],
     ['hold-spinner', '500 ms', 'Once shown, the shortest time it stays.'],
     ['hold-confirm', '1.5 s', 'The copied check, before the icon comes back.'],

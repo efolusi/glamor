@@ -19,7 +19,7 @@ cd "$(dirname "$0")/.."
 DEFAULT="Sources/Glamor"
 DIR="${1:-$DEFAULT}"
 
-ALLOWED=(macOS/Motion.swift iOS/Motion+iOS.swift iOS/PhoneMotion+iOS.swift)
+ALLOWED=(Motion/Motion.swift iOS/Motion+iOS.swift iOS/PhoneMotion+iOS.swift)
 
 # file|the line, without its indent|why it may stay
 REVIEWED=(

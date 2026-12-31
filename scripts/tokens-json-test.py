@@ -21,6 +21,10 @@ public enum GlamorTokens {
     public enum Length {
         public static let space2: Double = 8.0
         public static let textSm: Double = 13.0
+        public static let shiftXl: Double = 32.0
+    }
+    public enum Number {
+        public static let motionEnterScaleSm: Double = 0.97
     }
     public enum Duration {
         public static let durFast: Double = 0.12
@@ -57,6 +61,8 @@ public extension G {
     enum Motion {
         public static let fast: Animation = .easeOut(duration: GlamorTokens.Duration.durFast)
         public static let noticeHold: Duration = .seconds(GlamorTokens.Duration.holdNotice)
+        public static let shiftXl: CGFloat = CGFloat(GlamorTokens.Length.shiftXl)
+        public static let enterScaleSm: CGFloat = CGFloat(GlamorTokens.Number.motionEnterScaleSm)
     }
 }
 enum Other { static let s4: CGFloat = 99 }
@@ -92,6 +98,8 @@ class TokensJsonTests(unittest.TestCase):
         self.assertEqual(value("shadow", "G.Shadow.panel"), {"value": "0 2px 24px #00000033"})
         self.assertEqual(value("motion", "G.Motion.fast"), {"value": "120ms"})
         self.assertEqual(value("motion", "G.Motion.noticeHold"), {"value": "8s"})
+        self.assertEqual(value("motion", "G.Motion.shiftXl"), {"value": "32px"})
+        self.assertEqual(value("motion", "G.Motion.enterScaleSm"), {"value": "0.97"})
 
     def test_a_drifted_value_is_reported_and_corrected(self):
         tokens = {"spacing": {"tokens": [{"name": "space-4", "from": "G.Space.s4", "value": "5px"}]}}

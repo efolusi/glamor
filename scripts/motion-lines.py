@@ -5,7 +5,7 @@ A page under components/<Name>/README.md says what moves in one line (guidelines
 `Motion: <moment> → <token> (<what moves>)`. Its views are the package's type <Name>, every package type the line names in
 bold (**CopyButton**), and the helper types whose names start with one of those (`SkeletonShimmer`). It fails when:
 - the views move with a token the line does not name, or the line says "none";
-- the line names a motion-fast, motion-base, motion-slow or motion-progress its views do not use. When the app moves the
+- the line names a motion-fast, motion-base, motion-slow, motion-modal or motion-progress its views do not use. When the app moves the
   part and the view stands still, the line says "the app";
 - the line names a token that tokens.json does not have;
 - a view moves with a token and no page's line covers it.
@@ -23,11 +23,11 @@ SOURCES = ROOT / "Sources/Glamor"
 
 # How the views name a token, and its name in the pages.
 USES = [
-    (re.compile(r"\b(?:gAnimation|withGAnimation)\(\.(fast|base|slow|progress)\b"), lambda m: "motion-" + m.group(1)),
+    (re.compile(r"\b(?:gAnimation|withGAnimation)\(\.(fast|base|slow|modal|progress)\b"), lambda m: "motion-" + m.group(1)),
     (re.compile(r"\bG\.Motion\.(confirmHold|noticeHold|skeletonPeriod)\b"),
      lambda m: {"confirmHold": "hold-confirm", "noticeHold": "hold-notice", "skeletonPeriod": "dur-loop-slow"}[m.group(1)]),
 ]
-MOVES = {"motion-fast", "motion-base", "motion-slow", "motion-progress"}
+MOVES = {"motion-fast", "motion-base", "motion-slow", "motion-modal", "motion-progress"}
 TOKEN = re.compile(r"\b(?:motion|delay|hold|guard|dur)-[a-z]+(?:-[a-z]+)*\b")
 LINE = re.compile(r"\bMotion: .*")
 BOLD = re.compile(r"\*\*([A-Z]\w*)\*\*")
@@ -86,8 +86,8 @@ def problems(pages, files, tokens):
         for t in sorted(moves - said):
             found.append("%s: the view moves with %s, the Motion line does not say so" % (card, t))
         if own and card in types and "the app" not in line:
-            # motion-base and motion-slow become the motion-fast fade with Reduce Motion, so a line may name it for that.
-            fallback = {"motion-fast"} if moves & {"motion-base", "motion-slow"} else set()
+            # motion-base, motion-slow and motion-modal become the motion-fast fade with Reduce Motion, so a line may name it for that.
+            fallback = {"motion-fast"} if moves & {"motion-base", "motion-slow", "motion-modal"} else set()
             for t in sorted((said & MOVES) - moves - fallback):
                 found.append("%s: the Motion line names %s, the view does not use it" % (card, t))
     for name, body in sorted(types.items()):

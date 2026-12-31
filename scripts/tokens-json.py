@@ -3,7 +3,7 @@
 
 An entry of tokens.json is written by hand except for its value. Its `from` names the Swift token it shows
 (`G.window`, `G.Space.s8`), and this script writes the value that token has: it reads `enum G` in
-Sources/Glamor/macOS/Tokens.swift and Motion.swift (then Sources/Glamor/iOS/Tokens+iOS.swift for a name only iOS has)
+Sources/Glamor/macOS/Tokens.swift and Sources/Glamor/Motion/Motion.swift (then Sources/Glamor/iOS/Tokens+iOS.swift for a name only iOS has)
 and the vendored Sources/Glamor/Generated/GlamorTokens.swift. A `from` with words between two tokens keeps the words
 ("G.Resize.sidebar.min to G.Resize.sidebar.max").
 
@@ -22,7 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOKENS = "tokens.json"
 VENDORED = "Sources/Glamor/Generated/GlamorTokens.swift"
 # The first file that declares a name wins.
-SWIFT = ["Sources/Glamor/macOS/Tokens.swift", "Sources/Glamor/macOS/Motion.swift", "Sources/Glamor/iOS/Tokens+iOS.swift"]
+SWIFT = ["Sources/Glamor/macOS/Tokens.swift", "Sources/Glamor/Motion/Motion.swift", "Sources/Glamor/iOS/Tokens+iOS.swift"]
 
 # The entries the cards own: no Swift token holds them.
 LOCAL = re.compile(r"(tint|logo|term|ansi|ios|ease)-.+|radius-full")
@@ -165,9 +165,9 @@ def written(family, entry, swift):
         return {"value": "0 %spx %spx %s" % (number(first["y"]), number(first["radius"] * 2), hexed((0, 0, 0, first["opacity"])))}
     if any(not isinstance(v, float) for v in values):
         raise Unknown("%s is not a number" % source)
-    if family == "opacity":
+    if family == "opacity" or paths[0].startswith("G.Motion.enterScale"):
         return {"value": number(first)}
-    if family == "motion" and paths[0] != "G.Motion.shift":
+    if family == "motion" and not paths[0].startswith("G.Motion.shift"):
         ms = round(first * 1000)
         return {"value": "%ds" % (ms // 1000) if ms % 1000 == 0 else "%dms" % ms}
     if source == "G.Radius.tile":
