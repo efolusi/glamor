@@ -220,10 +220,10 @@ go to `GLAMOR_WINDOW_OUT` (default `.build/window-check`). Run it with the Mac i
 scripts/release-gate.sh            # --strict also fails on UNPROVEN window lines
 ```
 
-Runs what CI runs (vendored tokens, colour, size and motion checks, `swift test`, the generic iOS build, the iOS tests on a simulator), then
+Runs the steps listed in [CONTRIBUTING.md](CONTRIBUTING.md#release-gate), most of which CI runs too. Two of them:
 `scripts/check-consumer.sh` (builds `Tests/Consumer`, a small Mac app that depends on Glamor by path and uses only its public API,
-and runs its self-check), then `scripts/check-window.sh`. Every step runs; each prints `PASS` or `FAIL`, and the window check adds its own
-`PASS`, `FAIL` and `UNPROVEN` counts. The release report, `release-report.md` in `GLAMOR_GATE_OUT`, lists the candidate commit, every step and the consumer build's result line. The window check needs a logged-in macOS 26 session with Accessibility and
+and runs its self-check), and last `scripts/check-window.sh`. Every step runs; each prints `PASS` or `FAIL`, and the window check adds its own
+`PASS`, `FAIL` and `UNPROVEN` counts. The release report, `release-report.md` in `GLAMOR_GATE_OUT`, lists the candidate commit, every step, the scenes the window check ran and the consumer build's result line; keep it and `window-check.log` with the release. The window check needs a logged-in macOS 26 session with Accessibility and
 Screen Recording permission, so CI does not run it: run the gate on a Mac before a tag, with the 1-minute load
 (`uptime`) under 10. Logs go to `GLAMOR_GATE_OUT` (default `.build/release-gate`).
 

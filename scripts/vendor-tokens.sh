@@ -2,7 +2,8 @@
 # Copies design-tokens' generated Swift values into Sources/Glamor/Generated/GlamorTokens.swift.
 # The version is pinned in TOKENS_VERSION. With --check, fails when the copy differs from that version.
 #
-# With --latest, fails when design-tokens has a newer release tag than TOKENS_VERSION (the release gate runs it: Glamor and Meridian pin the same tag, docs/consumers.md step 6).
+# With --latest, fails when design-tokens has a newer release tag than TOKENS_VERSION (the release gate runs it, and CI on a release
+# pull request; on main CI only warns: Glamor and Meridian pin the same tag, docs/consumers.md step 6).
 #
 # Usage: scripts/vendor-tokens.sh [--check | --latest]
 set -euo pipefail

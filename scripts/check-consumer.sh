@@ -4,6 +4,7 @@
 # It is built in Swift 6 language mode, as a real consumer is; the gallery is not a consumer, it is part of the package.
 # Then it runs the app's `--self-check`, which mounts the view in a bare host (no window opens) and checks its size.
 # Prints the candidate (the commit the library is at, and whether the tree is clean) and one result line.
+# CI runs it on every pull request and push to main, and scripts/release-gate.sh before a tag.
 # Exit 0: built and the self-check passed. Exit 1: the build or the self-check failed.
 #
 # Usage: scripts/check-consumer.sh

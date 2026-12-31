@@ -62,6 +62,24 @@ struct SnapshotBaselineTests {
         #expect(try SnapshotBaseline.pixels(of: data) == original)
     }
 
+    /// Against another commit's pictures: the other folder's picture when it has one, never the stored one in its place, and a scene
+    /// with no picture anywhere is missing.
+    @Test func aSceneIsComparedWithTheOtherFolderWhenOneIsGiven() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("glamor-reference-\(UUID().uuidString)", isDirectory: true)
+        let stored = root.appendingPathComponent("stored", isDirectory: true), other = root.appendingPathComponent("other", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        for folder in [stored, other] { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
+        for (folder, name) in [(stored, "both"), (other, "both"), (stored, "new")] {
+            try Data().write(to: folder.appendingPathComponent("\(name).png"))
+        }
+        typealias Reference = SnapshotBaseline.Reference
+        #expect(SnapshotBaseline.reference(named: "both", other: nil, stored: stored) == Reference.picture(stored.appendingPathComponent("both.png")))
+        #expect(SnapshotBaseline.reference(named: "both", other: other, stored: stored) == Reference.picture(other.appendingPathComponent("both.png")))
+        #expect(SnapshotBaseline.reference(named: "new", other: other, stored: stored) == Reference.changedOnPurpose)
+        #expect(SnapshotBaseline.reference(named: "none", other: other, stored: stored) == Reference.missing)
+        #expect(SnapshotBaseline.reference(named: "none", other: nil, stored: stored) == Reference.missing)
+    }
+
     @Test func dataThatIsNotAPngIsRefused() {
         #expect(throws: SnapshotBaseline.Failure.self) { try SnapshotBaseline.pixels(of: Data("not a png".utf8)) }
     }

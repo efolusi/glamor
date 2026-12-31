@@ -22,7 +22,8 @@ jobs:
     # A release tag needs this job green on Apple silicon on the tagged commit. The job keeps the id `test`, so the
     # check name does not change.
     runs-on: ${{ github.event_name == 'pull_request' && 'macos-26-intel' || 'macos-26' }}
-    timeout-minutes: 45
+    # A pull request took 24 to 30 minutes on Intel before the snapshot comparison (a second build of the tests) and the consumer build.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -38,6 +39,19 @@ jobs:
 
       - name: Vendored tokens match the pinned design-tokens tag
         run: scripts/vendor-tokens.sh --check
+
+      # A release pull request (its newest version heading in CHANGELOG.md is not the target branch's) must pin the newest design-tokens
+      # release. Any other pull request is not stopped by a release that came out today; on main it is a warning.
+      - name: Newest design-tokens release (required on a release pull request, a warning on main)
+        run: |
+          newest() { git show "$1:CHANGELOG.md" | grep -m1 -oE '^## v[0-9]+\.[0-9]+\.[0-9]+'; }
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            scripts/vendor-tokens.sh --latest || echo "::warning::Glamor does not pin the newest design-tokens release, or it could not be read (see the log)."
+          elif [ "$(newest HEAD)" != "$(newest HEAD^1)" ]; then
+            scripts/vendor-tokens.sh --latest
+          else
+            echo "Not a release pull request: not checked."
+          fi
 
       - name: tokens.json holds the values of the Swift tokens
         run: |
@@ -65,6 +79,13 @@ jobs:
         run: |
           python3 -I -B scripts/motion-lines-test.py
           python3 -I -B scripts/motion-lines.py
+
+      - name: Web preview builds, and its component lists, types, variables and design-system.json agree
+        run: |
+          python3 -I -B scripts/check-web-test.py
+          python3 -I -B scripts/check-web.py
+          python3 -I -B scripts/design-preview.py --no-open
+          node --check components/bundle.js
 
       - name: Docs read for a public reader (no internal numbers, one token namespace, every card has a preview and a scope, one layout list)
         run: |
@@ -109,6 +130,24 @@ jobs:
           name: review-shots
           path: ${{ runner.temp }}/review-shots
           if-no-files-found: warn
+
+      # The stored baselines come from macOS 27, the runner has macOS 26, so text edges can differ. The target branch's scenes are
+      # rendered on this runner instead and compared with the same threshold (Tests/GlamorTests/Baselines/README.md).
+      - name: Snapshots (the scenes match the target branch's, rendered on this runner)
+        env:
+          GLAMOR_SNAPSHOT_DIR: ${{ runner.temp }}/snapshots
+        run: scripts/check-snapshots.sh --against HEAD^1
+
+      - name: Upload the snapshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: snapshots
+          path: ${{ runner.temp }}/snapshots
+          if-no-files-found: ignore
+
+      - name: A consumer of the library builds and passes its self-check
+        run: scripts/check-consumer.sh
 
       - name: Size budgets (the Glamor object files and components/bundle.js stay under their limits)
         # --build-system native: the check reads .build/release/Glamor.build, which only the native build system writes (Swift 6.4 defaults to swiftbuild and writes none).

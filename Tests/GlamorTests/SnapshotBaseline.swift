@@ -8,6 +8,8 @@ import Testing
 /// A snapshot test (SnapshotTests, SnapshotTests+iOS) renders a scene, then hands the PNG to `check`:
 ///   GLAMOR_SNAPSHOT_RECORD=1   writes the PNG into Baselines (regenerate: scripts/check-snapshots.sh --record)
 ///   GLAMOR_SNAPSHOT_COMPARE=1  compares the PNG with the stored baseline (scripts/check-snapshots.sh)
+///   GLAMOR_SNAPSHOT_BASELINES=path  with COMPARE: compare with the PNGs in that folder, another commit's scenes rendered on this
+///                              machine (scripts/check-snapshots.sh --against), instead of the stored baselines
 ///   GLAMOR_SNAPSHOT_DIR=path   also writes the PNG there, for a person to look at; on a failed comparison it holds the
 ///                              rendered PNG and a diff PNG too (default for a failure: .build/snapshot-failures)
 /// With none of them set the snapshot tests are skipped, so a plain `swift test` and CI render nothing.
@@ -33,6 +35,22 @@ enum SnapshotBaseline {
 
     /// Tests/GlamorTests/Baselines, found from this file's own path.
     static let baselines = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Baselines", isDirectory: true)
+
+    /// What a rendered scene is compared with.
+    enum Reference: Equatable {
+        case picture(URL)
+        /// The other folder has no such picture and the baselines do: the scene is new, or its baseline changed on purpose.
+        case changedOnPurpose
+        case missing
+    }
+
+    static func reference(named name: String, other: URL? = environment["GLAMOR_SNAPSHOT_BASELINES"].map { URL(fileURLWithPath: $0) },
+                          stored: URL = baselines) -> Reference {
+        let isThere = { (folder: URL) in FileManager.default.fileExists(atPath: folder.appendingPathComponent("\(name).png").path) }
+        if let other, isThere(other) { return .picture(other.appendingPathComponent("\(name).png")) }
+        guard isThere(stored) else { return .missing }
+        return other == nil ? .picture(stored.appendingPathComponent("\(name).png")) : .changedOnPurpose
+    }
 
     struct Difference: Equatable {
         /// Pixels with a channel more than `channelTolerance` away from the baseline's.
@@ -147,7 +165,13 @@ enum SnapshotBaseline {
             return
         }
         guard comparing else { return }
-        guard let baseline = try? Data(contentsOf: stored) else {
+        let baseline: Data
+        switch reference(named: name) {
+        case .picture(let url): baseline = try Data(contentsOf: url)
+        case .changedOnPurpose:
+            print("snapshot \(name): not compared, its stored baseline is new or changed in this commit")
+            return
+        case .missing:
             Issue.record("no baseline for \(name): record it with scripts/check-snapshots.sh --record", sourceLocation: sourceLocation)
             return
         }
