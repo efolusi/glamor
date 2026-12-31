@@ -1,0 +1,16 @@
+<!-- @dsCard group="Inputs" height=56 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>MenuPicker preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'k-row' },
+      h('button', { type: 'button', className: 'k-btn k-btn-secondary', style: { borderRadius: 'var(--radius-full)' } }, h('span', null, 'Daily'), h(G.SFSymbol, { name: 'chevron.down', size: 8, weight: 'bold', color: 'text2' })),
+      h('button', { type: 'button', className: 'k-btn k-btn-secondary sm', style: { borderRadius: 'var(--radius-full)' } }, h('span', null, 'Compact'), h(G.SFSymbol, { name: 'chevron.down', size: 8, weight: 'bold', color: 'text2' })))
+  );
+</script>
+</body>
+</html>

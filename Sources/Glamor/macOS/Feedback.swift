@@ -173,23 +173,25 @@ public struct OutputText: View {
 /// progress, `ok` when complete or healthy, `warn` when nearly full). The number always sits beside it. Every tone
 /// holds 3:1 on the track in light, dark and both Increase contrast modes. The track is not `border`: that turns
 /// mid-tone with Increase contrast, and `ok`, `warn` and `danger` were 1.65 to 1.94:1 on it.
+/// For VoiceOver it is the system's progress indicator with its value from 0 to 1, which VoiceOver says as a percentage in its own language.
 public struct ProgressBar: View {
     /// 0…1.
     public let value: Double
     /// Nil: the product's accent edge.
     public var tone: Color?
     @Environment(\.accentTheme) private var accent
+    /// The value kept inside 0…1: what is drawn and what is read.
+    private var share: Double { min(max(value, 0), 1) }
     public var body: some View {
         GeometryReader { g in
             ZStack(alignment: .leading) {
                 Capsule().fill(Color(GlamorTokens.Color.surfaceTrack))
-                Capsule().fill(tone ?? accent.edge).frame(width: g.size.width * min(max(value, 0), 1))
+                Capsule().fill(tone ?? accent.edge).frame(width: g.size.width * share)
                     .gAnimation(.progress, value: value)   // motion-progress: never jumps (it does with Reduce Motion)
             }
         }
         .frame(height: G.Line.bar)
-        .accessibilityElement()
-        .accessibilityValue(GlamorText.string(.percent, Int((min(max(value, 0), 1) * 100).rounded())))
+        .accessibilityRepresentation { ProgressView(value: share) }
     }
 
     public init(value: Double, tone: Color? = nil) {
@@ -294,12 +296,14 @@ public struct CopyButton: View {
     public let text: String
     public var help: String = GlamorText.string(.copy)
     public var size: CGFloat = G.Height.control24
+    /// Where the text goes: the person's pasteboard. A test gives one of its own, since reading the general one can ask the person.
+    var pasteboard = NSPasteboard.general
     @State private var copied = false
     @State private var copies = 0
     @State private var hover = false
 
     /// The text as it is, minus the control characters a terminal acts on (line breaks and tabs stay).
-    private static func copyToPasteboard(_ s: String) {
+    private static func copy(_ s: String, to pasteboard: NSPasteboard) {
         var out = String.UnicodeScalarView()
         out.append(contentsOf: s.unicodeScalars.filter {
             switch $0.value {
@@ -308,13 +312,13 @@ public struct CopyButton: View {
             default: true
             }
         })
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(String(out), forType: .string)
+        pasteboard.clearContents()
+        pasteboard.setString(String(out), forType: .string)
     }
 
     public var body: some View {
         Button {
-            Self.copyToPasteboard(text)
+            Self.copy(text, to: pasteboard)
             copied = true
             copies += 1
             AccessibilityNotification.Announcement(GlamorText.string(.copied)).post()

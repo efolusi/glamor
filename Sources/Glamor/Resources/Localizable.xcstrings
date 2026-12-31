@@ -289,24 +289,6 @@
         }
       }
     },
-    "progress.percent": {
-      "comment": "A progress bar's value for VoiceOver. %lld is 0 to 100.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld percent"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld persen"
-          }
-        }
-      }
-    },
     "protected.mark": {
       "comment": "The VoiceOver name and tooltip of the lock that marks a protected item.",
       "extractionState": "manual",

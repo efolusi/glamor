@@ -1,0 +1,16 @@
+<!-- @dsCard group="Content" height=112 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>HoverCard preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'k-grid3', style: { width: '100%' } },
+      h(G.HoverCard, null, h('div', { className: 'k-twoline' }, h('span', { className: 'k-rowtitle' }, 'web-1'), h('span', { className: 'k-sub' }, 'At rest'))),
+      h(G.HoverCard, { hover: true }, h('div', { className: 'k-twoline' }, h('span', { className: 'k-rowtitle' }, 'web-2'), h('span', { className: 'k-sub' }, 'Under the pointer'))))
+  );
+</script>
+</body>
+</html>

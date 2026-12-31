@@ -1,0 +1,15 @@
+<!-- @dsCard group="Inputs" height=56 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ChipRow preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'k-row' },
+      h(G.Chip, { selected: true }, 'All'), h(G.Chip, null, 'production'), h(G.Chip, null, 'staging'))
+  );
+</script>
+</body>
+</html>

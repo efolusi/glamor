@@ -1,0 +1,17 @@
+<!-- @dsCard group="Inputs" height=56 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>TextFieldBox preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'k-row', style: { width: '100%' } },
+      h(G.TextField, { placeholder: 'web-1', ariaLabel: 'Host name' }),
+      h(G.TextField, { value: '10.0.0.4', mono: true, focused: true, ariaLabel: 'Address' }),
+      h(G.TextField, { value: 'hunter22', secure: true, ariaLabel: 'Password' }))
+  );
+</script>
+</body>
+</html>

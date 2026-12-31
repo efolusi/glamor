@@ -182,8 +182,8 @@ struct LocalisationTests {
 
     @Test func numbersAreWrittenForTheResolvedLanguage() {
         // A bare .lproj bundle has no Info.plist; the locale comes from the resolved code, not from the bundle.
-        #expect(GlamorText.string(.percent, language: "id", 1_000) == "1.000 persen")
-        #expect(GlamorText.string(.percent, language: "en", 1_000) == "1,000 percent")
+        #expect(GlamorText.string(.foldClosed, language: "id", 1_000) == "1.000 serupa, buka untuk melihat masing-masing")
+        #expect(GlamorText.string(.foldClosed, language: "en", 1_000) == "1,000 like this, open to see each")
     }
 
     // MARK: Words
@@ -191,8 +191,6 @@ struct LocalisationTests {
     @Test func theLibraryWordsReadRightInBothLanguages() {
         #expect(GlamorText.string(.copy, language: "en") == "Copy")
         #expect(GlamorText.string(.copied, language: "id") == "Disalin")
-        #expect(GlamorText.string(.percent, language: "en", 60) == "60 percent")
-        #expect(GlamorText.string(.percent, language: "id", 60) == "60 persen")
         #expect(GlamorText.string(.moreFor, language: "id", "web-1") == "Lainnya untuk web-1")
         #expect(GlamorText.string(.splitHint, language: "id", 272) == "Tekan Kembalikan untuk mengatur ulang ke 272.")
     }

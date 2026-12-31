@@ -1,0 +1,15 @@
+<!-- @dsCard group="Feedback" height=84 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ErrorBanner preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { style: { width: '100%' } },
+      h(G.Banner, { tone: 'danger', title: 'Not saved', detail: 'The server did not answer. Try again.' }))
+  );
+</script>
+</body>
+</html>

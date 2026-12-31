@@ -585,16 +585,45 @@ func deltaEOK(_ a: RGB, _ b: RGB) -> Double {
     return 100 * ((x.0 - y.0) * (x.0 - y.0) + (x.1 - y.1) * (x.1 - y.1) + (x.2 - y.2) * (x.2 - y.2)).squareRoot()
 }
 
-/// The pixels of a picture within deltaE OK 3 of a copper value: how many, and the first one with its copper name.
+/// The status colours and the card they sit on: (name, ink, card). A pill is its ink at 10% (16% with Increase contrast) on the card
+/// with the ink's word on top, so every pixel of it, the word's soft edges too, lies on the line from the card to the ink. In dark the
+/// line of danger passes within deltaE OK 3 of a copper value (#5B352D, the Denied pill), and warning's does in both themes.
+/// WindowCheckRingSingleTests pins the list to the tokens.
+let statusInk: [(String, String, String)] = [
+    ("success600.light", "#1E6E32", "#FFFFFF"),
+    ("success600.dark", "#5FB86E", "#26201B"),
+    ("success600.increasedLight", "#1A6B2F", "#FFFFFF"),
+    ("success600.increasedDark", "#5FB86E", "#26201B"),
+    ("warning600.light", "#A84A00", "#FFFFFF"),
+    ("warning600.dark", "#D9822B", "#26201B"),
+    ("warning600.increasedLight", "#A24A07", "#FFFFFF"),
+    ("warning600.increasedDark", "#DC8B3A", "#26201B"),
+    ("danger600.light", "#C81E1E", "#FFFFFF"),
+    ("danger600.dark", "#EB6E5C", "#26201B"),
+    ("danger600.increasedLight", "#C41D1D", "#FFFFFF"),
+    ("danger600.increasedDark", "#EC7C6D", "#26201B"),
+]
+
+/// 41 points on each of those lines.
+let statusLines: [RGB] = statusInk.flatMap { _, ink, card -> [RGB] in
+    guard let to = rgb(hex: ink), let from = rgb(hex: card) else { return [] }
+    return (0...40).map { step in
+        let t = Double(step) / 40
+        return (from.r + (to.r - from.r) * t, from.g + (to.g - from.g) * t, from.b + (to.b - from.b) * t)
+    }
+}
+
+/// The pixels of a picture within deltaE OK 3 of a copper value: how many, and the first one with its copper name. A pixel nearer
+/// to a status colour than to the copper value is that status, not copper; a pixel that is the copper value is always counted.
 func copperPixels(_ shot: Shot) -> (count: Int, sample: String) {
     let copper = copperInk.compactMap { name, hex in rgb(hex: hex).map { (name, $0) } }
     var count = 0, sample = ""
     for y in 0..<shot.height { for x in 0..<shot.width {
         let p = shot.px(x, y)
-        if let hit = copper.first(where: { deltaEOK(p, $0.1) < 3 }) {
-            count += 1
-            if sample.isEmpty { sample = "\(hex(p)) at \(x),\(y) px, near copper \(hit.0)" }
-        }
+        guard let near = copper.map({ (name: $0.0, gap: deltaEOK(p, $0.1)) }).min(by: { $0.gap < $1.gap }), near.gap < 3 else { continue }
+        if statusLines.contains(where: { deltaEOK(p, $0) < near.gap }) { continue }
+        count += 1
+        if sample.isEmpty { sample = "\(hex(p)) at \(x),\(y) px, near copper \(near.name)" }
     } }
     return (count, sample)
 }
@@ -868,6 +897,16 @@ func afterActionStrings(_ t: Target) {
     check("voiceover", theme, "after typing the search field has a button named \"Clear the search\"",
           clear ? "named" : "no such button; field text \"\(read)\", focus \(focusTaken ? "taken" : "not confirmed"), focus now on \(holder); names now: \(names)",
           "\"Clear the search\"", clear)
+    // It is not in the scene's control list, which is what the window holds at launch, so its target is measured here.
+    if let button = t.control("Clear the search") {
+        check("target-size", theme, "\"Clear the search\" accessibility frame", "\(f2(Double(button.frame.width)))x\(f2(Double(button.frame.height))) pt", ">= 24x24 pt",
+              button.frame.width >= 24 && button.frame.height >= 24)
+    }
+
+    // The scene's bar is at 0.6: a role and a value, so a screen reader hears what it is and how far.
+    let bars = descendants(t.window).filter { text($0, "AXRole") == "AXProgressIndicator" }.map { (attr($0, "AXValue") as? NSNumber)?.doubleValue ?? -1 }
+    check("voiceover", theme, "the progress bar is an AXProgressIndicator with its value",
+          bars.isEmpty ? "no AXProgressIndicator" : "values: \(bars.map { "\($0)" }.joined(separator: ", "))", "0.6", bars.contains { abs($0 - 0.6) < 0.001 })
 
     // A spinner built without a label reads the library's "Working". Read from the live tree: macOS exposes
     // the spinning ProgressView as AXBusyIndicator (a bar would be AXProgressIndicator), named by AXDescription.

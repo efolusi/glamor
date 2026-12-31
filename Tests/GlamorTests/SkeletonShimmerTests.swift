@@ -379,8 +379,8 @@ struct SkeletonShimmerTests {
     /// A loop is written in Motion.swift only, and the stale decision of 2026-11-15 (no shimmer) is gone from the skeleton's files.
     @Test func theSkeletonHasNoLoopOfItsOwnAndNoStaleDecision() throws {
         let sources = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Sources/Glamor/macOS")
-        for name in ["Feedback.swift", "SkeletonShimmer.swift"] {
+            .appendingPathComponent("Sources/Glamor")
+        for name in ["macOS/Feedback.swift", "macOS/SkeletonShimmer.swift", "Shapes/SkeletonFace.swift", "iOS/Feedback+iOS.swift"] {
             let text = try String(contentsOf: sources.appendingPathComponent(name), encoding: .utf8)
             #expect(!text.contains("repeatForever"), "\(name): a loop is written in Motion.swift only (scripts/check-motion.sh)")
             #expect(!text.contains("No shimmer"), "\(name): the decision of 2026-11-15 (no shimmer) is replaced")
