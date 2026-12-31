@@ -3,6 +3,7 @@ import AppKit
 import SwiftUI
 import Testing
 @testable import Glamor
+@testable import GlamorGallery
 
 /// Pictures of the app-adoption parts for a person to look at (no baseline, nothing compared): Switch and Checkbox on and off,
 /// ProtectedMark, FormHeader with and without a subtitle, and a 10-row DataTable in a card, in light, dark and both with Increase
@@ -75,6 +76,22 @@ struct ReviewShotsTests {
             }
         }
         try #require(data).write(to: folder.appendingPathComponent("mac-parts-\(mode.name).png"))
+    }
+
+    /// The gallery's `marks` scene, as its window shows it: `mac-marks-scene-<mode>.png`.
+    @Test(.enabled(if: ReviewShotsTests.folder != nil), arguments: ReviewShotsTests.modes)
+    func marksScene(mode: Mode) throws {
+        let folder = try #require(Self.folder)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        var data: Data?
+        NSAppearance(named: mode.appearance)!.performAsCurrentDrawingAppearance {
+            let renderer = ImageRenderer(content: MarksScene().environment(\.colorScheme, mode.dark ? .dark : .light))
+            renderer.scale = 2
+            if let tiff = renderer.nsImage?.tiffRepresentation {
+                data = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:])
+            }
+        }
+        try #require(data).write(to: folder.appendingPathComponent("mac-marks-scene-\(mode.name).png"))
     }
 
     /// The detail panel as Zoyya fills it, beside a strip of window ground so the hairline shows: `mac-detail-panel-<mode>.png`.

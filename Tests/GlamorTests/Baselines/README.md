@@ -77,6 +77,16 @@ scripts/check-snapshots.sh --ios        # the iOS scenes, on a simulator
 
 A failure leaves the new PNG and a diff PNG (red where pixels differ) in `.build/snapshot-failures`. Look at both before you decide: the change is either a bug or the new look.
 
+## In CI
+
+`scripts/check-snapshots.sh --against HEAD^1` renders the Mac scenes of the target branch and of the change on the same runner and compares the two, with the same threshold. Both come from one macOS and one Swift version, so a difference is the change's.
+
+- A scene whose stored baseline is new or changed in the pull request is meant to look different: CI prints "not compared" for it. The release gate compares it with the stored file.
+- A new scene with no stored baseline fails.
+- A change that touches no Swift source, test or baseline renders nothing.
+- The artifact `snapshots` holds the rendered PNGs and, after a failure, the diff PNGs.
+- What CI does not see: these stored files being out of date, and the iOS scenes. The first is the release gate's step `snapshots`; the second runs by hand (`--ios`).
+
 ## Regenerate
 
 ```
@@ -96,7 +106,7 @@ A pixel counts as different when one of its red, green, blue or alpha values is 
 - Measured on 2026-11-29 on macOS 27.2 with Swift 6.4.2, and for iOS on the iPhone 18 Pro simulator with iOS 27.2: two renders of every scene on the same machine differ in no pixel over the 8 steps; the largest step found is 1 of 255 on the Mac and 0 on iOS (anti-aliasing and gamma rounding). So 8 steps leaves a margin of eight times the noise that was measured.
 - 8 steps is also well below a real change: a token colour moves a flat area by far more than 8 steps, and a missing ring, a moved edge or a changed word flips pixels from the background to the ink, a step of 100 or more.
 - 0.2% (some 260 pixels of the 132,210 in `mac-kit-light-phone`, some 160 of `mac-marks-light-phone`) lets a text edge shift by a pixel after an OS update without a red gate, and fails a moved row, a lost ring or a changed block of colour. A change smaller than about 260 pixels passes: the unit tests and the window check carry those.
-- What was not measured: another macOS or Swift version. CI's runner has macOS 26 and Swift 6.3.3; whether its text edges stay within 8 steps is not known. That is why CI does not compare. To move the comparison into CI: record on the runner (upload the rendered PNGs as an artifact from a run with `GLAMOR_SNAPSHOT_RECORD=1`), compare with the numbers it prints, and only then add the step.
+- What was not measured: another macOS or Swift version. CI's runner has macOS 26 and Swift 6.3.3; whether its text edges stay within 8 steps of these files is not known. So CI does not compare with these files (section "In CI").
 - Mutation check, 2026-11-29: with `mac-kit-light-phone.png` replaced by the dark baseline, the comparison fails (171,344 of 172,770 pixels differ, largest step 255), writes the rendered PNG and the diff PNG to `.build/snapshot-failures` and exits 1; the other seven scenes still pass.
 
 ## iOS

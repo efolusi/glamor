@@ -20,6 +20,7 @@ scripts/check-motion.sh
 python3 scripts/motion-lines.py    # each card's Motion line names the tokens its view uses
 python3 scripts/tokens-json.py --check
 scripts/vendor-tokens.sh --check
+python3 scripts/check-web.py    # the web component lists, types and variables agree (--write updates the two copies of the list)
 python3 scripts/check-docs.py   # no internal numbers, one token namespace, cards and layout list complete
 swift test
 scripts/test-ios.sh   # the iOS-only tests on a simulator; it refuses (exit 2) when this Mac has none
@@ -33,9 +34,35 @@ To see the components in a real Mac window, run `swift run GlamorGallery`: a Car
 
 To look at the components in light and dark, render the snapshot galleries to a folder: `GLAMOR_SNAPSHOT_DIR=/tmp/shots swift test --filter SnapshotTests` on the Mac, and `TEST_RUNNER_GLAMOR_SNAPSHOT_DIR=/tmp/shots xcodebuild test -scheme Glamor-Package -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -only-testing:GlamorTests/SnapshotTestsIOS` for iOS. A normal test run skips them.
 
-The same scenes are stored as baselines (`Tests/GlamorTests/Baselines`) and compared by `scripts/check-snapshots.sh`, a step of the release gate. After a change that moves pixels on purpose, run `scripts/check-snapshots.sh --record`, look at the changed PNGs and commit them with the change (`Tests/GlamorTests/Baselines/README.md` says how, and what the threshold is).
+The same scenes are stored as baselines (`Tests/GlamorTests/Baselines`) and compared by `scripts/check-snapshots.sh`, a step of the release gate. CI compares a change's scenes with the target branch's instead, both rendered on the runner. After a change that moves pixels on purpose, run `scripts/check-snapshots.sh --record`, look at the changed PNGs and commit them with the change (`Tests/GlamorTests/Baselines/README.md` says how, and what the threshold is).
 
 `design-preview.py` loads React from jsDelivr (needs network). Output is under `build/` (gitignored).
+
+## Release gate
+
+Before a tag, every step below has passed on the tagged commit. CI runs what a runner can; `scripts/release-gate.sh` runs its steps on a Mac and writes `release-report.md`.
+
+| Step | Command | CI | `release-gate.sh` |
+|---|---|---|---|
+| Vendored tokens match their tag | `scripts/vendor-tokens.sh --check` | Every run | `vendor-tokens` |
+| The newest design-tokens release is pinned | `scripts/vendor-tokens.sh --latest` | Release pull request; a warning on main | `tokens-latest` |
+| `tokens.json` holds the Swift values | `scripts/tokens-json.py --check` | Every run | `tokens-json` |
+| Colours, sizes, motion | `scripts/check-colors.sh`, `check-sizes.sh`, `check-motion.sh` | Every run | `check-colors`, `check-sizes`, `check-motion` |
+| Motion lines of the cards | `scripts/motion-lines.py` | Every run | `motion-lines` |
+| Public API and its changelog entry | `scripts/check-api.sh` | Every run | No |
+| Component pages, docs | `scripts/component-pages.py`, `scripts/check-docs.py` | Every run | No |
+| Web preview and its lists | `scripts/check-web.py`, `scripts/design-preview.py --no-open` | Every run | No |
+| Unit and integration tests | `swift test` | Every run | `swift-test` |
+| Generic iOS build | `xcodebuild build` | Every run | `ios-build` |
+| iOS tests on a simulator | `scripts/test-ios.sh` | Every run | `ios-test` |
+| Mac scenes | `scripts/check-snapshots.sh` | Every run, against the target branch (`--against`) | `snapshots`, against the stored baselines |
+| A consumer builds | `scripts/check-consumer.sh` | Every run | `consumer-build` |
+| Size of the Mac library and `bundle.js` | `scripts/check-budget.sh` | Every run | No |
+| Window check | `scripts/check-window.sh` | No | `window-check` |
+
+The window check stays on a Mac: it needs a logged-in session with Accessibility and Screen Recording permission. It reads the real window: Tab order, focus rings, spoken names, and the four controls only AppKit draws. Keep `release-report.md`, which names the scenes that ran, and `window-check.log` with the release.
+
+Not measured by any step: the size of the iOS build, the iOS scenes (`scripts/check-snapshots.sh --ios`, by hand), and how the web cards look (no stored pictures).
 
 ## Rules
 
@@ -49,7 +76,7 @@ The same scenes are stored as baselines (`Tests/GlamorTests/Baselines`) and comp
 ## Before a PR
 
 - [ ] `python3 scripts/design-preview.py --no-open` succeeds
-- [ ] Color / size / motion checks, `scripts/check-docs.py`, `scripts/vendor-tokens.sh --check` and `swift test` pass
+- [ ] Color / size / motion checks, `scripts/check-web.py`, `scripts/check-docs.py`, `scripts/vendor-tokens.sh --check` and `swift test` pass
 - [ ] Light and dark still work when the change is theme-sensitive
 - [ ] No secrets or `.env` files
 - [ ] `ARCHITECTURE.md` / `README.md` updated if you moved a public path

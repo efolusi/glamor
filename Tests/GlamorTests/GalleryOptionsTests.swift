@@ -1,6 +1,7 @@
 #if os(macOS)
-import Foundation
+import AppKit
 import Glamor
+import SwiftUI
 import Testing
 @testable import GlamorGallery
 
@@ -42,6 +43,16 @@ struct GalleryOptionsTests {
         #expect(GalleryScenes.all.map(\.name) == ["components", "sidebar-a", "sidebar-b", "profile", "marks", "verdict", "fold", "detail", "readout", "connection", "appkit"])
         #expect(GalleryScenes.named("marks") != nil)
         #expect(GalleryScenes.fallback.name == "components", "no --scene still shows the components scene")
+    }
+
+    /// The protected mark, a checkbox off and on, and the destructive button are in the gallery, under the marks.
+    @MainActor @Test func theMarksSceneShowsTheSmallParts() async {
+        let scene = HostedScene(MarksScene(), size: CGSize(width: 460, height: 340))
+        await scene.settle()
+        #expect(scene.node(named: ProtectedMark().label) != nil, "the tree:\n\(scene.dump())")
+        #expect(scene.node(named: Words.text("toggle.title"), role: .checkBox)?.value == "0", "the tree:\n\(scene.dump())")
+        #expect(scene.node(named: Words.text("switch.title"), role: .checkBox)?.value == "1", "the tree:\n\(scene.dump())")
+        #expect(scene.node(named: Words.text("action.remove"), role: .button) != nil, "the tree:\n\(scene.dump())")
     }
 
     /// A scene the gallery can show with no list in the window check would stop `check-window.sh` with "unknown scene".

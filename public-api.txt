@@ -278,8 +278,7 @@ FormHeader :: public var body: some View  [os(macOS)]
 FormPage :: @ViewBuilder public var content: () -> Content  [os(macOS)]
 FormPage :: public init(@ViewBuilder content: @escaping () -> Content)  [os(macOS)]
 FormPage :: public var body: some View  [os(macOS)]
-G :: enum Motion  [os(iOS)]
-G :: enum Motion  [os(macOS)]
+G :: enum Motion
 G :: public enum Dot  [os(iOS)]
 G :: public enum Dot  [os(macOS)]
 G :: public enum Font  [os(iOS)]
@@ -461,22 +460,24 @@ G.Line :: public static let hair: CGFloat  [os(iOS)]
 G.Line :: public static let hair: CGFloat  [os(macOS)]
 G.Line :: public static let strong: CGFloat  [os(iOS)]
 G.Line :: public static let strong: CGFloat  [os(macOS)]
-G.Motion :: @MainActor public static var systemReducesMotion: Bool  [os(macOS)]
-G.Motion :: public static func animation(_ token: PhoneMotion.Token, reduceMotion: Bool) -> Animation  [os(iOS)]
-G.Motion :: public static let base: Animation  [os(iOS)]
-G.Motion :: public static let base: Animation  [os(macOS)]
-G.Motion :: public static let clickGuard: Duration  [os(macOS)]
-G.Motion :: public static let confirmHold: Duration  [os(macOS)]
-G.Motion :: public static let fast: Animation  [os(iOS)]
-G.Motion :: public static let fast: Animation  [os(macOS)]
-G.Motion :: public static let isOff = ProcessInfo.processInfo.environment[""] != nil  [os(macOS)]
-G.Motion :: public static let noticeHold: Duration  [os(macOS)]
-G.Motion :: public static let progress: Animation  [os(macOS)]
-G.Motion :: public static let shift: CGFloat  [os(macOS)]
-G.Motion :: public static let skeletonPeriod: Duration  [os(macOS)]
-G.Motion :: public static let slow: Animation  [os(macOS)]
-G.Motion :: public static let spinnerDelay: Duration  [os(macOS)]
-G.Motion :: public static let spinnerHold: Duration  [os(macOS)]
+G.Motion :: @MainActor public static var systemReducesMotion: Bool
+G.Motion :: public static func animation(_ token: MotionToken, reduceMotion: Bool) -> Animation
+G.Motion :: public static let base: Animation
+G.Motion :: public static let clickGuard: Duration
+G.Motion :: public static let confirmHold: Duration
+G.Motion :: public static let enterScaleLg: CGFloat
+G.Motion :: public static let enterScaleSm: CGFloat
+G.Motion :: public static let fast: Animation
+G.Motion :: public static let isOff = ProcessInfo.processInfo.environment[""] != nil
+G.Motion :: public static let modal: Animation
+G.Motion :: public static let noticeHold: Duration
+G.Motion :: public static let progress: Animation
+G.Motion :: public static let shift: CGFloat
+G.Motion :: public static let shiftXl: CGFloat
+G.Motion :: public static let skeletonPeriod: Duration
+G.Motion :: public static let slow: Animation
+G.Motion :: public static let spinnerDelay: Duration
+G.Motion :: public static let spinnerHold: Duration
 G.Opacity :: public static func banner(_ contrast: ColorSchemeContrast) -> Double  [os(iOS)]
 G.Opacity :: public static func banner(_ contrast: ColorSchemeContrast) -> Double  [os(macOS)]
 G.Opacity :: public static func pill(_ contrast: ColorSchemeContrast) -> Double  [os(iOS)]
@@ -621,7 +622,7 @@ G.Width :: public static let time: CGFloat  [os(macOS)]
 G.Width :: public static let windowDefault: CGFloat  [os(macOS)]
 G.Width :: public static let windowMin: CGFloat  [os(macOS)]
 GHaptic :: case selection, fast, base, success, warning, error
-GHaptic :: init(_ token: PhoneMotion.Token)  [os(iOS)]
+GHaptic :: init(_ token: MotionToken)  [os(iOS)]
 GHaptic :: public func resolved(reduceMotion: Bool) -> GHaptic
 GlamorTokens :: public enum Color
 GlamorTokens :: public enum Compact
@@ -1120,12 +1121,13 @@ MoreMenu :: public var help: String  [os(macOS)]
 MoreMenu :: public var label: String?  [os(macOS)]
 MoreMenu :: public var size: CGFloat  [os(macOS)]
 MoreMenuWords :: public static func label(_ subject: String?) -> String  [os(macOS)]
-MotionToken :: case fast, base, slow, progress  [os(macOS)]
-MotionToken :: public func animation(reduceMotion: Bool) -> Animation?  [os(macOS)]
-MotionTransition :: case appear(from: VerticalEdge)  [os(macOS)]
-MotionTransition :: case drawer  [os(macOS)]
-MotionTransition :: case fade  [os(macOS)]
-MotionTransition :: public func transition(reduceMotion: Bool) -> AnyTransition  [os(macOS)]
+MotionToken :: case fast, base, slow, modal, progress
+MotionToken :: public func animation(reduceMotion: Bool) -> Animation?
+MotionToken :: public func exit(reduceMotion: Bool) -> Animation?
+MotionTransition :: case appear(from: VerticalEdge)
+MotionTransition :: case drawer
+MotionTransition :: case fade
+MotionTransition :: public func transition(reduceMotion: Bool) -> AnyTransition
 OutputText :: public init(text: String, color: Color = G.text)  [os(macOS)]
 OutputText :: public let text: String  [os(macOS)]
 OutputText :: public var body: some View  [os(macOS)]
@@ -1149,7 +1151,6 @@ ParentChain :: public static let rowGap: CGFloat
 ParentChain :: public var body: some View
 ParentChain.Entry :: case notRecorded
 ParentChain.Entry :: case path(String)
-PhoneMotion :: public enum Token: Sendable  [os(iOS)]
 PhoneMotion :: public static func holdLeft(shownFor: Duration) -> Duration  [os(iOS)]
 PhoneMotion :: public static func seconds(_ token: Token, reduceMotion: Bool) -> TimeInterval  [os(iOS)]
 PhoneMotion :: public static func travels(_ token: Token, reduceMotion: Bool) -> Bool  [os(iOS)]
@@ -1158,7 +1159,7 @@ PhoneMotion :: public static let confirmHold: Duration  [os(iOS)]
 PhoneMotion :: public static let fast: TimeInterval  [os(iOS)]
 PhoneMotion :: public static let loadingDelay: Duration  [os(iOS)]
 PhoneMotion :: public static let loadingHold: Duration  [os(iOS)]
-PhoneMotion.Token :: case fast, base  [os(iOS)]
+PhoneMotion :: public typealias Token  [os(iOS)]
 Pill :: @ViewBuilder public var body: some View  [os(iOS)]
 Pill :: @ViewBuilder public var body: some View  [os(macOS)]
 Pill :: public init(mark: PlanMark)  [os(iOS)]
@@ -1459,7 +1460,7 @@ View :: func accentTheme(_ theme: AccentTheme) -> some View
 View :: func announcesFailure(_ text: String?) -> some View  [os(iOS)]
 View :: func card(padding: CGFloat = 0, hover: Bool = false, pressed: Bool = false) -> some View  [os(macOS)]
 View :: func chipButton(selected: Bool) -> some View  [os(macOS)]
-View :: func clickGuard() -> some View  [os(macOS)]
+View :: func clickGuard() -> some View
 View :: func closesOnEscape(_ action: @escaping () -> Void) -> some View  [os(macOS)]
 View :: func focusFed() -> some View  [os(iOS)]
 View :: func focusFed() -> some View  [os(macOS)]
@@ -1468,10 +1469,9 @@ View :: func focusRing(_ radius: CGFloat, isFocused: Bool) -> some View  [os(mac
 View :: func focusRingCapsule() -> some View  [os(macOS)]
 View :: func focusRingCapsule(isFocused: Bool) -> some View  [os(macOS)]
 View :: func focusRingInside(radius: CGFloat = 0) -> some View  [os(macOS)]
-View :: func gAnimation<V: Equatable>(_ token: MotionToken, value: V) -> some View  [os(macOS)]
-View :: func gAnimation<V: Equatable>(_ token: PhoneMotion.Token, value: V) -> some View  [os(iOS)]
+View :: func gAnimation<V: Equatable>(_ token: MotionToken, value: V) -> some View
 View :: func gHaptic<T: Equatable>(_ haptic: GHaptic, trigger: T) -> some View
-View :: func gTransition(_ kind: MotionTransition) -> some View  [os(macOS)]
+View :: func gTransition(_ kind: MotionTransition) -> some View
 View :: func ghostButton(compact: Bool = false, square: Bool = false, size: CGFloat? = nil, wide: Bool = false) -> some View  [os(macOS)]
 View :: func glassBar(edge: VerticalEdge = .top) -> some View
 View :: func glassButton(compact: Bool = false) -> some View  [os(macOS)]
@@ -1518,8 +1518,8 @@ public enum HoverGround: Sendable  [os(macOS)]
 public enum IncreasedContrast  [os(macOS)]
 public enum LoadingTiming  [os(macOS)]
 public enum MoreMenuWords  [os(macOS)]
-public enum MotionToken: Sendable  [os(macOS)]
-public enum MotionTransition: Sendable  [os(macOS)]
+public enum MotionToken: Sendable
+public enum MotionTransition: Sendable
 public enum PhoneMotion  [os(iOS)]
 public enum PlanMark: Sendable, CaseIterable
 public enum ProfileCardStyle: Sendable  [os(macOS)]

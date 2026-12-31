@@ -8,7 +8,8 @@ enum GalleryScenes {
         NSHostingView(rootView: ComponentsScene().accentTheme(Options.accent))
     }
 
-    static let marks = GalleryScene(name: "marks", size: CGSize(width: 460, height: 260)) {
+    /// The Pro and Soon marks, then the protected mark, the checkbox and the destructive button.
+    static let marks = GalleryScene(name: "marks", size: CGSize(width: 460, height: 340)) {
         NSHostingView(rootView: MarksScene().accentTheme(Options.accent))
     }
 

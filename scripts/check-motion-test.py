@@ -39,7 +39,7 @@ class CheckMotionTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
     def test_the_files_that_hold_the_tokens_pass(self):
-        for name in ("macOS/Motion.swift", "iOS/Motion+iOS.swift", "iOS/PhoneMotion+iOS.swift"):
+        for name in ("Motion/Motion.swift", "iOS/Motion+iOS.swift", "iOS/PhoneMotion+iOS.swift"):
             code, out = check({name: "static let fast: Animation = .easeOut(duration: 0.12)\n.transition(.opacity)\n"})
             self.assertEqual(code, 0, out)
 

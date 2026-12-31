@@ -2,8 +2,15 @@
 
 ## Unreleased
 
-No public API change.
+Semver level: MINOR. New public values and names. A `switch` over `MotionToken` with no `default` needs the new case `modal`; on iOS so does one over `PhoneMotion.Token`, which is now `MotionToken` and also has `slow` and `progress`.
 
+- **New: the rest of the shared motion scale in `G.Motion`.** `modal` (400 ms, a spring with bounce 0), `shiftXl` (32), `enterScaleSm` (0.97) and `enterScaleLg` (0.98), and `MotionToken.exit(reduceMotion:)`: design-tokens' exit curve, one step shorter than the enter. All read the vendored tokens. No Glamor part uses them yet, so nothing moves differently.
+- **New on iPhone and iPad: `G.Motion` has the Mac's shape.** `slow`, `progress`, `shift`, the waits, `isOff`, `systemReducesMotion`, `MotionToken`, `MotionTransition`, `.gTransition(_:)` and `.clickGuard()` are there too, from one file (`Sources/Glamor/Motion/Motion.swift`). `PhoneMotion` reads the vendored values instead of typed ones; every value stays. `.gAnimation(_:value:)` on iOS takes a `MotionToken`, and draws nothing moving in a debug snapshot, as on the Mac.
+- **New on the Mac: `G.Motion.animation(_:reduceMotion:)`,** as iOS has it.
+- **Previews: the skeleton moves.** The HTML cards' skeleton has the Swift one's band, 1.6 s a turn, and pulses in place with reduced motion.
+- **Previews: one list of web components.** `api` in `components/bundle.js` is the list; `scripts/check-web.py` writes and checks its two copies. The bundle's first line lacked 7 of the 56 components.
+- **Gallery:** the scene `marks` also shows `ProtectedMark`, `Checkbox` off and on, and a destructive button.
+- **Inside Glamor: CI runs more of the release gate:** the consumer build, the Mac scenes against the target branch's, and on a release pull request the newest design-tokens release. CONTRIBUTING lists every step and where it runs.
 - **Fix (iOS): `ListSkeleton` moves.** Its bars sweep as on the Mac, and pulse in place with Reduce Motion (#156).
 - **Fix (Mac): `ProgressBar` is a progress indicator for VoiceOver**, with its value from 0 to 1, which VoiceOver says as a percentage in its own language. Before, it had a value and no role (#113).
 - **Fix (Mac): larger clear buttons.** 24 points in a filter field and 28 in the search bar, with the glyph where it was (#112).

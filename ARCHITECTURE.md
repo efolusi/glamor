@@ -9,14 +9,15 @@ This is the one list of the repository's folders; `scripts/check-docs.py` fails 
 | Path | What it is |
 |---|---|
 | `tokens.json` | The tokens the HTML preview cards read (color, type, space, motion), with values written from the Swift tokens by `scripts/tokens-json.py`; Swift reads the values vendored from Design Tokens in `Sources/Glamor/Generated/` |
-| `design-system.json` | The list of components and scenes the preview and the component pages read |
+| `design-system.json` | The name, the library versions and the asset groups of the web preview; `scripts/check-web.py` compares them with what the preview loads |
 | `public-api.txt` | Every public symbol of the library and its platform (`scripts/public-api.py` writes it; CI compares) |
 | `assets/` | Brand files: `glamor.svg`, the logo (one colour, shape only; paint it through a CSS mask). The marks of all Efolusi products come from `efolusi/efolusi` (`public/<product>.svg`) |
-| `components/` | Flat HTML preview cards, one folder per part (`components/<Name>/README.md` and `preview.html`), and the shared `bundle.js`, `bundle.css` and `index.d.ts` |
+| `components/` | Flat HTML preview cards, one folder per part (`components/<Name>/README.md` and `preview.html`), and the shared `bundle.js`, `bundle.css` and `index.d.ts`. The one list of web components is `api` at the end of `bundle.js`; `scripts/check-web.py --write` writes its two copies |
 | `guidelines/` | The guides: [consuming.md](guidelines/consuming.md) for an app that uses Glamor, overview, iconography, ecosystem, quality review |
 | `Package.swift` | The `Glamor` library for macOS 15 and iOS 18, and the `GlamorGallery` app |
 | `Sources/Glamor/macOS/` | The Mac parts and tokens (`Tokens.swift` holds `G`) |
 | `Sources/Glamor/iOS/` | The iPhone and iPad parts and tokens; every file ends in `+iOS` |
+| `Sources/Glamor/Motion/` | `G.Motion`, its tokens and modifiers, on both platforms |
 | `Sources/Glamor/Places/` | The place registry: one list for the sidebar, ⌘K and the phone tabs, and the sidebar count; Foundation only, the app holds the data |
 | `Sources/Glamor/Marks/` | Small marks on both platforms: `PlanMark`, `VerdictPill`, `FoldChip` |
 | `Sources/Glamor/Text/` | Text parts on both platforms: `DisplayText`, the table position readout |
