@@ -31,7 +31,7 @@ What waits on what:
 
 ## How Glamor consumes design-tokens
 
-1. design-tokens owns `tokens.json`. Glamor stops keeping its own copy.
+1. design-tokens owns the shared values. Glamor's root `tokens.json` feeds the preview cards only, and `scripts/tokens-json.py` writes its values from the Swift tokens.
 2. A design-tokens generator writes `tokens/native/GlamorTokens.swift`: plain values only (hex `UInt32` light/dark/increased-contrast sets, sizes, durations). No AppKit, UIKit, or SwiftUI imports.
 3. Glamor vendors that file into `Sources/Glamor/Generated/` with a script and a check that fails when it is stale.
 4. Glamor's own `Tokens.swift` turns those values into `Color` and layout constants per platform (AppKit on Mac, UIKit on iPhone and iPad).
@@ -65,7 +65,7 @@ Most parts are Mac parts today ([guidelines/consuming.md](guidelines/consuming.m
 | 4 | Add `Package.swift` and the `Glamor` library | glamor | done | |
 | 5 | Remove `KomandoKit` / `KomandoMobileCore` imports | glamor | done | |
 | 6 | Merge `K` and `MK` into one namespace (`G`; motion helpers `gAnimation`, `gTransition`, `withGAnimation`) | glamor | done | |
-| 7 | Vendor generated tokens (done: `scripts/vendor-tokens.sh`, design-tokens v0.7.0, pinned to the tag commit; every new tag is re-vendored here and in Meridian before either releases, see the [rule](https://github.com/efolusi/design-tokens/blob/main/docs/consumers.md#releasing-a-new-version)); wire `G` to them through the Komando override; remove the root `tokens.json` copy | glamor | open | 9 (override file in komando-apps); `tokens.json` stays while `design-preview.py` reads it |
+| 7 | Vendor generated tokens (done: `scripts/vendor-tokens.sh`, which names the tag and pins its commit; every new tag is re-vendored here and in Meridian before either releases, see the [rule](https://github.com/efolusi/design-tokens/blob/main/docs/consumers.md#releasing-a-new-version)); wire `G` to them through the Komando override; the root `tokens.json` has no value of its own (done: `scripts/tokens-json.py`; it stays because `design-preview.py` reads it) | glamor | open | 9 (override file in komando-apps) |
 | 8 | Unit tests that build on macOS and the iOS Simulator | glamor | done | |
 | 9 | komando-apps Mac app uses Glamor | komando-apps | open | 5, 6 |
 | 10 | komando-apps iPhone and iPad app uses Glamor | komando-apps | open | 5, 6 |

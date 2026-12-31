@@ -6,7 +6,7 @@ Glamor is licensed under Apache-2.0. HTML cards under `components/` run through 
 
 Keep the shallow root. `tokens.json`, `components/`, `assets/`, and `Sources/` are the public contract. Do not reintroduce `design/`.
 
-Token values come from Design Tokens: `scripts/vendor-tokens.sh` writes `Sources/Glamor/Generated/GlamorTokens.swift` from a pinned tag, and `Sources/Glamor/macOS/Tokens.swift` and `Sources/Glamor/iOS/Tokens+iOS.swift` turn them into `G`. A shared token is changed in [Design Tokens](https://github.com/efolusi/design-tokens), never here. The root `tokens.json` feeds the HTML preview.
+Token values come from Design Tokens: `scripts/vendor-tokens.sh` writes `Sources/Glamor/Generated/GlamorTokens.swift` from a pinned tag, and `Sources/Glamor/macOS/Tokens.swift` and `Sources/Glamor/iOS/Tokens+iOS.swift` turn them into `G`. A shared token is changed in [Design Tokens](https://github.com/efolusi/design-tokens), never here. The root `tokens.json` feeds the HTML preview; `scripts/tokens-json.py` writes its values from the Swift tokens.
 
 Preview cards stay flat: `components/<Name>/preview.html`. Every card has a `README.md` and a `preview.html`, and its README has a `**Scope:**` line under the title: general, for any app, or the one app whose screen it draws. A new folder gets its row in the layout list of [ARCHITECTURE.md](ARCHITECTURE.md#layout).
 
@@ -17,6 +17,8 @@ python3 scripts/design-preview.py --no-open
 scripts/check-colors.sh
 scripts/check-sizes.sh
 scripts/check-motion.sh
+python3 scripts/motion-lines.py    # each card's Motion line names the tokens its view uses
+python3 scripts/tokens-json.py --check
 scripts/vendor-tokens.sh --check
 python3 scripts/check-docs.py   # no internal numbers, one token namespace, cards and layout list complete
 swift test
@@ -37,7 +39,7 @@ The same scenes are stored as baselines (`Tests/GlamorTests/Baselines`) and comp
 
 ## Rules
 
-- Neutrals carry the interface; color is for status only.
+- Neutrals carry the interface; color marks the accent (the main action, links, focus, selection, progress), a status, or a kind of item on its icon tile.
 - One primary action per screen.
 - Tokens only: no literal colors or sizes outside `Sources/Glamor`.
 - SF Symbols by name unless `guidelines/iconography.md` says otherwise.

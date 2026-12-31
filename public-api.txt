@@ -5,7 +5,7 @@ AccentTheme :: public init?(lightHex: String, darkHex: String)
 AccentTheme :: public let dark: RGBA
 AccentTheme :: public let family: Family
 AccentTheme :: public let light: RGBA
-AccentTheme :: public static let copper
+AccentTheme :: public static let copper: AccentTheme
 AccentTheme :: public struct Family: Equatable, Sendable
 AccentTheme :: public typealias ColorPair
 AccentTheme :: public typealias RGBA
@@ -20,17 +20,17 @@ AccentTheme :: public var subtle: Color
 AccentTheme :: public var subtleFg: Color
 AccentTheme :: public var text: Color
 AccentTheme.Family :: public let fill, hover, pressed, subtle, subtleBorder, subtleFg, text, edge, focus, onFill: ColorPair
-Appearance :: case light = "", dark = ""  [os(macOS)]
+Appearance :: case light = "Light", dark = "Dark"  [os(macOS)]
 Appearance :: public static func start(stored: String?, deviceIsDark: Bool) -> Appearance  [os(macOS)]
 Appearance :: public var id: String  [os(macOS)]
 Appearance :: public var scheme: ColorScheme  [os(macOS)]
 BackLink :: public init(_ parent: String, current: String? = nil, action: @escaping () -> Void)
 BackLink :: public let current: String?
 BackLink :: public let parent: String
-BackLink :: public static let crumbGap  [os(macOS)]
-BackLink :: public static let iconGap
-BackLink :: public static let minHeight  [!(os(macOS))]
-BackLink :: public static let minHeight  [os(macOS)]
+BackLink :: public static let crumbGap = G.Space.s12  [os(macOS)]
+BackLink :: public static let iconGap = G.Space.labelIcon
+BackLink :: public static let minHeight = G.Height.control32  [os(macOS)]
+BackLink :: public static let minHeight = G.touch  [!(os(macOS))]
 BackLink :: public var body: some View  [!(os(macOS))]
 BackLink :: public var body: some View  [os(macOS)]
 Banner :: @ViewBuilder public var actions: () -> Actions  [os(macOS)]
@@ -102,7 +102,7 @@ DataTableColumn :: public var sortable: Bool  [os(macOS)]
 DataTableColumn :: public var width: CGFloat?  [os(macOS)]
 DataTableKeys :: public enum Move: Sendable  [os(macOS)]
 DataTableKeys :: public static func next(_ move: Move, from: Int?, count: Int) -> Int?  [os(macOS)]
-DataTableKeys :: public static let page  [os(macOS)]
+DataTableKeys :: public static let page: Int  [os(macOS)]
 DataTableKeys.Move :: case up, down, first, last, pageUp, pageDown  [os(macOS)]
 DataTableSort :: public func apply<Item>(_ items: [Item], key: (Item, String) -> String?) -> [Item]  [os(macOS)]
 DataTableSort :: public func toggled(_ column: String) -> DataTableSort  [os(macOS)]
@@ -113,9 +113,9 @@ DataTableSort :: public var column: String  [os(macOS)]
 DecisionChain :: public init(verdict: VerdictPill.Verdict, steps: [DecisionStep])
 DecisionChain :: public let steps: [DecisionStep]
 DecisionChain :: public let verdict: VerdictPill.Verdict
-DecisionChain :: public static let iconGap
-DecisionChain :: public static let iconSide
-DecisionChain :: public static let rowGap
+DecisionChain :: public static let iconGap = G.Space.labelIcon
+DecisionChain :: public static let iconSide = G.Icon.md
+DecisionChain :: public static let rowGap = G.Space.s12
 DecisionChain :: public var body: some View
 DecisionStep :: public enum Role: Sendable, CaseIterable
 DecisionStep :: public init(symbol: String, title: String, detail: String? = nil, key: String? = nil, role: Role)
@@ -220,13 +220,13 @@ ExplainBox :: public let link: String?
 ExplainBox :: public let symbol: String
 ExplainBox :: public let text: String
 ExplainBox :: public let title: String
-ExplainBox :: public static let horizontalPadding
-ExplainBox :: public static let iconGap
-ExplainBox :: public static let iconSide
-ExplainBox :: public static let linkMinHeight  [!(os(macOS))]
-ExplainBox :: public static let linkMinHeight  [os(macOS)]
-ExplainBox :: public static let radius
-ExplainBox :: public static let verticalPadding
+ExplainBox :: public static let horizontalPadding = G.Space.s12
+ExplainBox :: public static let iconGap = G.Space.labelIcon
+ExplainBox :: public static let iconSide = G.Icon.md
+ExplainBox :: public static let linkMinHeight = G.Height.control24  [os(macOS)]
+ExplainBox :: public static let linkMinHeight = G.touch  [!(os(macOS))]
+ExplainBox :: public static let radius = G.Radius.r8
+ExplainBox :: public static let verticalPadding: CGFloat
 ExplainBox :: public var body: some View
 FailureLine :: public init(text: String)  [os(iOS)]
 FailureLine :: public let text: String  [os(iOS)]
@@ -239,7 +239,7 @@ FieldBox :: public var focused: Bool  [os(macOS)]
 FilterField :: @Binding public var text: String  [os(macOS)]
 FilterField :: public init(placeholder: String, text: Binding<String>)  [os(macOS)]
 FilterField :: public let placeholder: String  [os(macOS)]
-FilterField :: public static let symbol  [os(macOS)]
+FilterField :: public static let symbol: String  [os(macOS)]
 FilterField :: public var body: some View  [os(macOS)]
 FocusRing :: public func body(content: Content) -> some View  [os(macOS)]
 FocusRing :: public init(radius: CGFloat, capsule: Bool = false, inside: Bool = false, isFocused: Bool? = nil)  [os(macOS)]
@@ -251,12 +251,12 @@ FoldChip :: public init(count: Int, isOpen: Bool = false)
 FoldChip :: public let count: Int
 FoldChip :: public let isOpen: Bool
 FoldChip :: public static func spoken(_ count: Int, isOpen: Bool = false, language: String? = nil) -> String
-FoldChip :: public static let iconGap
-FoldChip :: public static let iconSide
-FoldChip :: public static let leadingPadding
-FoldChip :: public static let minHeight  [os(macOS)]
-FoldChip :: public static let trailingPadding
-FoldChip :: public static let verticalPadding  [!(os(macOS))]
+FoldChip :: public static let iconGap = G.Space.markIcon
+FoldChip :: public static let iconSide = G.Icon.sm
+FoldChip :: public static let leadingPadding = G.Space.pillIconSide
+FoldChip :: public static let minHeight = G.Height.pill  [os(macOS)]
+FoldChip :: public static let trailingPadding = G.Space.s8
+FoldChip :: public static let verticalPadding = G.Space.s2  [!(os(macOS))]
 FoldChip :: public var body: some View
 FormField :: @ViewBuilder public var content: () -> Content  [os(macOS)]
 FormField :: public init(label: String, help: String = "", @ViewBuilder content: @escaping () -> Content)  [os(macOS)]
@@ -306,104 +306,104 @@ G :: public enum Space  [os(macOS)]
 G :: public enum Tile  [os(iOS)]
 G :: public enum Tile  [os(macOS)]
 G :: public enum Width  [os(macOS)]
-G :: public static let accent  [os(iOS)]
-G :: public static let accent  [os(macOS)]
-G :: public static let accentEdge  [os(iOS)]
-G :: public static let accentEdge  [os(macOS)]
-G :: public static let accentFg  [os(iOS)]
-G :: public static let accentFg  [os(macOS)]
-G :: public static let accentHover  [os(macOS)]
-G :: public static let accentPressed  [os(macOS)]
-G :: public static let accentSubtle  [os(iOS)]
-G :: public static let accentSubtle  [os(macOS)]
-G :: public static let accentText  [os(iOS)]
-G :: public static let accentText  [os(macOS)]
-G :: public static let avatar  [os(iOS)]
-G :: public static let avatar  [os(macOS)]
-G :: public static let body  [os(iOS)]
-G :: public static let bodyStrong  [os(iOS)]
-G :: public static let border  [os(iOS)]
-G :: public static let border  [os(macOS)]
-G :: public static let borderFill  [os(macOS)]
-G :: public static let caption  [os(iOS)]
-G :: public static let captionStrong  [os(iOS)]
-G :: public static let card  [os(iOS)]
-G :: public static let card  [os(macOS)]
-G :: public static let cardHover  [os(macOS)]
-G :: public static let controlEdge  [os(iOS)]
-G :: public static let controlEdge  [os(macOS)]
-G :: public static let danger  [os(iOS)]
-G :: public static let danger  [os(macOS)]
-G :: public static let field  [os(iOS)]
-G :: public static let field  [os(macOS)]
-G :: public static let focus  [os(macOS)]
-G :: public static let headline  [os(iOS)]
-G :: public static let icon  [os(iOS)]
-G :: public static let link  [os(iOS)]
-G :: public static let link  [os(macOS)]
+G :: public static let accent: Color  [os(iOS)]
+G :: public static let accent: Color  [os(macOS)]
+G :: public static let accentEdge: Color  [os(iOS)]
+G :: public static let accentEdge: Color  [os(macOS)]
+G :: public static let accentFg: Color  [os(iOS)]
+G :: public static let accentFg: Color  [os(macOS)]
+G :: public static let accentHover: Color  [os(macOS)]
+G :: public static let accentPressed: Color  [os(macOS)]
+G :: public static let accentSubtle: Color  [os(iOS)]
+G :: public static let accentSubtle: Color  [os(macOS)]
+G :: public static let accentText: Color  [os(iOS)]
+G :: public static let accentText: Color  [os(macOS)]
+G :: public static let avatar: Color  [os(iOS)]
+G :: public static let avatar: Color  [os(macOS)]
+G :: public static let body: SwiftUI.Font  [os(iOS)]
+G :: public static let bodyStrong: SwiftUI.Font  [os(iOS)]
+G :: public static let border: Color  [os(iOS)]
+G :: public static let border: Color  [os(macOS)]
+G :: public static let borderFill: Color  [os(macOS)]
+G :: public static let caption: SwiftUI.Font  [os(iOS)]
+G :: public static let captionStrong: SwiftUI.Font  [os(iOS)]
+G :: public static let card: Color  [os(iOS)]
+G :: public static let card: Color  [os(macOS)]
+G :: public static let cardHover: Color  [os(macOS)]
+G :: public static let controlEdge: Color  [os(iOS)]
+G :: public static let controlEdge: Color  [os(macOS)]
+G :: public static let danger: Color  [os(iOS)]
+G :: public static let danger: Color  [os(macOS)]
+G :: public static let field: Color  [os(iOS)]
+G :: public static let field: Color  [os(macOS)]
+G :: public static let focus: Color  [os(macOS)]
+G :: public static let headline: SwiftUI.Font  [os(iOS)]
+G :: public static let icon: SwiftUI.Font  [os(iOS)]
+G :: public static let link: Color  [os(iOS)]
+G :: public static let link: Color  [os(macOS)]
 G :: public static let listColumn: CGFloat  [os(iOS)]
 G :: public static let listColumnNarrow: CGFloat  [os(iOS)]
-G :: public static let mono  [os(iOS)]
-G :: public static let mono  [os(macOS)]
-G :: public static let monoLarge  [os(macOS)]
-G :: public static let monoSmall  [os(iOS)]
-G :: public static let monoTiny  [os(iOS)]
-G :: public static let ok  [os(iOS)]
-G :: public static let ok  [os(macOS)]
-G :: public static let onAccent  [os(iOS)]
-G :: public static let onAccent  [os(macOS)]
-G :: public static let onAccentEdge  [os(iOS)]
-G :: public static let onAccentEdge  [os(macOS)]
-G :: public static let onAvatar  [os(iOS)]
-G :: public static let onAvatar  [os(macOS)]
-G :: public static let panel  [os(iOS)]
-G :: public static let panel  [os(macOS)]
-G :: public static let placeholder  [os(iOS)]
-G :: public static let placeholder  [os(macOS)]
-G :: public static let radius  [os(macOS)]
+G :: public static let mono = Font.mono  [os(macOS)]
+G :: public static let mono: SwiftUI.Font  [os(iOS)]
+G :: public static let monoLarge = Font.monoL  [os(macOS)]
+G :: public static let monoSmall: SwiftUI.Font  [os(iOS)]
+G :: public static let monoTiny: SwiftUI.Font  [os(iOS)]
+G :: public static let ok: Color  [os(iOS)]
+G :: public static let ok: Color  [os(macOS)]
+G :: public static let onAccent: Color  [os(iOS)]
+G :: public static let onAccent: Color  [os(macOS)]
+G :: public static let onAccentEdge: Color  [os(iOS)]
+G :: public static let onAccentEdge: Color  [os(macOS)]
+G :: public static let onAvatar: Color  [os(iOS)]
+G :: public static let onAvatar: Color  [os(macOS)]
+G :: public static let panel: Color  [os(iOS)]
+G :: public static let panel: Color  [os(macOS)]
+G :: public static let placeholder: Color  [os(iOS)]
+G :: public static let placeholder: Color  [os(macOS)]
+G :: public static let radius = Radius.r12  [os(macOS)]
 G :: public static let readableWidth: CGFloat  [os(iOS)]
-G :: public static let scrim  [os(macOS)]
-G :: public static let selectedMarker  [os(iOS)]
-G :: public static let selectedMarker  [os(macOS)]
-G :: public static let small  [os(iOS)]
-G :: public static let subtle  [os(iOS)]
-G :: public static let subtle  [os(macOS)]
-G :: public static let switchThumb  [os(macOS)]
-G :: public static let text  [os(iOS)]
-G :: public static let text  [os(macOS)]
-G :: public static let text2  [os(iOS)]
-G :: public static let text2  [os(macOS)]
-G :: public static let text3  [os(iOS)]
-G :: public static let text3  [os(macOS)]
-G :: public static let tiny  [os(iOS)]
-G :: public static let title  [os(iOS)]
-G :: public static let touch  [os(iOS)]
-G :: public static let warn  [os(iOS)]
-G :: public static let warn  [os(macOS)]
-G :: public static let window  [os(iOS)]
-G :: public static let window  [os(macOS)]
+G :: public static let scrim: Color  [os(macOS)]
+G :: public static let selectedMarker: Color  [os(iOS)]
+G :: public static let selectedMarker: Color  [os(macOS)]
+G :: public static let small: SwiftUI.Font  [os(iOS)]
+G :: public static let subtle: Color  [os(iOS)]
+G :: public static let subtle: Color  [os(macOS)]
+G :: public static let switchThumb: Color  [os(macOS)]
+G :: public static let text2: Color  [os(iOS)]
+G :: public static let text2: Color  [os(macOS)]
+G :: public static let text3: Color  [os(iOS)]
+G :: public static let text3: Color  [os(macOS)]
+G :: public static let text: Color  [os(iOS)]
+G :: public static let text: Color  [os(macOS)]
+G :: public static let tiny: SwiftUI.Font  [os(iOS)]
+G :: public static let title: SwiftUI.Font  [os(iOS)]
+G :: public static let touch: CGFloat  [os(iOS)]
+G :: public static let warn: Color  [os(iOS)]
+G :: public static let warn: Color  [os(macOS)]
+G :: public static let window: Color  [os(iOS)]
+G :: public static let window: Color  [os(macOS)]
 G :: public struct ResizeArea: Equatable, Sendable  [os(macOS)]
 G :: public struct ShadowStyle  [os(macOS)]
 G :: static var controlShape: Capsule
 G.Dot :: public static let d6: CGFloat  [os(macOS)]
 G.Dot :: public static let d8: CGFloat  [os(iOS)]
 G.Dot :: public static let d8: CGFloat  [os(macOS)]
-G.Font :: public static let body  [os(macOS)]
-G.Font :: public static let bodyMedium  [os(macOS)]
-G.Font :: public static let bodyStrong  [os(macOS)]
-G.Font :: public static let caption  [os(macOS)]
-G.Font :: public static let inputL  [os(macOS)]
-G.Font :: public static let mono  [os(macOS)]
-G.Font :: public static let monoL  [os(macOS)]
-G.Font :: public static let monoS  [os(macOS)]
-G.Font :: public static let sectionLabel  [os(iOS)]
-G.Font :: public static let sectionLabel  [os(macOS)]
+G.Font :: public static let body: SwiftUI.Font  [os(macOS)]
+G.Font :: public static let bodyMedium: SwiftUI.Font  [os(macOS)]
+G.Font :: public static let bodyStrong: SwiftUI.Font  [os(macOS)]
+G.Font :: public static let caption: SwiftUI.Font  [os(macOS)]
+G.Font :: public static let inputL: SwiftUI.Font  [os(macOS)]
+G.Font :: public static let mono: SwiftUI.Font  [os(macOS)]
+G.Font :: public static let monoL: SwiftUI.Font  [os(macOS)]
+G.Font :: public static let monoS: SwiftUI.Font  [os(macOS)]
+G.Font :: public static let sectionLabel: SwiftUI.Font  [os(iOS)]
+G.Font :: public static let sectionLabel: SwiftUI.Font  [os(macOS)]
 G.Font :: public static let sectionTracking: CGFloat  [os(iOS)]
 G.Font :: public static let sectionTracking: CGFloat  [os(macOS)]
-G.Font :: public static let small  [os(macOS)]
-G.Font :: public static let titleL  [os(macOS)]
-G.Font :: public static let titleM  [os(macOS)]
-G.Font :: public static let titleS  [os(macOS)]
+G.Font :: public static let small: SwiftUI.Font  [os(macOS)]
+G.Font :: public static let titleL: SwiftUI.Font  [os(macOS)]
+G.Font :: public static let titleM: SwiftUI.Font  [os(macOS)]
+G.Font :: public static let titleS: SwiftUI.Font  [os(macOS)]
 G.Height :: public static let control16: CGFloat  [os(macOS)]
 G.Height :: public static let control24: CGFloat  [os(macOS)]
 G.Height :: public static let control28: CGFloat  [os(macOS)]
@@ -434,24 +434,24 @@ G.Height :: public static let toolbar: CGFloat  [os(macOS)]
 G.Height :: public static let trafficLights: CGFloat  [os(macOS)]
 G.Height :: public static let windowDefault: CGFloat  [os(macOS)]
 G.Height :: public static let windowMin: CGFloat  [os(macOS)]
-G.Hover :: public static let onCard  [os(macOS)]
-G.Hover :: public static let onPanel  [os(macOS)]
-G.Hover :: public static let onTab  [os(macOS)]
-G.Hover :: public static let onWindow  [os(macOS)]
-G.Hover :: public static let pressed  [os(iOS)]
-G.Hover :: public static let pressed  [os(macOS)]
+G.Hover :: public static let onCard: Color  [os(macOS)]
+G.Hover :: public static let onPanel: Color  [os(macOS)]
+G.Hover :: public static let onTab: Color  [os(macOS)]
+G.Hover :: public static let onWindow: Color  [os(macOS)]
+G.Hover :: public static let pressed: Color  [os(iOS)]
+G.Hover :: public static let pressed: Color  [os(macOS)]
 G.Hover :: static func fill(on ground: HoverGround) -> Color  [os(macOS)]
 G.Hover :: static func item(hover: Bool, pressed: Bool, on ground: HoverGround) -> Color  [os(macOS)]
 G.Icon :: public static func point(_ box: CGFloat) -> CGFloat  [os(macOS)]
-G.Icon :: public static let lg  [os(iOS)]
-G.Icon :: public static let lg  [os(macOS)]
-G.Icon :: public static let md  [os(iOS)]
-G.Icon :: public static let md  [os(macOS)]
-G.Icon :: public static let sm  [os(iOS)]
-G.Icon :: public static let sm  [os(macOS)]
-G.Icon :: public static let xl  [os(macOS)]
-G.Icon :: public static let xs  [os(macOS)]
-G.Icon :: public static let xxl  [os(macOS)]
+G.Icon :: public static let lg: CGFloat  [os(iOS)]
+G.Icon :: public static let lg: CGFloat  [os(macOS)]
+G.Icon :: public static let md: CGFloat  [os(iOS)]
+G.Icon :: public static let md: CGFloat  [os(macOS)]
+G.Icon :: public static let sm: CGFloat  [os(iOS)]
+G.Icon :: public static let sm: CGFloat  [os(macOS)]
+G.Icon :: public static let xl: CGFloat  [os(macOS)]
+G.Icon :: public static let xs: CGFloat  [os(macOS)]
+G.Icon :: public static let xxl: CGFloat  [os(macOS)]
 G.Inset :: public static let paletteTop: CGFloat  [os(macOS)]
 G.Inset :: public static let textEditor: CGFloat  [os(macOS)]
 G.Inset :: public static let window: CGFloat  [os(macOS)]
@@ -469,7 +469,7 @@ G.Motion :: public static let clickGuard: Duration  [os(macOS)]
 G.Motion :: public static let confirmHold: Duration  [os(macOS)]
 G.Motion :: public static let fast: Animation  [os(iOS)]
 G.Motion :: public static let fast: Animation  [os(macOS)]
-G.Motion :: public static let isOff  [os(macOS)]
+G.Motion :: public static let isOff = ProcessInfo.processInfo.environment[""] != nil  [os(macOS)]
 G.Motion :: public static let noticeHold: Duration  [os(macOS)]
 G.Motion :: public static let progress: Animation  [os(macOS)]
 G.Motion :: public static let shift: CGFloat  [os(macOS)]
@@ -511,19 +511,19 @@ G.Radius :: public static let r8: CGFloat  [os(iOS)]
 G.Radius :: public static let r8: CGFloat  [os(macOS)]
 G.Radius :: public static let tile: CGFloat  [os(macOS)]
 G.Resize :: public static func windowMin(sidebar: CGFloat) -> CGFloat  [os(macOS)]
-G.Resize :: public static let agent  [os(macOS)]
-G.Resize :: public static let areas  [os(macOS)]
+G.Resize :: public static let agent: ResizeArea  [os(macOS)]
+G.Resize :: public static let areas = [sidebar, agent]  [os(macOS)]
 G.Resize :: public static let bigStep: CGFloat  [os(macOS)]
 G.Resize :: public static let columnMax: CGFloat  [os(macOS)]
 G.Resize :: public static let columnMin: CGFloat  [os(macOS)]
-G.Resize :: public static let editSheetIdeal  [os(macOS)]
-G.Resize :: public static let editSheetMin  [os(macOS)]
+G.Resize :: public static let editSheetIdeal: CGSize  [os(macOS)]
+G.Resize :: public static let editSheetMin: CGSize  [os(macOS)]
 G.Resize :: public static let gripLength: CGFloat  [os(macOS)]
 G.Resize :: public static let gripThickness: CGFloat  [os(macOS)]
 G.Resize :: public static let hitArea: CGFloat  [os(macOS)]
 G.Resize :: public static let pageMin: CGFloat  [os(macOS)]
-G.Resize :: public static let settingsWindow  [os(macOS)]
-G.Resize :: public static let sidebar  [os(macOS)]
+G.Resize :: public static let settingsWindow: CGSize  [os(macOS)]
+G.Resize :: public static let sidebar: ResizeArea  [os(macOS)]
 G.Resize :: public static let step: CGFloat  [os(macOS)]
 G.Resize :: public static let windowInsets: CGFloat  [os(macOS)]
 G.ResizeArea :: func defaultSize(room: CGFloat = .infinity) -> CGFloat  [os(macOS)]
@@ -549,36 +549,36 @@ G.Row :: public static let radius: CGFloat  [os(iOS)]
 G.Row :: public static let radius: CGFloat  [os(macOS)]
 G.Row :: public static let railTitleScale: CGFloat  [os(macOS)]
 G.Row :: public static let twoLine: CGFloat  [os(macOS)]
-G.Shadow :: public static let control  [os(macOS)]
-G.Shadow :: public static let hover  [os(macOS)]
-G.Shadow :: public static let none  [os(macOS)]
-G.Shadow :: public static let palette  [os(macOS)]
-G.Shadow :: public static let panel  [os(macOS)]
-G.Shadow :: public static let thumb  [os(macOS)]
+G.Shadow :: public static let control: ShadowStyle  [os(macOS)]
+G.Shadow :: public static let hover: ShadowStyle  [os(macOS)]
+G.Shadow :: public static let none: ShadowStyle  [os(macOS)]
+G.Shadow :: public static let palette: ShadowStyle  [os(macOS)]
+G.Shadow :: public static let panel: ShadowStyle  [os(macOS)]
+G.Shadow :: public static let thumb: ShadowStyle  [os(macOS)]
 G.ShadowStyle :: public init(color: Color, radius: CGFloat, y: CGFloat)  [os(macOS)]
 G.ShadowStyle :: public let color: Color  [os(macOS)]
 G.ShadowStyle :: public let radius: CGFloat  [os(macOS)]
 G.ShadowStyle :: public let y: CGFloat  [os(macOS)]
-G.Space :: public static let labelIcon  [os(iOS)]
-G.Space :: public static let labelIcon  [os(macOS)]
+G.Space :: public static let labelIcon: CGFloat  [os(iOS)]
+G.Space :: public static let labelIcon: CGFloat  [os(macOS)]
 G.Space :: public static let markIcon: CGFloat  [os(iOS)]
 G.Space :: public static let markIcon: CGFloat  [os(macOS)]
 G.Space :: public static let pillIconSide: CGFloat  [os(iOS)]
 G.Space :: public static let pillIconSide: CGFloat  [os(macOS)]
-G.Space :: public static let s12  [os(iOS)]
+G.Space :: public static let s12: CGFloat  [os(iOS)]
 G.Space :: public static let s12: CGFloat  [os(macOS)]
-G.Space :: public static let s16  [os(iOS)]
+G.Space :: public static let s16: CGFloat  [os(iOS)]
 G.Space :: public static let s16: CGFloat  [os(macOS)]
 G.Space :: public static let s20: CGFloat  [os(macOS)]
 G.Space :: public static let s24: CGFloat  [os(macOS)]
 G.Space :: public static let s2: CGFloat  [os(iOS)]
 G.Space :: public static let s2: CGFloat  [os(macOS)]
 G.Space :: public static let s32: CGFloat  [os(macOS)]
-G.Space :: public static let s4  [os(iOS)]
 G.Space :: public static let s40: CGFloat  [os(macOS)]
 G.Space :: public static let s48: CGFloat  [os(macOS)]
+G.Space :: public static let s4: CGFloat  [os(iOS)]
 G.Space :: public static let s4: CGFloat  [os(macOS)]
-G.Space :: public static let s8  [os(iOS)]
+G.Space :: public static let s8: CGFloat  [os(iOS)]
 G.Space :: public static let s8: CGFloat  [os(macOS)]
 G.Tile :: public static func glyph(_ tile: CGFloat) -> CGFloat  [os(iOS)]
 G.Tile :: public static func glyph(_ tile: CGFloat) -> CGFloat  [os(macOS)]
@@ -635,269 +635,269 @@ GlamorTokens :: public struct ColorPair: Equatable, Sendable
 GlamorTokens :: public struct RGBA: Equatable, Sendable
 GlamorTokens.Bezier :: public init(_ x1: Double, _ y1: Double, _ x2: Double, _ y2: Double)
 GlamorTokens.Bezier :: public let x1, y1, x2, y2: Double
-GlamorTokens.Color :: public static let accent
-GlamorTokens.Color :: public static let accentActive
-GlamorTokens.Color :: public static let accentContrast
-GlamorTokens.Color :: public static let accentEdge
-GlamorTokens.Color :: public static let accentHover
-GlamorTokens.Color :: public static let accentSoft
-GlamorTokens.Color :: public static let accentSubtle
-GlamorTokens.Color :: public static let accentSubtleBorder
-GlamorTokens.Color :: public static let accentSubtleFg
-GlamorTokens.Color :: public static let accentText
-GlamorTokens.Color :: public static let accentWarm
-GlamorTokens.Color :: public static let avatarBg
-GlamorTokens.Color :: public static let avatarFg
-GlamorTokens.Color :: public static let borderCode
-GlamorTokens.Color :: public static let borderControl
-GlamorTokens.Color :: public static let borderControlHover
-GlamorTokens.Color :: public static let borderDefault
-GlamorTokens.Color :: public static let borderHover
-GlamorTokens.Color :: public static let borderInverse
-GlamorTokens.Color :: public static let borderStrong
-GlamorTokens.Color :: public static let brand100
-GlamorTokens.Color :: public static let brand200
-GlamorTokens.Color :: public static let brand300
-GlamorTokens.Color :: public static let brand400
-GlamorTokens.Color :: public static let brand50
-GlamorTokens.Color :: public static let brand500
-GlamorTokens.Color :: public static let brand600
-GlamorTokens.Color :: public static let brand700
-GlamorTokens.Color :: public static let brand800
-GlamorTokens.Color :: public static let brand900
-GlamorTokens.Color :: public static let brand950
-GlamorTokens.Color :: public static let caramel500
-GlamorTokens.Color :: public static let category1
-GlamorTokens.Color :: public static let category2
-GlamorTokens.Color :: public static let category3
-GlamorTokens.Color :: public static let category4
-GlamorTokens.Color :: public static let category5
-GlamorTokens.Color :: public static let category6
-GlamorTokens.Color :: public static let category7
-GlamorTokens.Color :: public static let category8
-GlamorTokens.Color :: public static let category9
-GlamorTokens.Color :: public static let chart1
-GlamorTokens.Color :: public static let chart2
-GlamorTokens.Color :: public static let chart3
-GlamorTokens.Color :: public static let chart4
-GlamorTokens.Color :: public static let chart5
-GlamorTokens.Color :: public static let cocoa700
-GlamorTokens.Color :: public static let cocoa800
-GlamorTokens.Color :: public static let cocoa900
-GlamorTokens.Color :: public static let cocoa925
-GlamorTokens.Color :: public static let cocoa950
-GlamorTokens.Color :: public static let codeDivider
-GlamorTokens.Color :: public static let codeEdge
-GlamorTokens.Color :: public static let codeEdgeHover
-GlamorTokens.Color :: public static let codeInk
-GlamorTokens.Color :: public static let codeInkBright
-GlamorTokens.Color :: public static let codeInkFaint
-GlamorTokens.Color :: public static let codeInkMuted
-GlamorTokens.Color :: public static let codeInkStrong
-GlamorTokens.Color :: public static let codeInkSubtle
-GlamorTokens.Color :: public static let codeRaised
-GlamorTokens.Color :: public static let copper300
-GlamorTokens.Color :: public static let copper400
-GlamorTokens.Color :: public static let copper500
-GlamorTokens.Color :: public static let copper600
-GlamorTokens.Color :: public static let cream50
-GlamorTokens.Color :: public static let danger100
-GlamorTokens.Color :: public static let danger300
-GlamorTokens.Color :: public static let danger600
-GlamorTokens.Color :: public static let danger700
-GlamorTokens.Color :: public static let dangerContrast
-GlamorTokens.Color :: public static let dangerOnDark
-GlamorTokens.Color :: public static let field0
-GlamorTokens.Color :: public static let field1
-GlamorTokens.Color :: public static let field2
-GlamorTokens.Color :: public static let field3
-GlamorTokens.Color :: public static let focusRingColor
-GlamorTokens.Color :: public static let focusRingOffset
-GlamorTokens.Color :: public static let illustrationAccentLeft
-GlamorTokens.Color :: public static let illustrationAccentRight
-GlamorTokens.Color :: public static let illustrationAccentTop
-GlamorTokens.Color :: public static let illustrationFaceLeft
-GlamorTokens.Color :: public static let illustrationFaceRight
-GlamorTokens.Color :: public static let illustrationFaceTop
-GlamorTokens.Color :: public static let illustrationInk
-GlamorTokens.Color :: public static let info100
-GlamorTokens.Color :: public static let info300
-GlamorTokens.Color :: public static let info600
-GlamorTokens.Color :: public static let infoContrast
-GlamorTokens.Color :: public static let infoOnDark
-GlamorTokens.Color :: public static let materialTint
-GlamorTokens.Color :: public static let mediaBackdrop
-GlamorTokens.Color :: public static let mediaBackdropDot
-GlamorTokens.Color :: public static let mediaScrim
-GlamorTokens.Color :: public static let mediaScrimSoft
-GlamorTokens.Color :: public static let mediaScrimStrong
-GlamorTokens.Color :: public static let olive700
-GlamorTokens.Color :: public static let olive800
-GlamorTokens.Color :: public static let overlayScrim
-GlamorTokens.Color :: public static let peach200
-GlamorTokens.Color :: public static let sand100
-GlamorTokens.Color :: public static let sand150
-GlamorTokens.Color :: public static let sand200
-GlamorTokens.Color :: public static let sand25
-GlamorTokens.Color :: public static let sand300
-GlamorTokens.Color :: public static let sand400
-GlamorTokens.Color :: public static let sand50
-GlamorTokens.Color :: public static let sand500
-GlamorTokens.Color :: public static let sand600
-GlamorTokens.Color :: public static let sand700
-GlamorTokens.Color :: public static let sand75
-GlamorTokens.Color :: public static let sand750
-GlamorTokens.Color :: public static let sand800
-GlamorTokens.Color :: public static let sand900
-GlamorTokens.Color :: public static let sand950
-GlamorTokens.Color :: public static let severityCriticalBg
-GlamorTokens.Color :: public static let severityCriticalSolid
-GlamorTokens.Color :: public static let severityCriticalText
-GlamorTokens.Color :: public static let severityHighBg
-GlamorTokens.Color :: public static let severityHighSolid
-GlamorTokens.Color :: public static let severityHighText
-GlamorTokens.Color :: public static let severityInfoBg
-GlamorTokens.Color :: public static let severityInfoSolid
-GlamorTokens.Color :: public static let severityInfoText
-GlamorTokens.Color :: public static let severityLowBg
-GlamorTokens.Color :: public static let severityLowSolid
-GlamorTokens.Color :: public static let severityLowText
-GlamorTokens.Color :: public static let severityMediumBg
-GlamorTokens.Color :: public static let severityMediumSolid
-GlamorTokens.Color :: public static let severityMediumText
-GlamorTokens.Color :: public static let severityUnratedBg
-GlamorTokens.Color :: public static let severityUnratedSolid
-GlamorTokens.Color :: public static let severityUnratedText
-GlamorTokens.Color :: public static let stateHoverOnCard
-GlamorTokens.Color :: public static let stateHoverOnPanel
-GlamorTokens.Color :: public static let stateHoverOnTab
-GlamorTokens.Color :: public static let stateHoverOnWindow
-GlamorTokens.Color :: public static let statePressed
-GlamorTokens.Color :: public static let statusDangerBg
-GlamorTokens.Color :: public static let statusDangerBorder
-GlamorTokens.Color :: public static let statusDangerOnSolid
-GlamorTokens.Color :: public static let statusDangerSolid
-GlamorTokens.Color :: public static let statusDangerText
-GlamorTokens.Color :: public static let statusInfoBg
-GlamorTokens.Color :: public static let statusInfoBorder
-GlamorTokens.Color :: public static let statusInfoOnSolid
-GlamorTokens.Color :: public static let statusInfoSolid
-GlamorTokens.Color :: public static let statusInfoText
-GlamorTokens.Color :: public static let statusSuccessBg
-GlamorTokens.Color :: public static let statusSuccessBorder
-GlamorTokens.Color :: public static let statusSuccessOnSolid
-GlamorTokens.Color :: public static let statusSuccessSolid
-GlamorTokens.Color :: public static let statusSuccessText
-GlamorTokens.Color :: public static let statusWarningBg
-GlamorTokens.Color :: public static let statusWarningBorder
-GlamorTokens.Color :: public static let statusWarningOnSolid
-GlamorTokens.Color :: public static let statusWarningSolid
-GlamorTokens.Color :: public static let statusWarningText
-GlamorTokens.Color :: public static let success100
-GlamorTokens.Color :: public static let success300
-GlamorTokens.Color :: public static let success600
-GlamorTokens.Color :: public static let successContrast
-GlamorTokens.Color :: public static let successOnDark
-GlamorTokens.Color :: public static let surfaceBrand
-GlamorTokens.Color :: public static let surfaceBrandHover
-GlamorTokens.Color :: public static let surfaceCard
-GlamorTokens.Color :: public static let surfaceCardHover
-GlamorTokens.Color :: public static let surfaceCode
-GlamorTokens.Color :: public static let surfaceElevated
-GlamorTokens.Color :: public static let surfaceInverse
-GlamorTokens.Color :: public static let surfaceInverseActive
-GlamorTokens.Color :: public static let surfaceInverseHover
-GlamorTokens.Color :: public static let surfacePage
-GlamorTokens.Color :: public static let surfacePanel
-GlamorTokens.Color :: public static let surfaceStage
-GlamorTokens.Color :: public static let surfaceSubtle
-GlamorTokens.Color :: public static let surfaceSunken
-GlamorTokens.Color :: public static let surfaceTrack
-GlamorTokens.Color :: public static let terminalBg
-GlamorTokens.Color :: public static let terminalBlack
-GlamorTokens.Color :: public static let terminalBlue
-GlamorTokens.Color :: public static let terminalBrightBlack
-GlamorTokens.Color :: public static let terminalBrightBlue
-GlamorTokens.Color :: public static let terminalBrightCyan
-GlamorTokens.Color :: public static let terminalBrightGreen
-GlamorTokens.Color :: public static let terminalBrightMagenta
-GlamorTokens.Color :: public static let terminalBrightRed
-GlamorTokens.Color :: public static let terminalBrightWhite
-GlamorTokens.Color :: public static let terminalBrightYellow
-GlamorTokens.Color :: public static let terminalCursor
-GlamorTokens.Color :: public static let terminalCyan
-GlamorTokens.Color :: public static let terminalDim
-GlamorTokens.Color :: public static let terminalFg
-GlamorTokens.Color :: public static let terminalGreen
-GlamorTokens.Color :: public static let terminalMagenta
-GlamorTokens.Color :: public static let terminalRed
-GlamorTokens.Color :: public static let terminalSelection
-GlamorTokens.Color :: public static let terminalWhite
-GlamorTokens.Color :: public static let terminalYellow
-GlamorTokens.Color :: public static let textCode
-GlamorTokens.Color :: public static let textDisabled
-GlamorTokens.Color :: public static let textInverse
-GlamorTokens.Color :: public static let textInverseMuted
-GlamorTokens.Color :: public static let textLink
-GlamorTokens.Color :: public static let textLinkHover
-GlamorTokens.Color :: public static let textMuted
-GlamorTokens.Color :: public static let textOnBrand
-GlamorTokens.Color :: public static let textOnBrandMuted
-GlamorTokens.Color :: public static let textOnMedia
-GlamorTokens.Color :: public static let textOnMediaMuted
-GlamorTokens.Color :: public static let textPrimary
-GlamorTokens.Color :: public static let textSecondary
-GlamorTokens.Color :: public static let toneAmberFill
-GlamorTokens.Color :: public static let toneAmberOnFill
-GlamorTokens.Color :: public static let toneBandDarkAction
-GlamorTokens.Color :: public static let toneBandDarkEdge
-GlamorTokens.Color :: public static let toneBandDarkFill
-GlamorTokens.Color :: public static let toneBandDarkMuted
-GlamorTokens.Color :: public static let toneBandDarkOnAction
-GlamorTokens.Color :: public static let toneBandDarkOnFill
-GlamorTokens.Color :: public static let toneBandFill
-GlamorTokens.Color :: public static let toneBandOnFill
-GlamorTokens.Color :: public static let toneBandStrongAction
-GlamorTokens.Color :: public static let toneBandStrongEdge
-GlamorTokens.Color :: public static let toneBandStrongFill
-GlamorTokens.Color :: public static let toneBandStrongMuted
-GlamorTokens.Color :: public static let toneBandStrongOnAction
-GlamorTokens.Color :: public static let toneBandStrongOnFill
-GlamorTokens.Color :: public static let toneCocoaDisc
-GlamorTokens.Color :: public static let toneCocoaEdge
-GlamorTokens.Color :: public static let toneCocoaFill
-GlamorTokens.Color :: public static let toneCocoaMuted
-GlamorTokens.Color :: public static let toneCocoaOnDisc
-GlamorTokens.Color :: public static let toneCocoaOnFill
-GlamorTokens.Color :: public static let toneCocoaOutline
-GlamorTokens.Color :: public static let toneCopperDisc
-GlamorTokens.Color :: public static let toneCopperEdge
-GlamorTokens.Color :: public static let toneCopperFill
-GlamorTokens.Color :: public static let toneCopperMuted
-GlamorTokens.Color :: public static let toneCopperOnDisc
-GlamorTokens.Color :: public static let toneCopperOnFill
-GlamorTokens.Color :: public static let toneCopperOutline
-GlamorTokens.Color :: public static let toneOliveDisc
-GlamorTokens.Color :: public static let toneOliveEdge
-GlamorTokens.Color :: public static let toneOliveFill
-GlamorTokens.Color :: public static let toneOliveMuted
-GlamorTokens.Color :: public static let toneOliveOnDisc
-GlamorTokens.Color :: public static let toneOliveOnFill
-GlamorTokens.Color :: public static let toneOliveOutline
-GlamorTokens.Color :: public static let tonePeachFill
-GlamorTokens.Color :: public static let tonePeachOnFill
-GlamorTokens.Color :: public static let toneSandDisc
-GlamorTokens.Color :: public static let toneSandEdge
-GlamorTokens.Color :: public static let toneSandFill
-GlamorTokens.Color :: public static let toneSandMuted
-GlamorTokens.Color :: public static let toneSandOnDisc
-GlamorTokens.Color :: public static let toneSandOnFill
-GlamorTokens.Color :: public static let toneSandOutline
-GlamorTokens.Color :: public static let warning100
-GlamorTokens.Color :: public static let warning300
-GlamorTokens.Color :: public static let warning600
-GlamorTokens.Color :: public static let warningContrast
-GlamorTokens.Color :: public static let warningOnDark
+GlamorTokens.Color :: public static let accent: ColorPair
+GlamorTokens.Color :: public static let accentActive: ColorPair
+GlamorTokens.Color :: public static let accentContrast: ColorPair
+GlamorTokens.Color :: public static let accentEdge: ColorPair
+GlamorTokens.Color :: public static let accentHover: ColorPair
+GlamorTokens.Color :: public static let accentSoft: ColorPair
+GlamorTokens.Color :: public static let accentSubtle: ColorPair
+GlamorTokens.Color :: public static let accentSubtleBorder: ColorPair
+GlamorTokens.Color :: public static let accentSubtleFg: ColorPair
+GlamorTokens.Color :: public static let accentText: ColorPair
+GlamorTokens.Color :: public static let accentWarm: ColorPair
+GlamorTokens.Color :: public static let avatarBg: ColorPair
+GlamorTokens.Color :: public static let avatarFg: ColorPair
+GlamorTokens.Color :: public static let borderCode: ColorPair
+GlamorTokens.Color :: public static let borderControl: ColorPair
+GlamorTokens.Color :: public static let borderControlHover: ColorPair
+GlamorTokens.Color :: public static let borderDefault: ColorPair
+GlamorTokens.Color :: public static let borderHover: ColorPair
+GlamorTokens.Color :: public static let borderInverse: ColorPair
+GlamorTokens.Color :: public static let borderStrong: ColorPair
+GlamorTokens.Color :: public static let brand100: ColorPair
+GlamorTokens.Color :: public static let brand200: ColorPair
+GlamorTokens.Color :: public static let brand300: ColorPair
+GlamorTokens.Color :: public static let brand400: ColorPair
+GlamorTokens.Color :: public static let brand500: ColorPair
+GlamorTokens.Color :: public static let brand50: ColorPair
+GlamorTokens.Color :: public static let brand600: ColorPair
+GlamorTokens.Color :: public static let brand700: ColorPair
+GlamorTokens.Color :: public static let brand800: ColorPair
+GlamorTokens.Color :: public static let brand900: ColorPair
+GlamorTokens.Color :: public static let brand950: ColorPair
+GlamorTokens.Color :: public static let caramel500: ColorPair
+GlamorTokens.Color :: public static let category1: ColorPair
+GlamorTokens.Color :: public static let category2: ColorPair
+GlamorTokens.Color :: public static let category3: ColorPair
+GlamorTokens.Color :: public static let category4: ColorPair
+GlamorTokens.Color :: public static let category5: ColorPair
+GlamorTokens.Color :: public static let category6: ColorPair
+GlamorTokens.Color :: public static let category7: ColorPair
+GlamorTokens.Color :: public static let category8: ColorPair
+GlamorTokens.Color :: public static let category9: ColorPair
+GlamorTokens.Color :: public static let chart1: ColorPair
+GlamorTokens.Color :: public static let chart2: ColorPair
+GlamorTokens.Color :: public static let chart3: ColorPair
+GlamorTokens.Color :: public static let chart4: ColorPair
+GlamorTokens.Color :: public static let chart5: ColorPair
+GlamorTokens.Color :: public static let cocoa700: ColorPair
+GlamorTokens.Color :: public static let cocoa800: ColorPair
+GlamorTokens.Color :: public static let cocoa900: ColorPair
+GlamorTokens.Color :: public static let cocoa925: ColorPair
+GlamorTokens.Color :: public static let cocoa950: ColorPair
+GlamorTokens.Color :: public static let codeDivider: ColorPair
+GlamorTokens.Color :: public static let codeEdge: ColorPair
+GlamorTokens.Color :: public static let codeEdgeHover: ColorPair
+GlamorTokens.Color :: public static let codeInk: ColorPair
+GlamorTokens.Color :: public static let codeInkBright: ColorPair
+GlamorTokens.Color :: public static let codeInkFaint: ColorPair
+GlamorTokens.Color :: public static let codeInkMuted: ColorPair
+GlamorTokens.Color :: public static let codeInkStrong: ColorPair
+GlamorTokens.Color :: public static let codeInkSubtle: ColorPair
+GlamorTokens.Color :: public static let codeRaised: ColorPair
+GlamorTokens.Color :: public static let copper300: ColorPair
+GlamorTokens.Color :: public static let copper400: ColorPair
+GlamorTokens.Color :: public static let copper500: ColorPair
+GlamorTokens.Color :: public static let copper600: ColorPair
+GlamorTokens.Color :: public static let cream50: ColorPair
+GlamorTokens.Color :: public static let danger100: ColorPair
+GlamorTokens.Color :: public static let danger300: ColorPair
+GlamorTokens.Color :: public static let danger600: ColorPair
+GlamorTokens.Color :: public static let danger700: ColorPair
+GlamorTokens.Color :: public static let dangerContrast: ColorPair
+GlamorTokens.Color :: public static let dangerOnDark: ColorPair
+GlamorTokens.Color :: public static let field0: ColorPair
+GlamorTokens.Color :: public static let field1: ColorPair
+GlamorTokens.Color :: public static let field2: ColorPair
+GlamorTokens.Color :: public static let field3: ColorPair
+GlamorTokens.Color :: public static let focusRingColor: ColorPair
+GlamorTokens.Color :: public static let focusRingOffset: ColorPair
+GlamorTokens.Color :: public static let illustrationAccentLeft: ColorPair
+GlamorTokens.Color :: public static let illustrationAccentRight: ColorPair
+GlamorTokens.Color :: public static let illustrationAccentTop: ColorPair
+GlamorTokens.Color :: public static let illustrationFaceLeft: ColorPair
+GlamorTokens.Color :: public static let illustrationFaceRight: ColorPair
+GlamorTokens.Color :: public static let illustrationFaceTop: ColorPair
+GlamorTokens.Color :: public static let illustrationInk: ColorPair
+GlamorTokens.Color :: public static let info100: ColorPair
+GlamorTokens.Color :: public static let info300: ColorPair
+GlamorTokens.Color :: public static let info600: ColorPair
+GlamorTokens.Color :: public static let infoContrast: ColorPair
+GlamorTokens.Color :: public static let infoOnDark: ColorPair
+GlamorTokens.Color :: public static let materialTint: ColorPair
+GlamorTokens.Color :: public static let mediaBackdrop: ColorPair
+GlamorTokens.Color :: public static let mediaBackdropDot: ColorPair
+GlamorTokens.Color :: public static let mediaScrim: ColorPair
+GlamorTokens.Color :: public static let mediaScrimSoft: ColorPair
+GlamorTokens.Color :: public static let mediaScrimStrong: ColorPair
+GlamorTokens.Color :: public static let olive700: ColorPair
+GlamorTokens.Color :: public static let olive800: ColorPair
+GlamorTokens.Color :: public static let overlayScrim: ColorPair
+GlamorTokens.Color :: public static let peach200: ColorPair
+GlamorTokens.Color :: public static let sand100: ColorPair
+GlamorTokens.Color :: public static let sand150: ColorPair
+GlamorTokens.Color :: public static let sand200: ColorPair
+GlamorTokens.Color :: public static let sand25: ColorPair
+GlamorTokens.Color :: public static let sand300: ColorPair
+GlamorTokens.Color :: public static let sand400: ColorPair
+GlamorTokens.Color :: public static let sand500: ColorPair
+GlamorTokens.Color :: public static let sand50: ColorPair
+GlamorTokens.Color :: public static let sand600: ColorPair
+GlamorTokens.Color :: public static let sand700: ColorPair
+GlamorTokens.Color :: public static let sand750: ColorPair
+GlamorTokens.Color :: public static let sand75: ColorPair
+GlamorTokens.Color :: public static let sand800: ColorPair
+GlamorTokens.Color :: public static let sand900: ColorPair
+GlamorTokens.Color :: public static let sand950: ColorPair
+GlamorTokens.Color :: public static let severityCriticalBg: ColorPair
+GlamorTokens.Color :: public static let severityCriticalSolid: ColorPair
+GlamorTokens.Color :: public static let severityCriticalText: ColorPair
+GlamorTokens.Color :: public static let severityHighBg: ColorPair
+GlamorTokens.Color :: public static let severityHighSolid: ColorPair
+GlamorTokens.Color :: public static let severityHighText: ColorPair
+GlamorTokens.Color :: public static let severityInfoBg: ColorPair
+GlamorTokens.Color :: public static let severityInfoSolid: ColorPair
+GlamorTokens.Color :: public static let severityInfoText: ColorPair
+GlamorTokens.Color :: public static let severityLowBg: ColorPair
+GlamorTokens.Color :: public static let severityLowSolid: ColorPair
+GlamorTokens.Color :: public static let severityLowText: ColorPair
+GlamorTokens.Color :: public static let severityMediumBg: ColorPair
+GlamorTokens.Color :: public static let severityMediumSolid: ColorPair
+GlamorTokens.Color :: public static let severityMediumText: ColorPair
+GlamorTokens.Color :: public static let severityUnratedBg: ColorPair
+GlamorTokens.Color :: public static let severityUnratedSolid: ColorPair
+GlamorTokens.Color :: public static let severityUnratedText: ColorPair
+GlamorTokens.Color :: public static let stateHoverOnCard: ColorPair
+GlamorTokens.Color :: public static let stateHoverOnPanel: ColorPair
+GlamorTokens.Color :: public static let stateHoverOnTab: ColorPair
+GlamorTokens.Color :: public static let stateHoverOnWindow: ColorPair
+GlamorTokens.Color :: public static let statePressed: ColorPair
+GlamorTokens.Color :: public static let statusDangerBg: ColorPair
+GlamorTokens.Color :: public static let statusDangerBorder: ColorPair
+GlamorTokens.Color :: public static let statusDangerOnSolid: ColorPair
+GlamorTokens.Color :: public static let statusDangerSolid: ColorPair
+GlamorTokens.Color :: public static let statusDangerText: ColorPair
+GlamorTokens.Color :: public static let statusInfoBg: ColorPair
+GlamorTokens.Color :: public static let statusInfoBorder: ColorPair
+GlamorTokens.Color :: public static let statusInfoOnSolid: ColorPair
+GlamorTokens.Color :: public static let statusInfoSolid: ColorPair
+GlamorTokens.Color :: public static let statusInfoText: ColorPair
+GlamorTokens.Color :: public static let statusSuccessBg: ColorPair
+GlamorTokens.Color :: public static let statusSuccessBorder: ColorPair
+GlamorTokens.Color :: public static let statusSuccessOnSolid: ColorPair
+GlamorTokens.Color :: public static let statusSuccessSolid: ColorPair
+GlamorTokens.Color :: public static let statusSuccessText: ColorPair
+GlamorTokens.Color :: public static let statusWarningBg: ColorPair
+GlamorTokens.Color :: public static let statusWarningBorder: ColorPair
+GlamorTokens.Color :: public static let statusWarningOnSolid: ColorPair
+GlamorTokens.Color :: public static let statusWarningSolid: ColorPair
+GlamorTokens.Color :: public static let statusWarningText: ColorPair
+GlamorTokens.Color :: public static let success100: ColorPair
+GlamorTokens.Color :: public static let success300: ColorPair
+GlamorTokens.Color :: public static let success600: ColorPair
+GlamorTokens.Color :: public static let successContrast: ColorPair
+GlamorTokens.Color :: public static let successOnDark: ColorPair
+GlamorTokens.Color :: public static let surfaceBrand: ColorPair
+GlamorTokens.Color :: public static let surfaceBrandHover: ColorPair
+GlamorTokens.Color :: public static let surfaceCard: ColorPair
+GlamorTokens.Color :: public static let surfaceCardHover: ColorPair
+GlamorTokens.Color :: public static let surfaceCode: ColorPair
+GlamorTokens.Color :: public static let surfaceElevated: ColorPair
+GlamorTokens.Color :: public static let surfaceInverse: ColorPair
+GlamorTokens.Color :: public static let surfaceInverseActive: ColorPair
+GlamorTokens.Color :: public static let surfaceInverseHover: ColorPair
+GlamorTokens.Color :: public static let surfacePage: ColorPair
+GlamorTokens.Color :: public static let surfacePanel: ColorPair
+GlamorTokens.Color :: public static let surfaceStage: ColorPair
+GlamorTokens.Color :: public static let surfaceSubtle: ColorPair
+GlamorTokens.Color :: public static let surfaceSunken: ColorPair
+GlamorTokens.Color :: public static let surfaceTrack: ColorPair
+GlamorTokens.Color :: public static let terminalBg: ColorPair
+GlamorTokens.Color :: public static let terminalBlack: ColorPair
+GlamorTokens.Color :: public static let terminalBlue: ColorPair
+GlamorTokens.Color :: public static let terminalBrightBlack: ColorPair
+GlamorTokens.Color :: public static let terminalBrightBlue: ColorPair
+GlamorTokens.Color :: public static let terminalBrightCyan: ColorPair
+GlamorTokens.Color :: public static let terminalBrightGreen: ColorPair
+GlamorTokens.Color :: public static let terminalBrightMagenta: ColorPair
+GlamorTokens.Color :: public static let terminalBrightRed: ColorPair
+GlamorTokens.Color :: public static let terminalBrightWhite: ColorPair
+GlamorTokens.Color :: public static let terminalBrightYellow: ColorPair
+GlamorTokens.Color :: public static let terminalCursor: ColorPair
+GlamorTokens.Color :: public static let terminalCyan: ColorPair
+GlamorTokens.Color :: public static let terminalDim: ColorPair
+GlamorTokens.Color :: public static let terminalFg: ColorPair
+GlamorTokens.Color :: public static let terminalGreen: ColorPair
+GlamorTokens.Color :: public static let terminalMagenta: ColorPair
+GlamorTokens.Color :: public static let terminalRed: ColorPair
+GlamorTokens.Color :: public static let terminalSelection: ColorPair
+GlamorTokens.Color :: public static let terminalWhite: ColorPair
+GlamorTokens.Color :: public static let terminalYellow: ColorPair
+GlamorTokens.Color :: public static let textCode: ColorPair
+GlamorTokens.Color :: public static let textDisabled: ColorPair
+GlamorTokens.Color :: public static let textInverse: ColorPair
+GlamorTokens.Color :: public static let textInverseMuted: ColorPair
+GlamorTokens.Color :: public static let textLink: ColorPair
+GlamorTokens.Color :: public static let textLinkHover: ColorPair
+GlamorTokens.Color :: public static let textMuted: ColorPair
+GlamorTokens.Color :: public static let textOnBrand: ColorPair
+GlamorTokens.Color :: public static let textOnBrandMuted: ColorPair
+GlamorTokens.Color :: public static let textOnMedia: ColorPair
+GlamorTokens.Color :: public static let textOnMediaMuted: ColorPair
+GlamorTokens.Color :: public static let textPrimary: ColorPair
+GlamorTokens.Color :: public static let textSecondary: ColorPair
+GlamorTokens.Color :: public static let toneAmberFill: ColorPair
+GlamorTokens.Color :: public static let toneAmberOnFill: ColorPair
+GlamorTokens.Color :: public static let toneBandDarkAction: ColorPair
+GlamorTokens.Color :: public static let toneBandDarkEdge: ColorPair
+GlamorTokens.Color :: public static let toneBandDarkFill: ColorPair
+GlamorTokens.Color :: public static let toneBandDarkMuted: ColorPair
+GlamorTokens.Color :: public static let toneBandDarkOnAction: ColorPair
+GlamorTokens.Color :: public static let toneBandDarkOnFill: ColorPair
+GlamorTokens.Color :: public static let toneBandFill: ColorPair
+GlamorTokens.Color :: public static let toneBandOnFill: ColorPair
+GlamorTokens.Color :: public static let toneBandStrongAction: ColorPair
+GlamorTokens.Color :: public static let toneBandStrongEdge: ColorPair
+GlamorTokens.Color :: public static let toneBandStrongFill: ColorPair
+GlamorTokens.Color :: public static let toneBandStrongMuted: ColorPair
+GlamorTokens.Color :: public static let toneBandStrongOnAction: ColorPair
+GlamorTokens.Color :: public static let toneBandStrongOnFill: ColorPair
+GlamorTokens.Color :: public static let toneCocoaDisc: ColorPair
+GlamorTokens.Color :: public static let toneCocoaEdge: ColorPair
+GlamorTokens.Color :: public static let toneCocoaFill: ColorPair
+GlamorTokens.Color :: public static let toneCocoaMuted: ColorPair
+GlamorTokens.Color :: public static let toneCocoaOnDisc: ColorPair
+GlamorTokens.Color :: public static let toneCocoaOnFill: ColorPair
+GlamorTokens.Color :: public static let toneCocoaOutline: ColorPair
+GlamorTokens.Color :: public static let toneCopperDisc: ColorPair
+GlamorTokens.Color :: public static let toneCopperEdge: ColorPair
+GlamorTokens.Color :: public static let toneCopperFill: ColorPair
+GlamorTokens.Color :: public static let toneCopperMuted: ColorPair
+GlamorTokens.Color :: public static let toneCopperOnDisc: ColorPair
+GlamorTokens.Color :: public static let toneCopperOnFill: ColorPair
+GlamorTokens.Color :: public static let toneCopperOutline: ColorPair
+GlamorTokens.Color :: public static let toneOliveDisc: ColorPair
+GlamorTokens.Color :: public static let toneOliveEdge: ColorPair
+GlamorTokens.Color :: public static let toneOliveFill: ColorPair
+GlamorTokens.Color :: public static let toneOliveMuted: ColorPair
+GlamorTokens.Color :: public static let toneOliveOnDisc: ColorPair
+GlamorTokens.Color :: public static let toneOliveOnFill: ColorPair
+GlamorTokens.Color :: public static let toneOliveOutline: ColorPair
+GlamorTokens.Color :: public static let tonePeachFill: ColorPair
+GlamorTokens.Color :: public static let tonePeachOnFill: ColorPair
+GlamorTokens.Color :: public static let toneSandDisc: ColorPair
+GlamorTokens.Color :: public static let toneSandEdge: ColorPair
+GlamorTokens.Color :: public static let toneSandFill: ColorPair
+GlamorTokens.Color :: public static let toneSandMuted: ColorPair
+GlamorTokens.Color :: public static let toneSandOnDisc: ColorPair
+GlamorTokens.Color :: public static let toneSandOnFill: ColorPair
+GlamorTokens.Color :: public static let toneSandOutline: ColorPair
+GlamorTokens.Color :: public static let warning100: ColorPair
+GlamorTokens.Color :: public static let warning300: ColorPair
+GlamorTokens.Color :: public static let warning600: ColorPair
+GlamorTokens.Color :: public static let warningContrast: ColorPair
+GlamorTokens.Color :: public static let warningOnDark: ColorPair
 GlamorTokens.ColorPair :: public init(light: RGBA, dark: RGBA, increasedLight: RGBA? = nil, increasedDark: RGBA? = nil)
 GlamorTokens.ColorPair :: public let light, dark, increasedLight, increasedDark: RGBA
 GlamorTokens.Compact :: public static let controlHLg: Double
@@ -909,10 +909,10 @@ GlamorTokens.Compact :: public static let controlHXl: Double
 GlamorTokens.Compact :: public static let controlHXs: Double
 GlamorTokens.Compact :: public static let tablePadX: Double
 GlamorTokens.Compact :: public static let tablePadY: Double
-GlamorTokens.Curve :: public static let easeEmphasised
-GlamorTokens.Curve :: public static let easeEnter
-GlamorTokens.Curve :: public static let easeExit
-GlamorTokens.Curve :: public static let easeStandard
+GlamorTokens.Curve :: public static let easeEmphasised: Bezier
+GlamorTokens.Curve :: public static let easeEnter: Bezier
+GlamorTokens.Curve :: public static let easeExit: Bezier
+GlamorTokens.Curve :: public static let easeStandard: Bezier
 GlamorTokens.Duration :: public static let durBase: Double
 GlamorTokens.Duration :: public static let durFast: Double
 GlamorTokens.Duration :: public static let durLoop: Double
@@ -1143,9 +1143,9 @@ PageSection where Trailing == EmptyView :: init(_ title: String, subtitle: Strin
 ParentChain :: public enum Entry: Hashable, Sendable
 ParentChain :: public init(_ entries: [Entry])
 ParentChain :: public let entries: [Entry]
-ParentChain :: public static let inset
-ParentChain :: public static let railWidth
-ParentChain :: public static let rowGap
+ParentChain :: public static let inset = G.Space.s12
+ParentChain :: public static let railWidth = G.Line.strong
+ParentChain :: public static let rowGap: CGFloat
 ParentChain :: public var body: some View
 ParentChain.Entry :: case notRecorded
 ParentChain.Entry :: case path(String)
@@ -1214,8 +1214,8 @@ ProtectedMark :: public init(label: String? = nil)  [os(iOS)]
 ProtectedMark :: public init(label: String? = nil)  [os(macOS)]
 ProtectedMark :: public let label: String  [os(iOS)]
 ProtectedMark :: public let label: String  [os(macOS)]
-ProtectedMark :: public static let glyph  [os(macOS)]
-ProtectedMark :: public static let slot  [os(macOS)]
+ProtectedMark :: public static let glyph = G.Icon.sm  [os(macOS)]
+ProtectedMark :: public static let slot = G.Icon.md  [os(macOS)]
 ProtectedMark :: public var body: some View  [os(iOS)]
 ProtectedMark :: public var body: some View  [os(macOS)]
 QuietLine :: public init(_ text: String)  [os(macOS)]
@@ -1278,7 +1278,7 @@ SheetLayout where Status == EmptyView :: init(symbol: String, tint: Color? = nil
 SheetResize :: public init(min: CGSize, ideal: CGSize)  [os(macOS)]
 SheetResize :: public let ideal: CGSize  [os(macOS)]
 SheetResize :: public let min: CGSize  [os(macOS)]
-SheetResize :: public static let editFile  [os(macOS)]
+SheetResize :: public static let editFile: SheetResize  [os(macOS)]
 ShortcutBadge :: public init(text: String, onPrimary: Bool = false)  [os(macOS)]
 ShortcutBadge :: public let text: String  [os(macOS)]
 ShortcutBadge :: public var body: some View  [os(macOS)]
@@ -1302,7 +1302,7 @@ SidebarItem :: public var body: some View  [os(macOS)]
 SidebarRail :: public init(registry: PlaceRegistry, area: Binding<String>, @ViewBuilder footer: () -> Footer)  [os(macOS)]
 SidebarRail :: public var body: some View  [os(macOS)]
 SidebarSearch :: public init(title: String? = nil, shortcut: String = SidebarSearch.defaultShortcut, action: @escaping () -> Void)  [os(macOS)]
-SidebarSearch :: public static let defaultShortcut  [os(macOS)]
+SidebarSearch :: public static let defaultShortcut: String  [os(macOS)]
 SidebarSearch :: public var body: some View  [os(macOS)]
 SidebarSection :: public init(_ title: String, id: String, scope: String? = nil, startsExpanded: Bool = true, containsSelection: Bool = false, selectedTitle: String? = nil, @ViewBuilder content: () -> Content)  [os(macOS)]
 SidebarSection :: public init(_ title: String, isExpanded: Binding<Bool>, containsSelection: Bool = false, selectedTitle: String? = nil, @ViewBuilder content: () -> Content)  [os(macOS)]
@@ -1315,8 +1315,8 @@ SizeStore :: public func saveColumn(_ column: String, width: CGFloat?, in table:
 SizeStore :: public func saved(_ key: String) -> CGFloat?  [os(macOS)]
 SizeStore :: public init(defaults: UserDefaults)  [os(macOS)]
 SizeStore :: public let defaults: UserDefaults  [os(macOS)]
-SizeStore :: public static let prefix  [os(macOS)]
-SizeStore :: public static let shared  [os(macOS)]
+SizeStore :: public static let prefix: String  [os(macOS)]
+SizeStore :: public static let shared: SizeStore  [os(macOS)]
 Skeleton :: public init(width: CGFloat, height: CGFloat = G.Space.s12)  [os(macOS)]
 Skeleton :: public let width: CGFloat  [os(macOS)]
 Skeleton :: public var body: some View  [os(macOS)]
@@ -1386,7 +1386,7 @@ TablePosition :: public let first: Int
 TablePosition :: public let last: Int
 TablePosition :: public let total: Int
 TablePosition :: public static func shows(total: Int, from threshold: Int = threshold) -> Bool
-TablePosition :: public static let threshold
+TablePosition :: public static let threshold: Int
 TableReadout :: public init(_ position: TablePosition?)
 TableReadout :: public let position: TablePosition?
 TableReadout :: public var body: some View
@@ -1400,19 +1400,19 @@ TextFieldBox :: public var mono: Bool  [os(macOS)]
 TextFieldBox :: public var secure: Bool  [os(macOS)]
 TextStyle :: public func weight(_ weight: Font.Weight) -> TextStyle  [os(macOS)]
 TextStyle :: public init(font: Font, line: CGFloat, shift: CGFloat)  [os(macOS)]
-TextStyle :: public static let body  [os(macOS)]
-TextStyle :: public static let bodyMedium  [os(macOS)]
-TextStyle :: public static let bodyStrong  [os(macOS)]
-TextStyle :: public static let caption  [os(macOS)]
-TextStyle :: public static let inputL  [os(macOS)]
-TextStyle :: public static let mono  [os(macOS)]
-TextStyle :: public static let monoL  [os(macOS)]
-TextStyle :: public static let monoS  [os(macOS)]
-TextStyle :: public static let sectionLabel  [os(macOS)]
-TextStyle :: public static let small  [os(macOS)]
-TextStyle :: public static let titleL  [os(macOS)]
-TextStyle :: public static let titleM  [os(macOS)]
-TextStyle :: public static let titleS  [os(macOS)]
+TextStyle :: public static let body: TextStyle  [os(macOS)]
+TextStyle :: public static let bodyMedium: TextStyle  [os(macOS)]
+TextStyle :: public static let bodyStrong: TextStyle  [os(macOS)]
+TextStyle :: public static let caption: TextStyle  [os(macOS)]
+TextStyle :: public static let inputL: TextStyle  [os(macOS)]
+TextStyle :: public static let mono: TextStyle  [os(macOS)]
+TextStyle :: public static let monoL: TextStyle  [os(macOS)]
+TextStyle :: public static let monoS: TextStyle  [os(macOS)]
+TextStyle :: public static let sectionLabel: TextStyle  [os(macOS)]
+TextStyle :: public static let small: TextStyle  [os(macOS)]
+TextStyle :: public static let titleL: TextStyle  [os(macOS)]
+TextStyle :: public static let titleM: TextStyle  [os(macOS)]
+TextStyle :: public static let titleS: TextStyle  [os(macOS)]
 TextStyle :: public var font: Font  [os(macOS)]
 TextStyle :: public var line: CGFloat  [os(macOS)]
 TextStyle :: public var shift: CGFloat  [os(macOS)]
@@ -1425,8 +1425,8 @@ ThemeSwitchWords :: public init(toDark: String, toLight: String)  [os(macOS)]
 ThemeSwitchWords :: public let toDark: String  [os(macOS)]
 ThemeSwitchWords :: public let toLight: String  [os(macOS)]
 ThemeSwitchWords :: public static func next(after current: Appearance) -> Appearance  [os(macOS)]
-ThemeSwitchWords :: public static let english  [os(macOS)]
-ThemeSwitchWords :: public static let indonesian  [os(macOS)]
+ThemeSwitchWords :: public static let english: ThemeSwitchWords  [os(macOS)]
+ThemeSwitchWords :: public static let indonesian: ThemeSwitchWords  [os(macOS)]
 ThemeSwitchWords :: public static var current: ThemeSwitchWords  [os(macOS)]
 ToggleCard :: @Binding public var isOn: Bool  [os(macOS)]
 ToggleCard :: @ViewBuilder public var extra: () -> Extra  [os(macOS)]
@@ -1443,14 +1443,14 @@ VerdictPill :: public enum Verdict: Sendable, CaseIterable
 VerdictPill :: public init(_ verdict: Verdict, caption: String? = nil)
 VerdictPill :: public let caption: String?
 VerdictPill :: public let verdict: Verdict
-VerdictPill :: public static let captionGap
-VerdictPill :: public static let iconGap
-VerdictPill :: public static let iconSide
-VerdictPill :: public static let leadingPadding
-VerdictPill :: public static let minHeight  [os(macOS)]
-VerdictPill :: public static let stackGap  [!(os(macOS))]
-VerdictPill :: public static let trailingPadding
-VerdictPill :: public static let verticalPadding  [!(os(macOS))]
+VerdictPill :: public static let captionGap = G.Space.s8
+VerdictPill :: public static let iconGap = G.Space.markIcon
+VerdictPill :: public static let iconSide = G.Icon.sm
+VerdictPill :: public static let leadingPadding = G.Space.pillIconSide
+VerdictPill :: public static let minHeight = G.Height.pill  [os(macOS)]
+VerdictPill :: public static let stackGap = G.Space.s4  [!(os(macOS))]
+VerdictPill :: public static let trailingPadding = G.Space.s8
+VerdictPill :: public static let verticalPadding = G.Space.s4  [!(os(macOS))]
 VerdictPill :: public var body: some View
 VerdictPill.Verdict :: case allowed, denied
 View :: @ViewBuilder func readableWidth(grouped: Bool = true) -> some View  [os(iOS)]

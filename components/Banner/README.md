@@ -9,5 +9,5 @@ An inline message after an action: **ErrorBanner** (a `danger` icon on a 10% tin
 - Place a banner where the action happened, above the buttons of the form or section. It is never a toast.
 - The title is `text` medium and the hint is `text2`, both selectable so they can be copied.
 
-- Motion: arrives → motion-base (fades in, motion-shift 8 from above; what sits below moves with the same spring) and leaves with a motion-base fade. Reduce Motion: a motion-fast fade, nothing travels. iPhone: success or error haptic when it reports the person's own action.
+- Motion: the app moves it, the view stands still: arrives → motion-base (fades in, motion-shift 8 from above; what sits below moves with the same spring) and leaves with a motion-base fade. Reduce Motion: a motion-fast fade, nothing travels. iPhone: success or error haptic when it reports the person's own action.
 - **VoiceOver** reads the kind before the title, so it is not told by color and shape alone: "Done" (`success`), "Warning", "Error" (`danger`) or "Note" (`info`). In Swift: `Banner.spokenKind`.

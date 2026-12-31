@@ -35,9 +35,11 @@ step() {
 
 step vendor-tokens scripts/vendor-tokens.sh --check
 step tokens-latest scripts/vendor-tokens.sh --latest
+step tokens-json python3 -I -B scripts/tokens-json.py --check
 step check-colors scripts/check-colors.sh
 step check-sizes scripts/check-sizes.sh
 step check-motion scripts/check-motion.sh
+step motion-lines python3 -I -B scripts/motion-lines.py
 step swift-test swift test
 step ios-build xcodebuild build -scheme Glamor -destination 'generic/platform=iOS' -quiet
 step snapshots scripts/check-snapshots.sh

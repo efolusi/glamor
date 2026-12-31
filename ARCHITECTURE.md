@@ -8,7 +8,7 @@ This is the one list of the repository's folders; `scripts/check-docs.py` fails 
 
 | Path | What it is |
 |---|---|
-| `tokens.json` | The tokens the HTML preview cards read (color, type, space, motion); Swift reads the values vendored from Design Tokens in `Sources/Glamor/Generated/` |
+| `tokens.json` | The tokens the HTML preview cards read (color, type, space, motion), with values written from the Swift tokens by `scripts/tokens-json.py`; Swift reads the values vendored from Design Tokens in `Sources/Glamor/Generated/` |
 | `design-system.json` | The list of components and scenes the preview and the component pages read |
 | `public-api.txt` | Every public symbol of the library and its platform (`scripts/public-api.py` writes it; CI compares) |
 | `assets/` | Brand files: `glamor.svg`, the logo (one colour, shape only; paint it through a CSS mask). The marks of all Efolusi products come from `efolusi/efolusi` (`public/<product>.svg`) |
@@ -56,7 +56,7 @@ Do not edit files under `build/`. Regenerate them.
 ## Invariants
 
 1. Preview reads `tokens.json`, `design-system.json`, `assets/`, and `components/` from the repo root.
-2. Swift reads the token values vendored from Design Tokens (`Sources/Glamor/Generated/GlamorTokens.swift`, written by `scripts/vendor-tokens.sh`). The root `tokens.json` feeds the preview and is kept aligned with them by hand.
+2. Swift reads the token values vendored from Design Tokens (`Sources/Glamor/Generated/GlamorTokens.swift`, written by `scripts/vendor-tokens.sh`). The root `tokens.json` feeds the preview; `scripts/tokens-json.py` writes its values from `G`, and CI fails when they differ.
 3. Shared token names belong in [design-tokens](https://github.com/efolusi/design-tokens). Web lives in [Meridian](https://github.com/efolusi/meridian). See [guidelines/ecosystem.md](guidelines/ecosystem.md).
 
 ## Check locally

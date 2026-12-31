@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+No public API change.
+
+- **Inside Glamor: `public-api.txt` has a new format; the API is the same.** A property without a written type now shows its type, or its value where the source does not say the type, and an enum case shows its string raw value (`case light = "Light"`). A change in either now fails the API check.
+- **Previews: `tokens.json` follows the Swift tokens.** `scripts/tokens-json.py` writes its values from `G`; 29 had drifted, most in the dark theme. `transfers-height` and `opacity-selected` are gone, because Swift has neither, and `dur-loop-slow` is new.
+
 ## v0.11.0 - 2026-12-31
 
 Semver level: MINOR. New public values, nothing removed: the 18 severity colours in `GlamorTokens.Color`. The HTML preview bundle's global is renamed from `window.Komando` to `window.Glamor`; a page that reads the old name must change with it. Everything else is docs, previews and checks.

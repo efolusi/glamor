@@ -10,3 +10,4 @@ A titled block of places that folds, inside the **Sidebar**: a 32 high header in
 - **Folded** rows are not drawn: they leave the accessibility tree and the Tab order.
 - **A folded section that holds the chosen place** has lost that row's marker and fill, so pass `containsSelection: true` and `selectedTitle:`: the header shows a `selected-marker` dot and its value reads "collapsed, Host selected".
 - **VoiceOver:** the title as written, the header trait, the value "expanded" or "collapsed", the hint "Folds or opens the section"; the chevron and the dot are hidden.
+- Motion: the header is pressed → motion-fast (the chevron turns 90° and the rows fade). Reduce Motion: the chevron jumps, the rows still fade. iPhone: none.

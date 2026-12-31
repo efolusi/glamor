@@ -58,6 +58,48 @@ public enum Sizes {
         self.assertIn("Sizes :: public static let big: CGFloat", got)
         self.assertIn("Sizes :: public static func make(gap: CGFloat = 8) -> Int", got)
 
+    def test_the_raw_value_of_a_case_is_written_and_other_strings_are_not(self):
+        source = """
+public enum Appearance: String {
+    case light = "%s", dark = "dark {"
+    case system
+    public func name(_ prefix: String = "secret") -> String { "body" }
+}
+"""
+        got = symbols(source % "light")
+        self.assertIn('Appearance :: case light = "light", dark = "dark {"', got)
+        self.assertIn("Appearance :: case system", got)
+        self.assertIn('Appearance :: public func name(_ prefix: String = "") -> String', got)
+        self.assertNotEqual(got, symbols(source % "day"))
+
+    def test_a_property_without_a_written_type_shows_the_type_of_its_value(self):
+        got = symbols("""
+public enum Sizes {
+    public static let gap = CGFloat(Tokens.space2)
+    public static let count = 1_000
+    public static let ratio = 0.5
+    public static let name = "x = {"
+    public static let isOff = Process.info["A"] != nil
+    public static let title = SwiftUI.Font.system(size: 13, weight: .semibold)
+    public static let radius = Radius.r12
+    public static let made = Factory.make(1)
+    public static let style = Style(1).bold()
+    public static let areas = [
+        first,
+        second,
+    ]
+    public static let after: Int = 1
+}
+""")
+        for line in ("gap: CGFloat", "count: Int", "ratio: Double", "name: String", 'isOff = Process.info[""] != nil',
+                     "title: SwiftUI.Font", "radius = Radius.r12", "made = Factory.make(1)", "style = Style(1).bold()",
+                     "areas = [ first, second, ]", "after: Int"):
+            self.assertIn("Sizes :: public static let " + line, got)
+
+    def test_a_changed_inferred_type_changes_the_output(self):
+        self.assertNotEqual(symbols("public enum S { public static let a = CGFloat(8) }"),
+                            symbols("public enum S { public static let a = Double(8) }"))
+
     def test_a_protocol_requirement_and_its_accessors_are_public(self):
         got = symbols("""
 public protocol Source {

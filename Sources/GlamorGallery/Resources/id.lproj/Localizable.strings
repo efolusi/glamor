@@ -139,7 +139,7 @@
 "search.hosts" = "Cari host";
 
 /* Demo sheet body text. */
-"sheet.body" = "Sheet yang dibaca pemeriksaan jendela.";
+"sheet.body" = "Lembar yang dibaca pemeriksaan jendela.";
 
 /* Demo sheet title, read by VoiceOver as a heading. */
 "sheet.title" = "Ubah host";

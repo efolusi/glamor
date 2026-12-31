@@ -39,9 +39,15 @@ jobs:
       - name: Vendored tokens match the pinned design-tokens tag
         run: scripts/vendor-tokens.sh --check
 
+      - name: tokens.json holds the values of the Swift tokens
+        run: |
+          python3 -I -B scripts/tokens-json-test.py
+          python3 -I -B scripts/tokens-json.py --check
+
       - name: Design system rules (colours, motion, sizes)
         run: |
           scripts/check-colors.sh
+          python3 -I -B scripts/check-motion-test.py
           scripts/check-motion.sh
           scripts/check-sizes.sh
 
@@ -54,6 +60,11 @@ jobs:
         run: |
           python3 -I -B scripts/component-pages-test.py
           python3 -I -B scripts/component-pages.py
+
+      - name: Each card's Motion line names the tokens its Swift view uses
+        run: |
+          python3 -I -B scripts/motion-lines-test.py
+          python3 -I -B scripts/motion-lines.py
 
       - name: Docs read for a public reader (no internal numbers, one token namespace, every card has a preview and a scope, one layout list)
         run: |

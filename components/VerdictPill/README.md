@@ -20,6 +20,6 @@ A connection's verdict: an icon and a word, **Allowed** or **Denied**, in its st
 - One VoiceOver element: "Denied, rule 1" ("Ditolak, aturan 1"). The icon is hidden. In a table the phrase is part of the row's label. It is never its own Tab stop.
 - The shape differs as well as the colour, so colour is never the only signal.
 - No motion, no hover, no disabled state: a verdict is a fact, not a control. A hovered or selected row (any accent theme) leaves the pill as it is.
-- Contrast, measured (`VerdictPillTests`), word on its ground: Allowed 4.63 light, 5.57 dark, 4.51 light with Increase contrast, 4.99 dark with Increase contrast; Denied 4.88, 4.59, 4.54, 4.52. The caption holds 4.5:1 on the card, a hovered row and a selected row, copper and olive, in all four modes.
+- Contrast, measured (`VerdictPillTests`), word on its ground: Allowed 5.45 light, 5.57 dark, 5.18 light with Increase contrast, 4.99 dark with Increase contrast; Denied 4.88, 4.59, 4.54, 4.52. The caption holds 4.5:1 on the card, a hovered row and a selected row, copper and olive, in all four modes.
 - No caption (nil or empty): the pill alone, with no gap left behind.
 - Gallery scene: `swift run GlamorGallery --scene verdict` (add `--accent olive` for the olive theme).
