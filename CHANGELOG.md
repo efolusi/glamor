@@ -4,6 +4,11 @@
 
 No public API change.
 
+- **Fix (iOS): `ListSkeleton` moves.** Its bars sweep as on the Mac, and pulse in place with Reduce Motion (#156).
+- **Fix (Mac): `ProgressBar` is a progress indicator for VoiceOver**, with its value from 0 to 1, which VoiceOver says as a percentage in its own language. Before, it had a value and no role (#113).
+- **Fix (Mac): larger clear buttons.** 24 points in a filter field and 28 in the search bar, with the glyph where it was (#112).
+- **Fix: section labels are set in capitals by `textCase`**, so VoiceOver and Turkish read the word as written (#117).
+- **Changed (iOS): `glassMainAction` is at least 44 wide** (#119).
 - **Inside Glamor: `public-api.txt` has a new format; the API is the same.** A property without a written type now shows its type, or its value where the source does not say the type, and an enum case shows its string raw value (`case light = "Light"`). A change in either now fails the API check.
 - **Previews: `tokens.json` follows the Swift tokens.** `scripts/tokens-json.py` writes its values from `G`; 29 had drifted, most in the dark theme. `transfers-height` and `opacity-selected` are gone, because Swift has neither, and `dur-loop-slow` is new.
 

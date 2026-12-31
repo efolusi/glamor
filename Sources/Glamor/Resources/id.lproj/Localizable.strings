@@ -48,7 +48,6 @@
 /* A parent chain: the processes before this one were not recorded. */
 "parent.notRecorded" = "(sebelumnya tidak tercatat)";
 
-
 /* The VoiceOver name and tooltip of the lock that marks a protected item. */
 "protected.mark" = "Dilindungi";
 
