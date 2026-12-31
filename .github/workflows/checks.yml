@@ -97,6 +97,14 @@ jobs:
           TEST_RUNNER_GLAMOR_REVIEW_SHOTS: ${{ runner.temp }}/review-shots
         run: scripts/test-ios.sh
 
+      - name: Upload the log of the iOS tests when they fail
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-ios-log
+          path: .build/test-ios/xcodebuild.log
+          if-no-files-found: ignore
+
       # Pictures of the newest parts for a person to look at (ReviewShotsTests): rendered here, since a gallery window on a
       # person's Mac opens on their screen. Nothing is compared; the folder is uploaded as the artifact `review-shots`.
       - name: Review pictures (Mac)
