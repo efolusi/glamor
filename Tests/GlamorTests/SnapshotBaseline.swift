@@ -12,7 +12,7 @@ import Testing
 ///                              machine (scripts/check-snapshots.sh --against), instead of the stored baselines
 ///   GLAMOR_SNAPSHOT_DIR=path   also writes the PNG there, for a person to look at; on a failed comparison it holds the
 ///                              rendered PNG and a diff PNG too (default for a failure: .build/snapshot-failures)
-/// With none of them set the snapshot tests are skipped, so a plain `swift test` and CI render nothing.
+/// With none of them set the snapshot tests are skipped, so a plain `swift test` renders nothing. CI renders them with `--against`.
 ///
 /// The threshold, two numbers, both measured and explained in Tests/GlamorTests/Baselines/README.md:
 ///   `channelTolerance`  a pixel counts as different when any of its red, green, blue or alpha values is more than this many

@@ -52,8 +52,15 @@ if [ -n "$against" ]; then
     done < <(git diff --name-only "$base" -- 'Tests/GlamorTests/Baselines/mac-*.png')
     echo "snapshots: comparing this checkout with them"
     env GLAMOR_SNAPSHOT_COMPARE=1 GLAMOR_SNAPSHOT_BASELINES="$pictures" swift test --filter SnapshotTests 2>&1 | tee "$work/log"
-    # A skipped test exits 0 too: every scene prints one line, compared or changed on purpose.
-    grep -q '^snapshot mac-' "$work/log" || { echo "snapshots: no scene was compared" >&2; exit 1; }
+    # A skipped test exits 0 too: every scene prints one line, compared or changed on purpose. Count both, so a run that compared
+    # few scenes or none says so.
+    scenes=$(grep -c '^snapshot mac-' "$work/log" || true)
+    skipped=$(grep -c '^snapshot mac-.*: not compared' "$work/log" || true)
+    [ "$scenes" -gt 0 ] || { echo "snapshots: no scene was compared" >&2; exit 1; }
+    echo "snapshots: $((scenes - skipped)) of $scenes scenes compared, $skipped not compared"
+    if [ "$skipped" -gt 0 ]; then
+        echo "::warning::$skipped of $scenes snapshot scenes were not compared: their stored baselines are new or changed. The release gate compares them."
+    fi
     exit 0
 fi
 

@@ -69,6 +69,9 @@ class CheckWebTests(unittest.TestCase):
         self.assertIn("@keyframes k-skel-pulse { 50% { opacity: 0.5; } }", css)
         reduced = re.findall(r"@media \(prefers-reduced-motion: reduce\) \{\n.*?\n\}", css, re.S)
         self.assertTrue(any("k-skel-pulse var(--dur-loop-slow)" in r and ".k-skel::after { content: none; }" in r for r in reduced))
+        # The class does the same in a card, outside the media query.
+        self.assertRegex(css, r"(?m)^\.k-reduce-motion \.k-skel \{ animation: k-skel-pulse var\(--dur-loop-slow\) ")
+        self.assertRegex(css, r"(?m)^\.k-reduce-motion \.k-skel::after \{ content: none; \}")
 
 
 if __name__ == "__main__":
