@@ -82,16 +82,22 @@ public struct DelayedSpinner: View {
 public struct ListSkeleton: View {
     public let text: String
     public var rows: Int = 4
+    /// Nil follows the system's Reduce Motion, which a test cannot switch.
+    var reducesMotion: Bool?
+    /// Told each frame a row draws, for a test.
+    var onFrame: ((SkeletonMotion, Double) -> Void)?
     @State private var shown = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     public var body: some View {
-        let motion = SkeletonMotion.resolved(reduceMotion: reduceMotion)
+        let motion = SkeletonMotion.resolved(reduceMotion: reducesMotion ?? reduceMotion)
         List {
             if shown {
                 Section {
                     ForEach(0..<rows, id: \.self) { _ in
                         TimelineView(G.Motion.loopClock(paused: motion == .still)) { context in
-                            ListSkeletonRow(motion: motion, phase: motion.phase(at: context.date))
+                            let phase = motion.phase(at: context.date)
+                            let _ = onFrame?(motion, phase)
+                            ListSkeletonRow(motion: motion, phase: phase)
                         }
                     }
                 } header: { Text(text).textCase(nil) }

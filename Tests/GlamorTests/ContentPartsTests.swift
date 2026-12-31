@@ -117,11 +117,12 @@ struct ContentPartsTests {
         #expect(names(scene) == ["ok\nline two"], "the tree:\n\(scene.dump())")
     }
 
-    @Test func aHeavierTextStyleKeepsItsLine() {
-        for style in [TextStyle.titleL, .titleM, .titleS, .body, .caption, .small, .mono] {
-            let heavier = style.weight(.bold)
-            #expect(heavier.line == style.line && heavier.shift == style.shift)
-            #expect(style.line.truncatingRemainder(dividingBy: 4) == 0, "a line is a whole number of steps: \(style.line)")
+    /// Blocks of text stay whole steps of 4 high, and a heavier weight never makes a line taller. The exact line needs macOS 26.
+    @Test(.enabled(if: GlassPath.systemHasGlass)) func aTextStylesLineIsAsHighAsItSaysAtEveryWeight() {
+        func height(_ style: TextStyle) -> CGFloat { NSHostingView(rootView: Text(verbatim: "Hosts").textStyle(style)).fittingSize.height }
+        for (style, line) in [(TextStyle.titleL, 24), (.titleS, 20), (.body, 16), (.small, 16), (.mono, 16)] as [(TextStyle, CGFloat)] {
+            #expect(abs(height(style) - line) <= 1, "\(height(style)), not \(line)")
+            #expect(height(style.weight(.bold)) == height(style))
         }
     }
 

@@ -37,6 +37,13 @@ struct WindowCheckRingSingleTests {
                               ("accentSubtleFg.dark", T.accentSubtleFg.dark), ("focusRingColor.light", T.focusRingColor.light), ("focusRingColor.dark", T.focusRingColor.dark)] {
             #expect(script.contains("(\"\(name)\", \"\(hex(value))\")"), "copperInk must hold \(name) \(hex(value))")
         }
+        // The status colours the scan leaves out, each with its card.
+        for (name, ink) in [("success600", T.success600), ("warning600", T.warning600), ("danger600", T.danger600)] {
+            for (mode, value, card) in [("light", ink.light, T.surfaceCard.light), ("dark", ink.dark, T.surfaceCard.dark),
+                                        ("increasedLight", ink.increasedLight, T.surfaceCard.light), ("increasedDark", ink.increasedDark, T.surfaceCard.dark)] {
+                #expect(script.contains("(\"\(name).\(mode)\", \"\(hex(value))\", \"\(hex(card))\")"), "statusInk must hold \(name).\(mode) \(hex(value)) on \(hex(card))")
+            }
+        }
         // ring-single reads the gallery's ring colour, and a mode such as dark-increased reads as dark.
         #expect(script.contains("ProcessInfo.processInfo.environment[\"GLAMOR_FOCUS_INK\"]"))
         #expect(script.contains("focusInk[theme.hasPrefix(\"dark\") ? \"dark\" : \"light\"]"))

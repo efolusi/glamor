@@ -70,6 +70,34 @@ struct PhoneHelpersTestsIOS {
         #expect(levels.allSatisfy { (125...130).contains($0) }, "every shape goes to half at once, so nothing travels: \(levels.min()!) to \(levels.max()!)")
     }
 
+    @MainActor private final class Frames {
+        var motions: [SkeletonMotion] = []
+        var phases = Set<Double>()
+    }
+
+    /// The list itself, mounted: after its 300 ms the rows draw frame after frame, with the motion the setting asks for. With no
+    /// override it follows the system's setting. At most 250 turns of 20 ms, so a clock that never ticks fails and does not hang.
+    @Test(arguments: [nil, false, true] as [Bool?]) func aMountedListMovesByTheReduceMotionSetting(reduces: Bool?) async {
+        let frames = Frames()
+        var list = ListSkeleton(text: "Reading the hosts…")
+        list.reducesMotion = reduces
+        list.onFrame = { motion, phase in frames.motions.append(motion); frames.phases.insert(phase) }
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        window.rootViewController = UIHostingController(rootView: list)
+        window.isHidden = false
+        window.layoutIfNeeded()
+        #expect(frames.motions.isEmpty, "nothing shows before the delay")
+        for _ in 0..<250 where frames.phases.count < 3 {
+            try? await Task.sleep(for: .milliseconds(20))
+            window.layoutIfNeeded()
+        }
+        window.isHidden = true
+        window.rootViewController = nil
+        let expected: SkeletonMotion = (reduces ?? UIAccessibility.isReduceMotionEnabled) ? .pulse : .sweep
+        #expect(frames.phases.count >= 3, "the loop runs: \(frames.phases.count) frames")
+        #expect(frames.motions.allSatisfy { $0 == expected }, "\(frames.motions.first.map { "\($0)" } ?? "none")")
+    }
+
     @Test func aLoadingRowGrowsWithDynamicType() {
         func height(_ size: DynamicTypeSize) -> CGFloat {
             UIHostingController(rootView: ListSkeletonRow(motion: .still, phase: 0).environment(\.dynamicTypeSize, size))

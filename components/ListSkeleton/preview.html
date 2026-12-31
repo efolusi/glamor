@@ -11,7 +11,7 @@
       h('span', { className: 'k-meta' }, 'Reading the hosts\u2026'),
       [0, 1, 2].map(function (i) {
         return h('div', { key: i, className: 'k-row', style: { gap: 'var(--space-12)' } },
-          h(G.Skeleton, { width: '32px', height: 32 }),
+          h('span', { className: 'k-skel', style: { width: '32px', height: '32px', borderRadius: 'var(--radius-8)' } }),
           h('div', { className: 'k-twoline', style: { gap: 'var(--space-8)' } }, h(G.Skeleton, { width: '120px', height: 16 }), h(G.Skeleton, { width: '200px', height: 12 })));
       }))
   );

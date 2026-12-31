@@ -298,12 +298,14 @@ public struct CopyButton: View {
     public let text: String
     public var help: String = GlamorText.string(.copy)
     public var size: CGFloat = G.Height.control24
+    /// Where the text goes: the person's pasteboard. A test gives one of its own, since reading the general one can ask the person.
+    var pasteboard = NSPasteboard.general
     @State private var copied = false
     @State private var copies = 0
     @State private var hover = false
 
     /// The text as it is, minus the control characters a terminal acts on (line breaks and tabs stay).
-    private static func copyToPasteboard(_ s: String) {
+    private static func copy(_ s: String, to pasteboard: NSPasteboard) {
         var out = String.UnicodeScalarView()
         out.append(contentsOf: s.unicodeScalars.filter {
             switch $0.value {
@@ -312,13 +314,13 @@ public struct CopyButton: View {
             default: true
             }
         })
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(String(out), forType: .string)
+        pasteboard.clearContents()
+        pasteboard.setString(String(out), forType: .string)
     }
 
     public var body: some View {
         Button {
-            Self.copyToPasteboard(text)
+            Self.copy(text, to: pasteboard)
             copied = true
             copies += 1
             AccessibilityNotification.Announcement(GlamorText.string(.copied)).post()

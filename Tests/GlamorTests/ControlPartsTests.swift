@@ -89,20 +89,15 @@ struct ControlPartsTests {
         #expect(count.presses == 1)
     }
 
-    /// The text goes to the pasteboard without the characters a terminal acts on; line breaks and tabs stay. What the person had
-    /// on the pasteboard is put back.
+    /// The text goes to the pasteboard without the characters a terminal acts on; line breaks and tabs stay. The pasteboard is the
+    /// test's own: reading the general one can wait for another app or for the person's answer.
     @Test func aCopyButtonCopiesTheTextWithoutControlCharacters() async throws {
-        let board = NSPasteboard.general
-        let before = (board.pasteboardItems ?? []).map { item -> NSPasteboardItem in
-            let copy = NSPasteboardItem()
-            for type in item.types { if let data = item.data(forType: type) { copy.setData(data, forType: type) } }
-            return copy
-        }
-        defer {
-            board.clearContents()
-            if !before.isEmpty { board.writeObjects(before) }
-        }
-        let scene = await mount(CopyButton(text: "ls\u{1B}[0m\t-l\nexit\u{7F}\n", help: "Copy the command"))
+        let board = NSPasteboard.withUniqueName()
+        defer { board.releaseGlobally() }
+        var copy = CopyButton(text: "ls\u{1B}[0m\t-l\nexit\u{7F}\n", help: "Copy the command")
+        #expect(copy.pasteboard.name == .general, "an app's button copies to the person's pasteboard")
+        copy.pasteboard = board
+        let scene = await mount(copy)
         let button = try #require(scene.node(named: "Copy the command", role: .button), "the tree:\n\(scene.dump())")
         #expect(abs(button.frame.width - 24) < 0.5 && abs(button.frame.height - 24) < 0.5, "\(button.frame)")
         #expect(scene.press(button))

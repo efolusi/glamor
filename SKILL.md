@@ -32,7 +32,17 @@ A card that says "Not in the Swift package yet" is a design, not a part you can 
 
 ## Choose the part (iPhone and iPad)
 
-The set is smaller: `SidebarItem`, `FormHeader`, `Switch`, `Checkbox`, `DetailPanel`, `BackLink`, `IconTile`, `StatusDot`, `Pill`, `VerdictPill`, `ProtectedMark`, `ListSkeleton`, `DelayedProgress`, `DelayedSpinner` and `FailureLine`. For the rest use the system's control with `G`'s colours and type. When a screen needs a part only the Mac has, ask for it in an issue; do not draw a copy.
+The set is smaller:
+
+| For | Use |
+|---|---|
+| Rows, controls, form tops | `SidebarItem`, `BackLink`, `Switch`, `Checkbox`, `FormHeader` |
+| A detail page | `DetailPanel` with `DetailFields`, `DetailField`, `DetailCopyField` and `DetailDivider`; `ExplainBox`, `DecisionChain`, `ParentChain` |
+| Status and marks | `Pill`, `StatusDot` beside a word, `VerdictPill`, `SeverityMark`, `ProtectedMark`, `FoldChip`, `IconTile`, `TableReadout` |
+| Waiting, failed | `ListSkeleton`, `DelayedProgress`, `DelayedSpinner`, `FailureLine` |
+| A backdrop | `Decor` |
+
+For the rest use the system's control with `G`'s colours and type. When a screen needs a part only the Mac has, ask for it in an issue; do not draw a copy.
 
 ## Rules
 
