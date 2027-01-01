@@ -1,6 +1,11 @@
 import SwiftUI
+#if os(macOS)
+import AppKit
+#endif
 
 /// One check of a `CheckList`: its name in plain words, how it went, and for a check that needs attention what is wrong.
+/// Its texts can come from a command, so they are cleaned (`DisplayText`): no escape code, control character or direction override is
+/// shown, spoken or copied. The name and the key are one line; the detail and the message keep their line breaks.
 public struct CheckItem: Identifiable, Sendable {
     public enum Status: Sendable, CaseIterable {
         case passed
@@ -23,12 +28,12 @@ public struct CheckItem: Identifiable, Sendable {
     public init(name: String, status: Status, key: String? = nil, detail: String? = nil, support: String? = nil, id: String? = nil) {
         // An empty text is no text: no gap, no empty chip and no disclosure that opens nothing.
         func given(_ text: String?) -> String? { text.flatMap { $0.isEmpty ? nil : $0 } }
-        self.name = name
+        self.name = DisplayText.line(name)
         self.status = status
-        self.key = given(key)
-        self.detail = given(detail)
-        self.support = given(support)
-        self.id = id ?? given(key) ?? name
+        self.key = given(key.map(DisplayText.line))
+        self.detail = given(detail.map(DisplayText.clean))
+        self.support = given(support.map(DisplayText.clean))
+        self.id = id ?? self.key ?? self.name
     }
 }
 
@@ -40,7 +45,9 @@ public struct CheckItem: Identifiable, Sendable {
 /// - Passed is a check in a circle (`G.ok`), needs attention an exclamation mark in a circle (`G.danger`). The shape differs, not only
 ///   the colour, and VoiceOver says "Passed" or "Needs attention" as the row's value.
 /// - "Details for support" is a button (24 high at least on the Mac, 44 on iOS) that opens the tool's own message in place, in mono
-///   on the sunken ground, to select and send on. VoiceOver names it with its check and says expanded or collapsed.
+///   on the sunken ground. VoiceOver names it with its check and says expanded or collapsed.
+/// - The message is there to send on: it can be selected, VoiceOver has a "Copy" action on it, and on the Mac it is a Tab stop with
+///   the focus ring where ⌘C copies all of it.
 /// - No motion: a status is true on the first frame, and the message opens at once.
 public struct CheckList: View {
     public let items: [CheckItem]
@@ -51,8 +58,8 @@ public struct CheckList: View {
     public static let rowGap = CGFloat(GlamorTokens.Length.space25)
     /// The status icon's box.
     public static let iconSide = G.Icon.md
-    /// Icon to words, and the disclosure's chevron to its words.
-    public static let iconGap = G.Space.labelIcon
+    /// Status icon to words: space-2.5 (10). The disclosure is a control, so its chevron keeps the controls' gap, `G.Space.labelIcon`.
+    public static let iconGap = CGFloat(GlamorTokens.Length.space25)
     /// Name to chip on one line.
     public static let keyGap = G.Space.s8
     /// Between the lines of a row.
@@ -250,11 +257,23 @@ private struct CheckRow: View {
     #endif
 }
 
-/// The opened message: wraps, can be selected, on the sunken ground; one VoiceOver element.
-private struct SupportText: ViewModifier {
+/// The opened message: wraps, can be selected, on the sunken ground; one VoiceOver element with a "Copy" action. On the Mac Tab
+/// reaches it (with Keyboard navigation on, as for a button) and ⌘C copies the whole of it.
+struct SupportText: ViewModifier {
     let text: String
+    #if os(macOS)
+    @FocusState private var isFocused: Bool
+    #endif
 
     func body(content: Content) -> some View {
+        box(content)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(text)
+            .accessibilityAddTraits(.isStaticText)
+            .accessibilityAction(named: GlamorText.string(.copy)) { Self.copy(text) }
+    }
+
+    private func words(_ content: Content) -> some View {
         content
             .foregroundStyle(G.text2)
             .fixedSize(horizontal: false, vertical: true)
@@ -262,8 +281,27 @@ private struct SupportText: ViewModifier {
             .padding(G.Space.s8)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(G.subtle, in: RoundedRectangle(cornerRadius: G.Radius.r8, style: .continuous))
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(text)
-            .accessibilityAddTraits(.isStaticText)
     }
+
+    #if os(macOS)
+    private func box(_ content: Content) -> some View {
+        words(content)
+            .focusRing(G.Radius.r8, isFocused: isFocused)
+            .focusable(interactions: .activate)
+            .focusEffectDisabled()
+            .focused($isFocused)
+            .onCopyCommand { [NSItemProvider(object: text as NSString)] }
+    }
+
+    /// Puts the whole message on the pasteboard and says "Copied". A test gives a pasteboard of its own.
+    static func copy(_ text: String, to pasteboard: NSPasteboard = .general) {
+        pasteboard.clearContents()
+        pasteboard.setString(text, forType: .string)
+        AccessibilityNotification.Announcement(GlamorText.string(.copied)).post()
+    }
+    #else
+    private func box(_ content: Content) -> some View { words(content) }
+
+    static func copy(_ text: String) { copyAndSay(text) }
+    #endif
 }

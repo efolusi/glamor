@@ -74,7 +74,7 @@ CheckList :: public init(_ items: [CheckItem])
 CheckList :: public let items: [CheckItem]
 CheckList :: public static let disclosureMinHeight = G.Height.control24  [os(macOS)]
 CheckList :: public static let disclosureMinHeight = G.touch  [!(os(macOS))]
-CheckList :: public static let iconGap = G.Space.labelIcon
+CheckList :: public static let iconGap: CGFloat
 CheckList :: public static let iconSide = G.Icon.md
 CheckList :: public static let keyGap = G.Space.s8
 CheckList :: public static let lineGap = G.Space.s4

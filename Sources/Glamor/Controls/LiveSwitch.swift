@@ -23,6 +23,8 @@ public struct LiveSwitch: View {
     /// Dot to words, and words to switch.
     public static let gap = G.Space.labelIcon
     static let dotTone = G.ok
+    /// The words' colour: `text3` while the switch is disabled, on both platforms.
+    static func ink(enabled: Bool) -> Color { enabled ? G.text : G.text3 }
     #if os(macOS)
     /// The dot's side: the small dot, inside 12 point text.
     public static let dotSide = G.Dot.d6
@@ -33,6 +35,7 @@ public struct LiveSwitch: View {
     public static let dotSide = G.Dot.d8
     /// The row's least height.
     public static let minHeight = G.touch
+    @Environment(\.isEnabled) private var enabled
     #endif
 
     /// `title`: the caller's words; nil says "Live updates" in the person's language.
@@ -66,7 +69,7 @@ public struct LiveSwitch: View {
         HStack(spacing: Self.gap) {
             if phase == .live { StatusDot(color: Self.dotTone).accessibilityHidden(true) }
             // The switch says these words, so VoiceOver does not read them twice.
-            Text(title).font(G.small.weight(.medium)).foregroundStyle(G.text)
+            Text(title).font(G.small.weight(.medium)).foregroundStyle(Self.ink(enabled: enabled))
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityHidden(true)
             Switch(title: Self.spoken(title, phase: phase), isOn: $isOn)
@@ -87,7 +90,7 @@ private struct LiveSwitchStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: LiveSwitch.gap) {
             if phase == .live { StatusDot(color: LiveSwitch.dotTone, size: LiveSwitch.dotSide) }
-            Text(title).textStyle(.caption.weight(.medium)).foregroundStyle(enabled ? G.text : G.text3)
+            Text(title).textStyle(.caption.weight(.medium)).foregroundStyle(LiveSwitch.ink(enabled: enabled))
                 .fixedSize(horizontal: false, vertical: true)
             SwitchTrack(isOn: phase != .off, size: .card, hover: hover)
                 .opacity(enabled ? 1 : G.Opacity.disabled)
