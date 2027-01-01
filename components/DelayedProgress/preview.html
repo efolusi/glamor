@@ -1,0 +1,18 @@
+<!-- @dsCard group="Feedback" height=56 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>DelayedProgress preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'k-row' },
+      h('span', { className: 'k-spinner', role: 'status', 'aria-label': 'Working' }),
+      h('span', { style: { width: '24px' } }),
+      h('span', { className: 'k-spinner', 'aria-hidden': 'true' }),
+      h('span', { style: { fontSize: 13, lineHeight: '20px', color: 'var(--text3)' } }, 'Reading the hosts…'))
+  );
+</script>
+</body>
+</html>

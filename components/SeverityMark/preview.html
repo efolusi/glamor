@@ -1,0 +1,17 @@
+<!-- @dsCard group="Foundations" height=56 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SeverityMark preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'k-row' },
+      h(G.SFSymbol, { name: 'exclamationmark.circle.fill', size: 20, color: 'danger' }), h('span', { style: { fontSize: 13 } }, 'The backup did not run'),
+      h('span', { style: { width: '24px' } }),
+      h(G.SFSymbol, { name: 'exclamationmark.triangle.fill', size: 20, color: 'warn' }), h('span', { style: { fontSize: 13 } }, 'The disk is 85% full'))
+  );
+</script>
+</body>
+</html>

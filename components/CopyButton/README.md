@@ -4,7 +4,7 @@
 
 A 24 ghost icon button that copies a text and says so. macOS. In Swift: `CopyButton(text: address, help: "Copy the address")`.
 
-**Provide:** the text. Give `help` when there is more than one on the screen: it is the tooltip and the name VoiceOver reads (the default is "Copy" in the person's language).
+**Provide:** the text. Give `help` when there is more than one on the screen: it is the tooltip and the name VoiceOver reads (the default is "Copy" in the app's language).
 
 - The text is copied as it is, less the control characters a terminal acts on; line breaks and tabs stay.
 - Inside a detail panel use `DetailCopyField`, which has this button and names it by its field.

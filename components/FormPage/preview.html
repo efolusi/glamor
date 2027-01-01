@@ -1,0 +1,18 @@
+<!-- @dsCard group="Content" height=320 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>FormPage preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { style: { boxSizing: 'border-box', width: '100%', maxWidth: 640, margin: '0 auto', padding: 'var(--space-24) var(--space-32)', display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 'var(--space-16)' } },
+      h(G.FormHeader, { symbol: 'server.rack', tint: 'tint-servers', title: 'New Host', subtitle: 'A server you reach over SSH' }),
+      h(G.TextField, { label: 'Name', placeholder: 'web-1' }),
+      h(G.TextField, { label: 'Address', placeholder: '10.0.0.4', mono: true }),
+      h('div', null, h(G.Button, { variant: 'primary' }, 'Save')))
+  );
+</script>
+</body>
+</html>

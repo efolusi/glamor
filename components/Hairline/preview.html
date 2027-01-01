@@ -1,0 +1,17 @@
+<!-- @dsCard group="Foundations" height=112 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Hairline preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { style: { width: 320, borderRadius: 'var(--radius-12)', border: '1px solid var(--border)', background: 'var(--card)', fontSize: 13, lineHeight: '20px', color: 'var(--text)' } },
+      h('div', { style: { padding: 'var(--space-8) var(--space-16)' } }, 'Settings'),
+      h('div', { style: { height: 1, background: 'var(--border)' } }),
+      h('div', { style: { padding: 'var(--space-8) var(--space-16)' } }, 'Sign Out'))
+  );
+</script>
+</body>
+</html>

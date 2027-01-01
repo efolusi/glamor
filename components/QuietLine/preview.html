@@ -1,0 +1,16 @@
+<!-- @dsCard group="Feedback" height=108 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>QuietLine preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-16)' } },
+      h(G.SectionTitle, { title: 'Running now' }),
+      h('div', { style: { display: 'flex', alignItems: 'center', minHeight: 40, fontSize: 13, lineHeight: '20px', color: 'var(--text3)' } }, 'Nothing is running.'))
+  );
+</script>
+</body>
+</html>

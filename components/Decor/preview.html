@@ -1,0 +1,25 @@
+<!-- @dsCard group="Foundations" height=160 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Decor preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  // The Swift view's numbers: the step of each pattern, its strongest share of a colour, and the three blobs of the mesh.
+  function mix(token, share) { return 'color-mix(in srgb, var(--' + token + ') ' + share + '%, transparent)'; }
+  function dot(r, share) { return 'radial-gradient(circle, ' + mix('text3', share) + ' ' + r + 'px, transparent ' + (r + 0.5) + 'px)'; }
+  function blob(r, at, token, share) { return 'radial-gradient(circle ' + r + 'px at ' + at + ', ' + mix(token, share) + ', transparent)'; }
+  function tile(name, style) {
+    return h('div', { style: Object.assign({ display: 'grid', placeItems: 'center', width: 200, height: 128, borderRadius: 'var(--radius-12)', border: '1px solid var(--border)', color: 'var(--text)', fontSize: 13, fontWeight: 500 }, style) }, name);
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-16)' } },
+      tile('mesh', { background: [blob(120, '15% 10%', 'accentSubtle', 70), blob(110, '85% 20%', 'accentSubtle', 49), blob(140, '50% 100%', 'accent', 6)].join(', ') }),
+      tile('noise', { backgroundImage: [dot(0.5, 12), dot(0.5, 10), dot(0.5, 8)].join(', '), backgroundSize: '7px 7px, 11px 11px, 13px 13px', backgroundPosition: '0 0, 3px 5px, 6px 2px' }),
+      tile('grid', { backgroundImage: 'linear-gradient(90deg, ' + mix('text3', 16) + ' 1px, transparent 1px), linear-gradient(' + mix('text3', 16) + ' 1px, transparent 1px)', backgroundSize: '32px 32px' }),
+      tile('dots', { backgroundImage: dot(1, 22), backgroundSize: '20px 20px' }))
+  );
+</script>
+</body>
+</html>
