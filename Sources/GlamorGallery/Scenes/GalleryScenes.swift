@@ -38,12 +38,22 @@ enum GalleryScenes {
         NSHostingView(rootView: ConnectionScene().accentTheme(Options.accent))
     }
 
+    /// The live switch, live, paused and off, each in its section head.
+    static let live = GalleryScene(name: "live", size: CGSize(width: 560, height: 280)) {
+        NSHostingView(rootView: LiveScene().accentTheme(Options.accent))
+    }
+
+    /// The check list in a detail panel: passed, needing attention, with a message to open.
+    static let checks = GalleryScene(name: "checks", size: CGSize(width: 400, height: 520)) {
+        NSHostingView(rootView: ChecksScene().accentTheme(Options.accent))
+    }
+
     /// The four AppKit-drawn controls, held still for a picture.
     static let appKit = GalleryScene(name: "appkit", size: CGSize(width: 460, height: 150)) {
         NSHostingView(rootView: AppKitScene().accentTheme(Options.accent))
     }
 
-    static let all = [components, sidebarA, sidebarB, profile, marks, verdict, fold, detail, readout, connection, appKit]
+    static let all = [components, sidebarA, sidebarB, profile, marks, verdict, fold, detail, readout, connection, live, checks, appKit]
 
     /// The scene a launch with no `--scene` shows.
     static let fallback = components

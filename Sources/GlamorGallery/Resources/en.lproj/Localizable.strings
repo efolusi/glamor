@@ -15,6 +15,45 @@
 /* Demo button. */
 "action.save" = "Save";
 
+/* Gallery: the checks scene. */
+"checks.names" = "Website names checked";
+
+/* Gallery: the checks scene. */
+"checks.permission" = "Sensor may start";
+
+/* Gallery: the checks scene. */
+"checks.permissionSupport" = "The sensor was refused: operation not permitted. Give the service the capability it lacks, then restart it.";
+
+/* Gallery: the checks scene. */
+"checks.permissionWhat" = "The service is not allowed to start its sensor.";
+
+/* Gallery: the checks scene. */
+"checks.queue" = "Connections checked in time";
+
+/* Gallery: the checks scene. */
+"checks.queueSupport" = "The queue does not run, because the sensor does not run.";
+
+/* Gallery: the checks scene. */
+"checks.queueWhat" = "New connections pass without a check.";
+
+/* Gallery: the checks scene. */
+"checks.rules" = "Rules file";
+
+/* Gallery: the checks scene. */
+"checks.sensor" = "Sensor";
+
+/* Gallery: the checks scene. */
+"checks.sensorCount" = "2 of 16 sensor checks need attention.";
+
+/* Gallery: the checks scene. */
+"checks.service" = "Service answers";
+
+/* Gallery: the checks scene. */
+"checks.subtitle" = "6 checks, run just now";
+
+/* Gallery: the checks scene. */
+"checks.title" = "Checks";
+
 /* Place name in the connection scene: the list the back link returns to. */
 "conn.connections" = "Connections";
 
@@ -92,6 +131,24 @@
 
 /* Field label in the detail scene. */
 "detail.verdict" = "Verdict";
+
+/* Gallery: the live scene. */
+"live.connections" = "Connections";
+
+/* Gallery: the live scene. */
+"live.jobs" = "Live jobs";
+
+/* Gallery: the live scene. */
+"live.jobsTitle" = "Jobs";
+
+/* Gallery: the live scene. */
+"live.log" = "Log";
+
+/* Gallery: the live scene. */
+"live.newest" = "The newest first.";
+
+/* Gallery: the live scene. */
+"live.off" = "New jobs show when you refresh.";
 
 /* Demo row of the marks scene, next to the Soon mark. */
 "marks.approvals" = "Approvals";

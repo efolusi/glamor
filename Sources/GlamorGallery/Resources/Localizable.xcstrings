@@ -91,6 +91,240 @@
         }
       }
     },
+    "checks.names": {
+      "comment": "Gallery: the checks scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website names checked"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama situs dicek"
+          }
+        }
+      }
+    },
+    "checks.permission": {
+      "comment": "Gallery: the checks scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor may start"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor boleh dijalankan"
+          }
+        }
+      }
+    },
+    "checks.permissionSupport": {
+      "comment": "Gallery: the checks scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sensor was refused: operation not permitted. Give the service the capability it lacks, then restart it."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor ditolak: operasi tidak diizinkan. Beri layanan kemampuan yang kurang, lalu mulai ulang."
+          }
+        }
+      }
+    },
+    "checks.permissionWhat": {
+      "comment": "Gallery: the checks scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The service is not allowed to start its sensor."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layanan tidak diizinkan menjalankan sensornya."
+          }
+        }
+      }
+    },
+    "checks.queue": {
+      "comment": "Gallery: the checks scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connections checked in time"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sambungan dicek tepat waktu"
+          }
+        }
+      }
+    },
+    "checks.queueSupport": {
+      "comment": "Gallery: the checks scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The queue does not run, because the sensor does not run."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrean tidak berjalan karena sensor tidak berjalan."
+          }
+        }
+      }
+    },
+    "checks.queueWhat": {
+      "comment": "Gallery: the checks scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New connections pass without a check."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sambungan baru lolos tanpa dicek."
+          }
+        }
+      }
+    },
+    "checks.rules": {
+      "comment": "Gallery: the checks scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rules file"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File aturan"
+          }
+        }
+      }
+    },
+    "checks.sensor": {
+      "comment": "Gallery: the checks scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor perekam"
+          }
+        }
+      }
+    },
+    "checks.sensorCount": {
+      "comment": "Gallery: the checks scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 of 16 sensor checks need attention."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 dari 16 pemeriksaan sensor perlu diperhatikan."
+          }
+        }
+      }
+    },
+    "checks.service": {
+      "comment": "Gallery: the checks scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service answers"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layanan menjawab"
+          }
+        }
+      }
+    },
+    "checks.subtitle": {
+      "comment": "Gallery: the checks scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 checks, run just now"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 pemeriksaan, baru saja dijalankan"
+          }
+        }
+      }
+    },
+    "checks.title": {
+      "comment": "Gallery: the checks scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checks"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemeriksaan"
+          }
+        }
+      }
+    },
     "conn.connections": {
       "comment": "Place name in the connection scene: the list the back link returns to.",
       "extractionState": "manual",
@@ -555,6 +789,114 @@
           "stringUnit": {
             "state": "translated",
             "value": "Putusan"
+          }
+        }
+      }
+    },
+    "live.connections": {
+      "comment": "Gallery: the live scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connections"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sambungan"
+          }
+        }
+      }
+    },
+    "live.jobs": {
+      "comment": "Gallery: the live scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live jobs"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tugas langsung"
+          }
+        }
+      }
+    },
+    "live.jobsTitle": {
+      "comment": "Gallery: the live scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jobs"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tugas"
+          }
+        }
+      }
+    },
+    "live.log": {
+      "comment": "Gallery: the live scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catatan"
+          }
+        }
+      }
+    },
+    "live.newest": {
+      "comment": "Gallery: the live scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The newest first."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yang terbaru lebih dulu."
+          }
+        }
+      }
+    },
+    "live.off": {
+      "comment": "Gallery: the live scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New jobs show when you refresh."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tugas baru muncul saat Anda memuat ulang."
           }
         }
       }

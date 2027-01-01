@@ -771,6 +771,12 @@ let scenes: [String: SceneSpec] = [
     // The connection page's parts: three places (one not built yet), the back link and the explain box's link.
     "connection": SceneSpec(name: "connection", readyButtons: 5, readyTexts: 0, expected: [],
                             pixels: nil, afterActions: connectionStrings, sheet: nil),
+    // The live switches: no plain button, so the three quiet lines say the window is up.
+    "live": SceneSpec(name: "live", readyButtons: 0, readyTexts: 3, expected: [],
+                      pixels: nil, afterActions: liveStrings, sheet: nil),
+    // The check list in its panel: two checks have a message to open.
+    "checks": SceneSpec(name: "checks", readyButtons: 2, readyTexts: 0, expected: [],
+                        pixels: nil, afterActions: checksStrings, sheet: nil),
     // The four AppKit-drawn controls, held still for a picture. Only the picture mode runs on it.
     "appkit": SceneSpec(name: "appkit", readyButtons: 1, readyTexts: 0, expected: [],
                         pixels: nil, afterActions: nil, sheet: nil, picture: appKitPicture),
@@ -1074,6 +1080,70 @@ func connectionStrings(_ t: Target) {
     check("voiceover", theme, "the page's name \"Connection 12\" is a heading", heading ? "heading" : "the window holds \(roleCensus(t))", "heading", heading)
     let bare = t.spoken.filter { ["/", "Soon"].contains($0.name) }.map { "\($0.role) \"\($0.name)\"" }
     check("voiceover", theme, "the crumb's \"/\" and the word \"Soon\" are not read apart", bare.isEmpty ? "none" : bare.joined(separator: ", "), "none", bare.isEmpty)
+}
+
+// MARK: Scene live
+
+/// The live scene's switches by name and value (live, paused, off), and the line that says why nothing arrives.
+let liveSwitches = [(name: "Live updates", value: "1"), (name: "Live updates, Paused while you scroll", value: "1"), (name: "Live jobs", value: "0")]
+let livePausedLine = "Rows 512 to 524 of 1,000. Paused while you scroll."
+
+/// Each switch is one switch with its name and value, a press on the live one turns it off, and the paused line is one element.
+func liveStrings(_ t: Target) {
+    let theme = t.theme
+    func switches(_ name: String) -> [Control] {
+        descendants(t.window).map { Control(element: $0) }.filter { $0.isSwitchLike && $0.name == name }
+    }
+    for s in liveSwitches {
+        let found = waitUntil(3) { switches(s.name).count == 1 }
+        let value = switches(s.name).first?.value ?? "none"
+        check("voiceover", theme, "one switch named \"\(s.name)\", value \(s.value)", found ? "value \(value)" : "\(switches(s.name).count) found; the window holds \(roleCensus(t))",
+              "value \(s.value)", found && value == s.value)
+    }
+    let bare = descendants(t.window).filter { text($0, "AXRole") == "AXStaticText" && ["Live updates", "Live jobs"].contains(spokenName($0)) }.count
+    check("voiceover", theme, "the words beside a switch are not read apart from it", "\(bare) found", "0 found", bare == 0)
+    let lines = markElements(t, livePausedLine).count
+    check("voiceover", theme, "\"\(livePausedLine)\" is one element", "\(lines) found", "1 found", lines == 1)
+    if let live = switches(liveSwitches[0].name).first {
+        _ = AXUIElementPerformAction(live.element, "AXPress" as CFString)
+        let off = waitUntil(3) { switches(liveSwitches[0].name).first?.value == "0" }
+        check("press", theme, "AXPress turns the live switch off", off ? "value 0" : "value \(switches(liveSwitches[0].name).first?.value ?? "none")", "value 0", off)
+    }
+}
+
+// MARK: Scene checks
+
+/// The checks scene's rows as VoiceOver reads them, each with its status as the value, and the two buttons that open a message.
+let checksRows = [(name: "Service answers, daemon", value: "Passed"), (name: "Rules file, rules file", value: "Passed"),
+                  (name: "Website names checked, name lookups", value: "Passed"),
+                  (name: "Sensor, sensor: 16. 2 of 16 sensor checks need attention.", value: "Needs attention"),
+                  (name: "Sensor may start, sensor: permission. The service is not allowed to start its sensor.", value: "Needs attention"),
+                  (name: "Connections checked in time, sensor: queue. New connections pass without a check.", value: "Needs attention")]
+let checksButtons = ["Details for support: Sensor may start", "Details for support: Connections checked in time"]
+let checksMessage = "The sensor was refused: operation not permitted. Give the service the capability it lacks, then restart it."
+
+/// Each row is one element with its status as the value; each message is closed until its button is pressed.
+func checksStrings(_ t: Target) {
+    let theme = t.theme
+    for row in checksRows {
+        let one = waitUntil(3) { markElements(t, row.name).count == 1 }
+        let value = markElements(t, row.name).first.map { text($0, "AXValue") } ?? "none"
+        check("voiceover", theme, "\"\(row.name.prefix(40))\" is one element that says \"\(row.value)\"", one ? "value \"\(value)\"" : "\(markElements(t, row.name).count) found; the window holds \(roleCensus(t))",
+              "value \"\(row.value)\"", one && value == row.value)
+    }
+    func button(_ name: String) -> Control? {
+        descendants(t.window).map { Control(element: $0) }.first { $0.role == "AXButton" && spokenName($0.element) == name }
+    }
+    for name in checksButtons {
+        let value = button(name)?.value ?? "none"
+        check("voiceover", theme, "a button named \"\(name)\", collapsed", "value \"\(value)\"", "value \"collapsed\"", value == "collapsed")
+    }
+    let before = markElements(t, checksMessage).count
+    if let first = button(checksButtons[0]) { _ = AXUIElementPerformAction(first.element, "AXPress" as CFString) }
+    let opened = waitUntil(3) { markElements(t, checksMessage).count == 1 }
+    let value = button(checksButtons[0])?.value ?? "none"
+    check("press", theme, "AXPress opens the message of the first one", "before \(before), after \(markElements(t, checksMessage).count), value \"\(value)\"",
+          "before 0, after 1, value \"expanded\"", before == 0 && opened && value == "expanded")
 }
 
 // MARK: Scene readout

@@ -15,6 +15,45 @@
 /* Demo button. */
 "action.save" = "Simpan";
 
+/* Gallery: the checks scene. */
+"checks.names" = "Nama situs dicek";
+
+/* Gallery: the checks scene. */
+"checks.permission" = "Sensor boleh dijalankan";
+
+/* Gallery: the checks scene. */
+"checks.permissionSupport" = "Sensor ditolak: operasi tidak diizinkan. Beri layanan kemampuan yang kurang, lalu mulai ulang.";
+
+/* Gallery: the checks scene. */
+"checks.permissionWhat" = "Layanan tidak diizinkan menjalankan sensornya.";
+
+/* Gallery: the checks scene. */
+"checks.queue" = "Sambungan dicek tepat waktu";
+
+/* Gallery: the checks scene. */
+"checks.queueSupport" = "Antrean tidak berjalan karena sensor tidak berjalan.";
+
+/* Gallery: the checks scene. */
+"checks.queueWhat" = "Sambungan baru lolos tanpa dicek.";
+
+/* Gallery: the checks scene. */
+"checks.rules" = "File aturan";
+
+/* Gallery: the checks scene. */
+"checks.sensor" = "Sensor perekam";
+
+/* Gallery: the checks scene. */
+"checks.sensorCount" = "2 dari 16 pemeriksaan sensor perlu diperhatikan.";
+
+/* Gallery: the checks scene. */
+"checks.service" = "Layanan menjawab";
+
+/* Gallery: the checks scene. */
+"checks.subtitle" = "6 pemeriksaan, baru saja dijalankan";
+
+/* Gallery: the checks scene. */
+"checks.title" = "Pemeriksaan";
+
 /* Place name in the connection scene: the list the back link returns to. */
 "conn.connections" = "Sambungan";
 
@@ -92,6 +131,24 @@
 
 /* Field label in the detail scene. */
 "detail.verdict" = "Putusan";
+
+/* Gallery: the live scene. */
+"live.connections" = "Sambungan";
+
+/* Gallery: the live scene. */
+"live.jobs" = "Tugas langsung";
+
+/* Gallery: the live scene. */
+"live.jobsTitle" = "Tugas";
+
+/* Gallery: the live scene. */
+"live.log" = "Catatan";
+
+/* Gallery: the live scene. */
+"live.newest" = "Yang terbaru lebih dulu.";
+
+/* Gallery: the live scene. */
+"live.off" = "Tugas baru muncul saat Anda memuat ulang.";
 
 /* Demo row of the marks scene, next to the Soon mark. */
 "marks.approvals" = "Persetujuan";
