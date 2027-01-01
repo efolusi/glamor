@@ -97,6 +97,28 @@ class ComponentPagesTests(unittest.TestCase):
         self.assertEqual(pages.pageless(self.GUIDE, {"IconTile", "Page", "G"}),
                          ["`G` has a page, so its row in `Parts without a page of their own` goes"])
 
+    def test_a_public_view_outside_the_guides_table_needs_a_page_or_a_row_too(self):
+        self.assertEqual(pages.pageless(self.GUIDE, {"IconTile", "Page"}, {"Hairline", "IconTile"}),
+                         ["`Hairline` has no components/Hairline/README.md and no row in `Parts without a page of their own`"])
+
+    def test_a_row_for_a_part_the_package_does_not_have_fails(self):
+        guide = self.GUIDE.replace("| `G` | The tokens |", "| `G` | The tokens |\n| `Gone` | Nowhere |")
+        self.assertEqual(pages.pageless(guide, {"IconTile", "Page"}),
+                         ["`Gone` has a row in `Parts without a page of their own` and is neither a public view nor in the table above it"])
+
+    def test_public_views_are_read_by_what_they_conform_to(self):
+        api = ("public struct Plain: View  [os(iOS)]\n"
+               "public struct Generic<Value: View, Menu: View>: View  [os(macOS)]\n"
+               "public struct Ring: ViewModifier  [os(macOS)]\n"
+               "public struct Drag: NSViewRepresentable  [os(macOS)]\n"
+               "Plain :: public struct Inner: Equatable, View\n"
+               "public struct Look: LabelStyle  [os(macOS)]\n"
+               "public struct Holder<Content: View>: Sendable\n"
+               "public struct Bare  [os(macOS)]\n"
+               "public enum Kind: Sendable\n"
+               "Plain :: public var body: some View  [os(iOS)]\n")
+        self.assertEqual(pages.public_views(api), {"Plain", "Generic", "Ring", "Drag", "Inner"})
+
     def test_a_guide_without_the_table_fails(self):
         self.assertEqual(pages.pageless("# Guide\n", {"IconTile"}), ["no part is named in the table of `What Glamor owns`"])
 

@@ -13,6 +13,7 @@ Every row a person picks from: a table in the schema, a recipe, a collection, a 
 - **States.** Under the pointer `hover-card` in a card and `hover-panel` in a side list (G.Hover); pressed, `pressed`; selected, `accentSubtle` with the `selected-marker` capsule (4 wide, 60% of the row's height, centred, 4 in from the leading edge); focused, the 2-pt `focus` ring on the highlight's own shape (radius 8), so no card clip or next row cuts it. Secondary text on a selected row moves up to `text2`.
 - **The text never moves.** No state changes the padding or the weight.
 - **Increase Contrast.** `text3` turns `text2`, hairlines turn `controlEdge`; the marker, not the fill, says which row is chosen.
+- **A row that takes its own clicks** (a double click, a drag) is not a button: put `.rowHighlight(selected:hover:)` on it. It is the `RowHighlight` modifier; use the modifier itself to pass `pressed` too.
 - **Group labels** (`ListSectionLabel`) start where the rows' text starts: 12 inside the list's 8.
 - **The sidebar** keeps its own look (**SidebarItem**): its highlight is 12 in, in line with the Search field and the profile row, and its text sits at 20 like every side list.
 - **Tables** (**DataTable**) are a grid, not a list: full-width rows, 12 inside each cell.

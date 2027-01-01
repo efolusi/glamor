@@ -13,8 +13,9 @@ symbol of public-api.txt. A page that says neither fails.
 Every guide and page also fails when its code names a Glamor function that public-api.txt does not have: a `with...`
 or `g...` function (`withGAnimation(.base) { }`), other than SwiftUI's own (`withAnimation`, `withTransaction`).
 
-Every part named in the table of guidelines/consuming.md, section "What Glamor owns", has a page under its own name, or a row
-in the table "Parts without a page of their own" there. A row for a part that has a page fails too.
+Every public view of public-api.txt (a struct or class that is a View, a ViewModifier or a view that wraps an AppKit or UIKit one),
+and every part named in the table of guidelines/consuming.md, section "What Glamor owns", has a page under its own name, or a row
+in the table "Parts without a page of their own" there. A row fails too when its part has a page, or is neither of the two.
 
 What it reads: the paragraph that holds "In Swift" (up to the next blank line), plus the fenced code block right after
 it when that paragraph ends with a colon. In it, a name is a code span that is one capitalised word (`RootView`), or a
@@ -108,20 +109,40 @@ def says_nothing_about_swift(name, page, known, names):
     return not any(set(IDENT.findall(c)) & names for p in swift_passages(page) for c in code_of(p))
 
 
+VIEW_KINDS = {"View", "ViewModifier", "NSViewRepresentable", "UIViewRepresentable", "NSViewControllerRepresentable",
+              "UIViewControllerRepresentable"}
+DECLARED = re.compile(r"^(?:\S+ :: )?public (?:final )?(?:struct|class) (\w+)\s*:\s*(.*)$")
+
+
+def public_views(api_text):
+    """The names of the public types of public-api.txt that draw: those whose conformances hold one of VIEW_KINDS."""
+    names = set()
+    for line in api_text.splitlines():
+        line = line.split("  [", 1)[0]
+        while (bare := re.sub(r"<[^<>]*>", "", line)) != line:
+            line = bare
+        m = DECLARED.match(line)
+        if m and VIEW_KINDS & {c.strip() for c in m.group(2).split(" where ")[0].split(",")}:
+            names.add(m.group(1))
+    return names
+
+
 OWNED = re.compile(r"^## What Glamor owns\n(.*?)(?=^#|\Z)", re.S | re.M)
 
 
-def pageless(guide, pages):
-    """One line per part of the guide's table that has neither a page in `pages` nor a row that says where it is described,
-    and per row of a part that has a page."""
+def pageless(guide, pages, views=frozenset()):
+    """One line per part (of the guide's table, or in `views`) that has neither a page in `pages` nor a row that says where it is
+    described, and per row whose part has a page or is not a part."""
     owned = OWNED.search(guide)
     parts = {n for line in owned.group(1).splitlines() if line.startswith("|") for n in re.findall(r"`([A-Z]\w*)`", line)} if owned else set()
     if not parts:
         return ["no part is named in the table of `What Glamor owns`"]
     section = guide.partition("### Parts without a page of their own\n")[2].split("\n#", 1)[0]
     rows = set(re.findall(r"^\| `(\w+)` \|", section, re.M))
-    return ([f"`{n}` has no components/{n}/README.md and no row in `Parts without a page of their own`" for n in sorted(parts - pages - rows)]
-            + [f"`{n}` has a page, so its row in `Parts without a page of their own` goes" for n in sorted(rows & pages)])
+    return ([f"`{n}` has no components/{n}/README.md and no row in `Parts without a page of their own`" for n in sorted((parts | views) - pages - rows)]
+            + [f"`{n}` has a page, so its row in `Parts without a page of their own` goes" for n in sorted(rows & pages)]
+            + [f"`{n}` has a row in `Parts without a page of their own` and is neither a public view nor in the table above it"
+               for n in sorted(rows - pages - parts - views)])
 
 
 def main():
@@ -142,7 +163,8 @@ def main():
             print(f"{readme.relative_to(ROOT)}: `{readme.parent.name}` is not a public type, and the page says neither "
                   '"Not in the Swift package yet" nor "In Swift" with the API it ships under')
             bad += 1
-    for line in pageless((ROOT / "guidelines/consuming.md").read_text(), {p.parent.name for p in ROOT.glob("components/*/README.md")}):
+    for line in pageless((ROOT / "guidelines/consuming.md").read_text(), {p.parent.name for p in ROOT.glob("components/*/README.md")},
+                         public_views(api)):
         print(f"guidelines/consuming.md: {line}")
         bad += 1
     if bad:

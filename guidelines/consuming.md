@@ -34,19 +34,35 @@ Use these; do not draw your own. Most parts are Mac parts today; iPhone and iPad
 
 ### Parts without a page of their own
 
-Every other part in the table has its page at `components/<Name>/README.md`.
+Every other part in the table, and every other public view, has its page at `components/<Name>/README.md`.
 
 | Part | Where it is described |
 |---|---|
-| `G` | The tokens, a set of values: [overview.md](overview.md#in-swift), and the motion ones in [MotionSpec](../components/MotionSpec/README.md) |
+| `DelayedLoading` | Shows a spinner or a skeleton only when the work takes long: [Skeleton](../components/Skeleton/README.md) |
+| `DetailCopyField` | A field of a detail panel with a Copy button: [DetailPanel](../components/DetailPanel/README.md) |
+| `DetailDivider` | Parts the groups of a detail panel: [DetailPanel](../components/DetailPanel/README.md) |
+| `DetailField` | One labelled value of a detail panel: [DetailPanel](../components/DetailPanel/README.md) |
+| `DetailFields` | Holds the fields of a detail panel: [DetailPanel](../components/DetailPanel/README.md) |
 | `DisplayText` | It draws nothing. `DisplayText.clean(text)` makes a server's output safe to show: it removes terminal escape codes, control characters and characters that reverse the reading direction. `DisplayText.line(text)` does the same for a name and keeps it on one line |
 | `FieldBox` | With the field it frames: [TextFieldBox](../components/TextFieldBox/README.md) |
+| `FormField` | The label and the help line around a field: [TextField](../components/TextField/README.md) |
+| `G` | The tokens, a set of values: [overview.md](overview.md#in-swift), and the motion ones in [MotionSpec](../components/MotionSpec/README.md) |
 | `GHaptic` | It draws nothing. `.gHaptic(.success, trigger: saves)` plays on iPhone each time the value changes, and does nothing elsewhere. When to use one: [overview.md](overview.md#motion), rule 10 |
+| `HeldLoading` | Holds a busy view of your own for the spinner times: [BusyLine](../components/BusyLine/README.md) |
+| `ListSectionLabel` | The name of a group in a side list: [ListRow](../components/ListRow/README.md) |
 | `Page` | With the sections it scrolls: [PageSection](../components/PageSection/README.md) |
 | `PlanMark` | With the pill that draws it: [Pill](../components/Pill/README.md#marks-pro-and-soon) |
+| `PressedReader` | Tells the label of a button that it is pressed, so it can draw its own fill: [HoverCard](../components/HoverCard/README.md) |
+| `ReadingCaption` | The spinner and caption of a wait, without the timing: [ReadingLine](../components/ReadingLine/README.md) |
+| `RowHighlight` | The highlight of a row that takes its own clicks: [ListRow](../components/ListRow/README.md) |
+| `RunSymbol` | A check's or a run's state in one 16 slot, spinner then check or cross: [ToolCall](../components/ToolCall/README.md) |
 | `SheetLayout` | With the sheet it lays out: [Sheet](../components/Sheet/README.md) |
 | `SidebarColumn` | With the rail it stands beside: [SidebarRail](../components/SidebarRail/README.md) |
 | `SidebarCount` | With the row that shows it: [SidebarItem](../components/SidebarItem/README.md) |
+| `SideListStack` | Stacks the rows of a side list: [ListRow](../components/ListRow/README.md) |
+| `SpinnerSlot` | The 16 square that keeps the room of a spinner: [BusyLine](../components/BusyLine/README.md) |
+| `SplitHandle` | The look of a divider in one state, for a gallery: [SplitDivider](../components/SplitDivider/README.md) |
+| `TableReadout` | Which rows of a long table are in view: [DataTable](../components/DataTable/README.md) |
 | `WindowDragArea` | It draws nothing. `.background(WindowDragArea())` lets the person drag the window by that area and zoom it with a double-click, as by a title bar |
 
 An iPhone or iPad screen that needs a part only the Mac has today asks for it first (rule 2): open an issue at [github.com/efolusi/glamor/issues](https://github.com/efolusi/glamor/issues) that names the part and the screen; it is listed under [iOS parts asked for](../ROADMAP.md#ios-parts-asked-for). The iOS part comes into Glamor in the order of demand, then the app uses it.
