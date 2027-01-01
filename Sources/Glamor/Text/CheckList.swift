@@ -100,7 +100,12 @@ public struct CheckList: View {
     }
 
     /// The disclosure's chevron: right when closed, down when open.
-    static func chevron(isOpen: Bool) -> String { isOpen ? "chevron.down" : "chevron.right" }
+    static func chevron(isOpen: Bool) -> String {
+        switch isOpen {
+        case true: "chevron.down"
+        case false: "chevron.right"
+        }
+    }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: Self.rowGap) {
