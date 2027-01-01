@@ -151,5 +151,71 @@ struct ReviewShotsTestsIOS {
         traits.performAsCurrent { png = renderer.uiImage?.pngData() }
         try #require(png).write(to: folder.appendingPathComponent("ios-fold-\(mode.name).png"))
     }
+
+    /// The live switch in phone section heads: live with its dot, paused with its line, and off.
+    struct Live: View {
+        var body: some View {
+            VStack(alignment: .leading, spacing: G.Space.s16) {
+                LiveSwitch(isOn: .constant(true))
+                VStack(alignment: .leading, spacing: G.Space.s2) {
+                    LiveSwitch(isOn: .constant(true), isPaused: true)
+                    LivePausedLine(position: TablePosition(first: 511, last: 523, total: 1000))
+                }
+                LiveSwitch(isOn: .constant(false))
+            }
+            .padding(G.Space.s16)
+            .frame(width: 390, alignment: .topLeading)
+            .background(G.window)
+        }
+    }
+
+    /// `ios-live-<mode>.png`. Drawn from a window: ImageRenderer draws no system switch.
+    @Test(.enabled(if: ReviewShotsTestsIOS.folder != nil), arguments: ReviewShotsTestsIOS.modes)
+    func live(mode: Mode) async throws {
+        let folder = try #require(Self.folder)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let controller = UIHostingController(rootView: Live().environment(\.dynamicTypeSize, mode.largest ? .accessibility5 : .large))
+        controller.safeAreaRegions = []
+        let size = controller.sizeThatFits(in: CGSize(width: 390, height: CGFloat.infinity))
+        let window = UIWindow(frame: CGRect(origin: .zero, size: size))
+        window.overrideUserInterfaceStyle = mode.dark ? .dark : .light
+        window.traitOverrides.accessibilityContrast = mode.high ? .high : .normal
+        window.rootViewController = controller
+        window.isHidden = false
+        for _ in 0..<8 {
+            try? await Task.sleep(for: .milliseconds(50))
+            window.layoutIfNeeded()
+        }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 2
+        let image = UIGraphicsImageRenderer(size: size, format: format).image { context in
+            if !window.drawHierarchy(in: window.bounds, afterScreenUpdates: true) { window.layer.render(in: context.cgContext) }
+        }
+        window.isHidden = true
+        window.rootViewController = nil
+        try #require(image.pngData()).write(to: folder.appendingPathComponent("ios-live-\(mode.name).png"))
+    }
+
+    /// The check list on a phone's page, one message open: `ios-checks-<mode>.png`.
+    @Test(.enabled(if: ReviewShotsTestsIOS.folder != nil), arguments: ReviewShotsTestsIOS.modes)
+    func checks(mode: Mode) throws {
+        let folder = try #require(Self.folder)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let content = CheckList(CheckListTests.items).opened()
+            .padding(G.Space.s16)
+            .frame(width: 390, alignment: .topLeading)
+            .background(G.window)
+            .environment(\.colorScheme, mode.dark ? .dark : .light)
+            .environment(\.dynamicTypeSize, mode.largest ? .accessibility5 : .large)
+        let renderer = ImageRenderer(content: content)
+        renderer.scale = 2
+        let traits = UITraitCollection {
+            $0.userInterfaceStyle = mode.dark ? .dark : .light
+            $0.accessibilityContrast = mode.high ? .high : .normal
+        }
+        var png: Data?
+        traits.performAsCurrent { png = renderer.uiImage?.pngData() }
+        try #require(png).write(to: folder.appendingPathComponent("ios-checks-\(mode.name).png"))
+    }
 }
 #endif
