@@ -312,6 +312,13 @@ run light strings --appearance light
 scene connection
 run light strings --appearance light
 
+# The live switch and the check list: the switches' names and values, a check's words and status, and the message that opens.
+scene live
+run light strings --appearance light
+
+scene checks
+run light strings --appearance light
+
 # The four AppKit-drawn controls as a picture: ImageRenderer cannot draw them, a real window can.
 scene appkit
 run light picture --appearance light

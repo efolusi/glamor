@@ -155,5 +155,33 @@ struct ReviewShotsTests {
         }
         try #require(data).write(to: folder.appendingPathComponent("mac-fold-\(mode.name).png"))
     }
+
+    /// The gallery's `live` scene: live with its dot, paused with its line, and off: `mac-live-<mode>.png`.
+    @Test(.enabled(if: ReviewShotsTests.folder != nil), arguments: ReviewShotsTests.modes)
+    func live(mode: Mode) throws {
+        try write(LiveScene(), named: "mac-live", mode)
+    }
+
+    /// The check list in its panel, each message closed and then open: `mac-checks-<mode>.png`.
+    @Test(.enabled(if: ReviewShotsTests.folder != nil), arguments: ReviewShotsTests.modes)
+    func checks(mode: Mode) throws {
+        let closed = DetailPanel(title: "Checks", subtitle: "6 checks, run just now") { CheckList(CheckListTests.items) }.still()
+        let opened = DetailPanel(title: "Checks", subtitle: "6 checks, run just now") { CheckList(CheckListTests.items).opened() }.still()
+        try write(HStack(spacing: G.Space.s24) { closed; opened }.frame(height: 560).padding(.leading, G.Space.s24).background(G.window), named: "mac-checks", mode)
+    }
+
+    private func write<Content: View>(_ content: Content, named name: String, _ mode: Mode) throws {
+        let folder = try #require(Self.folder)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        var data: Data?
+        NSAppearance(named: mode.appearance)!.performAsCurrentDrawingAppearance {
+            let renderer = ImageRenderer(content: content.environment(\.colorScheme, mode.dark ? .dark : .light))
+            renderer.scale = 2
+            if let tiff = renderer.nsImage?.tiffRepresentation {
+                data = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:])
+            }
+        }
+        try #require(data).write(to: folder.appendingPathComponent("\(name)-\(mode.name).png"))
+    }
 }
 #endif

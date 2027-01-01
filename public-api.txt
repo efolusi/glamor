@@ -60,6 +60,26 @@ CardList :: public var inset: CGFloat  [os(macOS)]
 CardSectionLabel :: public init(_ title: String)  [os(macOS)]
 CardSectionLabel :: public let title: String  [os(macOS)]
 CardSectionLabel :: public var body: some View  [os(macOS)]
+CheckItem :: public enum Status: Sendable, CaseIterable
+CheckItem :: public init(name: String, status: Status, key: String? = nil, detail: String? = nil, support: String? = nil, id: String? = nil)
+CheckItem :: public let detail: String?
+CheckItem :: public let id: String
+CheckItem :: public let key: String?
+CheckItem :: public let name: String
+CheckItem :: public let status: Status
+CheckItem :: public let support: String?
+CheckItem.Status :: case needsAttention
+CheckItem.Status :: case passed
+CheckList :: public init(_ items: [CheckItem])
+CheckList :: public let items: [CheckItem]
+CheckList :: public static let disclosureMinHeight = G.Height.control24  [os(macOS)]
+CheckList :: public static let disclosureMinHeight = G.touch  [!(os(macOS))]
+CheckList :: public static let iconGap: CGFloat
+CheckList :: public static let iconSide = G.Icon.md
+CheckList :: public static let keyGap = G.Space.s8
+CheckList :: public static let lineGap = G.Space.s4
+CheckList :: public static let rowGap: CGFloat
+CheckList :: public var body: some View
 Checkbox :: @Binding public var isOn: Bool  [os(iOS)]
 Checkbox :: @Binding public var isOn: Bool  [os(macOS)]
 Checkbox :: public init(_ title: String, isOn: Binding<Bool>)  [os(iOS)]
@@ -1106,6 +1126,20 @@ ListSkeleton :: public init(text: String, rows: Int = 4)  [os(iOS)]
 ListSkeleton :: public let text: String  [os(iOS)]
 ListSkeleton :: public var body: some View  [os(iOS)]
 ListSkeleton :: public var rows: Int  [os(iOS)]
+LivePausedLine :: public init(position: TablePosition? = nil)
+LivePausedLine :: public let position: TablePosition?
+LivePausedLine :: public var body: some View
+LiveSwitch :: @Binding public var isOn: Bool
+LiveSwitch :: public init(_ title: String? = nil, isOn: Binding<Bool>, isPaused: Bool = false)
+LiveSwitch :: public let isPaused: Bool
+LiveSwitch :: public let title: String
+LiveSwitch :: public static let dotSide = G.Dot.d6  [os(macOS)]
+LiveSwitch :: public static let dotSide = G.Dot.d8  [!(os(macOS))]
+LiveSwitch :: public static let gap = G.Space.labelIcon
+LiveSwitch :: public static let minHeight = G.Height.control28  [os(macOS)]
+LiveSwitch :: public static let minHeight = G.touch  [!(os(macOS))]
+LiveSwitch :: public var body: some View  [!(os(macOS))]
+LiveSwitch :: public var body: some View  [os(macOS)]
 LoadingTiming :: public static func holdLeft(shownFor: Duration) -> Duration  [os(macOS)]
 LoadingTiming :: public static var delay: Duration  [os(macOS)]
 MenuPicker :: @Binding public var selection: Value  [os(macOS)]
@@ -1533,6 +1567,8 @@ public struct BusyLine<Done: View>: View  [os(macOS)]
 public struct ButtonLabelStyle: LabelStyle  [os(macOS)]
 public struct CardList<Content: View>: View  [os(macOS)]
 public struct CardSectionLabel: View  [os(macOS)]
+public struct CheckItem: Identifiable, Sendable
+public struct CheckList: View
 public struct Checkbox: View  [os(iOS)]
 public struct Checkbox: View  [os(macOS)]
 public struct ChipRow: View  [os(macOS)]
@@ -1580,6 +1616,8 @@ public struct LinkButton: View  [os(macOS)]
 public struct ListRow<Content: View>: View  [os(macOS)]
 public struct ListSectionLabel: View  [os(macOS)]
 public struct ListSkeleton: View  [os(iOS)]
+public struct LivePausedLine: View
+public struct LiveSwitch: View
 public struct MenuPicker<Value: Hashable, Options: View>: View  [os(macOS)]
 public struct MoreMenu<Items: View>: View  [os(macOS)]
 public struct OutputText: View  [os(macOS)]

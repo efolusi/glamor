@@ -37,6 +37,60 @@
         }
       }
     },
+    "check.attention": {
+      "comment": "What VoiceOver says after a check of a check list that failed or could not run.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs attention"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perlu diperhatikan"
+          }
+        }
+      }
+    },
+    "check.passed": {
+      "comment": "What VoiceOver says after a check of a check list that found nothing wrong.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passed"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lulus"
+          }
+        }
+      }
+    },
+    "check.support": {
+      "comment": "The button under a check that opens the tool's own message and fix, for a person who asks for help.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details for support"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detail untuk dukungan"
+          }
+        }
+      }
+    },
     "chip.all": {
       "comment": "The chip that clears a chip row's filter.",
       "extractionState": "manual",
@@ -159,6 +213,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld serupa, ditampilkan di bawah"
+          }
+        }
+      }
+    },
+    "live.paused": {
+      "comment": "A live list waits because the person scrolled away from its newest row. Shown under the section title and read with the switch.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused while you scroll"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dijeda selama Anda menggulir"
+          }
+        }
+      }
+    },
+    "live.title": {
+      "comment": "The words beside a live switch when the app gives none: new rows come in by themselves while it is on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live updates"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pembaruan langsung"
           }
         }
       }

@@ -26,8 +26,8 @@ Use these; do not draw your own. Most parts are Mac parts today; iPhone and iPad
 |---|---|---|
 | Tokens | `G` (colours, spacing, radius, type, motion, shadows, opacity); light, dark and Increase Contrast | `G`, the same names, sized for touch |
 | Shell | `Sidebar`, `SidebarColumn`, `SidebarRail`, `SidebarSection`, `SidebarItem`, `SidebarSearch`, `SplitDivider`, `WindowDragArea`, `SheetLayout`, `Page`, `PageSection` | `SidebarItem` |
-| Controls | `SegmentedControl`, `ThemeSwitch`, `SearchBar`, `FilterField`, `TextFieldBox`, `FieldBox`, `MenuPicker`, `MoreMenu`, `ToggleCard`, `Switch`, `Checkbox`, `CopyButton`, `LinkButton`, `UnderlineTabs`, the button styles and the glass main action | `Switch`, `Checkbox` |
-| Lists and content | `ListRow`, `CardList`, `DataTable`, `InfoRow`, `ChipRow`, `IconTile`, `ProtectedMark`, `VerdictPill`, `FoldChip`, `DetailPanel`, `BackLink`, `DecisionChain`, `ParentChain`, `ExplainBox`, `FormHeader`, `ProfileCard`, `HoverCard`, `SectionTitle`, `OutputText`, `ShortcutBadge` | `IconTile`, `ProtectedMark`, `VerdictPill`, `FoldChip`, `DetailPanel`, `BackLink`, `DecisionChain`, `ParentChain`, `ExplainBox`, `FormHeader` |
+| Controls | `SegmentedControl`, `ThemeSwitch`, `SearchBar`, `FilterField`, `TextFieldBox`, `FieldBox`, `MenuPicker`, `MoreMenu`, `ToggleCard`, `Switch`, `LiveSwitch` with `LivePausedLine`, `Checkbox`, `CopyButton`, `LinkButton`, `UnderlineTabs`, the button styles and the glass main action | `Switch`, `LiveSwitch` with `LivePausedLine`, `Checkbox` |
+| Lists and content | `ListRow`, `CardList`, `DataTable`, `InfoRow`, `ChipRow`, `IconTile`, `ProtectedMark`, `VerdictPill`, `FoldChip`, `DetailPanel`, `BackLink`, `DecisionChain`, `ParentChain`, `ExplainBox`, `CheckList`, `FormHeader`, `ProfileCard`, `HoverCard`, `SectionTitle`, `OutputText`, `ShortcutBadge` | `IconTile`, `ProtectedMark`, `VerdictPill`, `FoldChip`, `DetailPanel`, `BackLink`, `DecisionChain`, `ParentChain`, `ExplainBox`, `CheckList`, `FormHeader` |
 | States | `EmptyState`, `Banner`, `ErrorBanner`, `ProgressBar`, `BusyLine`, `Skeleton`, `DelayedProgress` and the loading timing, `StatusDot` | `FailureLine`, `ListSkeleton`, `StatusDot`, `SeverityMark`, `DelayedSpinner`, `DelayedProgress` |
 | Feel | `FocusRing`, hover grounds, motion that honours Reduce Motion | `GHaptic`, motion that honours Reduce Motion |
 | On both | `DisplayText`, `SidebarCount`, `PlanMark` (Pro and Soon), Glamor's own words in English and Indonesian | |
@@ -50,6 +50,7 @@ Every other part in the table, and every other public view, has its page at `com
 | `GHaptic` | It draws nothing. `.gHaptic(.success, trigger: saves)` plays on iPhone each time the value changes, and does nothing elsewhere. When to use one: [overview.md](overview.md#motion), rule 10 |
 | `HeldLoading` | Holds a busy view of your own for the spinner times: [BusyLine](../components/BusyLine/README.md) |
 | `ListSectionLabel` | The name of a group in a side list: [ListRow](../components/ListRow/README.md) |
+| `LivePausedLine` | The words of a paused live switch, under the section's title: [LiveSwitch](../components/LiveSwitch/README.md) |
 | `Page` | With the sections it scrolls: [PageSection](../components/PageSection/README.md) |
 | `PlanMark` | With the pill that draws it: [Pill](../components/Pill/README.md#marks-pro-and-soon) |
 | `PressedReader` | Tells the label of a button that it is pressed, so it can draw its own fill: [HoverCard](../components/HoverCard/README.md) |
