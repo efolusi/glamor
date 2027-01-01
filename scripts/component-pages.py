@@ -13,7 +13,8 @@ symbol of public-api.txt. A page that says neither fails.
 Every guide and page also fails when its code names a Glamor function that public-api.txt does not have: a `with...`
 or `g...` function (`withGAnimation(.base) { }`), other than SwiftUI's own (`withAnimation`, `withTransaction`).
 
-Every public view of public-api.txt (a struct or class that is a View, a ViewModifier or a view that wraps an AppKit or UIKit one),
+Every public view of public-api.txt (a type that conforms to View, to ViewModifier or to a wrapper of an AppKit or UIKit view, in its
+declaration or in an extension; a Shape does not count),
 and every part named in the table of guidelines/consuming.md, section "What Glamor owns", has a page under its own name, or a row
 in the table "Parts without a page of their own" there. A row fails too when its part has a page, or is neither of the two.
 
@@ -111,7 +112,7 @@ def says_nothing_about_swift(name, page, known, names):
 
 VIEW_KINDS = {"View", "ViewModifier", "NSViewRepresentable", "UIViewRepresentable", "NSViewControllerRepresentable",
               "UIViewControllerRepresentable"}
-DECLARED = re.compile(r"^(?:\S+ :: )?public (?:final )?(?:struct|class) (\w+)\s*:\s*(.*)$")
+DECLARED = re.compile(r"^(?:\S+ :: )?(?:[\w@]+ )*?(?:struct|class|enum|extension) (?:\w+\.)*(\w+)\s*:\s*(.*)$")
 
 
 def public_views(api_text):
@@ -122,7 +123,7 @@ def public_views(api_text):
         while (bare := re.sub(r"<[^<>]*>", "", line)) != line:
             line = bare
         m = DECLARED.match(line)
-        if m and VIEW_KINDS & {c.strip() for c in m.group(2).split(" where ")[0].split(",")}:
+        if m and VIEW_KINDS & {c.strip().rpartition(".")[2] for c in m.group(2).split(" where ")[0].split(",")}:
             names.add(m.group(1))
     return names
 

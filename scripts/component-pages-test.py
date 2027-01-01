@@ -3,9 +3,13 @@
 
 Usage: scripts/component-pages-test.py
 """
+import contextlib
 import importlib.util
+import io
 import pathlib
+import tempfile
 import unittest
+from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("component_pages", HERE / "component-pages.py")
@@ -106,18 +110,61 @@ class ComponentPagesTests(unittest.TestCase):
         self.assertEqual(pages.pageless(guide, {"IconTile", "Page"}),
                          ["`Gone` has a row in `Parts without a page of their own` and is neither a public view nor in the table above it"])
 
-    def test_public_views_are_read_by_what_they_conform_to(self):
-        api = ("public struct Plain: View  [os(iOS)]\n"
-               "public struct Generic<Value: View, Menu: View>: View  [os(macOS)]\n"
-               "public struct Ring: ViewModifier  [os(macOS)]\n"
-               "public struct Drag: NSViewRepresentable  [os(macOS)]\n"
-               "Plain :: public struct Inner: Equatable, View\n"
-               "public struct Look: LabelStyle  [os(macOS)]\n"
-               "public struct Holder<Content: View>: Sendable\n"
-               "public struct Bare  [os(macOS)]\n"
-               "public enum Kind: Sendable\n"
-               "Plain :: public var body: some View  [os(iOS)]\n")
-        self.assertEqual(pages.public_views(api), {"Plain", "Generic", "Ring", "Drag", "Inner"})
+    def test_a_row_for_a_public_view_outside_the_guides_table_passes(self):
+        guide = self.GUIDE.replace("| `G` | The tokens |", "| `G` | The tokens |\n| `Hairline` | On a page |")
+        self.assertEqual(pages.pageless(guide, {"IconTile", "Page"}, {"Hairline"}), [])
+
+    def test_every_form_of_a_public_view_is_read(self):
+        for line, name in [
+            ("public struct Plain: View  [os(iOS)]", "Plain"),
+            ("public struct Generic<Value: View, Menu: View>: View  [os(macOS)]", "Generic"),
+            ("public struct Deep<Item: Box<Int>>: View", "Deep"),
+            ("public struct Pair<A>: View where A: Equatable", "Pair"),
+            ("public struct Second: Equatable, View", "Second"),
+            ("Plain :: public struct Inner: View", "Inner"),
+            ("public struct Dotted: SwiftUI.View", "Dotted"),
+            ("public enum Choice: View", "Choice"),
+            ("public class Open: View", "Open"),
+            ("public final class Last: View", "Last"),
+            ("Plain :: final public class First: View  [os(macOS)]", "First"),
+            ("extension Place: View", "Place"),
+            ("extension Plain.Part: View  [os(macOS)]", "Part"),
+            ("public struct Ring: ViewModifier  [os(macOS)]", "Ring"),
+            ("public struct MacView: NSViewRepresentable  [os(macOS)]", "MacView"),
+            ("public struct PhoneView: UIViewRepresentable  [os(iOS)]", "PhoneView"),
+            ("public struct MacPage: NSViewControllerRepresentable  [os(macOS)]", "MacPage"),
+            ("public struct PhonePage: UIViewControllerRepresentable  [os(iOS)]", "PhonePage"),
+        ]:
+            with self.subTest(line):
+                self.assertEqual(pages.public_views(line + "\n"), {name})
+
+    def test_a_type_that_is_no_view_is_left_out(self):
+        for line in ["public struct Look: LabelStyle  [os(macOS)]", "public struct Line: Shape", "public struct Holder<Content: View>: Sendable",
+                     "public struct Later<A>: Sendable where A: Equatable, View", "public struct Bare  [os(macOS)]", "public enum Kind: Sendable",
+                     "extension Place: Hashable", "Drag :: final public class DragView: NSView  [os(macOS)]",
+                     "Plain :: public var body: some View  [os(iOS)]", "View :: func card() -> some View"]:
+            with self.subTest(line):
+                self.assertEqual(pages.public_views(line + "\n"), set())
+
+    def run_main(self, guide):
+        """`main` on a small repository that has one page, IconTile, and the public views IconTile and Hairline."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder)
+            for path, text in {"public-api.txt": "public struct Hairline: View\npublic struct IconTile: View\n", "README.md": "# Kit\n",
+                               "guidelines/consuming.md": guide, "components/IconTile/README.md": "# IconTile\n"}.items():
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text(text)
+            out = io.StringIO()
+            with mock.patch.object(pages, "ROOT", root), contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                return pages.main(), out.getvalue()
+
+    def test_main_fails_on_a_public_view_the_guide_does_not_name(self):
+        guide = self.GUIDE.replace("`IconTile`, `Page` and `G`", "`IconTile` and `G`")
+        status, out = self.run_main(guide)
+        self.assertEqual(status, 1)
+        self.assertIn("guidelines/consuming.md: `Hairline` has no components/Hairline/README.md", out)
+        status, out = self.run_main(guide.replace("| `G` | The tokens |", "| `G` | The tokens |\n| `Hairline` | On a page |"))
+        self.assertEqual(status, 0, out)
 
     def test_a_guide_without_the_table_fails(self):
         self.assertEqual(pages.pageless("# Guide\n", {"IconTile"}), ["no part is named in the table of `What Glamor owns`"])

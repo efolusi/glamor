@@ -11,7 +11,7 @@ MoreMenu(label: "web-1") {
 }
 ```
 
-**Provide:** `label`, the name of the thing the menu is for (`nil` when there is none), and the menu's items. Optionally `size` (28) and `help`, the tooltip (the default is "More" in the person's language).
+**Provide:** `label`, the name of the thing the menu is for (`nil` when there is none), and the menu's items. Optionally `size` (28) and `help`, the tooltip (the default is "More" in the app's language).
 
 - Put the actions people need rarely here; the main one stays a button of its own.
 - Under the pointer the symbol turns `text` on the hover fill of its ground. It has no pressed fill: a press opens the menu.

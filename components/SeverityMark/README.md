@@ -8,4 +8,4 @@ How serious a finding is, by shape as well as colour: a circle in `danger` for a
 
 - Put it before the finding's sentence. Both shapes take the same width, 20 at the default text size and growing with it, so every sentence starts at the same place.
 - For health beside a name, use **StatusDot**.
-- **VoiceOver** reads "Problem" or "Warning", in the person's language.
+- **VoiceOver** reads "Problem" or "Warning", in the app's language.

@@ -5,7 +5,7 @@
 A still pattern behind a hero or a section: `mesh`, `noise`, `grid` or `dots`, drawn from the accent and text colours, so dark mode and a product's own accent reach it. macOS, iPhone and iPad. In Swift:
 
 ```swift
-Text("Welcome").textStyle(.titleL)
+Text("Welcome").font(.title).foregroundStyle(G.text)
     .frame(maxWidth: .infinity, minHeight: 200)
     .background { Decor(.mesh, fade: true) }
 ```
