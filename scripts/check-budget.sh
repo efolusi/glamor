@@ -12,6 +12,9 @@
 #   library      7,361,160 bytes in 62 objects (Swift 6.4.2, built with --build-system native)  ->  8,900,000 (arm64)
 #   library      8,964,200 bytes in 72 objects on macos-26, 2026-12-29 (CI run 52410067408, after the verdict pill and the switch) -> 11,000,000 (arm64)
 #   library      9,062,832 bytes on macos-26-intel, 2026-12-28 (CI run 52321425340)               -> 11,000,000 (x86_64)
+#   library     11,010,144 bytes in 84 objects on macos-26-intel, 2027-01-02 (CI run 53078460608, after the verdict pill, the detail
+#                panel, the table readout, the fold chip, the back link, the decision and parent chains, the explain box, the live
+#                switch and the check list) -> 14,000,000 (x86_64)
 #                x86_64 object files are larger, so the limit is picked by `uname -m`; any other machine is refused.
 #   web bundle      56,675 bytes                                                                ->     69,000
 # CI's Swift 6.3.3 can give another sum; the first CI line is the number to compare with. Past a limit: find what
@@ -27,7 +30,7 @@ cd "$(dirname "$0")/.."
 
 case "$(uname -m)" in
     arm64) LIBRARY_LIMIT=11000000 ;;
-    x86_64) LIBRARY_LIMIT=11000000 ;;
+    x86_64) LIBRARY_LIMIT=14000000 ;;
     *) echo "check-budget: no library limit for machine $(uname -m)" >&2; exit 2 ;;
 esac
 BUNDLE_LIMIT=69000
