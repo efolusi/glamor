@@ -25,7 +25,7 @@ A card that says "Not in the Swift package yet" is a design, not a part you can 
 | A page, a form, a sheet | `Page` with `PageSection`; `FormPage` with `FormHeader` and `FormField`; `SheetLayout` |
 | Buttons | `.primaryButton()`, `.secondaryButton()`, `.ghostButton()`; `LinkButton`, `CopyButton`, `MoreMenu` |
 | Text input | `TextFieldBox` in a `FormField`; `SearchBar` on top of a page; `FilterField` over a list |
-| A choice | `SegmentedControl` (two to four), `MenuPicker` (more), `ChipRow` (a filter), `UnderlineTabs`, `Switch`, `ToggleCard`, `Checkbox` |
+| A choice | `SegmentedControl` (two to four), `MenuPicker` (more), `ChipRow` (a filter), `UnderlineTabs`, `Switch`, `LiveSwitch`, `ToggleCard`, `Checkbox` |
 | A list | `CardList` with `ListRow` or `InfoRow`; `DataTable` for columns; `DetailPanel` beside it |
 | Status | `Pill`, `StatusDot` beside a word, `VerdictPill`, `ProgressBar` |
 | Nothing, waiting, failed | `EmptyState` or `QuietLine`; `Skeleton` in `DelayedLoading`, `ReadingLine`, `BusyLine`; `Banner`, `ErrorBanner` |
@@ -36,8 +36,8 @@ The set is smaller:
 
 | For | Use |
 |---|---|
-| Rows, controls, form tops | `SidebarItem`, `BackLink`, `Switch`, `Checkbox`, `FormHeader` |
-| A detail page | `DetailPanel` with `DetailFields`, `DetailField`, `DetailCopyField` and `DetailDivider`; `ExplainBox`, `DecisionChain`, `ParentChain` |
+| Rows, controls, form tops | `SidebarItem`, `BackLink`, `Switch`, `LiveSwitch`, `Checkbox`, `FormHeader` |
+| A detail page | `DetailPanel` with `DetailFields`, `DetailField`, `DetailCopyField` and `DetailDivider`; `ExplainBox`, `DecisionChain`, `ParentChain`, `CheckList` |
 | Status and marks | `Pill`, `StatusDot` beside a word, `VerdictPill`, `SeverityMark`, `ProtectedMark`, `FoldChip`, `IconTile`, `TableReadout` |
 | Waiting, failed | `ListSkeleton`, `DelayedProgress`, `DelayedSpinner`, `FailureLine` |
 | A backdrop | `Decor` |
