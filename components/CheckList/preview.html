@@ -14,7 +14,7 @@
   }
   function Row(p) {
     var s = React.useState(!!p.open), open = s[0];
-    return h('li', { style: { display: 'flex', gap: 'var(--space-8)', alignItems: 'flex-start' } }, icon(p.ok),
+    return h('li', { style: { display: 'flex', gap: 10, alignItems: 'flex-start' } }, icon(p.ok),
       h('div', { style: { flex: 1, display: 'flex', flexDirection: 'column', gap: 'var(--space-4)', fontSize: 12, lineHeight: '16px', color: 'var(--text2)' } },
         h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-4) var(--space-8)', fontSize: 13, color: 'var(--text)' } }, p.name,
           h('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text3)', padding: '0 var(--space-4)', borderRadius: 'var(--radius-4)', background: 'var(--subtle)' } }, p.k)),

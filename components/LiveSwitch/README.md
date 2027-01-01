@@ -22,6 +22,7 @@ A switch that turns a list's live updates on and off, with a dot while new rows 
 
 - The updates go on by themselves once the person is back at the newest row: the app clears `isPaused`. The switch never turns itself off.
 - Say the pause in words: the missing dot alone is not enough. `LivePausedLine` takes the place of a **DataTable** readout; with no position it reads "Paused while you scroll."
+- Put it at the trailing edge of the section head: there the words and the switch stand still when the dot comes and goes.
 - VoiceOver: one switch, on or off, "Live updates"; paused it is "Live updates, Paused while you scroll". The dot and the words are not read apart.
 - No motion. The dot stands still: live is a status, and only a loading wait may loop.
 - Contrast, measured (`LiveSwitchTests`): the dot holds 3:1 and the line 4.5:1 on the panel and the window, in light, dark and both with Increase contrast.

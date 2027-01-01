@@ -113,7 +113,7 @@ Everything sits on a 4-point grid. Every height, padding, gap, margin and radius
 | ParentChain | – | rail 2, 12 in, rows 6 apart | – | `bodyStrong` name, `mono` path |
 | ExplainBox | – | 10 by 12; link 24 min (44 iOS) | 8 | `bodyStrong` title, `caption` answer |
 | LiveSwitch (Mac; 44 on iOS) | 28 min | dot 6 (8 on iOS), gaps 8, track 32 by 18 | full | `caption` medium |
-| CheckList | – | rows 10 apart, icon 16, gap 8; disclosure 24 min (44 iOS) | 4 (key chip), 8 (message) | `body` name, `monoS` key, `caption` line, `mono` message |
+| CheckList | – | rows 10 apart, icon 16, gap 10; disclosure 24 min (44 iOS) | 4 (key chip), 8 (message) | `body` name, `monoS` key, `caption` line, `mono` message |
 | Shortcut badge | 16 | 4 | 4 | `small` |
 | Sidebar place, list row, table row, menu item | 32 | 8 (table cells 12) | 8 | `body` |
 | Table header | 28 | 12 | – | `small` |
