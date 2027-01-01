@@ -1,0 +1,22 @@
+<!-- @dsCard group="Actions" height=64 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ThemeSwitch preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  // The SF Symbols moon and sun.max, drawn as stand-ins.
+  function theme(dark) {
+    return h('button', { type: 'button', 'aria-label': dark ? 'Switch to light theme' : 'Switch to dark theme',
+      style: { display: 'grid', placeItems: 'center', width: 32, height: 32, padding: 0, border: '1px solid var(--border)', borderRadius: '50%', background: 'var(--card)', color: 'var(--text)' } },
+      h('svg', { width: 16, height: 16, viewBox: '0 0 16 16', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round' },
+        dark ? [h('circle', { key: 'c', cx: 8, cy: 8, r: 2.8 }), h('path', { key: 'r', d: 'M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1' })]
+             : h('path', { d: 'M13.3 9.6A5.8 5.8 0 0 1 6.4 2.7a5.8 5.8 0 1 0 6.9 6.9z' })));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'k-row' }, theme(false), theme(true))
+  );
+</script>
+</body>
+</html>

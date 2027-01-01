@@ -1,0 +1,16 @@
+<!-- @dsCard group="Actions" height=56 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>MoreMenu preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'k-row' },
+      h('span', { className: 'k-rowtitle' }, 'web-1'),
+      h('button', { type: 'button', className: 'k-more', title: 'More', 'aria-label': 'More for web-1' }, h(G.SFSymbol, { name: 'ellipsis', size: 16 })))
+  );
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!-- @dsCard group="Content" height=140 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>CardSectionLabel preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var G = window.Glamor, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { style: { width: 360, display: 'flex', flexDirection: 'column', gap: 'var(--space-8)' } },
+      h('div', { role: 'heading', 'aria-level': 3, className: 'k-seclabel', style: { padding: '0 var(--space-16)' } }, 'Production'),
+      h(G.CardList, null,
+        h(G.InfoRow, { label: 'web-1', value: 'Up' }),
+        h(G.InfoRow, { label: 'web-2', value: 'Up' })))
+  );
+</script>
+</body>
+</html>

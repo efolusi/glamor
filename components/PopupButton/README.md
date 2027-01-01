@@ -6,4 +6,4 @@ A menu picker drawn as a field: 32 high (28 compact), the value on the left, `ch
 
 **Provide:** the value (or a placeholder such as "Choose…"), an optional symbol and its tint, and `size: 'sm'` for toolbars and side panels.
 
-- Use it for one choice out of a list that does not fit in a **Segmented** control: the server a forward goes through, the audit log range, a database schema.
+- Use it for one choice out of a list that does not fit in a **SegmentedControl**: the server a forward goes through, the audit log range, a database schema.
