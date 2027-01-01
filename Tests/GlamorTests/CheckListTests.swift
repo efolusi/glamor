@@ -59,8 +59,22 @@ struct CheckListTests {
     @Test func theSizesAreTheDesigns() {
         #expect(CheckList.rowGap == 10)
         #expect(CheckList.iconSide == 16)
+        #expect(CheckList.iconGap == 10)
         #expect(CheckList.lineGap == 4)
-        #expect(CheckList.iconGap == G.Space.labelIcon)
+    }
+
+    /// A command's text shows, speaks and copies no escape code and no direction override; its line breaks stay in the message.
+    @Test func aCommandsTextIsCleaned() {
+        let item = CheckItem(name: "Rules\u{1B}[31m file\n", status: .needsAttention, key: "rules\u{202E} file",
+                             detail: "\u{1B}[1mRefused\u{1B}[0m", support: "\u{1B}[31mrefused\u{1B}[0m\nrun \u{202E}fix\u{202C} now")
+        #expect(item.name == "Rules file")
+        #expect(item.key == "rules file")
+        #expect(item.detail == "Refused")
+        #expect(item.support == "refused\nrun fix now")
+        #expect(item.id == "rules file")
+        #expect(CheckList.spoken(item) == "Rules file, rules file. Refused")
+        let bare = CheckItem(name: "Rules file", status: .passed, key: "\u{202E}", support: "\u{1B}[0m")
+        #expect(bare.key == nil && bare.support == nil, "a text of hidden characters alone is no text")
     }
 }
 
@@ -115,6 +129,23 @@ extension CheckListTests {
         #expect(scene.press(opened))
         await scene.settle()
         #expect(scene.node(named: message) == nil, "a second press closes it:\n\(scene.dump())")
+    }
+
+    /// The whole message goes to the pasteboard. The pasteboard is the test's own, since reading the general one can ask the person.
+    @Test func theMessageIsCopiedWhole() throws {
+        let board = NSPasteboard.withUniqueName()
+        defer { board.releaseGlobally() }
+        let message = try #require(Self.items[4].support)
+        SupportText.copy(message, to: board)
+        #expect(board.string(forType: .string) == message)
+    }
+
+    /// VoiceOver's action and ⌘C are on the message. That Tab reaches it and draws its ring is `FocusRingDrawsTests`' (`checkMessage`).
+    @Test func theMessageHasACopyActionAndACopyCommand() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let text = try String(contentsOf: root.appendingPathComponent("Sources/Glamor/Text/CheckList.swift"), encoding: .utf8)
+        #expect(text.contains(".accessibilityAction(named: GlamorText.string(.copy)) { Self.copy(text) }"))
+        #expect(text.contains(".onCopyCommand { [NSItemProvider(object: text as NSString)] }"))
     }
 
     /// The chip sits beside the name when both fit, and under it when they do not; neither is cut.

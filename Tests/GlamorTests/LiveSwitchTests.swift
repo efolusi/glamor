@@ -41,6 +41,8 @@ struct LiveSwitchTests {
         #expect(LiveSwitch.dotTone == G.ok)
         #expect(LiveSwitch.gap == 8)
         #expect(LivePausedLine.ink == G.text2)
+        #expect(LiveSwitch.ink(enabled: true) == G.text)
+        #expect(LiveSwitch.ink(enabled: false) == G.text3, "a disabled switch dims its words")
     }
 }
 
@@ -74,6 +76,13 @@ extension LiveSwitchTests {
         let live = width(on: true, paused: false), paused = width(on: true, paused: true)
         #expect(abs(live - paused - 14) <= 1, "live \(live), paused \(paused)")
         #expect(abs(width(on: false, paused: true) - paused) <= 1)
+    }
+
+    /// The track is the library's 32 (the card size), read from the laid-out width: what is left of it without the words and the gap.
+    @Test func theTrackIsTheCardSize() {
+        let whole = NSHostingView(rootView: LiveSwitch("Updates", isOn: .constant(false))).fittingSize.width
+        let words = NSHostingView(rootView: Text(verbatim: "Updates").textStyle(.caption.weight(.medium))).fittingSize.width
+        #expect(abs(whole - words - 8 - 32) <= 1.5, "whole \(whole), words \(words)")
     }
 
     struct Host: View {

@@ -23,7 +23,9 @@ extension LiveSwitchTests {
 
     @Test func thePausedLineGrowsAndWraps() {
         let line = LivePausedLine(position: TablePosition(first: 511, last: 523, total: 1000))
-        #expect(size(line, .accessibility5).height > size(line).height * 2)
+        let oneLine = size(Text(verbatim: "512").font(G.caption), .accessibility5).height
+        #expect(oneLine > size(Text(verbatim: "512").font(G.caption)).height * 1.5, "the text grows")
+        #expect(size(line, .accessibility5).height >= oneLine * 2 - 1, "the line wraps at the largest size")
     }
 }
 #endif
