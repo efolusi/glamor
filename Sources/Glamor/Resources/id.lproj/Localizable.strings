@@ -6,6 +6,15 @@
 /* What VoiceOver says after the step of a decision chain that decided the verdict. */
 "chain.decided" = "diputuskan di sini";
 
+/* What VoiceOver says after a check of a check list that failed or could not run. */
+"check.attention" = "Perlu diperhatikan";
+
+/* What VoiceOver says after a check of a check list that found nothing wrong. */
+"check.passed" = "Lulus";
+
+/* The button under a check that opens the tool's own message and fix, for a person who asks for help. */
+"check.support" = "Detail untuk dukungan";
+
 /* The chip that clears a chip row's filter. */
 "chip.all" = "Semua";
 
@@ -26,6 +35,12 @@
 
 /* A fold chip for VoiceOver: the identical rows are shown below it. %lld is the number of rows, 2 or more. */
 "fold.open" = "%lld serupa, ditampilkan di bawah";
+
+/* A live list waits because the person scrolled away from its newest row. Shown under the section title and read with the switch. */
+"live.paused" = "Dijeda selama Anda menggulir";
+
+/* The words beside a live switch when the app gives none: new rows come in by themselves while it is on. */
+"live.title" = "Pembaruan langsung";
 
 /* The word on the Pro mark: a feature that is paid. The same word in both languages (the plan's name). */
 "mark.pro" = "Pro";

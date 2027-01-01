@@ -72,13 +72,30 @@ enum SwitchMetric {
 
 /// The look of a Switch, as a button style so the focus ring and the disabled state come from the Button.
 private struct SwitchStyle: ButtonStyle {
-    @Environment(\.accentTheme) private var accent
     let isOn: Bool
     let size: SwitchSize
     @State private var hover = false
     @Environment(\.isEnabled) private var enabled
 
     func makeBody(configuration: Configuration) -> some View {
+        SwitchTrack(isOn: isOn, size: size, hover: hover)
+            .frame(minHeight: SwitchMetric.hitHeight)
+            .contentShape(Rectangle())
+            .opacity(enabled ? 1 : G.Opacity.disabled)
+            .onHover { hover = $0 }
+    }
+}
+
+/// The drawn switch: the track, the thumb and the focus ring. A button style draws it (`SwitchStyle`, and `LiveSwitch`'s), so the
+/// ring follows the button's focus.
+struct SwitchTrack: View {
+    @Environment(\.accentTheme) private var accent
+    @Environment(\.isEnabled) private var enabled
+    let isOn: Bool
+    let size: SwitchSize
+    let hover: Bool
+
+    var body: some View {
         Capsule()
             .fill(isOn ? Color(SwitchLook.onTrack(accent)) : Color(SwitchLook.offFill))
             .overlay { if !isOn { Capsule().strokeBorder(Color(SwitchLook.offEdge), lineWidth: G.Line.hair) } }
@@ -91,10 +108,6 @@ private struct SwitchStyle: ButtonStyle {
             }
             .frame(width: SwitchMetric.track(size).width, height: SwitchMetric.track(size).height)
             .focusRingCapsule()
-            .frame(minHeight: SwitchMetric.hitHeight)
-            .contentShape(Rectangle())
-            .opacity(enabled ? 1 : G.Opacity.disabled)
-            .onHover { hover = $0 }
     }
 }
 #endif

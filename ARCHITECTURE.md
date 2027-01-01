@@ -20,7 +20,8 @@ This is the one list of the repository's folders; `scripts/check-docs.py` fails 
 | `Sources/Glamor/Motion/` | `G.Motion`, its tokens and modifiers, on both platforms |
 | `Sources/Glamor/Places/` | The place registry: one list for the sidebar, ⌘K and the phone tabs, and the sidebar count; Foundation only, the app holds the data |
 | `Sources/Glamor/Marks/` | Small marks on both platforms: `PlanMark`, `VerdictPill`, `FoldChip` |
-| `Sources/Glamor/Text/` | Text parts on both platforms: `DisplayText`, the table position readout |
+| `Sources/Glamor/Controls/` | Controls on both platforms in one file each: `LiveSwitch` with its `LivePausedLine` |
+| `Sources/Glamor/Text/` | Text parts on both platforms: `DisplayText`, the table position readout, `CheckList` |
 | `Sources/Glamor/Theme/` | `AccentTheme`, a product's own accent |
 | `Sources/Glamor/Glass/` | Warm glass and its solid path for Reduce Transparency and Increase Contrast |
 | `Sources/Glamor/Shapes/` | The control shape shared by the parts |
