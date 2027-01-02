@@ -358,6 +358,20 @@ G :: public static let field: Color  [os(macOS)]
 G :: public static let focus: Color  [os(macOS)]
 G :: public static let headline: SwiftUI.Font  [os(iOS)]
 G :: public static let icon: SwiftUI.Font  [os(iOS)]
+G :: public static let illustrationAccentLeft: Color  [os(iOS)]
+G :: public static let illustrationAccentLeft: Color  [os(macOS)]
+G :: public static let illustrationAccentRight: Color  [os(iOS)]
+G :: public static let illustrationAccentRight: Color  [os(macOS)]
+G :: public static let illustrationAccentTop: Color  [os(iOS)]
+G :: public static let illustrationAccentTop: Color  [os(macOS)]
+G :: public static let illustrationFaceLeft: Color  [os(iOS)]
+G :: public static let illustrationFaceLeft: Color  [os(macOS)]
+G :: public static let illustrationFaceRight: Color  [os(iOS)]
+G :: public static let illustrationFaceRight: Color  [os(macOS)]
+G :: public static let illustrationFaceTop: Color  [os(iOS)]
+G :: public static let illustrationFaceTop: Color  [os(macOS)]
+G :: public static let illustrationInk: Color  [os(iOS)]
+G :: public static let illustrationInk: Color  [os(macOS)]
 G :: public static let link: Color  [os(iOS)]
 G :: public static let link: Color  [os(macOS)]
 G :: public static let listColumn: CGFloat  [os(iOS)]
@@ -1109,6 +1123,19 @@ InfoRow :: public init(label: String, @ViewBuilder value: @escaping () -> Value)
 InfoRow :: public let label: String  [os(macOS)]
 InfoRow :: public var body: some View  [os(macOS)]
 InfoRow where Value == Text :: init(_ label: String, _ value: String)  [os(macOS)]
+IsometricScene :: public enum Variant: Sendable, CaseIterable
+IsometricScene :: public init(_ variant: Variant, label: String? = nil, runsLinks: Bool = false)
+IsometricScene :: public let label: String?
+IsometricScene :: public let runsLinks: Bool
+IsometricScene :: public let variant: Variant
+IsometricScene :: public static let maxWidth: CGFloat
+IsometricScene :: public var body: some View
+IsometricScene.Variant :: case allowed
+IsometricScene.Variant :: case denied
+IsometricScene.Variant :: case empty
+IsometricScene.Variant :: case mixed
+IsometricScene.Variant :: case stopped
+IsometricScene.Variant :: case warning
 LinkButton :: public init(title: String, action: @escaping () -> Void)  [os(macOS)]
 LinkButton :: public let action: () -> Void  [os(macOS)]
 LinkButton :: public let title: String  [os(macOS)]
@@ -1612,6 +1639,7 @@ public struct HoverCard<Content: View>: View  [os(macOS)]
 public struct IconTile: View  [os(iOS)]
 public struct IconTile: View  [os(macOS)]
 public struct InfoRow<Value: View>: View  [os(macOS)]
+public struct IsometricScene: View
 public struct LinkButton: View  [os(macOS)]
 public struct ListRow<Content: View>: View  [os(macOS)]
 public struct ListSectionLabel: View  [os(macOS)]

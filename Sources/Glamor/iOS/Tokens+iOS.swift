@@ -53,6 +53,15 @@ public enum G {
     public static let danger = Color(T.danger600)
     public static let avatar = Color(T.avatarBg)
     public static let onAvatar = Color(T.avatarFg)
+    /// An isometric picture (`IsometricScene`): the ink of every edge, the three faces of a plain object, and the three of the
+    /// accent object. A product with its own accent gets its accent faces from `AccentTheme`.
+    public static let illustrationInk = Color(T.illustrationInk)
+    public static let illustrationFaceTop = Color(T.illustrationFaceTop)
+    public static let illustrationFaceLeft = Color(T.illustrationFaceLeft)
+    public static let illustrationFaceRight = Color(T.illustrationFaceRight)
+    public static let illustrationAccentTop = Color(T.illustrationAccentTop)
+    public static let illustrationAccentLeft = Color(T.illustrationAccentLeft)
+    public static let illustrationAccentRight = Color(T.illustrationAccentRight)
     /// iPad: the widest a column of sentences gets (readable-width), centred.
     public static let readableWidth: CGFloat = 672
     /// iPad split view: the Targets list column (PageiPad 360; 320 at Split View 2/3, PageiPadSizes).
