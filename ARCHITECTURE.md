@@ -26,6 +26,7 @@ This is the one list of the repository's folders; `scripts/check-docs.py` fails 
 | `Sources/Glamor/Glass/` | Warm glass and its solid path for Reduce Transparency and Increase Contrast |
 | `Sources/Glamor/Shapes/` | The control shape shared by the parts |
 | `Sources/Glamor/Decor/` | Backdrops |
+| `Sources/Glamor/Illustration/` | Pictures drawn from the `illustration*` tokens, on both platforms: `IsometricScene` |
 | `Sources/Glamor/Haptics/` | `GHaptic`, for iPhone |
 | `Sources/Glamor/Localisation/` | How Glamor picks the language of its own words |
 | `Sources/Glamor/Resources/` | `Localizable.xcstrings` (English and Indonesian) and the `en.lproj` and `id.lproj` files written from it |

@@ -40,7 +40,7 @@ The set is smaller:
 | A detail page | `DetailPanel` with `DetailFields`, `DetailField`, `DetailCopyField` and `DetailDivider`; `ExplainBox`, `DecisionChain`, `ParentChain`, `CheckList` |
 | Status and marks | `Pill`, `StatusDot` beside a word, `VerdictPill`, `SeverityMark`, `ProtectedMark`, `FoldChip`, `IconTile`, `TableReadout` |
 | Waiting, failed | `ListSkeleton`, `DelayedProgress`, `DelayedSpinner`, `FailureLine` |
-| A backdrop | `Decor` |
+| A backdrop, a picture of a gate | `Decor`, `IsometricScene` |
 
 For the rest use the system's control with `G`'s colours and type. When a screen needs a part only the Mac has, ask for it in an issue; do not draw a copy.
 

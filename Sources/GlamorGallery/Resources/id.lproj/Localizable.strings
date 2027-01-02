@@ -132,6 +132,27 @@
 /* Field label in the detail scene. */
 "detail.verdict" = "Putusan";
 
+/* Gallery: the isometric scene. */
+"isometric.allowed" = "Diizinkan";
+
+/* Gallery: the isometric scene. */
+"isometric.denied" = "Ditolak";
+
+/* Gallery: the isometric scene. */
+"isometric.empty" = "Belum ada";
+
+/* Gallery: the isometric scene. */
+"isometric.label" = "Sebuah sambungan melewati gerbang";
+
+/* Gallery: the isometric scene. */
+"isometric.mixed" = "Diizinkan dan ditolak";
+
+/* Gallery: the isometric scene. */
+"isometric.stopped" = "Berhenti";
+
+/* Gallery: the isometric scene. */
+"isometric.warning" = "Perlu diperhatikan";
+
 /* Gallery: the live scene. */
 "live.connections" = "Sambungan";
 

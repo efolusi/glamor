@@ -132,6 +132,27 @@
 /* Field label in the detail scene. */
 "detail.verdict" = "Verdict";
 
+/* Gallery: the isometric scene. */
+"isometric.allowed" = "Allowed";
+
+/* Gallery: the isometric scene. */
+"isometric.denied" = "Denied";
+
+/* Gallery: the isometric scene. */
+"isometric.empty" = "Nothing yet";
+
+/* Gallery: the isometric scene. */
+"isometric.label" = "A connection passes the gate";
+
+/* Gallery: the isometric scene. */
+"isometric.mixed" = "Allowed and denied";
+
+/* Gallery: the isometric scene. */
+"isometric.stopped" = "Stopped";
+
+/* Gallery: the isometric scene. */
+"isometric.warning" = "Needs attention";
+
 /* Gallery: the live scene. */
 "live.connections" = "Connections";
 

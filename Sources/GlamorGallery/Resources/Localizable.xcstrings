@@ -793,6 +793,132 @@
         }
       }
     },
+    "isometric.allowed": {
+      "comment": "Gallery: the isometric scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diizinkan"
+          }
+        }
+      }
+    },
+    "isometric.denied": {
+      "comment": "Gallery: the isometric scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denied"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ditolak"
+          }
+        }
+      }
+    },
+    "isometric.empty": {
+      "comment": "Gallery: the isometric scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing yet"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada"
+          }
+        }
+      }
+    },
+    "isometric.label": {
+      "comment": "Gallery: the isometric scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A connection passes the gate"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sebuah sambungan melewati gerbang"
+          }
+        }
+      }
+    },
+    "isometric.mixed": {
+      "comment": "Gallery: the isometric scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed and denied"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diizinkan dan ditolak"
+          }
+        }
+      }
+    },
+    "isometric.stopped": {
+      "comment": "Gallery: the isometric scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berhenti"
+          }
+        }
+      }
+    },
+    "isometric.warning": {
+      "comment": "Gallery: the isometric scene.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs attention"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perlu diperhatikan"
+          }
+        }
+      }
+    },
     "live.connections": {
       "comment": "Gallery: the live scene.",
       "extractionState": "manual",

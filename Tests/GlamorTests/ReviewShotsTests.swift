@@ -170,6 +170,34 @@ struct ReviewShotsTests {
         try write(HStack(spacing: G.Space.s24) { closed; opened }.frame(height: 560).padding(.leading, G.Space.s24).background(G.window), named: "mac-checks", mode)
     }
 
+    /// The isometric scene: the six variants at their widest, then at 128 on a card in another accent, then right to left:
+    /// `mac-isometric-<mode>.png`.
+    struct Isometric: View {
+        static let other = AccentTheme(lightHex: "#3c4110", darkHex: "#c3c88a")!
+        var body: some View {
+            VStack(spacing: G.Space.s24) {
+                row(0..<3, width: IsometricScene.maxWidth)
+                row(3..<6, width: IsometricScene.maxWidth)
+                row(0..<6, width: 128).padding(G.Space.s16)
+                    .background(Self.other.subtle, in: RoundedRectangle(cornerRadius: G.Radius.r12, style: .continuous))
+                    .accentTheme(Self.other)
+                row(0..<3, width: IsometricScene.maxWidth).environment(\.layoutDirection, .rightToLeft)
+            }
+            .padding(G.Space.s24)
+            .background(G.panel)
+        }
+        private func row(_ items: Range<Int>, width: CGFloat) -> some View {
+            HStack(spacing: G.Space.s16) {
+                ForEach(items, id: \.self) { IsometricScene(IsometricScene.Variant.allCases[$0]).frame(width: width) }
+            }
+        }
+    }
+
+    @Test(.enabled(if: ReviewShotsTests.folder != nil), arguments: ReviewShotsTests.modes)
+    func isometric(mode: Mode) throws {
+        try write(Isometric(), named: "mac-isometric", mode)
+    }
+
     private func write<Content: View>(_ content: Content, named name: String, _ mode: Mode) throws {
         let folder = try #require(Self.folder)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)

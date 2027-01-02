@@ -1,0 +1,53 @@
+<!-- @dsCard group="Foundations" height=340 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>IsometricScene preview</title></head>
+<body>
+<div id="root" class="k-stage"></div>
+<script>
+  var h = React.createElement;
+  // The Swift part's numbers (ScenePlan in IsometricScene.swift): boxes are x, y, z, width, depth, height.
+  function at(x, y, z) { return ((x - y) * Math.sqrt(3) / 2).toFixed(2) + ',' + ((x + y) / 2 - z).toFixed(2); }
+  function v(name) { return 'var(--' + name + ')'; }
+  var plain = [v('illustrationFaceTop'), v('illustrationFaceLeft'), v('illustrationFaceRight')];
+  var off = [v('subtle'), plain[1], plain[2]];
+  var accent = [v('illustrationAccentTop'), v('illustrationAccentLeft'), v('illustrationAccentRight')];
+  var ink = { stroke: v('illustrationInk'), strokeWidth: 1.2, strokeLinejoin: 'round' };
+  function one(token) { return [v(token), v(token), v(token)]; }
+  function box(x, y, z, w, d, t, faces) {
+    var X = x + w, Y = y + d, Z = z + t;
+    return h('g', null, [
+      [at(x, y, Z), at(X, y, Z), at(X, Y, Z), at(x, Y, Z)],
+      [at(x, Y, z), at(X, Y, z), at(X, Y, Z), at(x, Y, Z)],
+      [at(X, y, z), at(X, Y, z), at(X, Y, Z), at(X, y, Z)]
+    ].map(function (p, i) { return h('polygon', Object.assign({ key: i, points: p.join(' '), fill: faces[i] }, ink)); }));
+  }
+  function link(points, token, sparse, exit) {
+    return h('polyline', { points: points.map(function (p) { return at(p[0], p[1], 6); }).join(' '), fill: 'none', stroke: v(token), strokeWidth: 1.6,
+      strokeDasharray: sparse ? '2 4' : '3 3', strokeDashoffset: 24 - exit });
+  }
+  function stop(y) { return box(74, y - 3, 6, 6, 6, 5, one('danger')); }
+  function sill(faces) { return box(74, 19, 6, 6, 32, 2, faces); }
+  var through = link([[22, 35], [113, 35]], 'ok', false, 12);
+  function toGate(token, sparse) { return link([[22, 35], [77, 35]], token, sparse, 12); }
+  function scene(name, links, inGate, gate, lamp) {
+    return h('figure', { style: { margin: 0, width: 176, textAlign: 'center' } },
+      h('svg', { viewBox: '-62.62 -8 180.67 112', width: 176, 'aria-hidden': 'true', style: { display: 'block' } },
+        box(0, 0, 0, 134, 70, 6, off), links,
+        box(10, 24, 6, 24, 22, 14, plain), box(74, 13, 6, 6, 6, 30, gate), inGate, box(74, 51, 6, 6, 6, 30, gate),
+        box(74, 11, 36, 6, 48, 6, gate), box(102, 23, 6, 22, 24, 24, plain),
+        lamp ? h('circle', Object.assign({ cx: 36.37, cy: 4, r: 2.6, fill: accent[1] }, ink)) : null),
+      h('figcaption', { style: { marginTop: 'var(--space-8)', fontSize: 12, color: v('text2') } }, name));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-24)', maxWidth: 580 } },
+      scene('allowed', through, null, accent),
+      scene('denied', toGate('danger'), stop(35), accent),
+      scene('mixed', h('g', null, through, link([[22, 35], [22, 44], [77, 44]], 'danger', false, 21)), stop(44), accent),
+      scene('empty', null, null, accent, true),
+      scene('stopped', toGate('text3', true), sill(off), off),
+      scene('warning', toGate('warn'), sill(one('warn')), accent))
+  );
+</script>
+</body>
+</html>

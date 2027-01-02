@@ -319,6 +319,10 @@ run light strings --appearance light
 scene checks
 run light strings --appearance light
 
+# The isometric scene: one named picture, and the others skipped.
+scene isometric
+run light strings --appearance light
+
 # The four AppKit-drawn controls as a picture: ImageRenderer cannot draw them, a real window can.
 scene appkit
 run light picture --appearance light
