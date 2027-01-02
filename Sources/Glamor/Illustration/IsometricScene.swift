@@ -76,8 +76,9 @@ public struct IsometricScene: View {
                 for box in plan.boxes { box.draw(in: &context, projection, inks) }
                 if let lamp = plan.lamp {
                     let centre = projection.point(lamp), r = CGFloat(ScenePlan.lampRadius * projection.scale)
-                    context.fill(Path(ellipseIn: CGRect(x: centre.x - r, y: centre.y - r, width: 2 * r, height: 2 * r)),
-                                 with: .color(inks.faces(.accent).right))
+                    let circle = Path(ellipseIn: CGRect(x: centre.x - r, y: centre.y - r, width: 2 * r, height: 2 * r))
+                    context.fill(circle, with: .color(inks.faces(.accent).left))
+                    context.stroke(circle, with: .color(inks.ink), lineWidth: projection.line(ScenePlan.edgeLine))
                 }
             }
         }
@@ -225,8 +226,8 @@ struct ScenePlan: Sendable {
             inGate = [P.stop(y: middle)]
             links = [P.link(to: inGate[0], .danger)]
         case .mixed:
-            // The second link bends under the source, out of sight, and leaves it 8 nearer.
-            inGate = [P.stop(y: middle + 8)]
+            // The second link bends under the source, out of sight, and leaves it 9 nearer, clear of the first.
+            inGate = [P.stop(y: middle + 9)]
             links = [P.link(to: P.destination, .ok), P.link(to: inGate[0], .danger)]
         case .empty:
             lamp = ScenePoint(x: P.beam.centre.x, y: P.beam.centre.y, z: P.beam.z + P.beam.h + 10)

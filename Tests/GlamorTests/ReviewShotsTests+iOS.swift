@@ -217,5 +217,49 @@ struct ReviewShotsTestsIOS {
         traits.performAsCurrent { png = renderer.uiImage?.pngData() }
         try #require(png).write(to: folder.appendingPathComponent("ios-checks-\(mode.name).png"))
     }
+
+    /// The isometric scene on a phone's page: the six variants in two columns, one at its widest, one at 96 in another accent, and
+    /// one right to left.
+    struct Isometric: View {
+        static let other = AccentTheme(lightHex: "#3c4110", darkHex: "#c3c88a")!
+        private let all = IsometricScene.Variant.allCases
+        var body: some View {
+            VStack(spacing: G.Space.s24) {
+                ForEach([0, 2, 4], id: \.self) { first in
+                    HStack(spacing: G.Space.s24) {
+                        IsometricScene(all[first])
+                        IsometricScene(all[first + 1])
+                    }
+                }
+                IsometricScene(.mixed)
+                HStack(spacing: G.Space.s24) {
+                    IsometricScene(.mixed).frame(width: 96).accentTheme(Self.other)
+                    IsometricScene(.mixed).frame(width: 96).environment(\.layoutDirection, .rightToLeft)
+                }
+            }
+            .padding(G.Space.s16)
+            .frame(width: 390)
+            .background(G.window)
+        }
+    }
+
+    /// `ios-isometric-<mode>.png`.
+    @Test(.enabled(if: ReviewShotsTestsIOS.folder != nil), arguments: ReviewShotsTestsIOS.modes)
+    func isometric(mode: Mode) throws {
+        let folder = try #require(Self.folder)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let content = Isometric()
+            .environment(\.colorScheme, mode.dark ? .dark : .light)
+            .environment(\.dynamicTypeSize, mode.largest ? .accessibility5 : .large)
+        let renderer = ImageRenderer(content: content)
+        renderer.scale = 2
+        let traits = UITraitCollection {
+            $0.userInterfaceStyle = mode.dark ? .dark : .light
+            $0.accessibilityContrast = mode.high ? .high : .normal
+        }
+        var png: Data?
+        traits.performAsCurrent { png = renderer.uiImage?.pngData() }
+        try #require(png).write(to: folder.appendingPathComponent("ios-isometric-\(mode.name).png"))
+    }
 }
 #endif

@@ -777,6 +777,9 @@ let scenes: [String: SceneSpec] = [
     // The check list in its panel: two checks have a message to open.
     "checks": SceneSpec(name: "checks", readyButtons: 2, readyTexts: 0, expected: [],
                         pixels: nil, afterActions: checksStrings, sheet: nil),
+    // The isometric scene: no control, so the six names under the pictures say the window is up.
+    "isometric": SceneSpec(name: "isometric", readyButtons: 0, readyTexts: 6, expected: [],
+                           pixels: nil, afterActions: isometricStrings, sheet: nil),
     // The four AppKit-drawn controls, held still for a picture. Only the picture mode runs on it.
     "appkit": SceneSpec(name: "appkit", readyButtons: 1, readyTexts: 0, expected: [],
                         pixels: nil, afterActions: nil, sheet: nil, picture: appKitPicture),
@@ -1144,6 +1147,26 @@ func checksStrings(_ t: Target) {
     let value = button(checksButtons[0])?.value ?? "none"
     check("press", theme, "AXPress opens the message of the first one", "before \(before), after \(markElements(t, checksMessage).count), value \"\(value)\"",
           "before 0, after 1, value \"expanded\"", before == 0 && opened && value == "expanded")
+}
+
+// MARK: Scene isometric
+
+let isometricNames = ["Allowed", "Denied", "Allowed and denied", "Nothing yet", "Stopped", "Needs attention"]
+let isometricLabel = "A connection passes the gate"
+
+/// The picture with a label is one image with that name; the five without one are not in the tree, and every name is read.
+func isometricStrings(_ t: Target) {
+    let theme = t.theme
+    let named = waitUntil(3) { markElements(t, isometricLabel).count == 1 }
+    let role = markElements(t, isometricLabel).first.map { text($0, "AXRole") } ?? "none"
+    check("voiceover", theme, "\"\(isometricLabel)\" is one picture", named ? role : "\(markElements(t, isometricLabel).count) found; the window holds \(roleCensus(t))",
+          "AXImage", named && role == "AXImage")
+    let images = descendants(t.window).filter { text($0, "AXRole") == "AXImage" }.count
+    check("voiceover", theme, "a picture without a label is skipped", "\(images) pictures", "1 picture", images == 1)
+    for name in isometricNames {
+        let count = markElements(t, name).count
+        check("voiceover", theme, "\"\(name)\" is read once", "\(count) found", "1 found", count == 1)
+    }
 }
 
 // MARK: Scene readout

@@ -30,7 +30,7 @@ Use these; do not draw your own. Most parts are Mac parts today; iPhone and iPad
 | Lists and content | `ListRow`, `CardList`, `DataTable`, `InfoRow`, `ChipRow`, `IconTile`, `ProtectedMark`, `VerdictPill`, `FoldChip`, `DetailPanel`, `BackLink`, `DecisionChain`, `ParentChain`, `ExplainBox`, `CheckList`, `FormHeader`, `ProfileCard`, `HoverCard`, `SectionTitle`, `OutputText`, `ShortcutBadge` | `IconTile`, `ProtectedMark`, `VerdictPill`, `FoldChip`, `DetailPanel`, `BackLink`, `DecisionChain`, `ParentChain`, `ExplainBox`, `CheckList`, `FormHeader` |
 | States | `EmptyState`, `Banner`, `ErrorBanner`, `ProgressBar`, `BusyLine`, `Skeleton`, `DelayedProgress` and the loading timing, `StatusDot` | `FailureLine`, `ListSkeleton`, `StatusDot`, `SeverityMark`, `DelayedSpinner`, `DelayedProgress` |
 | Feel | `FocusRing`, hover grounds, motion that honours Reduce Motion | `GHaptic`, motion that honours Reduce Motion |
-| On both | `DisplayText`, `SidebarCount`, `PlanMark` (Pro and Soon), Glamor's own words in English and Indonesian | |
+| On both | `IsometricScene`, `DisplayText`, `SidebarCount`, `PlanMark` (Pro and Soon), Glamor's own words in English and Indonesian | |
 
 ### Parts without a page of their own
 

@@ -48,12 +48,17 @@ enum GalleryScenes {
         NSHostingView(rootView: ChecksScene().accentTheme(Options.accent))
     }
 
+    /// The isometric scene in its six variants.
+    static let isometric = GalleryScene(name: "isometric", size: CGSize(width: 640, height: 380)) {
+        NSHostingView(rootView: IsometricDemoScene().accentTheme(Options.accent))
+    }
+
     /// The four AppKit-drawn controls, held still for a picture.
     static let appKit = GalleryScene(name: "appkit", size: CGSize(width: 460, height: 150)) {
         NSHostingView(rootView: AppKitScene().accentTheme(Options.accent))
     }
 
-    static let all = [components, sidebarA, sidebarB, profile, marks, verdict, fold, detail, readout, connection, live, checks, appKit]
+    static let all = [components, sidebarA, sidebarB, profile, marks, verdict, fold, detail, readout, connection, live, checks, isometric, appKit]
 
     /// The scene a launch with no `--scene` shows.
     static let fallback = components
